@@ -138,7 +138,7 @@ td.st{color:var(--mut);font-size:17px}td.st.on{color:var(--y)}
 
 <script>
 {
-const CH_BUILD='2026-11-28-d';
+const CH_BUILD='2026-11-28-e';
 const API='https://fapi.binance.com';
 const TFS=['5m','15m','30m','1h','2h','4h','6h','8h','12h','1d','3d','1w'];
 const TFMS={'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'2h':72e5,'4h':144e5,'6h':216e5,'8h':288e5,'12h':432e5,'1d':864e5,'3d':2592e5,'1w':6048e5};
@@ -165,6 +165,7 @@ store.stf=store.stf||['1h','4h'];store.mk=Object.assign({ls:false,ext:true,cci:t
 function mkLabel(x,sd){x=String(x||'');const M={GASI:'🧯 ГАСИ',PALI:'🔥 ПАЛИ',RUN:'🔥 RUN',EARLY:'⚡ EARLY'};
   if(M[x])return M[x];const c=x.match(/^C15([A-Z]{1,2})$/);if(c)return '✅'+c[1]+' '+sd;return x.slice(0,24)}
 const q=new URLSearchParams(location.search);
+if(q.get('v')&&!q.get('s')&&!q.get('tf')){try{history.replaceState(null,'',location.pathname)}catch(e){}}
 if(q.get('s')||q.get('tf')){
   const tf=TFS.includes(q.get('tf'))?q.get('tf'):store.tf;store.tf=tf;
   // mk entries: label~L|S~ms (for the first coin, Telegram) or SYM~label~L|S~ms (any coin, αSCOUT 📈 button)
@@ -601,6 +602,17 @@ $('sTf').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!
   store.stf=store.stf.includes(t)?store.stf.filter(x=>x!==t):store.stf.concat(t);save();renderSTf()});
 $('scan').addEventListener('click',scan);
 $('sOpen').addEventListener('click',()=>{if(lastScan.length)setPanels(lastScan.slice(0,12),TFS.find(t=>store.stf.includes(t)))});
+// self-update: Safari keeps an old copy of this page for a while (GitHub Pages cache). On open and on every
+// return to the tab, read the live file bypassing the cache; if its build differs, reload once to the new version.
+async function checkUpdate(){
+  try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const m=(await r.text()).match(/const CH_BUILD='([^']+)'/);if(!m||m[1]===CH_BUILD)return;
+    let tried='';try{tried=sessionStorage.getItem('ch-upd')||''}catch(e){}
+    if(tried===m[1])return;try{sessionStorage.setItem('ch-upd',m[1])}catch(e){}
+    st('Нова верзија '+m[1]+' · се вчитува…');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
+  }catch(e){}
+}
+checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 // back to the tab/app (iPhone pauses timers in the background) -> catch up at once
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&store.live)refresh()});
 let timer=null;const setLive=()=>{clearInterval(timer);store.live=$('live').checked;save();if(store.live)timer=setInterval(refresh,15000)};
