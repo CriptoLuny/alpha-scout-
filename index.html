@@ -1287,6 +1287,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--ui);display:flex;f
 //    Digest: OI@ gets "*" and the tags get "OI FIX n" when points were removed; OI24h
 //    cell gets "*"; CLEAN15 line gets "OIfix n". Trade-off: a REAL flush of >= 25% that
 //    fully rebuilds within 16 periods is hidden too -- the FIX tag says where to look.
+//  2026-11-30-b  PUMP LAB v6 CASE also lists the 2 most RECENT spike X (label "recent") next to the top 6 by
+//    spike. TRUTH 30.11: EVAA's Nov 21 X (6.67) was smaller than its July X's, so the case report never said
+//    whether RE-PUMP ARM saw the base before the 18.66 leg. Report only; no gate, SCORE or ARM change.
 //  2026-11-30-a  🧯 ГАСИ CONFIRMATIONS + OI GUARD keeps real repricing. TRUTH 30.11: EVAA ГАСИ 55 at 11.39
 //    (peak 13.31, 6 bars without a new high, retrace 25%, OI from the peak -1.5%, L/S 0.37, ⚡SHORT SQ) ->
 //    new high 18.66 the same day; the card's short (SL over 13.31) was stopped at -17%. Score 55 = exactly
@@ -1417,7 +1420,7 @@ const APP_VER='2.7';
 const APP_CODENAME='STRUCT';
 // Build stamp: PWA-то кешира, па верзијата сама по себе не кажува кој билд е вчитан.
 // Секоја испорака добива нов стринг тука — без исклучок, дури и за две линии измена.
-const APP_BUILD='2026-11-30-a';
+const APP_BUILD='2026-11-30-b';
 
 // -- SIGNAL INFO -------------------------------------------
 const SIG_INFO={
@@ -7395,8 +7398,11 @@ function rpDiagAt(S,cfg,i){
 function rpCaseDiag(S,cfg){
   const byX=new Map();
   for(let i=S.start;i<S.n;i++){const d=rpDiagAt(S,cfg,i);if(!d)continue;const p=byX.get(d.x);if(!p||d.fails.length<p.fails.length)byX.set(d.x,d);}
-  const cand=[...byX.values()].filter(d=>d.spike>=0.3).sort((a,b)=>b.spike-a.spike).slice(0,6);
-  return{cand,now:rpDiagAt(S,cfg,S.n-1),from:S.T[S.start],xFrom:S.T[Math.max(0,S.start-cfg.ageMax)],to:S.T[S.n-1]};
+  const all=[...byX.values()].filter(d=>d.spike>=0.3),cand=all.slice().sort((a,b)=>b.spike-a.spike).slice(0,6);
+  // 2026-11-30-b: + the 2 most RECENT X (by time) not in the top 6 -- EVAA 30.11: the Nov 21 spike was smaller
+  // than the July ones, so the case never showed whether the ARM saw the base before the second leg
+  const recent=all.filter(d=>!cand.includes(d)).sort((a,b)=>b.tx-a.tx).slice(0,2).map(d=>Object.assign({},d,{recent:true}));
+  return{cand,recent,now:rpDiagAt(S,cfg,S.n-1),from:S.T[S.start],xFrom:S.T[Math.max(0,S.start-cfg.ageMax)],to:S.T[S.n-1]};
 }
 
 // ── EVENTS CSV ──
@@ -7781,7 +7787,7 @@ function rpReport(R){
         const ev=a.filter(e=>e.coin===c),SS=R.data[tf][c],dg=rpCaseDiag(SS,cfg);
         o+=` ${c}: свеќи ${dt(SS.T[0],tf)} → ${dt(dg.to,tf)} | ARM може од ${dt(dg.from,tf)} (X најрано ${dt(dg.xFrom,tf)}) | ARM настани ${ev.length}\n`;
         if(!dg.cand.length)o+=`  ${c} нема бркч ≥+30% над базата во X прозорецот (${cfg.ageMin}–${cfg.ageMax} свеќи наназад)\n`;
-        dg.cand.forEach(d=>{o+=`  ${c} cand X ${dt(d.tx,tf)} ${fmt(d.xh)} ${pc(d.spike)} vol ${d.volx.toFixed(1)}x | best @ ${dt(SS.T[d.i],tf)} retr ${(d.retr*100).toFixed(0)}% zone ${d.zone==null?'n/a':(d.zone*100).toFixed(0)+'%'} BBW ${d.rk==null?'n/a':(d.rk*100).toFixed(0)+'%'} | ${d.fails.length?'✗ '+d.fails.join(' · '):'✔ ARM'}\n`;});
+        [...dg.cand,...(dg.recent||[])].forEach(d=>{o+=`  ${c} ${d.recent?'recent':'cand'} X ${dt(d.tx,tf)} ${fmt(d.xh)} ${pc(d.spike)} vol ${d.volx.toFixed(1)}x | best @ ${dt(SS.T[d.i],tf)} retr ${(d.retr*100).toFixed(0)}% zone ${d.zone==null?'n/a':(d.zone*100).toFixed(0)+'%'} BBW ${d.rk==null?'n/a':(d.rk*100).toFixed(0)+'%'} | ${d.fails.length?'✗ '+d.fails.join(' · '):'✔ ARM'}\n`;});
         const nw=dg.now;o+=`  ${c} NOW ${dt(dg.to,tf)}: `+(nw?`X ${dt(nw.tx,tf)} ${pc(nw.spike)} retr ${(nw.retr*100).toFixed(0)}% | ${nw.fails.length?'✗ '+nw.fails.join(' · '):'✔ ARM'}`:`нема X (нов максимум во последните ${cfg.ageMin} свеќи или нема историја)`)+`\n`;
         ev.forEach(e=>{o+=` ${c} X ${dt(e.tx,tf)} ${fmt(e.xh)} (${pc(e.spike)}, vol ${e.volx.toFixed(1)}x) | A ${fmt(e.al)} (retr ${(e.retr*100).toFixed(0)}%) | ARM ${dt(e.t,tf)} @ ${fmt(e.px)} BBW ${(e.rk*100).toFixed(0)}% | `+(e.out?`max ${pc(e.out.gain)} in ${e.out.tmax} bars, dd ${pc(e.out.dd)}, first ${e.out.first}, reach X ${e.out.reachX?'Y':'N'}`:'PENDING')+`\n`;});
       });
