@@ -1287,6 +1287,24 @@ body{background:var(--bg);color:var(--text);font-family:var(--ui);display:flex;f
 //    Digest: OI@ gets "*" and the tags get "OI FIX n" when points were removed; OI24h
 //    cell gets "*"; CLEAN15 line gets "OIfix n". Trade-off: a REAL flush of >= 25% that
 //    fully rebuilds within 16 periods is hidden too -- the FIX tag says where to look.
+//  2026-11-30-a  🧯 ГАСИ CONFIRMATIONS + OI GUARD keeps real repricing. TRUTH 30.11: EVAA ГАСИ 55 at 11.39
+//    (peak 13.31, 6 bars without a new high, retrace 25%, OI from the peak -1.5%, L/S 0.37, ⚡SHORT SQ) ->
+//    new high 18.66 the same day; the card's short (SL over 13.31) was stopped at -17%. Score 55 = exactly
+//    the threshold, reached with drawdown + OBV/A/D + momentum while OI said nothing and shorts were crowded.
+//    (1) ГАСИ now needs ALL of these on top of the score, otherwise phase PAUSE (⏸, NOT alerted, so the bot
+//        and its /igstats only see confirmed ГАСИ):
+//        - bars without a new high >= 2 (15m), or >= 8 (= 2h) when the 15m ATR is >= 8% of price;
+//        - 1h structure: the last FULL 1h close is under the last 1h pivot low (wing 2) at/before the peak
+//          (fallback: the low of the 1h bar before the peak hour) = BOS▼, not just a pause;
+//        - OI confirms: coins from the peak <= -8% (real unwinding) or >= +1% (trapped longs, as before);
+//          OI n/a = not confirmed;
+//        - no squeeze risk: global L/S account ratio (15m) >= 0.5 (EVAA had 0.37 = shorts already crowded).
+//        Card shows every confirmation; the score formula and the alert threshold are unchanged.
+//    (2) OI GUARD: a >= 25% step is no longer a glitch when the implied price (sumOpenInterestValue /
+//        sumOpenInterest = Binance's own coins x mark) moved >= 10% over the same step -- a pump/dump
+//        reprices and refills OI for real (EVAA showed OI FIX 7 while Binance's OI was smooth). A data glitch
+//        scales coins and value together, so its implied price does not move and it is still removed.
+//        Callers that only passed {t,c} now pass v too (OI24h, RP TRACK, WAVE LAB).
 //  2026-11-27-b  📈 CHARTS also sends the αSCOUT signals of the sent coins (last 48h): CLEAN15 grade+side at its bar,
 //    🔥 ПАЛИ / ⚡ EARLY (_igAlerted), 🧯 ГАСИ (_gaAlerted) -> blue arrows in charts.html. Display only; no scan, gate,
 //    SCORE, ALARM or bot logic changed.
@@ -1399,7 +1417,7 @@ const APP_VER='2.7';
 const APP_CODENAME='STRUCT';
 // Build stamp: PWA-то кешира, па верзијата сама по себе не кажува кој билд е вчитан.
 // Секоја испорака добива нов стринг тука — без исклучок, дури и за две линии измена.
-const APP_BUILD='2026-11-27-b';
+const APP_BUILD='2026-11-30-a';
 
 // -- SIGNAL INFO -------------------------------------------
 const SIG_INFO={
@@ -1964,12 +1982,16 @@ function getClsTag(coin){
 const OI_GL_JUMP=0.25;   // one step >= 25% (coins) vs the last good point = suspect
 const OI_GL_BACK=0.10;   // ... and a later point within 10% of that good point = glitch run
 const OI_GL_RUN=16;      // max run length searched, periods
+const OI_GL_PXMOVE=0.10; // 2026-11-30-a: implied price moved >= 10% over the same step = real repricing, kept
+// implied price of an OI point = value / coins (Binance computes value = coins x mark). null when no value.
+function oiPx(x){const c=+x.c,v=x.v!=null?+x.v:(x.x&&x.x.sumOpenInterestValue!=null?parseFloat(x.x.sumOpenInterestValue):NaN);return c>0&&v>0?v/c:null;}
 function oiGlitchScan(pts){
   const n=pts.length,bad=new Array(n).fill(false);let tail=null,g=0;
   for(let i=1;i<n;i++){
     const ref=pts[g].c;
     if(!(ref>0)){g=i;continue;}
     if(Math.abs(pts[i].c-ref)/ref<OI_GL_JUMP){g=i;continue;}
+    {const p0=oiPx(pts[g]),p1=oiPx(pts[i]);if(p0&&p1&&Math.abs(p1/p0-1)>=OI_GL_PXMOVE){g=i;continue;}}   // 2026-11-30-a
     let j=-1;
     for(let k=i+1;k<n&&k<=i+OI_GL_RUN;k++){if(Math.abs(pts[k].c-ref)/ref<=OI_GL_BACK){j=k;break;}}
     if(j>0){for(let k=i;k<j;k++)bad[k]=true;g=j;i=j;continue;}
@@ -4293,8 +4315,8 @@ async function fetchOi24(coin){
   const h=Math.floor(Date.now()/3600000),c=_oi24[coin];if(c&&c.h===h)return c;
   const d=await apiFetch(`/openInterestHist?symbol=${coin}USDT&period=1h&limit=25`,FDAPI);
   if(!d||d.length<7){_oi24[coin]={h,none:true};return _oi24[coin];}
-  const raw=d.map(x=>({t:+x.timestamp,c:parseFloat(x.sumOpenInterest)})).sort((a,b)=>a.t-b.t);
-  const gd=await oiGuard(coin,raw,null);   // 2026-10-15-b
+  const raw=d.map(x=>({t:+x.timestamp,c:parseFloat(x.sumOpenInterest),v:parseFloat(x.sumOpenInterestValue)})).sort((a,b)=>a.t-b.t);
+  const gd=await oiGuard(coin,raw,null);   // 2026-10-15-b (v: 2026-11-30-a price check)
   const p=gd.pts.map(x=>({t:x.t,v:x.c}));
   if(p.length<7){_oi24[coin]={h,none:true,fix:gd.fix};return _oi24[coin];}
   const Lp=p[p.length-1],L=Lp.v,p6=oiAtOrBefore(gd.pts,Lp.t-6*3600000);
@@ -7497,7 +7519,7 @@ async function rpOiCtx(coin){
   let oi30=null,fix=0,oi24=null;
   const d=await labFetch(`${FDAPI}/openInterestHist?symbol=${coin}USDT&period=1d&limit=30`,10000);
   if(d&&d.length>=7){
-    const raw=d.map(x=>({t:+x.timestamp,c:parseFloat(x.sumOpenInterest)})).sort((a,b)=>a.t-b.t);
+    const raw=d.map(x=>({t:+x.timestamp,c:parseFloat(x.sumOpenInterest),v:parseFloat(x.sumOpenInterestValue)})).sort((a,b)=>a.t-b.t);
     let pts=raw;try{const g=await oiGuard(coin,raw,null);if(g&&g.pts)pts=g.pts;fix=(g&&g.fix)||0;}catch(e){}
     if(pts.length>=7&&pts[0].c>0)oi30=pts[pts.length-1].c/pts[0].c-1;
   }
@@ -9279,11 +9301,13 @@ setInterval(igTick,30000);
 // upper wick >= 50% on the peak bar 10, climax volume on the peak bar 5. Alert = score >= GA.thr, 1x per 6h.
 // Not a short signal on its own: no new long / take profit; a short only by plan (retest, SL over the peak).
 // ══════════════════════════════════════════════════════════════
-const GA={min24:20,minLeg:0.20,minDdAtr:0.8,thr:55,cool:6*3600e3,maxN:12};
+const GA={min24:20,minLeg:0.20,minDdAtr:0.8,thr:55,cool:6*3600e3,maxN:12,
+  // 2026-11-30-a confirmations (all needed, else PAUSE = not alerted)
+  minSp:2,hiVolAtr:0.08,hiVolSp:8,oiConfirm:-8,sqzLS:0.5};
 let _gaRes=[],_gaEv=[],_gaAlerted={};
 try{_gaAlerted=JSON.parse(localStorage.getItem('gaAlerted')||'{}');}catch(e){}
 function gaSave(){try{const now=Date.now();for(const k in _gaAlerted)if(now-_gaAlerted[k]>48*3600e3)delete _gaAlerted[k];localStorage.setItem('gaAlerted',JSON.stringify(_gaAlerted));}catch(e){}}
-function gaCompute(kl,oiPts){
+function gaCompute(kl,oiPts,ls){
   let k=kl||[];if(k.length&&+k[k.length-1][6]>Date.now())k=k.slice(0,-1);   // closed bars only
   const n=k.length;if(n<80)return null;
   const O=[],H=[],L=[],C=[],V=[],QV=[],TB=[],T=[];
@@ -9304,14 +9328,33 @@ function gaCompute(kl,oiPts){
   const trapped=oiChg!=null&&oiChg>=1,unwind=oiChg!=null&&oiChg<=-3;
   const sDD=Math.min(1,ddAtr/2)*20,sTk=tk<0.5?Math.min(1,(0.5-tk)/0.06)*15:0,sO=trapped?15:unwind?10:0;
   const score=Math.round(sDD+sTk+(obvDiv?12:0)+(adDiv?8:0)+sO+(mom?15:0)+(wick>=0.5?10:0)+(climax?5:0));
+  // 2026-11-30-a confirmations (TRUTH EVAA 30.11: score 55 with OI -1.5% and L/S 0.37 -> new high +40%)
+  const atrPct=c>0?atr/c:0,hiVol=atrPct>=GA.hiVolAtr,needSp=hiVol?GA.hiVolSp:GA.minSp;
+  // 1h bars from the closed 15m bars, FULL hours only (4 x 15m)
+  const hb=[];{let b=null;for(let i=0;i<n;i++){const h=Math.floor(T[i]/3600e3);if(!b||b.h!==h){b={h,t:h*3600e3,l:L[i],c:C[i],k:0};hb.push(b);}if(L[i]<b.l)b.l=L[i];b.c=C[i];b.k++;}}
+  const h1=hb.filter(b=>b.k===4),tPk=T[pk];
+  let swing=null;
+  for(let j=h1.length-3;j>=2;j--){const x=h1[j];if(x.t>tPk)continue;
+    if(x.l<h1[j-1].l&&x.l<h1[j-2].l&&x.l<=h1[j+1].l&&x.l<=h1[j+2].l){swing=x.l;break;}}
+  if(swing==null){const pj=h1.findIndex(b=>tPk>=b.t&&tPk<b.t+3600e3);if(pj>0)swing=h1[pj-1].l;}
+  const last1h=h1.length?h1[h1.length-1]:null;
+  const bos=swing!=null&&last1h!=null&&last1h.t>tPk-3600e3&&last1h.c<swing;
+  const oiOk=oiChg!=null&&(trapped||oiChg<=GA.oiConfirm);
+  const sqz=ls!=null&&ls>0&&ls<GA.sqzLS;
+  const miss=[];
+  if(sp<needSp)miss.push(`без врв ${sp}/${needSp} св.`);
+  if(!bos)miss.push('нема 1h BOS▼');
+  if(!oiOk)miss.push(`OI ${oiChg==null?'n/a':(oiChg>=0?'+':'')+oiChg.toFixed(1)+'%'} (треба ≤${GA.oiConfirm}% или заробени лонгови)`);
+  if(sqz)miss.push(`L/S ${ls.toFixed(2)} ризик од squeeze`);
   let phase='';
   if(leg>=GA.minLeg&&sp>=2){
     if(retr>=0.618)phase='LATE';                       // the dump already happened
-    else if(ddAtr>=GA.minDdAtr&&score>=GA.thr)phase='GASI';
+    else if(ddAtr>=GA.minDdAtr&&score>=GA.thr)phase=miss.length?'PAUSE':'GASI';   // 2026-11-30-a
     else if(ddAtr>=0.5)phase='COOL';
   }
   const f=x=>ph-(ph-ll)*x;
   return {score,phase,peak:ph,peakT:T[pk],legLow:ll,leg,dd,ddAtr,retr,sp,taker:tk,obvDiv,adDiv,oiChg,trapped,unwind,mom,wick,climax,atr,
+    atrPct,hiVol,needSp,swing1h:swing,bos,oiOk,ls,sqz,miss,
     f236:f(0.236),f382:f(0.382),f5:f(0.5),f618:f(0.618),t:T[n-1]};
 }
 async function gaSweep(px,chg,qv,now){
@@ -9325,7 +9368,8 @@ async function gaSweep(px,chg,qv,now){
     await Promise.all(list.slice(i,i+4).map(async c=>{
       const kl=await apiFetch(`/klines?symbol=${c}USDT&interval=15m&limit=160`);if(!kl)return;
       let pts=null;try{const d=await apiFetch(`/openInterestHist?symbol=${c}USDT&period=15m&limit=60`,FDAPI);if(d&&d.length)pts=d.map(x=>({t:+x.timestamp,c:+x.sumOpenInterest})).sort((a,b)=>a.t-b.t);}catch(e){}
-      const g=gaCompute(kl,pts);if(!g)return;
+      let ls=null;try{const d=await apiFetch(`/globalLongShortAccountRatio?symbol=${c}USDT&period=15m&limit=1`,FDAPI);if(d&&d.length)ls=parseFloat(d[d.length-1].longShortRatio);}catch(e){}   // 2026-11-30-a
+      const g=gaCompute(kl,pts,ls);if(!g)return;
       res.push({coin:c,px:px[c],chg24:chg[c],vol:qv[c],g,t:now});
     }));
   }
@@ -9339,6 +9383,7 @@ function gaCard(r){
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-family:var(--mono);font-weight:bold;font-size:14px">${r.coin} 🧯 <span style="color:var(--accent)">ГАСИ ${g.score}</span></span>
     <span style="font-family:var(--mono);font-size:11px;color:var(--text2)">PX ${fmt(r.px)} · врв ${fmt(g.peak)} (${p(-g.dd)}, −${g.ddAtr.toFixed(1)} ATR) · 24h ${r.chg24>=0?'+':''}${(+r.chg24).toFixed(1)}%</span></div>
     <div style="font-family:var(--mono);font-size:11px;color:var(--text2);margin-top:4px">потег ${p(g.leg)} од ${fmt(g.legLow)} · ${g.sp} свеќи без нов врв · retrace ${(g.retr*100).toFixed(0)}% · taker ${(g.taker*100).toFixed(0)}%B · OBV↓ ${yn(g.obvDiv)} A/D↓ ${yn(g.adDiv)} · OI од врвот ${g.oiChg==null?'n/a':(g.oiChg>=0?'+':'')+g.oiChg.toFixed(1)+'%'}${g.trapped?' (заробени лонгови)':g.unwind?' (squeeze се одмотува)':''} · мом ${yn(g.mom)} · фитил ${yn(g.wick>=0.5)}</div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--text2);margin-top:4px">потврди: без врв ${g.sp}/${g.needSp} св.${g.hiVol?' (ATR≥8%)':''} ✔ · 1h BOS▼ под ${fmt(g.swing1h)} ✔ · OI ✔ · L/S ${g.ls==null?'n/a':g.ls.toFixed(2)} ✔</div>
     <div style="font-size:11px;margin-top:4px;color:var(--accent)">Крај на горниот тренд: без нов лонг / заштити профит. Шорт само по план: ретест на .236 ${fmt(g.f236)} со SL над врвот ${fmt(g.peak)}; цели .382 ${fmt(g.f382)} / .5 ${fmt(g.f5)}.</div>
     <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
       <button class="w-btn" onclick="igClose();if(typeof openDetail==='function')openDetail('${r.coin}')">🔍 ДЕТАЛ</button>
@@ -9348,7 +9393,7 @@ function gaCard(r){
 function gaShow(list){
   const p=igEnsurePop(),box=document.getElementById('igBox');
   box.innerHTML=`<div style="font-family:var(--mono);font-weight:bold;color:var(--accent)">🧯 ГАСИ · крај на тренд по пумпа</div>${(list||[]).map(gaCard).join('')}
-    <div style="font-size:11px;color:var(--muted);margin-top:10px">Се проверува на секои 3 мин (со ALARM) за коини со 24h ≥ +${GA.min24}% или 🔥 во последните 24h. Праг ${GA.thr}, еднаш на 6ч по коин. Не е влез.</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:10px">Се проверува на секои 3 мин (со ALARM) за коини со 24h ≥ +${GA.min24}% или 🔥 во последните 24h. Праг ${GA.thr}, еднаш на 6ч по коин. Од 30.11 се бараат и потврди: без нов врв ≥${GA.minSp} св. (≥${GA.hiVolSp} кога ATR ≥8%), 1h BOS▼, OI ≤${GA.oiConfirm}% или заробени лонгови, L/S ≥${GA.sqzLS}; без нив = ⏸ ПАУЗА (без аларм). Не е влез.</div>
     <div style="display:flex;gap:6px;margin-top:10px"><button class="w-btn" onclick="igClose()" style="margin-left:auto;border-color:var(--accent);color:var(--accent)">✓ OK</button></div>`;
   p.style.display='flex';
 }
@@ -9534,7 +9579,7 @@ async function runLabWave(tfs){
           try{
             const d=await labFetch(`${FDAPI}/openInterestHist?symbol=${coin}USDT&period=${cfg.oiP}&limit=${cfg.oiLim}`,10000);
             if(d&&d.length){
-              let pts=d.map(x=>({t:+x.timestamp,c:parseFloat(x.sumOpenInterest)})).filter(x=>x.c>0).sort((a,b)=>a.t-b.t);
+              let pts=d.map(x=>({t:+x.timestamp,c:parseFloat(x.sumOpenInterest),v:parseFloat(x.sumOpenInterestValue)})).filter(x=>x.c>0).sort((a,b)=>a.t-b.t);
               try{const g=await oiGuard(coin,pts,null);if(g&&g.pts)pts=g.pts;}catch(e){}
               const m=new Map(pts.map(p=>[Math.round(p.t/cfg.ms)*cfg.ms,p.c]));S.oi=new Float64Array(S.n).fill(NaN);
               for(let q=0;q<S.n;q++){const v=m.get(S.T[q]+cfg.ms);if(v!=null)S.oi[q]=v;}
