@@ -1,10 +1,11 @@
-// aSCOUT Telegram bot v1.8 (🔥⚡🧯 ALARM + /igstats trade-variant sims, B-flag split incl. TP1 1-2R, /why, /near, /nearstats, quiet hours) - runs the REAL aSCOUT page (GitHub Pages) in headless Chromium.
+// aSCOUT Telegram bot v1.9 (🧭 КОНТИНУИТЕТ: phase + story per coin, /story /ct /ctstats; 🔥⚡🧯 ALARM + /igstats trade-variant sims, B-flag split incl. TP1 1-2R, /why, /near, /nearstats, quiet hours) - runs the REAL aSCOUT page (GitHub Pages) in headless Chromium.
 // Every build you commit is picked up on the next full scan: zero porting, same logic as the phone.
 // Cycle per 15m bar:  close-PRE_MIN -> full scan (shortlist)  |  close+DELAY_SEC -> CLEAN15 on the
 // just-closed bar -> A/B alerts (+ Setups v2 GO/WATCH gate via suGate).
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import * as CTM from './continuity.mjs';   // 🧭 КОНТИНУИТЕТ (2026-11-30)
 
 // ---------- ENV ----------
 const DIR = path.dirname(new URL(import.meta.url).pathname);
@@ -33,7 +34,7 @@ const BAR = 15 * 60e3;
 
 // ---------- STATE ----------
 const STATE_FILE = path.join(DIR, 'state.json');
-const state = Object.assign({ offset: 0, chatId: '', muteUntil: 0, strict: false, near: false, alarm: true, alarmBoth: false, igSent: {}, igLog: {}, igTrack: [], sent: {}, nearSent: {}, diag: [], track: [], trackSeen: {}, lastFull: null, lastClean: null, errNotified: false },
+const state = Object.assign({ offset: 0, chatId: '', muteUntil: 0, strict: false, near: false, alarm: true, alarmBoth: false, igSent: {}, igLog: {}, igTrack: [], sent: {}, nearSent: {}, diag: [], track: [], trackSeen: {}, lastFull: null, lastClean: null, errNotified: false, ct: {}, ctEv: [], ctDay: '', ctOn: true, ctFavs: [], ctLast: 0 },
   (() => { try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch { return {}; } })());
 if (CFG.chatId) state.chatId = CFG.chatId;
 if (state.quiet === undefined) state.quiet = /^off$/i.test(CFG.quiet) ? null : CFG.quiet;
@@ -114,7 +115,9 @@ async function fullScan() {
   await loadPage();   // fresh page every bar = always your latest commit
   const r = await withTimeout(inPage(async () => { await doScan(); return { n: S.signals.length, uni: Object.keys(_tMap).length }; }), CFG.scanTimeoutMin * 60e3, 'full scan');
   if (!r.n) throw new Error('scan returned 0 signals (Binance API?)');
-  state.lastFull = { ts: Date.now(), dur: Date.now() - t0, ...r, ...pageInfo }; save();
+  state.lastFull = { ts: Date.now(), dur: Date.now() - t0, ...r, ...pageInfo };
+  try { state.ctFavs = await page.evaluate(() => (typeof S === 'object' && S.favorites) ? [...S.favorites] : []); } catch {}
+  save();
   try { const mk = await page.evaluate(() => typeof _ignMkt === 'object' ? _ignMkt : null); if (mk && apage && !apage.isClosed()) await apage.evaluate(m => { _ignMkt = m; }, mk); } catch {}
   log('full', state.lastFull);
   return r;
@@ -422,6 +425,7 @@ function trackAlarm(e) {
     peak: e.peakN ?? null, legLow: e.legLowN ?? null, f382: e.f382N ?? null, f5: e.f5N ?? null,
     first: L?.first ? { t: L.first.t, px: L.first.px, ph: L.first.ph } : null, res: null });
   state.igTrack = state.igTrack.filter(x => Date.now() - x.t < 10 * 24 * 3600e3);
+  ctWatch(e.coin, e.kind === 'GASI' ? '🧯' : e.kind === 'EARLY' ? '⚡' : '🔥', e.t || Date.now());
 }
 async function alarmPoll() {
   if (aBusy) return; aBusy = true;
@@ -590,6 +594,158 @@ function igStats(hours) {
   return t;
 }
 
+// ---------- 🧭 КОНТИНУИТЕТ (2026-11-30) ----------
+// Watch list = coins with a 🔥⚡🧯 alarm, |24h| >= 20% (vol >= 3M) or ⭐ FAV; kept 30 days after the last
+// trigger (FAV always), max CT_MAX. Every hour after the 1h close: 1h klines (500) + openInterestHist 1h (500)
+// per coin straight from Binance -> continuity.mjs phase -> history. New coin = 14-day replay (silent).
+// Message only on a live transition INTO 🔥 ПАЛЕЊЕ / 🧯 ГАСИ / ⚡ НОВА БАЗА (1x / 12h per coin+phase),
+// a board every day at 09:05, /story /ct /ctstats on demand. Live transitions are scored 72h forward.
+const FAPI = 'https://fapi.binance.com/fapi/v1', FDATA = 'https://fapi.binance.com/futures/data';
+const CT_MAX = 120, CT_KEEP = 30 * 86400e3;
+const CT_STABLE = new Set(['USDC', 'FDUSD', 'TUSD', 'USDP', 'DAI', 'BUSD', 'USDE', 'RLUSD', 'PYUSD', 'USD1', 'XUSD']);
+const CT_PLAN = {
+  IGNITE: '➡ Пробив од база. Не брзај: влез само со ✅ CLEAN15; по ден ≥ +20% важи CHASE.',
+  GASI: '➡ Потврден крај на потегот (1h структура + OI). Без нов лонг; шорт само по план (SL над врвот).',
+  NEWBASE: '➡ По голем потег коинот се смирува во база. Следи пробив на горната граница. Набљудување, не е влез.',
+};
+async function bget(url, ms = 10000) {
+  try { const r = await fetch(url, { signal: AbortSignal.timeout(ms) }); return r.ok ? await r.json() : null; } catch { return null; }
+}
+const pcs = v => v == null ? 'n/a' : (v >= 0 ? '+' : '') + (+v).toFixed(1) + '%';
+const dm = t => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Skopje', day: '2-digit', month: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(t);
+  const g = k => p.find(x => x.type === k)?.value || ''; return `${g('day')}.${g('month')} ${g('hour')}h`; };
+function ctWatch(coin, why, t = Date.now()) {
+  if (!coin || CT_STABLE.has(coin)) return;
+  const w = state.ct[coin] || (state.ct[coin] = { added: Date.now(), why: [], st: null, hist: [], last: null, lastBar: 0, lastTrig: 0, sent: {} });
+  w.lastTrig = Math.max(w.lastTrig || 0, t);
+  if (!w.why.includes(why)) w.why = [...w.why, why].slice(-6);
+}
+// one coin: seed (replay) or advance over the new closed bars; returns live alerts
+async function ctEvalCoin(c, now = Date.now()) {
+  const w = state.ct[c]; if (!w) return [];
+  const kl = await bget(`${FAPI}/klines?symbol=${c}USDT&interval=1h&limit=500`);
+  if (!kl || kl.length < 80) { w.err = kl ? 'кратка историја' : 'нема податоци'; return []; }
+  const closed = kl.filter(k => +k[6] < now);
+  const od = await bget(`${FDATA}/openInterestHist?symbol=${c}USDT&period=1h&limit=500`);
+  const S = CTM.series(closed), O = CTM.oiSeries(od), out = [];
+  delete w.err;
+  if (!w.st) {
+    const r = CTM.replay(S, O, 336);
+    w.st = r.st; w.hist = r.hist.map(h => ({ ...h, seed: 1 }));
+    w.last = r.last ? CTM.ev(r.last, null) : null; w.lastR = r.last;
+  } else {
+    let i0 = S.T.findIndex(t => t > w.lastBar); if (i0 < 0) i0 = S.n;
+    for (let i = Math.max(i0, S.n - 24); i < S.n; i++) {
+      const r = CTM.phaseAt(S, O, i), s = CTM.step(w.st, r); w.st = s.st;
+      if (s.changed) {
+        const e = CTM.ev(r, s.from); w.hist.push(e);
+        state.ctEv.push({ coin: c, ...e, res: null });
+        if (CTM.ALERT.has(e.ph) && i === S.n - 1) out.push({ c, e, r });
+      }
+      if (i === S.n - 1 && r) { w.last = CTM.ev(r, null); w.lastR = r; }
+    }
+  }
+  w.lastBar = S.T[S.n - 1]; w.hist = w.hist.slice(-30);
+  if (w.lastR) w.lastR = { leg: w.lastR.leg, retr: w.lastR.retr, age: w.lastR.age, pkH: w.lastR.pkH, pkT: w.lastR.pkT, l0: w.lastR.l0, bh: w.lastR.bh, bl: w.lastR.bl, px: w.lastR.px,
+    oi24: w.lastR.oi24, oiPk: w.lastR.oiPk, brk: w.lastR.brk ? { lvl: w.lastR.brk.lvl, volx: w.lastR.brk.volx } : null };
+  return out;
+}
+function ctMsg({ c, e, r }) {
+  const w = state.ct[c], story = w.hist.filter(h => h.ph !== 'NONE').slice(-7).map(h => `${dm(h.t)} ${CTM.PH[h.ph]}`).join(' → ');
+  return [
+    `🧭 <b>${esc(c)}.P · ${e.from ? CTM.PH[e.from] + ' → ' : ''}${CTM.PH[e.ph]}</b>${(state.ctFavs || []).includes(c) ? ' ⭐' : ''}`,
+    `PX ${fp(r.px)}${r.brk ? ` · пробив ${fp(r.brk.lvl)} (vol ×${r.brk.volx.toFixed(1)})` : ''} · OI 24h ${pcs(r.oi24)}${r.oiPk != null ? ` · OI од врвот ${pcs(r.oiPk)}` : ''}`,
+    `потег 14д ${pc(r.leg)} (${fp(r.l0)} → ${fp(r.pkH)}, ${dm(r.pkT)}) · повраток ${(r.retr * 100).toFixed(0)}%${e.ph === 'NEWBASE' ? ` · база ${fp(r.bl)}–${fp(r.bh)}` : ''}`,
+    `историја: ${story}`,
+    CT_PLAN[e.ph] || '',
+    binLinks(c),
+  ].filter(Boolean).join('\n');
+}
+function ctBoard() {
+  const C = Object.keys(state.ct); if (!C.length) return '🧭 Уште нема следени коини.';
+  const fav = new Set(state.ctFavs || []), by = {};
+  for (const c of C) { const ph = state.ct[c].st?.ph || 'NONE'; (by[ph] = by[ph] || []).push(c); }
+  let t = `<b>🧭 КОНТИНУИТЕТ</b> · ${C.length} коини · ${state.ctLast ? 'проверка ' + hhmm(state.ctLast) : '—'}\n`;
+  for (const ph of [...CTM.ORDER, 'NONE']) {
+    const a = by[ph]; if (!a?.length) continue;
+    a.sort((x, y) => (state.ct[y].st?.since || 0) - (state.ct[x].st?.since || 0));
+    t += `\n${CTM.PH[ph]} (${a.length}): ` + a.slice(0, 25).map(c => esc(c) + (fav.has(c) ? '⭐' : '')).join(', ') + (a.length > 25 ? ' …' : '');
+  }
+  return t + '\n\n/story XYZ — историја на коин · /ctstats — што следи по секоја фаза';
+}
+function ctStory(c) {
+  const w = state.ct[c]; if (!w) return null;
+  const r = w.lastR, st = w.st;
+  let t = `🧭 <b>${esc(c)}.P · ${st ? CTM.PH[st.ph] : '—'}</b>${st?.since ? ' од ' + dm(st.since) : ''}${st?.pend ? ` · можна ${CTM.PH[st.pend.ph]} (${st.pend.n}/${CTM.CT.confirm})` : ''}\n`;
+  if (w.err) t += `⚠ ${esc(w.err)}\n`;
+  if (r) t += `PX ${fp(r.px)} · потег 14д ${pc(r.leg)} (${fp(r.l0)} → ${fp(r.pkH)}, ${dm(r.pkT)}) · повраток ${(r.retr * 100).toFixed(0)}% · OI 24h ${pcs(r.oi24)} · OI од врвот ${pcs(r.oiPk)}\n`;
+  t += `следен од ${dm(w.added)} · причина ${esc(w.why.join(' '))}\n\n<b>Историја</b> (1h, Skopje)\n`;
+  t += w.hist.filter(h => h.ph !== 'NONE').slice(-15).map(h => `${dm(h.t)} ${CTM.PH[h.ph]} @ ${fp(h.px)} · повраток ${(h.retr * 100).toFixed(0)}% · OI24 ${pcs(h.oi24)}${h.lvl ? ' · пробив ' + fp(h.lvl) : ''}`).join('\n');
+  return t + '\n' + binLinks(c);
+}
+let ctResolving = false;
+async function ctResolve() {
+  if (ctResolving) return; ctResolving = true;
+  try {
+    const now = Date.now(), due = state.ctEv.filter(x => !x.res && now >= x.t + 72 * 3600e3 + 300e3).slice(0, 40);
+    for (const x of due) {
+      const kl = await bget(`${FAPI}/klines?symbol=${x.coin}USDT&interval=1h&startTime=${x.t}&limit=72`);
+      if (!kl) continue;
+      x.res = CTM.forward(x.px, kl) || { na: true };
+      await sleep(120);
+    }
+    if (due.length) save();
+  } finally { ctResolving = false; }
+}
+function ctStats(days) {
+  const cut = Date.now() - days * 86400e3, E = state.ctEv.filter(x => x.t >= cut), D = E.filter(x => x.res && !x.res.na);
+  if (!E.length) return '🧭 Уште нема живи промени на фаза (историјата од почетното пуштање не се брои).';
+  const med = a => { const v = a.filter(x => x != null && isFinite(x)).sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)] : null; };
+  let t = `<b>🧭 Што следи по фазата · ${days}д</b>\nпромени ${E.length} · завршени 72h ${D.length}\n<i>макс раст / макс пад / крај 72h (медијани) · прво ±15%</i>\n`;
+  const row = (name, a) => a.length ? `\n<b>${name}</b> · ${a.length}\n24h ${pc(med(a.map(x => x.res.up24)))} / ${pc(med(a.map(x => x.res.dn24)))} · 72h ${pc(med(a.map(x => x.res.up72)))} / ${pc(med(a.map(x => x.res.dn72)))} · крај ${pc(med(a.map(x => x.res.end72)))} · +15% прво ${a.filter(x => x.res.first === 'W').length} / −15% прво ${a.filter(x => x.res.first === 'L').length}\n` : '';
+  for (const ph of CTM.ORDER) t += row(CTM.PH[ph], D.filter(x => x.ph === ph));
+  t += row('⚡ НОВА БАЗА → 🔥 ПАЛЕЊЕ', D.filter(x => x.from === 'NEWBASE' && x.ph === 'IGNITE'));
+  return t + (D.length < 30 ? '\n⚠ Под 30 завршени: анегдоти, не статистика.' : '');
+}
+let ctBusy = false;
+async function ctCycle() {
+  if (ctBusy) return; ctBusy = true;
+  try {
+    const now = Date.now();
+    const tk = await bget(`${FAPI}/ticker/24hr`);
+    if (Array.isArray(tk)) for (const x of tk) {
+      if (!x.symbol?.endsWith('USDT') || x.symbol.includes('_')) continue;
+      if (Math.abs(+x.priceChangePercent) >= 20 && +x.quoteVolume >= 3e6) ctWatch(x.symbol.slice(0, -4), +x.priceChangePercent > 0 ? '24h▲' : '24h▼');
+    }
+    const fav = new Set(state.ctFavs || []);
+    fav.forEach(c => ctWatch(c, '⭐'));
+    for (const c in state.ct) if (!fav.has(c) && now - (state.ct[c].lastTrig || state.ct[c].added) > CT_KEEP) delete state.ct[c];
+    const coins = Object.keys(state.ct).sort((a, b) => (fav.has(b) - fav.has(a)) || ((state.ct[b].lastTrig || 0) - (state.ct[a].lastTrig || 0))).slice(0, CT_MAX);
+    const alerts = [];
+    for (const c of coins) { try { alerts.push(...await ctEvalCoin(c, now)); } catch (e) { log('ct', c, e.message); } await sleep(120); }
+    state.ctEv = state.ctEv.filter(x => now - x.t < 60 * 86400e3).slice(-4000);
+    state.ctLast = now;
+    const out = alerts.filter(a => { const w = state.ct[a.c], k = a.e.ph; if (w.sent[k] && now - w.sent[k] < 12 * 3600e3) return false; w.sent[k] = now; return true; });
+    save();
+    log('ct', coins.length, 'coins,', out.length, 'alerts');
+    if (out.length && state.ctOn !== false && !inQuiet() && now >= state.muteUntil) await send(out.slice(0, 6).map(ctMsg).join('\n\n'));
+    await ctResolve();
+    const day = new Date(now).toLocaleDateString('en-CA', { timeZone: 'Europe/Skopje' });
+    if (state.ctOn !== false && state.ctDay !== day && skMin(now) >= 9 * 60 + 5 && !inQuiet()) { state.ctDay = day; save(); await send(ctBoard()); }
+  } catch (e) { log('ct', e.message); }
+  finally { ctBusy = false; }
+}
+async function ctLoop() {
+  // seed the watch list from the alarm history once (EVAA, FIGHT, ... from the last 10 days)
+  for (const x of state.igTrack || []) ctWatch(x.coin, x.kind === 'GASI' ? '🧯' : x.kind === 'EARLY' ? '⚡' : '🔥', x.t);
+  await sleep(60e3);
+  for (;;) {
+    if (state.chatId) await ctCycle();
+    const H = 3600e3, nxt = Math.floor(Date.now() / H) * H + H + 90e3;   // 1.5 min after every 1h close
+    await sleep(nxt - Date.now());
+  }
+}
+
 // ---------- TELEGRAM ----------
 const TG = `https://api.telegram.org/bot${CFG.token}`;
 async function tg(method, body, ms = 15000) {
@@ -626,6 +782,9 @@ const HELP = [
   '/nearstats 72 — што се случило после 9/10 и A/B (по гејт)',
   '/alarm — 🔥⚡🧯 аларм on/off · /alarm both — ▲ или ▲▼',
   '/igstats 72 — што се случило после 🔥 ⚡ 🧯 (1h/4h)',
+  '/ct — 🧭 сите следени коини по фаза · /ct off|on — пораки за фаза',
+  '/story XYZ — историја и фаза на коин',
+  '/ctstats 14 — што следи по секоја фаза (72h)',
   '/mute 60 · /unmute',
   '/quiet 01:00-08:30 · /quiet off — ноќна тишина',
   '/status',
@@ -692,6 +851,19 @@ async function handle(text) {
     case '/nearstats': { const h = Math.min(168, Math.max(1, parseInt(argRaw) || 72)); await resolveTracks(); return send(nearStats(h)); }
     case '/why': { const h = Math.min(72, Math.max(1, parseInt(argRaw) || 24)); return send(whyReport(h)); }
     case '/near': state.near = !state.near; save(); return send(`👀 9/10 известувања: ${state.near ? 'ON' : 'OFF'}\n(само за следење, влез е само ✅A/B)`);
+    case '/ct': {
+      if (/^off$/i.test(argRaw || '')) { state.ctOn = false; save(); return send('🧭 Пораки за фаза: OFF (следењето продолжува)'); }
+      if (/^on$/i.test(argRaw || '')) { state.ctOn = true; save(); return send('🧭 Пораки за фаза: ON'); }
+      return send(ctBoard());
+    }
+    case '/story': {
+      if (!coinArg) return send('Пример: /story EVAA');
+      if (!state.ct[coinArg]) { ctWatch(coinArg, '/story'); await send(`⏳ ${esc(coinArg)} додаден во следење, ја читам историјата (14 дена)...`); }
+      if (!state.ct[coinArg].st || Date.now() - (state.ct[coinArg].lastBar || 0) > 2 * 3600e3) { await ctEvalCoin(coinArg); save(); }
+      if (!state.ct[coinArg].st) { const er = state.ct[coinArg].err; delete state.ct[coinArg]; save(); return send(`❌ ${esc(coinArg)}USDT — ${esc(er || 'нема податоци')}`); }
+      return send(ctStory(coinArg));
+    }
+    case '/ctstats': { const d = Math.min(60, Math.max(1, parseInt(argRaw) || 14)); await ctResolve(); return send(ctStats(d)); }
     case '/mute': { const m = parseInt(argRaw) || 60; state.muteUntil = Date.now() + m * 60e3; save(); return send(`🔕 Тишина до ${hhmm(state.muteUntil)}`); }
     case '/unmute': state.muteUntil = 0; save(); return send('🔔 Алармите се вклучени');
     case '/quiet': {
@@ -713,6 +885,7 @@ async function handle(text) {
         `🌙 Тишина ${state.quiet ? esc(state.quiet) + (inQuiet() ? ' (сега)' : '') : 'OFF'}`,
         `📊 Следење: ${state.track.filter(x => !x.res).length} отворени · ${state.track.filter(x => x.res).length} завршени`,
         await alarmStatus(),
+        `🧭 Континуитет: ${Object.keys(state.ct).length} коини · ${state.ctLast ? 'проверка ' + hhmm(state.ctLast) : '—'} · пораки ${state.ctOn !== false ? 'ON' : 'OFF'}`,
       ].join('\n'));
     }
   }
@@ -787,3 +960,4 @@ pollLoop();
 job(fullScan).then(() => send(`🟢 αSCOUT бот стартуван · ${esc(state.lastFull.ver)} ${esc(state.lastFull.code)} · ${esc(state.lastFull.build)}`)).catch(onError);
 schedLoop();
 setInterval(() => { alarmPoll().catch(() => {}); }, 20000);
+ctLoop();
