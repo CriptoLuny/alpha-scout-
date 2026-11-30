@@ -22,6 +22,8 @@ export const CT = {
   baseRng: 0.20,      // БАЗА without a big leg: 48-bar range <= 20%
   oiConfirm: -8,      // ГАСИ: OI coins from the peak <= -8% (unwinding) or >= +1% (trapped longs)
   confirm: 2,         // other phases need 2 hourly checks in a row (ПАЛЕЊЕ / ГАСИ switch at once)
+  gasiMaxAge: 36,     // 2026-11-30-b: ГАСИ only within 36h of the peak (EVAA live: ГАСИ inside a 5-day-old base)
+  stickyConfirm: 6,   // 2026-11-30-b: leaving ⚡ НОВА БАЗА / 💤 БАЗА needs 6 checks (EVAA flipped НОВА БАЗА <-> ПОВРАТОК 4x)
 };
 export const PH = {
   BASE: '💤 БАЗА', WAKE: '👀 БУДЕЊЕ', IGNITE: '🔥 ПАЛЕЊЕ', TREND: '🏃 ТРЕНД', PAUSE: '⏸ ПАУЗА', GASI: '🧯 ГАСИ',
@@ -72,8 +74,12 @@ export function phaseAt(S, oi, i) {
   const pkH = S.H[pk];
   let l0 = Infinity; for (let j = Math.max(0, pk - CT.legBack); j <= pk; j++) if (S.L[j] < l0) l0 = S.L[j];
   const leg = l0 > 0 ? pkH / l0 - 1 : 0, retr = pkH > l0 ? (pkH - c) / (pkH - l0) : 0, age = i - pk;
-  const b0 = Math.max(0, i - CT.base + 1); let bh = 0, bl = Infinity;
-  for (let j = b0; j <= i; j++) { if (S.H[j] > bh) bh = S.H[j]; if (S.L[j] < bl) bl = S.L[j]; }
+  const b0 = Math.max(0, i - CT.base + 1); let bh = 0, bl = Infinity, bhI = b0;
+  for (let j = b0; j <= i; j++) { if (S.H[j] > bh) { bh = S.H[j]; bhI = j; } if (S.L[j] < bl) bl = S.L[j]; }
+  // 2026-11-30-b local leg (48 bars): a fresh run under an older, higher 14-day peak is a trend, not a pullback
+  const locLeg = bl > 0 ? bh / bl - 1 : 0, locAge = i - bhI, locRetr = bh > bl ? (bh - c) / (bh - bl) : 0;
+  let prevH = 0; for (let j = Math.max(0, b0 - CT.base); j < b0; j++) if (S.H[j] > prevH) prevH = S.H[j];   // high of the 2 days before
+  const locUp = locLeg >= 0.3 && locAge <= 6 && locRetr < 0.236 && bh > prevH * 1.1;
   const rng = bl > 0 ? bh / bl - 1 : 0;
   // breakout of a >= 12-bar-old ceiling with volume, in the last brkWin bars (earliest such bar wins)
   let brk = null;
@@ -98,8 +104,9 @@ export function phaseAt(S, oi, i) {
 
   let ph = 'NONE';
   if (brk && c > brk.lvl) ph = 'IGNITE';
+  else if (locUp && age > 6) ph = 'TREND';   // 2026-11-30-b: run >= +30% in 2 days, >= 10% over the 2 days before
   else if (leg >= CT.bigLeg && retr >= 1.0) ph = 'DEAD';
-  else if (leg >= CT.bigLeg && age >= 3 && retr >= 0.236 && retr < 0.618 && bos && oiOk) ph = 'GASI';
+  else if (leg >= CT.bigLeg && age >= 3 && age <= CT.gasiMaxAge && retr >= 0.236 && retr < 0.618 && bos && oiOk) ph = 'GASI';
   else if (leg >= CT.hugeLeg && age >= CT.newBaseAge && retr <= CT.newBaseRetrMax && (bh - bl) <= CT.newBaseRng * (pkH - l0)) ph = 'NEWBASE';
   else if (leg >= CT.bigLeg && retr < 0.236 && (age <= 6 || up)) ph = 'TREND';
   else if (leg >= CT.bigLeg && retr < 0.382) ph = 'PAUSE';
@@ -114,9 +121,12 @@ export function step(st, r) {
   st = st || { ph: null, since: 0, pend: null };
   if (!r) return { st, changed: false };
   if (r.ph === st.ph) { st.pend = null; return { st, changed: false }; }
+  // 2026-11-30-b: ГАСИ only ends a run (from ПАЛЕЊЕ / ТРЕНД / ПАУЗА), never a bounce inside ПОВРАТОК or a base
+  if (r.ph === 'GASI' && st.ph && !['IGNITE', 'TREND', 'PAUSE'].includes(st.ph)) { st.pend = null; return { st, changed: false }; }
   if (!st.ph || FAST.has(r.ph)) { const from = st.ph; st.ph = r.ph; st.since = r.t; st.pend = null; return { st, changed: !!from, from }; }
   if (st.pend && st.pend.ph === r.ph) st.pend.n++; else st.pend = { ph: r.ph, n: 1 };
-  if (st.pend.n >= CT.confirm) { const from = st.ph; st.ph = r.ph; st.since = r.t; st.pend = null; return { st, changed: true, from }; }
+  const need = (st.ph === 'NEWBASE' || st.ph === 'BASE') ? CT.stickyConfirm : CT.confirm;
+  if (st.pend.n >= need) { const from = st.ph; st.ph = r.ph; st.since = r.t; st.pend = null; return { st, changed: true, from }; }
   return { st, changed: false };
 }
 
