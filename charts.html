@@ -49,6 +49,9 @@ label.lv{color:var(--mut);display:flex;gap:4px;align-items:center;font-size:13px
 .cv td:last-child,.cv td:last-child *{touch-action:none!important}
 .lg,.ol{position:absolute;left:4px;z-index:3;pointer-events:none;font-size:11px;display:flex;gap:2px 8px;flex-wrap:wrap;max-width:calc(100% - 70px);text-shadow:0 0 3px #181a20}
 .lg{top:1px}.ol{top:77%}
+/* crosshair price label on the right axis: price + % vs the last price (like Binance), replaces the built-in label */
+.xl{position:absolute;right:0;z-index:4;pointer-events:none;font-size:11px;line-height:13px;padding:2px 4px;background:#2b3139;color:#eaecef;border:1px solid #474d57;border-radius:3px;text-align:right;transform:translateY(-50%);white-space:nowrap;box-sizing:border-box}
+.lg .ns{font-weight:600}
 @media(max-width:700px){.lg .m,.lg .dt,.ol .m{display:none}.dense .hd b{font-size:14px}.dense .cd{display:none}.tools button{min-width:28px;padding:2px 3px}}
 .up{color:var(--up)}.dn{color:var(--dn)}
 .scroll{overflow-x:auto}
@@ -138,7 +141,7 @@ td.st{color:var(--mut);font-size:17px}td.st.on{color:var(--y)}
 
 <script>
 {
-const CH_BUILD='2026-11-28-e';
+const CH_BUILD='2026-12-02-a';
 const API='https://fapi.binance.com';
 const TFS=['5m','15m','30m','1h','2h','4h','6h','8h','12h','1d','3d','1w'];
 const TFMS={'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'2h':72e5,'4h':144e5,'6h':216e5,'8h':288e5,'12h':432e5,'1d':864e5,'3d':2592e5,'1w':6048e5};
@@ -261,7 +264,7 @@ function makeChart(id){
   const cv=card(id).querySelector('.cv');
   const chart=LW.createChart(cv,{autoSize:true,
     layout:{background:{type:'solid',color:'#181a20'},textColor:'#848e9c',fontSize:11},
-    grid:{vertLines:{color:'#22262d'},horzLines:{color:'#22262d'}},crosshair:{mode:0},
+    grid:{vertLines:{color:'#22262d'},horzLines:{color:'#22262d'}},crosshair:{mode:0,horzLine:{labelVisible:false}},
     rightPriceScale:{borderColor:'#2b3139',scaleMargins:{top:0.06,bottom:0.27}},
     timeScale:{borderColor:'#2b3139',timeVisible:true,secondsVisible:false,rightOffset:6,barSpacing:6},
     handleScroll:{vertTouchDrag:false,horzTouchDrag:true},handleScale:{pinch:true,axisPressedMouseMove:{time:true,price:true}}});
@@ -284,7 +287,7 @@ function makeChart(id){
   c.ro=new ResizeObserver(()=>{if(!c.user)toNow(id)});c.ro.observe(bx);
   c.io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!c.user)toNow(id)});c.io.observe(bx);
   chart.subscribeCrosshairMove(p=>{
-    c.hover=(p&&p.logical!=null&&p.time!=null&&c.d)?Math.max(0,Math.min(c.d.k.length-1,Math.round(p.logical))):null;legend(id);
+    c.hover=(p&&p.logical!=null&&p.time!=null&&c.d)?Math.max(0,Math.min(c.d.k.length-1,Math.round(p.logical))):null;legend(id);xLabel(id,p);
     if(syncing||!store.sync)return;syncing=true;
     try{for(const oid in C){if(oid===id)continue;const o=C[oid];if(!o.d)continue;
       if(c.hover==null){o.hover=null;o.chart.clearCrosshairPosition&&o.chart.clearCrosshairPosition();legend(oid);continue}
@@ -294,6 +297,16 @@ function makeChart(id){
       legend(oid)}}catch(e){}finally{syncing=false}});
   chart.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(r&&r.from<15)loadMore(id)});
   return c;
+}
+// crosshair price label: price at the cursor + % vs the last price, measured live while the cursor moves
+function xLabel(id,p){
+  const c=C[id],el=card(id),xl=el&&el.querySelector('.xl');if(!xl)return;
+  const pv=store.panels.find(x=>pid(x)===id),v=(pv&&pv.view)||'all',y=p&&p.point?p.point.y:null;
+  const pr=(c&&c.d&&y!=null&&v!=='obv')?c.cs.coordinateToPrice(y):null,last=pr!=null?c.d.k[c.d.k.length-1].c:0;
+  if(pr==null||!(pr>0)||!last){xl.hidden=true;return}
+  const ch=(pr/last-1)*100;let w=0;try{w=c.chart.priceScale('right').width()}catch(e){}
+  xl.style.top=y+'px';xl.style.minWidth=w?w+'px':'';
+  xl.innerHTML=`${esc(fmt(pr,c.d.dec))}<br><span class="${ch>=0?'up':'dn'}">${esc(pct(ch))}</span>`;xl.hidden=false;
 }
 // show the newest candle at the right edge: ~110 bars on the screen (fewer on a phone), then scroll to "now"
 function toNow(id,spacing){const c=C[id];if(!c||!c.d)return;const ts=c.chart.timeScale(),w=card(id)?.querySelector('.cv')?.clientWidth||0;
@@ -316,7 +329,7 @@ function applyView(id){
   const P=v!=='obv',O=v!=='price';
   c.cs.applyOptions({visible:P});for(const n in c.ma)c.ma[n].applyOptions({visible:P});(c.tls||[]).forEach(x=>x.applyOptions({visible:P}));
   c.vol.applyOptions({visible:P});c.obv.applyOptions({visible:O});c.obm.applyOptions({visible:O});
-  c.chart.applyOptions({leftPriceScale:{visible:v==='obv',borderColor:'#2b3139'},rightPriceScale:{visible:P}});
+  c.chart.applyOptions({leftPriceScale:{visible:v==='obv',borderColor:'#2b3139'},rightPriceScale:{visible:P},crosshair:{horzLine:{labelVisible:v==='obv'}}});
   c.chart.priceScale('right').applyOptions({scaleMargins:v==='price'?{top:0.05,bottom:0.05}:{top:0.06,bottom:0.27}});
   c.chart.priceScale('vol').applyOptions({scaleMargins:v==='price'?{top:0.82,bottom:0}:{top:0.6,bottom:0.27}});
   c.chart.priceScale('left').applyOptions({scaleMargins:v==='obv'?{top:0.1,bottom:0.05}:{top:0.8,bottom:0.01}});
@@ -426,7 +439,7 @@ function legend(id){
   const c=C[id],el=card(id);if(!c||!c.d||!el)return;
   const d=c.d,L=d.k.length-1,i=c.hover??L,x=d.k[i],cl=x.c>=x.o?'up':'dn',s=id.split('@')[0];
   const dt=new Date(x.t).toLocaleString('mk-MK',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
-  el.querySelector('.lg').innerHTML=`<span class="dt">${esc(dt)}</span><span class="${cl}">O ${esc(fmt(x.o,d.dec))} H ${esc(fmt(x.h,d.dec))} L ${esc(fmt(x.l,d.dec))} C ${esc(fmt(x.c,d.dec))}</span><span class="${cl}">${esc(x.o?pct((x.c-x.o)/x.o*100):'–')}</span><span class="m">Ампл. ${esc(x.l?((x.h-x.l)/x.l*100).toFixed(2).replace('.',',')+'%':'–')}</span><span class="m">Vol ${esc(big(x.v))}</span>`+
+  el.querySelector('.lg').innerHTML=`<span class="dt">${esc(dt)}</span><span class="${cl}">O ${esc(fmt(x.o,d.dec))} H ${esc(fmt(x.h,d.dec))} L ${esc(fmt(x.l,d.dec))} C ${esc(fmt(x.c,d.dec))}</span><span class="${cl}">${esc(x.o?pct((x.c-x.o)/x.o*100):'–')}</span>${c.hover!=null&&i<L&&x.c?`<span class="ns ${d.k[L].c>=x.c?'up':'dn'}">→ сега ${esc(pct((d.k[L].c-x.c)/x.c*100))}</span>`:''}<span class="m">Ампл. ${esc(x.l?((x.h-x.l)/x.l*100).toFixed(2).replace('.',',')+'%':'–')}</span><span class="m">Vol ${esc(big(x.v))}</span>`+
     MAS.map(([n,col])=>`<span class="m" style="color:${col}">MA(${n}) ${esc(fmt(d.m[n][i],d.dec))}</span>`).join('');
   const sy=d.sy[i],syT=sy===1?'Sync ↑':sy===-1?'Sync ↓':sy===2?'Desync':'Sync –',cv=d.cci[i];
   el.querySelector('.ol').innerHTML=`<span style="color:${cciCol(cv)}">A/D ${esc(big(d.ad[i]))} · CCI ${cv==null?'–':esc(cv.toFixed(0))}</span><span style="color:${syCol(sy)}">${syT}</span><span class="m">OBVn ${esc(d.obvN[i].toFixed(2))} · A/Dn ${esc(d.adN[i].toFixed(2))}</span>`;
@@ -469,7 +482,7 @@ function renderCards(){
     <select class="pv" aria-label="Приказ">${[['all','Сè'],['price','Цена'],['obv','A/D']].map(([k,l])=>`<option value="${k}"${(p.view||'all')===k?' selected':''}>${l}</option>`).join('')}</select>
     <button data-a="mtf">MTF</button><button data-a="now" aria-label="Назад на сега">⟲</button><button data-a="big" aria-label="Голем приказ">⤢</button>
     <button data-a="fav" class="fv${fv?' on':''}" aria-label="Favorite">${fv?'★':'☆'}</button><button data-a="x" aria-label="Отстрани">×</button></span></div>
-    <div class="box"><div class="lg"></div><div class="ol"></div><div class="cv"></div></div></div>`}).join('')||'<p class="note">Нема графикони. Додај коин или отвори од Пазар/Скенер.</p>';
+    <div class="box"><div class="lg"></div><div class="ol"></div><div class="cv"></div><div class="xl" hidden></div></div></div>`}).join('')||'<p class="note">Нема графикони. Додај коин или отвори од Пазар/Скенер.</p>';
   $('backBtn').hidden=!store.stash;
   renderTfAll();layout();
   if(!LW){st('Библиотеката за графикони не се вчита (потребен е интернет до unpkg.com).');return}
