@@ -1,4 +1,4 @@
-// aSCOUT Telegram bot v1.9 (🧭 КОНТИНУИТЕТ: phase + story per coin, /story /ct /ctstats; 🔥⚡🧯 ALARM + /igstats trade-variant sims, B-flag split incl. TP1 1-2R, /why, /near, /nearstats, quiet hours) - runs the REAL aSCOUT page (GitHub Pages) in headless Chromium.
+// aSCOUT Telegram bot v2.0 (🟢 IGN SYNC / 🔴 DMP SYNC 4h+1D + /syncstats, ⚡ EARLY alarm off; 🧭 КОНТИНУИТЕТ: phase + story per coin, /story /ct /ctstats; 🔥⚡🧯 ALARM + /igstats trade-variant sims, B-flag split incl. TP1 1-2R, /why, /near, /nearstats, quiet hours) - runs the REAL aSCOUT page (GitHub Pages) in headless Chromium.
 // Every build you commit is picked up on the next full scan: zero porting, same logic as the phone.
 // Cycle per 15m bar:  close-PRE_MIN -> full scan (shortlist)  |  close+DELAY_SEC -> CLEAN15 on the
 // just-closed bar -> A/B alerts (+ Setups v2 GO/WATCH gate via suGate).
@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import * as CTM from './continuity.mjs';   // 🧭 КОНТИНУИТЕТ (2026-11-30)
+import './igsync.js';                     // 🟢 IGN SYNC engine (2026-12-01), shared with index.html -> globalThis.IGS
+const IGS = globalThis.IGS;
 
 // ---------- ENV ----------
 const DIR = path.dirname(new URL(import.meta.url).pathname);
@@ -34,7 +36,7 @@ const BAR = 15 * 60e3;
 
 // ---------- STATE ----------
 const STATE_FILE = path.join(DIR, 'state.json');
-const state = Object.assign({ offset: 0, chatId: '', muteUntil: 0, strict: false, near: false, alarm: true, alarmBoth: false, igSent: {}, igLog: {}, igTrack: [], sent: {}, nearSent: {}, diag: [], track: [], trackSeen: {}, lastFull: null, lastClean: null, errNotified: false, ct: {}, ctEv: [], ctDay: '', ctOn: true, ctFavs: [], ctLast: 0 },
+const state = Object.assign({ offset: 0, chatId: '', muteUntil: 0, strict: false, near: false, alarm: true, alarmBoth: false, igSent: {}, igLog: {}, igTrack: [], sent: {}, nearSent: {}, diag: [], track: [], trackSeen: {}, lastFull: null, lastClean: null, errNotified: false, ct: {}, ctEv: [], ctDay: '', ctOn: true, ctFavs: [], ctLast: 0, igsOn: true, igsMode: 'all', igsSent: {}, igsTrack: [], igsSkip: [], igsLast: null, earlyOn: false },
   (() => { try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch { return {}; } })());
 if (CFG.chatId) state.chatId = CFG.chatId;
 if (state.quiet === undefined) state.quiet = /^off$/i.test(CFG.quiet) ? null : CFG.quiet;
@@ -117,6 +119,7 @@ async function fullScan() {
   if (!r.n) throw new Error('scan returned 0 signals (Binance API?)');
   state.lastFull = { ts: Date.now(), dur: Date.now() - t0, ...r, ...pageInfo };
   try { state.ctFavs = await page.evaluate(() => (typeof S === 'object' && S.favorites) ? [...S.favorites] : []); } catch {}
+  try { state.igsSkip = await page.evaluate(() => Object.keys(_tMap).filter(c => (typeof isTradFi === 'function' && isTradFi(c)) || (typeof blockReason === 'function' && blockReason(c)))); } catch {}
   save();
   try { const mk = await page.evaluate(() => typeof _ignMkt === 'object' ? _ignMkt : null); if (mk && apage && !apage.isClosed()) await apage.evaluate(m => { _ignMkt = m; }, mk); } catch {}
   log('full', state.lastFull);
@@ -444,7 +447,7 @@ async function alarmPoll() {
       return out;
     }, aLastSweep);
     if (snap.cands) { aLastSweep = snap.last; logCands(snap.cands, snap.last); }
-    const ev = snap.ev;
+    const ev = snap.ev.filter(e => e.kind !== 'EARLY' || state.earlyOn);   // 2026-12-01: ⚡ EARLY off by default (/alarm early)
     if (!ev.length) { if (snap.cands) save(); return; }
     const now = Date.now(), key = e => e.coin + '#' + (e.kind === 'EARLY' ? 'E' : e.kind === 'GASI' ? 'G' : 'I');
     const out = ev.filter(e => !(state.igSent[key(e)] && now - state.igSent[key(e)] < 4 * 3600e3));
@@ -746,6 +749,148 @@ async function ctLoop() {
   }
 }
 
+// ---------- 🟢 IGN SYNC / 🔴 DMP SYNC (2026-12-01) ----------
+// Engine bot/igsync.js (same file the scanner loads). Every 4h close + 5 min: whole universe (24h vol >= 3M,
+// no stable / TradFi / delist), closed 4h bars + 1D (cached per day; previous closed day = 4h filter, and the 1D
+// signal itself once per day). One grouped message per cycle. Every signal is tracked 7 days for /syncstats.
+const IGS_H4 = 4 * 3600e3, IGS_DAY = 86400e3, IGS_MINVOL = 3e6;
+const igs1d = {};   // coin -> { day, kl }
+let igsBusy = false;
+async function igsUniverse() {
+  const tk = await bget(`${FAPI}/ticker/24hr`, 15000);
+  if (!Array.isArray(tk)) return [];
+  const skip = new Set(state.igsSkip || []);
+  return tk.filter(x => x.symbol?.endsWith('USDT') && !x.symbol.includes('_') && +x.quoteVolume >= IGS_MINVOL)
+    .map(x => ({ c: x.symbol.slice(0, -4), vol: +x.quoteVolume }))
+    .filter(x => !CT_STABLE.has(x.c) && !skip.has(x.c));
+}
+async function igsCoin(c, now) {
+  const day = Math.floor(now / IGS_DAY);
+  const k4 = await bget(`${FAPI}/klines?symbol=${c}USDT&interval=4h&limit=200`);
+  if (!Array.isArray(k4) || k4.length < 60) return null;
+  let d = igs1d[c];
+  if (!d || d.day !== day) {
+    const k1 = await bget(`${FAPI}/klines?symbol=${c}USDT&interval=1d&limit=160`);
+    if (Array.isArray(k1)) d = igs1d[c] = { day, kl: k1 };
+  }
+  return IGS.scan(k4, d ? d.kl : [], now);
+}
+const igsHtf = (x, side) => x.htf == null ? '' : (side === 'L' ? (x.htf > 0 ? ' · 1D ✔' : x.htf < 0 ? ' · 1D ✗' : ' · 1D ➖') : (x.htf < 0 ? ' · 1D ✔' : x.htf > 0 ? ' · 1D ✗' : ' · 1D ➖'));
+function igsLine(h) {
+  const x = h.sig, L = x.side === 'L', rk = Math.abs(x.px - x.inv) / x.px;
+  const url = chartUrl(h.c, L ? 'IGN' : 'DMP', L ? 'L' : 'S', x.t).replace('tf=15m', h.tf === '1D' ? 'tf=1d' : 'tf=4h');
+  return `<a href="${esc(url)}">${esc(h.c)}.P</a> ${fp(x.px)} · инв ${fp(x.inv)} (${L ? '−' : '+'}${(rk * 100).toFixed(1)}%) · ${esc(x.mom.type)} ${dm(x.mom.t)} → ${esc(x.flow.type)}${igsHtf(x, x.side)}`;
+}
+function igsMsg(hits, tf, closeT) {
+  const parts = [];
+  for (const side of ['L', 'S']) {
+    if (side === 'S' && state.igsMode === 'ign') continue;
+    const a = hits.filter(h => h.sig.side === side && h.tf === tf);
+    if (!a.length) continue;
+    a.sort((p, q) => ((q.sig.htf || 0) * (side === 'L' ? 1 : -1)) - ((p.sig.htf || 0) * (side === 'L' ? 1 : -1)) || q.vol - p.vol);
+    const shown = a.slice(0, 15);
+    parts.push(`${side === 'L' ? '🟢' : '🔴'} <b>${side === 'L' ? 'IGN' : 'DMP'} SYNC · ${tf} ${hhmm(closeT)}</b> · ${a.length}\n` + shown.map(igsLine).join('\n') + (a.length > shown.length ? `\n+${a.length - shown.length} уште` : ''));
+  }
+  if (!parts.length) return '';
+  return parts.join('\n\n') + '\n<i>Во тест (/syncstats). IGN: SL под инвалидацијата, цели 2R/3R. DMP: без нов лонг; шорт само по план, SL над инвалидацијата.</i>';
+}
+async function igsCycle(force) {
+  if (igsBusy) return null; igsBusy = true;
+  const t0 = Date.now();
+  try {
+    const now = Date.now(), uni = await igsUniverse(), hits = [];
+    let done = 0;
+    for (let i = 0; i < uni.length; i += 4) {
+      const res = await Promise.all(uni.slice(i, i + 4).map(u => igsCoin(u.c, now).then(r => ({ u, r })).catch(() => ({ u, r: null }))));
+      for (const { u, r } of res) {
+        if (!r) continue; done++;
+        if (r.h4 && r.h4.now) hits.push({ c: u.c, vol: u.vol, tf: '4h', sig: r.h4.now, closeT: r.h4.closeT });
+        if (r.d1 && r.d1.now) hits.push({ c: u.c, vol: u.vol, tf: '1D', sig: r.d1.now, closeT: r.d1.closeT });
+      }
+      await sleep(400);
+    }
+    const fresh = hits.filter(h => { const k = `${h.c}|${h.tf}|${h.sig.side}|${h.sig.t}`; if (state.igsSent[k]) return false; state.igsSent[k] = now; return true; });
+    for (const k in state.igsSent) if (now - state.igsSent[k] > 10 * IGS_DAY) delete state.igsSent[k];
+    for (const h of fresh) state.igsTrack.push({ coin: h.c, tf: h.tf, side: h.sig.side, t: h.closeT, px: h.sig.px, inv: h.sig.inv, htf: h.sig.htf, mom: h.sig.mom.type, flow: h.sig.flow.type, m: {}, sim: null, done: false });
+    state.igsTrack = state.igsTrack.filter(x => now - x.t < 30 * IGS_DAY).slice(-3000);
+    state.igsLast = { ts: now, dur: now - t0, n: uni.length, ok: done, h4: fresh.filter(h => h.tf === '4h').length, d1: fresh.filter(h => h.tf === '1D').length };
+    save();
+    log('igs', state.igsLast);
+    if (fresh.length && state.igsOn !== false && !inQuiet() && now >= state.muteUntil) {
+      for (const tf of ['4h', '1D']) { const f = fresh.filter(h => h.tf === tf); if (f.length) { const m = igsMsg(f, tf, f[0].closeT); if (m) await send(m); } }
+    }
+    await igsResolve();
+    return { fresh, uni: uni.length };
+  } catch (e) { log('igs', e.message); return null; }
+  finally { igsBusy = false; }
+}
+// 7 days forward on 4h bars: max favourable / adverse at 1/3/7 days and a trade sim (entry close, SL = invalidation
+// (min 0.4% away), TP1 2R, TP2 3R, SL to BE after TP1, SL+TP same bar = SL, fees 0.1% round trip in R)
+let igsResolving = false;
+async function igsResolve() {
+  if (igsResolving) return; igsResolving = true;
+  try {
+    const now = Date.now(), due = state.igsTrack.filter(x => !x.done && now >= x.t + IGS_DAY && !(x.chk && now - x.chk < 3.5 * 3600e3)).slice(0, 80);
+    for (const x of due) {
+      const kl = await bget(`${FAPI}/klines?symbol=${x.coin}USDT&interval=4h&startTime=${x.t}&limit=43`);
+      if (!Array.isArray(kl)) continue;
+      const k = kl.filter(r => +r[0] >= x.t && +r[6] < now).slice(0, 42), L = x.side === 'L';
+      x.chk = now;
+      if (!k.length) { if (now > x.t + 8 * IGS_DAY) x.done = true; continue; }
+      for (const [key, nb] of [['d1', 6], ['d3', 18], ['d7', 42]]) {
+        if (x.m[key] || k.length < nb) continue;
+        const w = k.slice(0, nb), hi = Math.max(...w.map(r => +r[2])), lo = Math.min(...w.map(r => +r[3]));
+        x.m[key] = { fav: Math.max(0, L ? hi / x.px - 1 : 1 - lo / x.px), adv: Math.max(0, L ? 1 - lo / x.px : hi / x.px - 1), end: L ? +w[w.length - 1][4] / x.px - 1 : 1 - +w[w.length - 1][4] / x.px };
+      }
+      let risk = Math.abs(x.px - x.inv); if (risk / x.px < 0.004) risk = x.px * 0.004;
+      if (risk / x.px <= 0.25) {
+        const sl = L ? x.px - risk : x.px + risk, t = { side: x.side, entry: x.px, sl, tp1: L ? x.px + 2 * risk : x.px - 2 * risk, tp2: L ? x.px + 3 * risk : x.px - 3 * risk, et: 'MKT', rr: 2 };
+        const r = judge(t, k), fee = 0.001 * x.px / risk;
+        x.sim = { ...r, Rnet: +(r.R - fee).toFixed(2), riskPct: +(risk / x.px * 100).toFixed(2) };
+      } else x.sim = { res: 'WIDE' };
+      if (k.length >= 42 || now > x.t + 8 * IGS_DAY) x.done = true;   // final after 7 days (42 x 4h)
+      await sleep(120);
+    }
+    if (due.length) save();
+  } finally { igsResolving = false; }
+}
+function igsStats(days) {
+  const cut = Date.now() - days * IGS_DAY, T = state.igsTrack.filter(x => x.t >= cut);
+  if (!T.length) return '🟢 IGN SYNC: уште нема сигнали во овој период. Првото следење е 24h по сигналот.';
+  const med = a => { const v = a.filter(x => x != null && isFinite(x)).sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)] : null; };
+  let t = `<b>🟢🔴 IGN / DMP SYNC · ${days}д</b>\nсигнали ${T.length} · со 1д податоци ${T.filter(x => x.m.d1).length}\n<i>во корист / против / крај (медијани) · трејд: SL инвалидација, TP 2R/3R, провизии 0.1%</i>\n`;
+  for (const tf of ['4h', '1D']) for (const side of ['L', 'S']) {
+    const a = T.filter(x => x.tf === tf && x.side === side); if (!a.length) continue;
+    const row = k => { const b = a.filter(x => x.m[k]); return b.length ? `${pc(med(b.map(x => x.m[k].fav)))} / −${(med(b.map(x => x.m[k].adv)) * 100).toFixed(1)}% / ${pc(med(b.map(x => x.m[k].end)))} (${b.length})` : '—'; };
+    const fin = a.filter(x => x.done && x.sim && x.sim.res && x.sim.res !== 'WIDE');
+    const sl = fin.filter(x => x.sim.res === 'SL').length, tp = fin.filter(x => x.sim.res === 'TP1').length, tp2 = fin.filter(x => x.sim.tp2).length, none = fin.filter(x => x.sim.res === 'NONE').length;
+    const exp = fin.length ? fin.reduce((q, x) => q + x.sim.Rnet, 0) / fin.length : null;
+    const vd = sl + tp >= 8 && exp != null ? (exp > 0.2 ? '✅' : exp < -0.2 ? '❌' : '➖') : '·';
+    const ag = a.filter(x => x.htf != null && (side === 'L' ? x.htf > 0 : x.htf < 0)).length;
+    t += `\n<b>${side === 'L' ? '🟢 IGN' : '🔴 DMP'} ${tf}</b> · ${a.length}${tf === '4h' ? ` (1D се согласува ${ag})` : ''}\n1д ${row('d1')}\n3д ${row('d3')}\n7д ${row('d7')}\n` +
+      `трејд 7д (завршени ${fin.length}): SL ${sl} · TP1 ${tp}${tp2 ? ' (3R ' + tp2 + ')' : ''} · ништо ${none}${exp != null ? ` → ${exp >= 0 ? '+' : ''}${exp.toFixed(2)}R ${vd}` : ''}\n`;
+  }
+  t += '\n<b>Последни</b>\n' + [...T].sort((a, b) => b.t - a.t).slice(0, 10).map(x =>
+    `${dm(x.t)} ${x.side === 'L' ? '🟢' : '🔴'} ${esc(x.coin)} ${x.tf} ${fp(x.px)}${x.m.d1 ? ` · 1д ${pc(x.m.d1.fav)}/−${(x.m.d1.adv * 100).toFixed(1)}%` : ' · отворено'}${x.sim && x.sim.res && x.sim.res !== 'WIDE' && x.done ? ` · ${x.sim.res}${x.sim.tp2 ? '+3R' : ''} ${x.sim.Rnet >= 0 ? '+' : ''}${x.sim.Rnet}R` : ''}`).join('\n');
+  return t + '\n✅ ≥ +0.2R · ➖ неутрално · ❌ ≤ −0.2R · «·» под 8 решени';
+}
+async function igsOne(c) {
+  const now = Date.now(), r = await igsCoin(c, now);
+  if (!r) return `❌ ${esc(c)}USDT: нема 4h податоци`;
+  const f = (k, tf) => { const x = r[k]; if (!x) return `${tf}: премалку историја`; const s = x.recent; if (!s) return `${tf}: нема сигнал`;
+    return `${tf}: ${s.side === 'L' ? '🟢 IGN' : '🔴 DMP'} пред ${x.barsAgo} св. (${dm(s.t)}) · ${fp(s.px)} · инв ${fp(s.inv)} · ${esc(s.mom.type)} ${dm(s.mom.t)} → ${esc(s.flow.type)}${igsHtf(s, s.side)}`; };
+  return `<b>${esc(c)}.P · IGN SYNC</b>\n${f('h4', '4h')}\n${f('d1', '1D')}\n1D состојба: ${r.d1state > 0 ? '▲ sync UP + CCI>0' : r.d1state < 0 ? '▼ sync DOWN + CCI<0' : '➖ неутрално'}`;
+}
+async function igsLoop() {
+  await sleep(120e3);
+  for (;;) {
+    const nowB = Math.floor(Date.now() / IGS_H4) * IGS_H4;
+    if (state.chatId && (!state.igsLast || state.igsLast.ts < nowB + 5 * 60e3) && Date.now() >= nowB + 5 * 60e3) await igsCycle();
+    const nxt = Math.floor(Date.now() / IGS_H4) * IGS_H4 + IGS_H4 + 5 * 60e3;   // 5 min after every 4h close (after 🧭)
+    await sleep(Math.max(30e3, nxt - Date.now()));
+  }
+}
+
 // ---------- TELEGRAM ----------
 const TG = `https://api.telegram.org/bot${CFG.token}`;
 async function tg(method, body, ms = 15000) {
@@ -780,7 +925,9 @@ const HELP = [
   '/why 48 — зошто нема сигнали (статистика по гејт)',
   '/near — 👀 9/10 известувања (on/off, не е влез)',
   '/nearstats 72 — што се случило после 9/10 и A/B (по гејт)',
-  '/alarm — 🔥⚡🧯 аларм on/off · /alarm both — ▲ или ▲▼',
+  '/alarm — 🔥🧯 аларм on/off · /alarm both — ▲ или ▲▼ · /alarm early — ⚡ EARLY on/off',
+  '/sync — 🟢 IGN / 🔴 DMP SYNC пораки on/off · /sync ign — само IGN · /sync all · /sync now · /sync XYZ',
+  '/syncstats 14 — што следи по IGN / DMP SYNC (1/3/7 дена + трејд)',
   '/igstats 72 — што се случило после 🔥 ⚡ 🧯 (1h/4h)',
   '/ct — 🧭 сите следени коини по фаза · /ct off|on — пораки за фаза',
   '/story XYZ — историја и фаза на коин',
@@ -842,7 +989,17 @@ async function handle(text) {
     }
     case '/strict': state.strict = !state.strict; save(); return send(`Само 🟢GO: ${state.strict ? 'ON' : 'OFF'}`);
     case '/igstats': { const h = Math.min(240, Math.max(1, parseInt(argRaw) || 72)); await resolveIg(); return send(igStats(h)); }
+    case '/sync': {
+      const a = String(argRaw || '').toLowerCase();
+      if (!a) { state.igsOn = !(state.igsOn !== false); save(); return send(`🟢 IGN SYNC пораки: ${state.igsOn ? 'ON' : 'OFF'}`); }
+      if (a === 'on' || a === 'off') { state.igsOn = a === 'on'; save(); return send(`🟢 IGN SYNC пораки: ${state.igsOn ? 'ON' : 'OFF'}`); }
+      if (a === 'ign' || a === 'all') { state.igsMode = a; save(); return send(`🟢 IGN SYNC: ${a === 'ign' ? 'само 🟢 IGN' : '🟢 IGN + 🔴 DMP'}`); }
+      if (a === 'now') { await send('⏳ IGN SYNC скен на целиот пазар (~1–2 мин)...'); const r = await igsCycle(true); return send(r ? `🟢 IGN SYNC: ${r.uni} коини · нови сигнали ${r.fresh.length}${r.fresh.length ? '' : ' (последната затворена 4h свеќа)'}` : '⚠️ IGN SYNC веќе тече или грешка'); }
+      return send(await igsOne(coinArg));
+    }
+    case '/syncstats': { const d = Math.min(30, Math.max(1, parseInt(argRaw) || 14)); await igsResolve(); return send(igsStats(d)); }
     case '/alarm': {
+      if (/^early$/i.test(argRaw || '')) { state.earlyOn = !state.earlyOn; save(); return send(`⚡ EARLY аларм: ${state.earlyOn ? 'ON' : 'OFF'}`); }
       if (/^both$/i.test(argRaw || '')) { state.alarmBoth = !state.alarmBoth; save(); aLoadedAt = 0; return send(`🔥 ALARM насока: ${state.alarmBoth ? '▲▼ (и паѓања)' : '▲ (само раст)'}`); }
       if (/^on$/i.test(argRaw || '')) state.alarm = true; else if (/^off$/i.test(argRaw || '')) state.alarm = false; else if (!argRaw) state.alarm = !state.alarm;
       save(); alarmPoll().catch(() => {});
@@ -886,6 +1043,7 @@ async function handle(text) {
         `📊 Следење: ${state.track.filter(x => !x.res).length} отворени · ${state.track.filter(x => x.res).length} завршени`,
         await alarmStatus(),
         `🧭 Континуитет: ${Object.keys(state.ct).length} коини · ${state.ctLast ? 'проверка ' + hhmm(state.ctLast) : '—'} · пораки ${state.ctOn !== false ? 'ON' : 'OFF'}`,
+        `🟢 IGN SYNC: ${state.igsOn !== false ? 'ON' : 'OFF'} (${state.igsMode === 'ign' ? 'IGN' : 'IGN+DMP'}) · ${state.igsLast ? `проверка ${hhmm(state.igsLast.ts)} · ${state.igsLast.ok}/${state.igsLast.n} коини · нови 4h ${state.igsLast.h4} / 1D ${state.igsLast.d1}` : 'прва проверка по следното 4h затворање'} · следење ${state.igsTrack.length}`,
       ].join('\n'));
     }
   }
@@ -961,3 +1119,4 @@ job(fullScan).then(() => send(`🟢 αSCOUT бот стартуван · ${esc(s
 schedLoop();
 setInterval(() => { alarmPoll().catch(() => {}); }, 20000);
 ctLoop();
+igsLoop();

@@ -18,6 +18,7 @@ id ascout >/dev/null 2>&1 || useradd -r -m -d $APP -s /usr/sbin/nologin ascout
 mkdir -p $APP && cd $APP
 curl -fsSL "$RAW/ascout-bot.mjs" -o ascout-bot.mjs
 curl -fsSL "$RAW/continuity.mjs" -o continuity.mjs   # 🧭 КОНТИНУИТЕТ (bot v1.9)
+curl -fsSL "$RAW/igsync.js"      -o igsync.js        # 🟢 IGN SYNC engine (bot v2.0)
 curl -fsSL "$RAW/package.json"   -o package.json
 
 npm install --omit=dev --no-audit --no-fund

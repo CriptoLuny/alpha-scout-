@@ -10,6 +10,7 @@
 <title>ALPHA SCOUT v2.7 STRUCT</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="bot/igsync.js"></script>
 <style>
 :root{
   --bg:#07070f;--bg2:#0d0d1c;--card:#121220;--border:#1e1e35;
@@ -1287,6 +1288,18 @@ body{background:var(--bg);color:var(--text);font-family:var(--ui);display:flex;f
 //    Digest: OI@ gets "*" and the tags get "OI FIX n" when points were removed; OI24h
 //    cell gets "*"; CLEAN15 line gets "OIfix n". Trade-off: a REAL flush of >= 25% that
 //    fully rebuilds within 16 periods is hidden too -- the FIX tag says where to look.
+//  2026-12-01-a  🟢 IGN SYNC / 🔴 DMP SYNC + ⚡ EARLY alarm OFF. TRUTH HANA 01.12: ⚡ EARLY 39 at 14:04 on 0.01928 with
+//    CHASE +21% (the move started 25-27.11 at ~0.0116) -- EARLY's 'base' is the last 24h of 15m bars, so in a multi-day
+//    run a new 24h high reads as a breakout. Bot /igstats over 10 days: EARLY pull-back long -0.19..-0.33R.
+//    New engine bot/igsync.js = the user's two TradingView scripts combined (pine/IGN_SYNC.pine v2): momentum
+//    DIVERGENCE (Mom DIV or CCI regular DIV) and then, same bar or later, a flow event (OBV + A/D sync turns UP or
+//    CCI crosses 0), both within 10 bars (1D: 5), while sync is UP and CCI > 0 on the closed bar; 4h also needs the
+//    previous closed 1D state not against. DMP = mirror. Sync window 12 bars (1D: 5). Cooldown 6 bars.
+//    TradingView check: HANA 4h IGN 27.11 01:00 at +0.3% from the divergence low (then +70%); EVAA 4h IGN 26.11 in the
+//    base before 1.2 -> 19.3; JCT 1D IGN in October before the pump and DMP near the 0.010 top. 1D alone is late
+//    (HANA 29.11) -> 1D is the filter for 4h and its own slower signal.
+//    Scanner: rows + favorites get a 🟢IGN / 🔴DMP 4h/1D tag (recent signal) and a digest block; user browser only.
+//    ALARM: IGA.early = false, EARLY is still computed (row tag ⚡) but no longer alarms. No SCORE / CLEAN15 change.
 //  2026-11-30-b  PUMP LAB v6 CASE also lists the 2 most RECENT spike X (label "recent") next to the top 6 by
 //    spike. TRUTH 30.11: EVAA's Nov 21 X (6.67) was smaller than its July X's, so the case report never said
 //    whether RE-PUMP ARM saw the base before the 18.66 leg. Report only; no gate, SCORE or ARM change.
@@ -1420,7 +1433,7 @@ const APP_VER='2.7';
 const APP_CODENAME='STRUCT';
 // Build stamp: PWA-то кешира, па верзијата сама по себе не кажува кој билд е вчитан.
 // Секоја испорака добива нов стринг тука — без исклучок, дури и за две линии измена.
-const APP_BUILD='2026-11-30-b';
+const APP_BUILD='2026-12-01-a';
 
 // -- SIGNAL INFO -------------------------------------------
 const SIG_INFO={
@@ -2241,7 +2254,7 @@ async function doScanPass(){
       await sleep(sl);
     }
   }
-  if(!S.abort){S.signals=assignMomentumRanks(buildSignals(S._partial));if(typeof ignFinalizeScan==='function')try{ignFinalizeScan();}catch(e){}S_setups=[];renderList();setDot('live');document.getElementById('prog').style.display='none';toast(`✅ ${S.signals.length} сигнали · ${S.signals.filter(s=>s.isAlpha).length} Alpha`);startBuildClean();enrichSrc(S.signals);if(typeof startBuildTempo==='function')setTimeout(startBuildTempo,8000);}
+  if(!S.abort){S.signals=assignMomentumRanks(buildSignals(S._partial));if(typeof ignFinalizeScan==='function')try{ignFinalizeScan();}catch(e){}S_setups=[];renderList();setDot('live');document.getElementById('prog').style.display='none';toast(`✅ ${S.signals.length} сигнали · ${S.signals.filter(s=>s.isAlpha).length} Alpha`);startBuildClean();enrichSrc(S.signals);if(typeof startBuildTempo==='function')setTimeout(startBuildTempo,8000);if(typeof igsRows==='function')setTimeout(igsRows,15000);}
 }
 
 // ── MOMENTUM RANKS (v2.4) ───────────────────────────────────
@@ -3330,6 +3343,7 @@ function rowHTML(s){
   const clT=blk?'':cleanTagHTML(s.coin);if(clT)tags.push(clT);
   const stT=blk?'':structTagHTML(s.coin);if(stT)tags.push(stT);   // v2.7 TRND + LOC
   if(!blk&&typeof tempoTagHTML==='function'){const tp=tempoTagHTML(s.coin);if(tp)tags.push(tp);}   // 2026-11-10-b TEMPO
+  if(!blk&&typeof igsTagHTML==='function'){const ig=igsTagHTML(s.coin);if(ig)tags.push(ig);}   // 2026-12-01-a IGN SYNC
   if(!blk&&typeof patTagHTML==='function'){const pt=patTagHTML(s);if(pt)tags.push(pt);}   // 2026-10-27-a PATTERNS
   // CONFLUENCE tag — always first if present
   if(s.confLabel){
@@ -4267,6 +4281,7 @@ function buildDigest(){
   });
 
   if(typeof ignDigestBlock==='function')o+=ignDigestBlock(rows);   // 2026-11-05-a
+  if(typeof igsDigestBlock==='function')o+=igsDigestBlock(rows);   // 2026-12-01-a
   if(typeof newsDigestBlock==='function')o+=newsDigestBlock(rows);
   o+=cleanDigest(rows);
   o+='\nSRC = who drives the move. Format: <FAST><SLOW> <basis%> [z] [conf].\n'
@@ -9210,7 +9225,7 @@ function ignDigestBlock(rows){
 }
 
 // ── 🔥 ALARM: whole-market sweep every IGA.iv, independent of the scan ──
-const IGA={on:false,thr:55,minVolM:3,iv:3*60000,cool:4*3600e3,mute:false,notif:false,both:false};
+const IGA={on:false,thr:55,minVolM:3,iv:3*60000,cool:4*3600e3,mute:false,notif:false,both:false,early:false};   // 2026-12-01-a: ⚡ EARLY alarm OFF (/igstats -0.19..-0.33R; HANA 01.12 fired at CHASE +21%)
 let _igSnaps=[],_igAlerted={},_igLast=0,_igBusy=false,_igRes=[],_igEv=[],_igCand=0,_igFlash=null,_igTitle=null,_igMk=null;
 try{Object.assign(IGA,JSON.parse(localStorage.getItem('igAlarm')||'{}'));}catch(e){}
 try{_igAlerted=JSON.parse(localStorage.getItem('igAlerted')||'{}')||{};}catch(e){_igAlerted={};}
@@ -9285,7 +9300,7 @@ async function igSweep(){
     const cool=key=>now-(_igAlerted[key]||0)<IGA.cool;
     const evI=res.filter(r=>(r.g.phase==='IGNITE'||r.g.phase==='RUN')&&r.g.score>=IGA.thr&&!cool(r.coin));
     // 2026-11-09-a ⚡ EARLY: own cooldown key, so the later IGNITE still alerts as the confirmation
-    const evE=res.filter(r=>r.g.phase==='EARLY'&&r.g.flow>=1&&!cool(r.coin)&&!cool(r.coin+'#E'));
+    const evE=IGA.early?res.filter(r=>r.g.phase==='EARLY'&&r.g.flow>=1&&!cool(r.coin)&&!cool(r.coin+'#E')):[];
     evI.forEach(e=>{_igAlerted[e.coin]=now;});evE.forEach(e=>{_igAlerted[e.coin+'#E']=now;});
     const ev=[...evE,...evI];
     if(ev.length){igSave();_igEv=ev;igBeep();igNotify(ev);igFlash(ev);igShow(ev,false);}
@@ -10054,6 +10069,54 @@ function tempoHelpSections(){
     {tag:'Насоки',col:g,what:'Минимално држење ≈ ½ бран. SL ≥ 1.2× типичното повлекување во бранот. TP ≈ типична амплитуда на бранот.',action:'Само опис: не гласа во SCORE, не е гејт, не оди на Telegram. Насоката и понатаму: OI коини + цена, CVD, CLEAN15 / checklist.'},
     {tag:'⚠ Ритамот се менува',col:o,what:'Последните 4 бранови се повеќе од 2× подолги или пократки од претходните: коинот влегува во нов режим, темпото уште не е стабилно.'}
   ]}];
+}
+
+// ══════════════════════════════════════════════════════════════
+// 🟢 IGN SYNC / 🔴 DMP SYNC (2026-12-01-a) — engine in bot/igsync.js (shared with the Telegram bot).
+// Rows: after each scan (user browser only) the shown rows + favorites get 4h + 1D klines once per 4h bar;
+// a tag shows when the last signal is recent (4h: <= 3 bars = 12h, 1D: <= 2 bars). Observation only:
+// no SCORE vote, no CLEAN15 gate. The bot scans the whole universe at every 4h close and tracks /syncstats.
+// ══════════════════════════════════════════════════════════════
+let _igsC={},_igsBusy=false;
+const IGS_BARS={h4:3,d1:2};
+async function igsCoin(c,force){
+  if(typeof IGS!=='object')return null;
+  const bar=Math.floor(Date.now()/(4*3600e3)),h=_igsC[c];
+  if(!force&&h&&h.bar===bar)return h;
+  const[k4,k1]=await Promise.all([apiFetch(`/klines?symbol=${c}USDT&interval=4h&limit=200`),apiFetch(`/klines?symbol=${c}USDT&interval=1d&limit=160`)]);
+  if(!k4||!k1)return h||null;
+  let r=null;try{r=IGS.scan(k4,k1,Date.now());}catch(e){console.warn('IGS',c,e);}
+  _igsC[c]={bar,r,at:Date.now()};
+  return _igsC[c];
+}
+async function igsRows(){
+  if(_igsBusy||typeof IGS!=='object'||(typeof tmpHeadless==='function'&&tmpHeadless()))return;
+  _igsBusy=true;
+  try{
+    const view=(typeof applyFilters==='function'?applyFilters():S.signals).slice(0,40).map(s=>s.coin);
+    const list=[...new Set([...view,...[...S.favorites].filter(c=>_tMap[c])])].filter(c=>!blockReason(c)&&!isTradFi(c));
+    for(let i=0;i<list.length;i+=3){await Promise.all(list.slice(i,i+3).map(c=>igsCoin(c).catch(()=>null)));await sleep(200);}
+    renderList();
+  }finally{_igsBusy=false;}
+}
+function igsRecent(coin){
+  const h=_igsC[coin];if(!h||!h.r)return [];
+  const out=[];
+  for(const k of ['h4','d1']){const x=h.r[k];if(x&&x.recent&&x.barsAgo!=null&&x.barsAgo<=IGS_BARS[k])out.push({tf:k==='h4'?'4h':'1D',...x.recent,barsAgo:x.barsAgo});}
+  return out;
+}
+function igsTagHTML(coin){
+  const a=igsRecent(coin);if(!a.length)return '';
+  return a.map(x=>{const L=x.side==='L',c=L?'var(--green)':'var(--red)';
+    return '<span class="ctag" title="'+(L?'IGN SYNC':'DMP SYNC')+' '+x.tf+' · '+x.mom.type+' → '+x.flow.type+' · инвалидација '+fmt(x.inv)+' · пред '+x.barsAgo+' св." style="background:transparent;color:'+c+';border:1px solid '+c+';font-family:var(--mono);font-weight:700">'+(L?'🟢IGN ':'🔴DMP ')+x.tf+'</span>';}).join('');
+}
+function igsDigestBlock(rows){
+  const coins=Object.keys(_igsC),hits=[];
+  coins.forEach(c=>igsRecent(c).forEach(x=>hits.push({c,...x})));
+  if(!coins.length)return '';
+  let o='\nIGN SYNC (4h trigger + 1D filter, 1D own signal; Mom/CCI DIV -> OBV+A/D sync + CCI, closed bars) checked '+coins.length+' coins · recent signals '+hits.length+':\n';
+  hits.sort((a,b)=>b.t-a.t).forEach(x=>{o+=` ${x.c}|${x.side==='L'?'IGN':'DMP'} ${x.tf}|${x.barsAgo} bars ago|PX ${fmt(x.px)}|inv ${fmt(x.inv)}|${x.mom.type} -> ${x.flow.type}${x.htf!=null?'|1D '+(x.htf>0?'+1':x.htf<0?'-1':'0'):''}\n`;});
+  return o;
 }
 </script>
 

@@ -1,0 +1,176 @@
+//@version=6
+// IGN SYNC v2 - one combined signal from two scripts:
+//   (1) KDJ & RSI + Mom DIV + CCI DIV   -> momentum events
+//   (2) A/D & CCI + OBV Sync           -> money-flow events and state
+// BULL = a momentum event AND a flow event inside the same window, while
+//        OBV + A/D are synced UP and CCI > 0 (A/D line green) on the closed bar.
+// BEAR = the mirror image (end of an up-move / bear setup).
+// Optional higher-TF filter (closed HTF bar only, no repaint).
+// Signals and alerts only on CLOSED bars -> alert frequency "Once Per Bar Close".
+// Made for 4h and 1D charts.
+// v2 (HANA 25.11 test): 1D was 3-4 days late (12-day sync window too slow) -> own 1D sync window (5);
+//    4h fired too early inside the range (0-cross / BB events before the last sweep low) ->
+//    momentum event = DIVERGENCE only by default, and the flow event must come AT or AFTER it.
+indicator("IGN SYNC - Mom/CCI DIV + OBV/A/D sync", shorttitle = "IGN SYNC", overlay = true, max_bars_back = 500)
+
+// ---- Inputs: Momentum (same defaults as Mom DIV)
+len    = input.int(10, "Momentum length", minval = 1, group = "Momentum")
+src    = input.source(close, "Source", group = "Momentum")
+lbHL   = input.int(30, "High / Low lookback", minval = 5, group = "Momentum")
+useBB  = input.bool(true, "Count BB peak-out as an event", group = "Momentum")
+lenBB  = input.int(20, "BB length", minval = 1, group = "Momentum")
+multBB = input.float(2.0, "BB mult", step = 0.1, minval = 0.001, maxval = 50, group = "Momentum")
+
+// ---- Inputs: CCI divergence (same defaults as CCI DIV)
+cciLen = input.int(20, "CCI length", minval = 1, group = "CCI")
+cciSrc = input.source(hlc3, "CCI source for divergence", group = "CCI")
+lbL    = input.int(5, "Pivot lookback left", minval = 1, group = "CCI")
+lbR    = input.int(5, "Pivot lookback right", minval = 1, group = "CCI")
+rngMax = input.int(60, "Max bars between pivots", minval = 1, group = "CCI")
+rngMin = input.int(5, "Min bars between pivots", minval = 1, group = "CCI")
+
+// ---- Inputs: OBV + A/D sync (same defaults as A/D CCI Sync)
+syncLen = input.int(12, "Sync lookback (bars) - intraday", minval = 2, group = "OBV sync")
+syncLenD = input.int(5, "Sync lookback (bars) - 1D and higher", minval = 2, group = "OBV sync")
+syncThr = input.float(0.05, "Sync threshold (share of window volume)", minval = 0.0, step = 0.01, group = "OBV sync")
+
+// ---- Inputs: combine
+momMode = input.string("DIV only", "Momentum event", options = ["DIV only", "Any (DIV, 0-cross, BB)"], group = "Combine")
+flowAfter = input.bool(true, "Flow event must come at or after the momentum event", group = "Combine")
+win     = input.int(10, "Event window (bars) - intraday", minval = 1, group = "Combine")
+winD    = input.int(5, "Event window (bars) - 1D and higher", minval = 1, group = "Combine")
+cool    = input.int(6, "Min bars between two signals on the same side", minval = 0, group = "Combine")
+useHTF  = input.bool(true, "Filter with higher TF", group = "Combine")
+htf     = input.timeframe("1D", "Higher TF", group = "Combine")
+htfMode = input.string("Not against", "Higher TF must", options = ["Agree", "Not against"], group = "Combine")
+showEv  = input.bool(true, "Show single events (small dots at the bottom)", group = "Display")
+
+// ---- Momentum events (from Mom DIV)
+mom = src - src[len]
+hh  = ta.highest(high, lbHL)
+ll  = ta.lowest(low, lbHL)
+mh  = ta.highest(mom, lbHL)
+ml  = ta.lowest(mom, lbHL)
+mwm = ta.swma(mom)
+
+mwmFall = ta.falling(mwm, 3)
+mwmRise = ta.rising(mwm, 3)
+mwmChg  = ta.change(mwm, 3)
+dh  = high >= hh and mom < mh          // price at a new high, momentum is not
+dl  = low <= ll and mom > ml           // price at a new low, momentum is not
+dhh = mwmFall or mwmChg < 0
+dll = mwmRise or mwmChg > 0
+momDivBull = dl and dll
+momDivBear = dh and dhh
+
+mom0Up = ta.crossover(mom, 0)
+mom0Dn = ta.crossunder(mom, 0)
+
+bbBasis = ta.sma(mom, lenBB)
+bbDev   = multBB * ta.stdev(mom, lenBB)
+bbOutLo = ta.crossover(mom, bbBasis - bbDev)     // momentum peaks out from below the lower band
+bbOutHi = ta.crossunder(mom, bbBasis + bbDev)    // momentum peaks out from above the upper band
+bbBull  = useBB and bbOutLo
+bbBear  = useBB and bbOutHi
+
+// ---- CCI regular divergence (pivot based, confirmed lbR bars after the pivot)
+cciDiv  = ta.cci(cciSrc, cciLen)
+plFound = not na(ta.pivotlow(cciDiv, lbL, lbR))
+phFound = not na(ta.pivothigh(cciDiv, lbL, lbR))
+
+inRange(cond) =>
+    bars = ta.barssince(cond)
+    rngMin <= bars and bars <= rngMax
+
+inRangePL = inRange(plFound[1])
+inRangePH = inRange(phFound[1])
+prevOscPL = ta.valuewhen(plFound, cciDiv[lbR], 1)
+prevLowPL = ta.valuewhen(plFound, low[lbR], 1)
+prevOscPH = ta.valuewhen(phFound, cciDiv[lbR], 1)
+prevHiPH  = ta.valuewhen(phFound, high[lbR], 1)
+
+cciDivBull = plFound and inRangePL and cciDiv[lbR] > prevOscPL and low[lbR] < prevLowPL
+cciDivBear = phFound and inRangePH and cciDiv[lbR] < prevOscPH and high[lbR] > prevHiPH
+
+// ---- Flow: A/D (Chaikin) + OBV sync + CCI colour (from A/D CCI Sync)
+clv    = high == low ? 0.0 : (2 * close - low - high) / (high - low)
+ad     = ta.cum(clv * nz(volume))
+obv    = ta.obv
+isDay  = timeframe.in_seconds() >= 86400
+sLen   = isDay ? syncLenD : syncLen
+wLen   = isDay ? winD : win
+volSum = math.sum(nz(volume), sLen)
+obvN   = volSum > 0 ? (obv - obv[sLen]) / volSum : 0.0
+adN    = volSum > 0 ? (ad - ad[sLen]) / volSum : 0.0
+syncUp = obvN > syncThr and adN > syncThr
+syncDn = obvN < -syncThr and adN < -syncThr
+
+cci   = ta.cci(close, cciLen)
+cciUp = ta.crossover(cci, 0)
+cciDn = ta.crossunder(cci, 0)
+
+syncUpNew = syncUp and not syncUp[1]
+syncDnNew = syncDn and not syncDn[1]
+
+// ---- Higher TF state: +1 bull (sync up and CCI > 0), -1 bear, 0 neither. Previous CLOSED HTF bar.
+fState(int n) =>
+    c  = high == low ? 0.0 : (2 * close - low - high) / (high - low)
+    a  = ta.cum(c * nz(volume))
+    o  = ta.obv
+    vs = math.sum(nz(volume), n)
+    on = vs > 0 ? (o - o[n]) / vs : 0.0
+    an = vs > 0 ? (a - a[n]) / vs : 0.0
+    cc = ta.cci(close, cciLen)
+    st = on > syncThr and an > syncThr and cc > 0 ? 1 : on < -syncThr and an < -syncThr and cc < 0 ? -1 : 0
+    st[1]   // previous (closed) HTF bar -> with lookahead_on this does not repaint
+
+htfLen   = timeframe.in_seconds(htf) >= 86400 ? syncLenD : syncLen
+htfState = nz(request.security(syminfo.tickerid, htf, fState(htfLen), lookahead = barmerge.lookahead_on), 0)
+htfOn    = useHTF and timeframe.in_seconds() < timeframe.in_seconds(htf)
+htfBull  = not htfOn or (htfMode == "Agree" ? htfState == 1 : htfState >= 0)
+htfBear  = not htfOn or (htfMode == "Agree" ? htfState == -1 : htfState <= 0)
+
+// ---- Combine
+divOnly    = momMode == "DIV only"
+momEvBull  = momDivBull or cciDivBull or (not divOnly and (mom0Up or bbBull))
+momEvBear  = momDivBear or cciDivBear or (not divOnly and (mom0Dn or bbBear))
+flowEvBull = syncUpNew or cciUp
+flowEvBear = syncDnNew or cciDn
+
+bsMomBull  = nz(ta.barssince(momEvBull), 9999)
+bsMomBear  = nz(ta.barssince(momEvBear), 9999)
+bsFlowBull = nz(ta.barssince(flowEvBull), 9999)
+bsFlowBear = nz(ta.barssince(flowEvBear), 9999)
+orderBull  = not flowAfter or bsFlowBull <= bsMomBull   // money flow confirms AFTER the divergence
+orderBear  = not flowAfter or bsFlowBear <= bsMomBear
+
+bullRaw = syncUp and cci > 0 and bsMomBull < wLen and bsFlowBull < wLen and orderBull and htfBull
+bearRaw = syncDn and cci < 0 and bsMomBear < wLen and bsFlowBear < wLen and orderBear and htfBear
+
+var int lastBull = na
+var int lastBear = na
+bullSig = false
+bearSig = false
+if barstate.isconfirmed
+    if bullRaw and (na(lastBull) or bar_index - lastBull > cool)
+        bullSig := true
+        lastBull := bar_index
+    if bearRaw and (na(lastBear) or bar_index - lastBear > cool)
+        bearSig := true
+        lastBear := bar_index
+
+// ---- Plots
+plotshape(bullSig, "BULL ignition", style = shape.labelup, location = location.belowbar, color = color.new(color.green, 0), text = "IGN", textcolor = color.white, size = size.small)
+plotshape(bearSig, "BEAR setup", style = shape.labeldown, location = location.abovebar, color = color.new(color.red, 0), text = "DMP", textcolor = color.white, size = size.small)
+
+plotshape(showEv and momEvBull, "Mom/CCI bull event", style = shape.circle, location = location.bottom, color = color.new(color.lime, 40), size = size.tiny)
+plotshape(showEv and flowEvBull, "Flow bull event", style = shape.diamond, location = location.bottom, color = color.new(color.teal, 30), size = size.tiny)
+plotshape(showEv and momEvBear, "Mom/CCI bear event", style = shape.circle, location = location.top, color = color.new(color.red, 40), size = size.tiny)
+plotshape(showEv and flowEvBear, "Flow bear event", style = shape.diamond, location = location.top, color = color.new(color.orange, 30), size = size.tiny)
+
+plot(htfState, "HTF state (+1 / 0 / -1)", display = display.data_window)
+
+// ---- Alerts (use "Once Per Bar Close")
+alertcondition(bullSig, "IGN SYNC BULL", "{{ticker}} {{interval}}: BULL ignition - Mom/CCI event + OBV/A/D sync up, CCI > 0. Close {{close}}")
+alertcondition(bearSig, "IGN SYNC BEAR", "{{ticker}} {{interval}}: BEAR setup - Mom/CCI event + OBV/A/D sync down, CCI < 0. Close {{close}}")
+alertcondition(bullSig or bearSig, "IGN SYNC ANY", "{{ticker}} {{interval}}: IGN SYNC signal. Close {{close}}")
