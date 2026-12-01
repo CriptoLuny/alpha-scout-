@@ -1,4 +1,4 @@
-// aSCOUT Telegram bot v2.0 (🟢 IGN SYNC / 🔴 DMP SYNC 4h+1D + /syncstats, ⚡ EARLY alarm off; 🧭 КОНТИНУИТЕТ: phase + story per coin, /story /ct /ctstats; 🔥⚡🧯 ALARM + /igstats trade-variant sims, B-flag split incl. TP1 1-2R, /why, /near, /nearstats, quiet hours) - runs the REAL aSCOUT page (GitHub Pages) in headless Chromium.
+// aSCOUT Telegram bot v2.0.1 (igsync.js optional: bot keeps running without it; 🟢 IGN SYNC / 🔴 DMP SYNC 4h+1D + /syncstats, ⚡ EARLY alarm off; 🧭 КОНТИНУИТЕТ: phase + story per coin, /story /ct /ctstats; 🔥⚡🧯 ALARM + /igstats trade-variant sims, B-flag split incl. TP1 1-2R, /why, /near, /nearstats, quiet hours) - runs the REAL aSCOUT page (GitHub Pages) in headless Chromium.
 // Every build you commit is picked up on the next full scan: zero porting, same logic as the phone.
 // Cycle per 15m bar:  close-PRE_MIN -> full scan (shortlist)  |  close+DELAY_SEC -> CLEAN15 on the
 // just-closed bar -> A/B alerts (+ Setups v2 GO/WATCH gate via suGate).
@@ -6,8 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import * as CTM from './continuity.mjs';   // 🧭 КОНТИНУИТЕТ (2026-11-30)
-import './igsync.js';                     // 🟢 IGN SYNC engine (2026-12-01), shared with index.html -> globalThis.IGS
-const IGS = globalThis.IGS;
+// 🟢 IGN SYNC engine (2026-12-01), shared with index.html -> globalThis.IGS. Optional (v2.0.1): if igsync.js
+// is missing/broken the bot keeps running (CLEAN15, ALARM, 🧭) and only IGN SYNC is off with a ⚠️ message.
+let IGS = null, IGS_ERR = '';
+try { await import('./igsync.js'); IGS = globalThis.IGS || null; if (!IGS) IGS_ERR = 'igsync.js не го постави IGS'; }
+catch (e) { IGS_ERR = String(e && e.message || e).slice(0, 160); console.error('IGN SYNC off:', IGS_ERR); }
+const IGS_WARN = () => `⚠️ IGN SYNC е исклучен: фали или е расипан <code>igsync.js</code> (${esc(IGS_ERR)}).\nПоправка на серверот:\n<code>curl -fsSL -o setup.sh https://raw.githubusercontent.com/CriptoLuny/alpha-scout-/main/bot/setup.sh &amp;&amp; bash setup.sh</code>`;
 
 // ---------- ENV ----------
 const DIR = path.dirname(new URL(import.meta.url).pathname);
@@ -883,6 +887,7 @@ async function igsOne(c) {
 }
 async function igsLoop() {
   await sleep(120e3);
+  if (!IGS) { log('IGN SYNC off:', IGS_ERR); if (state.chatId) await send(IGS_WARN()); return; }
   for (;;) {
     const nowB = Math.floor(Date.now() / IGS_H4) * IGS_H4;
     if (state.chatId && (!state.igsLast || state.igsLast.ts < nowB + 5 * 60e3) && Date.now() >= nowB + 5 * 60e3) await igsCycle();
@@ -990,6 +995,7 @@ async function handle(text) {
     case '/strict': state.strict = !state.strict; save(); return send(`Само 🟢GO: ${state.strict ? 'ON' : 'OFF'}`);
     case '/igstats': { const h = Math.min(240, Math.max(1, parseInt(argRaw) || 72)); await resolveIg(); return send(igStats(h)); }
     case '/sync': {
+      if (!IGS) return send(IGS_WARN());
       const a = String(argRaw || '').toLowerCase();
       if (!a) { state.igsOn = !(state.igsOn !== false); save(); return send(`🟢 IGN SYNC пораки: ${state.igsOn ? 'ON' : 'OFF'}`); }
       if (a === 'on' || a === 'off') { state.igsOn = a === 'on'; save(); return send(`🟢 IGN SYNC пораки: ${state.igsOn ? 'ON' : 'OFF'}`); }
@@ -997,7 +1003,7 @@ async function handle(text) {
       if (a === 'now') { await send('⏳ IGN SYNC скен на целиот пазар (~1–2 мин)...'); const r = await igsCycle(true); return send(r ? `🟢 IGN SYNC: ${r.uni} коини · нови сигнали ${r.fresh.length}${r.fresh.length ? '' : ' (последната затворена 4h свеќа)'}` : '⚠️ IGN SYNC веќе тече или грешка'); }
       return send(await igsOne(coinArg));
     }
-    case '/syncstats': { const d = Math.min(30, Math.max(1, parseInt(argRaw) || 14)); await igsResolve(); return send(igsStats(d)); }
+    case '/syncstats': { if (!IGS && !(state.igsTrack || []).length) return send(IGS_WARN()); const d = Math.min(30, Math.max(1, parseInt(argRaw) || 14)); await igsResolve(); return send(igsStats(d)); }
     case '/alarm': {
       if (/^early$/i.test(argRaw || '')) { state.earlyOn = !state.earlyOn; save(); return send(`⚡ EARLY аларм: ${state.earlyOn ? 'ON' : 'OFF'}`); }
       if (/^both$/i.test(argRaw || '')) { state.alarmBoth = !state.alarmBoth; save(); aLoadedAt = 0; return send(`🔥 ALARM насока: ${state.alarmBoth ? '▲▼ (и паѓања)' : '▲ (само раст)'}`); }
@@ -1043,7 +1049,7 @@ async function handle(text) {
         `📊 Следење: ${state.track.filter(x => !x.res).length} отворени · ${state.track.filter(x => x.res).length} завршени`,
         await alarmStatus(),
         `🧭 Континуитет: ${Object.keys(state.ct).length} коини · ${state.ctLast ? 'проверка ' + hhmm(state.ctLast) : '—'} · пораки ${state.ctOn !== false ? 'ON' : 'OFF'}`,
-        `🟢 IGN SYNC: ${state.igsOn !== false ? 'ON' : 'OFF'} (${state.igsMode === 'ign' ? 'IGN' : 'IGN+DMP'}) · ${state.igsLast ? `проверка ${hhmm(state.igsLast.ts)} · ${state.igsLast.ok}/${state.igsLast.n} коини · нови 4h ${state.igsLast.h4} / 1D ${state.igsLast.d1}` : 'прва проверка по следното 4h затворање'} · следење ${state.igsTrack.length}`,
+        !IGS ? `⚠️ IGN SYNC: исклучен — фали igsync.js (види /sync)` : `🟢 IGN SYNC: ${state.igsOn !== false ? 'ON' : 'OFF'} (${state.igsMode === 'ign' ? 'IGN' : 'IGN+DMP'}) · ${state.igsLast ? `проверка ${hhmm(state.igsLast.ts)} · ${state.igsLast.ok}/${state.igsLast.n} коини · нови 4h ${state.igsLast.h4} / 1D ${state.igsLast.d1}` : 'прва проверка по следното 4h затворање'} · следење ${state.igsTrack.length}`,
       ].join('\n'));
     }
   }
