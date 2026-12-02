@@ -36,7 +36,11 @@ label.lv{color:var(--mut);display:flex;gap:4px;align-items:center;font-size:13px
 .ch{scroll-margin-top:var(--hh,0px)}
 .ch.big{grid-column:1/-1}.ch.big .box{height:calc(100vh - var(--hh,100px) - 60px)}
 .hd{display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap}
-.hd b{font-size:17px}.px{font-weight:600}
+.hd b{font-size:17px}.px{font-weight:600;cursor:copy}
+/* right-click menu on a chart: copy prices (Shift + right-click = the browser's own menu) */
+#cmenu{position:fixed;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;flex-direction:column;min-width:230px;box-shadow:0 6px 20px #0008}
+#cmenu button{min-height:auto;border:0;background:none;text-align:left;font-size:13px;padding:7px 10px;border-radius:5px;display:flex;justify-content:space-between;gap:16px}
+#cmenu button:hover{background:var(--line)}#cmenu b{font-variant-numeric:tabular-nums}#cmenu hr{border:0;border-top:1px solid var(--line);margin:3px 0}
 .cd{color:var(--mut);font-size:12px}
 .tools{margin-left:auto;display:flex;gap:2px;align-items:center}
 .tools select.pv{width:auto}
@@ -69,6 +73,9 @@ td.s{white-space:normal;text-align:left;font-size:12px;color:var(--mut);min-widt
 tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel)}
 td.st{color:var(--mut);font-size:17px}td.st.on{color:var(--y)}
 .mkw{position:relative}
+.mkm .mh{font-size:12px;color:var(--muted,#848e9c);padding:6px 10px 2px}
+.mkm select{min-height:auto;font-size:13px}
+.dsmk{right:0;left:auto}
 .mkm{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 4px;display:flex;flex-direction:column;min-width:240px;box-shadow:0 6px 20px #0008}
 .mkm label{display:flex;gap:8px;align-items:center;padding:8px 10px;font-size:14px;color:var(--ink);cursor:pointer}
 .mkm input{min-height:auto;width:18px;height:18px}
@@ -110,6 +117,7 @@ td.st{color:var(--mut);font-size:17px}td.st.on{color:var(--y)}
         <label><input type="checkbox" data-k="ls"> L/S скор од Скенер</label>
         <label><input type="checkbox" data-k="igs"> 🧬 IGN / DMP SYNC со оценка A/B/C (4h, 1D)</label>
       </span></span>
+    <span class="mkw"><button class="chip dsBtn" aria-expanded="false">🧬 Сигнал ▾</button><span class="mkm dsMenu" hidden></span></span>
     <button id="backBtn" hidden>← Назад</button>
   </div>
   <div id="charts"></div>
@@ -121,10 +129,12 @@ td.st{color:var(--mut);font-size:17px}td.st.on{color:var(--y)}
   <div class="bar">
     <input id="mSearch" placeholder="Пребарај" aria-label="Пребарај">
     <button class="pri" id="mOpen">📈 Отвори ги првите</button>
+    <span class="lbl">🧬 TF:</span><select id="dsTf" aria-label="TF за 🧬 сигнал"></select>
+    <span class="mkw"><button class="chip dsBtn" aria-expanded="false">🧬 Индикатори ▾</button><span class="mkm dsMenu dsmk" hidden></span></span>
   </div>
   <div class="bar"><div class="chips" id="cats"></div></div>
   <div class="scroll"><table>
-    <thead><tr><th>☆</th><th data-k="s">Симбол</th><th data-k="p">Цена</th><th data-k="c">24h %</th><th data-k="v">Волумен</th><th data-k="f">Funding</th></tr></thead>
+    <thead><tr><th>☆</th><th data-k="s">Симбол</th><th data-k="p">Цена</th><th data-k="c">24h %</th><th data-k="v">Волумен</th><th data-k="f">Funding</th><th data-k="g">🧬 Сигнал</th></tr></thead>
     <tbody id="mtb"></tbody>
   </table></div>
 </section>
@@ -148,7 +158,7 @@ td.st{color:var(--mut);font-size:17px}td.st.on{color:var(--y)}
 
 <script>
 {
-const CH_BUILD='2026-12-02-b';
+const CH_BUILD='2026-12-02-c';
 const API='https://fapi.binance.com';
 const TFS=['5m','15m','30m','1h','2h','4h','6h','8h','12h','1d','3d','1w'];
 const TFMS={'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'2h':72e5,'4h':144e5,'6h':216e5,'8h':288e5,'12h':432e5,'1d':864e5,'3d':2592e5,'1w':6048e5};
@@ -170,7 +180,8 @@ const st=t=>$('status').textContent=t;
 let store={};try{store=JSON.parse(localStorage.getItem('ascout-charts')||'{}')}catch(e){}
 store.panels=store.panels||['CLOUSDT','BEATUSDT','KITEUSDT','SIRENUSDT'].map(s=>({s,tf:'4h'}));
 store.tf=store.tf||'4h';store.grid=store.grid||4;store.sync=store.sync??true;store.live=store.live??true;
-store.stf=store.stf||['1h','4h'];store.mk=Object.assign({ls:false,ext:true,cci:true,sync:true,desync:true,igs:true},store.mk||{});store.ext=store.ext||{};store.tab=store.tab||'charts';
+store.stf=store.stf||['1h','4h'];
+store.ds=Object.assign({on:true,need:'all',tf:'1h'},store.ds||{});store.ds.ind=Object.assign({oi:true,tk:true,ls:true,sync:true,cci:true,fr:true},store.ds.ind||{});store.mk=Object.assign({ls:false,ext:true,cci:true,sync:true,desync:true,igs:true},store.mk||{});store.ext=store.ext||{};store.tab=store.tab||'charts';
 // Telegram sends ASCII codes (clickable links); turn them into the labels shown on the chart
 function mkLabel(x,sd){x=String(x||'');const M={GASI:'🧯 ГАСИ',PALI:'🔥 ПАЛИ',RUN:'🔥 RUN',EARLY:'⚡ EARLY'};
   if(M[x])return M[x];const c=x.match(/^C15([A-Z]{1,2})$/);if(c)return '✅'+c[1]+' '+sd;return x.slice(0,24)}
@@ -297,6 +308,7 @@ function makeChart(id){
   bx.addEventListener('wheel',()=>{c.user=true},{passive:true});
   let t0=null;bx.addEventListener('touchstart',e=>{if(e.touches.length>1||card(id)?.classList.contains('lock'))c.user=true;t0=e.touches[0]&&{x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
   bx.addEventListener('touchmove',e=>{const t=e.touches[0];if(t0&&t&&Math.abs(t.clientX-t0.x)>12&&Math.abs(t.clientX-t0.x)>Math.abs(t.clientY-t0.y))c.user=true},{passive:true});
+  bx.addEventListener('contextmenu',e=>{if(e.shiftKey||mode)return;e.preventDefault();ctxMenu(id,e)});
   c.ro=new ResizeObserver(()=>{if(!c.user)toNow(id)});c.ro.observe(bx);
   c.io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!c.user)toNow(id)});c.io.observe(bx);
   chart.subscribeCrosshairMove(p=>{
@@ -361,6 +373,7 @@ function marks(id){
   if(store.mk.ext)for(const e of (store.ext||{})[s]||[]){const j=findIdx(k,e.t);if(j<0)continue;
     out.push({time:T(k[j].t),position:e.side==='S'?'aboveBar':'belowBar',color:'#00c2ff',shape:e.side==='S'?'arrowDown':'arrowUp',text:e.label})}
   if(store.mk.igs)igsMarks(id,out,SZ);else c.sg=null;
+  if(store.ds.on)dsMarks(id,out,SZ);
   out.sort((a,b)=>a.time-b.time);c.cs.setMarkers(out);
 }
 // ---------- 🧬 DERIVATIVES (Binance /futures/data) + IGN / DMP SYNC with a grade ----------
@@ -399,14 +412,15 @@ async function loadDay(s){
   catch(e){dayK[s]={at:Date.now(),kl:[]}}
 }
 // everything aligned to the chart's bars
-function derAlign(id){
-  const c=C[id],e=der[id];if(!c||!c.d)return null;const k=c.d.k,ms=TFMS[id.split('@')[1]],n=k.length,A=()=>new Array(n).fill(null);
+function derAlign(id){const c=C[id];if(!c||!c.d)return null;return derAlignRaw(c.d.k,TFMS[id.split('@')[1]],der[id])}
+function derAlignRaw(k,ms,e){
+  const n=k.length,A=()=>new Array(n).fill(null);
   const o={n,has:!!(e&&e.oi&&e.oi.size),oiC:A(),oiV:A(),tp:A(),ta:A(),gl:A(),fr:A(),tk:A()};
   for(let i=0;i<n;i++)if(k[i].tb>=0)o.tk[i]=2*k[i].tb-k[i].v;
-  if(e&&e.oi){let fj=0;
-    for(let i=0;i<n;i++){const ct=k[i].t+ms,key=mKey(ct),a=e.oi.get(key);
-      if(a){o.oiC[i]=a.c;o.oiV[i]=a.v}o.tp[i]=e.tp.get(key)??null;o.ta[i]=e.ta.get(key)??null;o.gl[i]=e.gl.get(key)??null;
-      while(fj<e.fr.length&&e.fr[fj].t<=ct)fj++;if(fj>0)o.fr[i]=e.fr[fj-1].r}
+  if(e){let fj=0;const fr=e.fr||[],G=(m,key)=>m?m.get(key)??null:null;
+    for(let i=0;i<n;i++){const ct=k[i].t+ms,key=mKey(ct),a=G(e.oi,key);
+      if(a){o.oiC[i]=a.c;o.oiV[i]=a.v}o.tp[i]=G(e.tp,key);o.ta[i]=G(e.ta,key);o.gl[i]=G(e.gl,key);
+      while(fj<fr.length&&fr[fj].t<=ct)fj++;if(fj>0)o.fr[i]=fr[fj-1].r}
     const L=n-1;if(k[L].t+ms>Date.now()&&e.live&&o.oiC[L]==null){o.oiC[L]=e.live.c;o.oiV[L]=e.live.c*k[L].c}}
   return o;
 }
@@ -421,7 +435,7 @@ function setDer(id){
 // loads what this chart needs: derivatives (Деривати view, or 4h/1D for the signal grade) and the closed 1D bars (4h HTF filter)
 async function derSig(id,force){
   const c=C[id];if(!c)return;const[s,tf]=id.split('@'),pv=store.panels.find(x=>pid(x)===id),v=(pv&&pv.view)||'all';
-  const needSig=store.mk.igs&&(tf==='4h'||tf==='1d'),needDer=DER_P.has(tf)&&(v==='der'||needSig);
+  const needSig=store.mk.igs&&(tf==='4h'||tf==='1d'),needDer=DER_P.has(tf)&&(v==='der'||needSig||(store.ds.on&&(store.ds.ind.oi||store.ds.ind.ls)));
   if(!needDer&&!needSig)return;
   const jobs=[];if(needDer)jobs.push(loadDer(id,force));
   if(needSig&&tf==='4h'&&(!dayK[s]||Date.now()-dayK[s].at>36e5))jobs.push(loadDay(s));
@@ -482,6 +496,131 @@ function derLegend(id,i){
   B[2].innerHTML=`<span style="color:#f0b90b">Големи (top позиции) ${esc(f(dd.tp[i],2))}</span> · <span style="color:#eaecef">Толпа (сите сметки) ${esc(f(dd.gl[i],2))}</span> · top сметки ${esc(f(dd.ta[i],2))}`;
   B[3].innerHTML=`Funding ${dd.fr[i]==null?'–':`<span class="${dd.fr[i]>=0?'up':'dn'}">${esc(f(dd.fr[i]*100,4))}%</span>`}`;
 }
+// ---------- 🧬 СИГНАЛ: one LONG / SHORT from the indicators you pick (Сигнал ▾ / Индикатори ▾) ----------
+// Votes on a CLOSED bar i (OI / Taker / Големи over the last 3 closed bars i-3 -> i):
+//   OI    ▲ OI coins >= +1% and price up (new longs) · ▼ OI >= +1% and price down (new shorts) · else ➖
+//   Taker ▲ buy/sell >= 1,05 · ▼ <= 0,95
+//   Големи ▲ top-trader POSITIONS ratio +1% while the crowd (all accounts) is flat/down · ▼ mirror
+//   Sync  ▲ OBV + A/D sync up · ▼ down (same 12-bar sync as the A/D pane)
+//   CCI   ▲ CCI(20) > 0 · ▼ < 0
+// LONG = every picked indicator with data says ▲ ("сите"), or all but one with none against ("сите освен еден").
+// Funding veto (if picked): no LONG at funding >= +0,05%, no SHORT at <= -0,05%. Needs at least 2 indicators with data.
+// Chart: an arrow on the first bar of a new LONG / SHORT state (same side again only after 5 bars).
+const DSI=[['oi','OI — нови позиции во насока на цената'],['tk','Taker купи / продај'],['ls','Големи наспроти толпа (L/S)'],['sync','OBV + A/D Sync'],['cci','CCI(20) над / под 0'],['fr','Funding вето (≥ 0,05% / ≤ −0,05%)']];
+function dsState(o,i){
+  const I=store.ds.ind,k=o.k,j=i-3,V=[];if(j<0||!k[i])return{v:0,V,up:0,dn:0,n:0,veto:null};
+  if(I.oi){const a=o.oiC[i],b=o.oiC[j];let v=null;if(a>0&&b>0){const dO=(a/b-1)*100,dP=k[i].c-k[j].c;v=dO>=1?(dP>0?1:dP<0?-1:0):0;V.push({n:'OI',v,t:pct(dO,1)})}else V.push({n:'OI',v:null,t:'нема'})}
+  if(I.tk){let b=0,s=0;for(let x=j+1;x<=i;x++)if(k[x].tb>=0){b+=k[x].tb;s+=k[x].v-k[x].tb}
+    const q=b>0&&s>0?b/s:null;V.push({n:'Taker',v:q==null?null:q>=1.05?1:q<=0.95?-1:0,t:q==null?'нема':q.toFixed(2).replace('.',',')})}
+  if(I.ls){const t1=o.tp[i],t0=o.tp[j],g1=o.gl[i],g0=o.gl[j];
+    if(t1>0&&t0>0&&g1>0&&g0>0){const dT=(t1/t0-1)*100,dG=(g1/g0-1)*100;V.push({n:'Големи',v:dT>=1&&dG<=0?1:dT<=-1&&dG>=0?-1:0,t:pct(dT,1)+' / толпа '+pct(dG,1)})}
+    else V.push({n:'Големи',v:null,t:'нема'})}
+  if(I.sync){const y=o.sy[i];V.push({n:'Sync',v:y===1?1:y===-1?-1:0,t:y===1?'↑':y===-1?'↓':y===2?'desync':'–'})}
+  if(I.cci){const c=o.cci[i];V.push({n:'CCI',v:c==null?null:c>0?1:c<0?-1:0,t:c==null?'–':c.toFixed(0)})}
+  const H=V.filter(x=>x.v!=null),n=H.length,up=H.filter(x=>x.v>0).length,dn=H.filter(x=>x.v<0).length,all=store.ds.need==='all'||n<3;
+  let v=0;if(n>=2){if(all?up===n:up>=n-1&&dn===0)v=1;else if(all?dn===n:dn>=n-1&&up===0)v=-1}
+  let veto=null;const f=o.fr?o.fr[i]:null;
+  if(I.fr&&v&&f!=null&&(v>0?f>=0.0005:f<=-0.0005)){veto='funding '+(f*100).toFixed(3).replace('.',',')+'%';v=0}
+  return{v,V,up,dn,n,veto};
+}
+function dsObj(id){const c=C[id];if(!c||!c.d)return null;const dd=c.dd&&c.dd.n===c.d.k.length?c.dd:derAlign(id);
+  return{k:c.d.k,sy:c.d.sy,cci:c.d.cci,oiC:dd.oiC,tp:dd.tp,gl:dd.gl,fr:dd.fr}}
+const lastClosed=(k,ms)=>{let n=k.length;while(n>0&&k[n-1].t+ms>Date.now())n--;return n-1};
+function dsMarks(id,out,SZ){
+  const o=dsObj(id);if(!o)return;const k=o.k,i1=lastClosed(k,TFMS[id.split('@')[1]]);let prev=0,lastL=-99,lastS=-99;
+  for(let i=30;i<=i1;i++){const r=dsState(o,i);
+    if(r.v&&r.v!==prev&&(r.v>0?i-lastL:i-lastS)>=5){const L=r.v>0;
+      out.push({time:T(k[i].t),position:L?'belowBar':'aboveBar',color:L?'#00e676':'#ff1744',shape:L?'arrowUp':'arrowDown',text:(L?'L ':'S ')+(L?r.up:r.dn)+'/'+r.n,size:SZ});
+      if(L)lastL=i;else lastS=i}
+    prev=r.v}
+}
+// legend line: the votes of the hovered bar (or the last CLOSED bar when the cursor is off the chart)
+function dsLine(id,hv){
+  if(!store.ds.on)return'';const o=dsObj(id);if(!o)return'';const k=o.k,ms=TFMS[id.split('@')[1]],lc=lastClosed(k,ms);
+  const i=hv==null?lc:hv;if(i<3)return'';const r=dsState(o,i),open=i>lc;
+  const ic=v=>v==null?'·':v>0?'▲':v<0?'▼':'➖',col=r.v>0?'#00e676':r.v<0?'#ff1744':'#848e9c';
+  const head=r.v>0?`🧬 LONG ${r.up}/${r.n}`:r.v<0?`🧬 SHORT ${r.dn}/${r.n}`:`🧬 нема сигнал (${r.up}▲ ${r.dn}▼ од ${r.n})`;
+  return `<span class="sg" style="color:${col}">${esc(head)}${open?' · свеќата е отворена':hv==null?' · последна затворена':''} · `+
+    r.V.map(x=>`${esc(x.n)} ${ic(x.v)} ${esc(x.t)}`).join(' · ')+(r.veto?` · ⛔ ${esc(r.veto)}`:'')+'</span>';
+}
+// ---- menu (same in Графикони and Пазар)
+function dsMenus(){
+  const h=`<label><input type="checkbox" data-ds="on"${store.ds.on?' checked':''}> Прикажи 🧬 L / S на графиконот</label><div class="mh">Индикатори:</div>`+
+    DSI.map(([k,l])=>`<label><input type="checkbox" data-di="${k}"${store.ds.ind[k]?' checked':''}> ${esc(l)}</label>`).join('')+
+    `<div class="mh">Праг:</div><label><select data-ds="need"><option value="all"${store.ds.need==='all'?' selected':''}>сите избрани да се согласат</option><option value="n1"${store.ds.need==='n1'?' selected':''}>сите освен еден (ниту еден против)</option></select></label>`;
+  document.querySelectorAll('.dsMenu').forEach(m=>m.innerHTML=h);
+  const t=$('dsTf');if(t)t.innerHTML=TFS.map(x=>`<option${x===store.ds.tf?' selected':''}>${x}</option>`).join('');
+}
+function dsChanged(){save();dsMenus();for(const id in C){marks(id);legend(id);derSig(id)}if(store.tab==='market')renderMarket()}
+document.addEventListener('click',e=>{const b=e.target.closest('.dsBtn');
+  document.querySelectorAll('.dsMenu').forEach(m=>{const mine=b&&b.parentNode.contains(m);if(e.target.closest('.dsMenu')===m)return;
+    m.hidden=mine?!m.hidden:true;const bb=m.parentNode.querySelector('.dsBtn');if(bb)bb.setAttribute('aria-expanded',String(!m.hidden))});
+  if(b)e.stopPropagation()});
+document.addEventListener('change',e=>{const x=e.target;if(!x.closest||!x.closest('.dsMenu'))return;
+  if(x.dataset.di){store.ds.ind[x.dataset.di]=x.checked}else if(x.dataset.ds==='on')store.ds.on=x.checked;else if(x.dataset.ds==='need')store.ds.need=x.value;dsChanged()});
+// ---- Пазар column: the same signal on the last CLOSED bar of the chosen TF, for the first 40 rows of the table
+// (Binance limits /futures/data, so not all coins at once; a row is re-read after its next bar closes)
+const dsRaw={};let dsBusy=false,dsTimer=null;
+function dsKick(){clearTimeout(dsTimer);dsTimer=setTimeout(dsRun,400)}
+async function dsRun(){
+  if(dsBusy||store.tab!=='market')return;const tf=store.ds.tf,ms=TFMS[tf],now=Date.now();
+  const todo=mRows.slice(0,40).map(r=>r.s).filter(s=>{const h=dsRaw[s+'@'+tf];return!h||(!h.busy&&now>=h.next)});if(!todo.length)return;
+  dsBusy=true;let done=0;
+  try{await pool(todo,3,async s=>{await dsCoin(s,tf);done++;if(done%5===0||done===todo.length)st(`🧬 Сигнал ${tf}: ${done}/${todo.length}`)})}
+  finally{dsBusy=false}
+  if(store.tab==='market')renderMarket();
+}
+async function dsCoin(s,tf){
+  const ck=s+'@'+tf,ms=TFMS[tf],I=store.ds.ind;dsRaw[ck]=Object.assign(dsRaw[ck]||{},{busy:true});
+  try{const k=await klines(s,tf,150),i=lastClosed(k,ms);if(i<35){dsRaw[ck]={next:Date.now()+ms};return}
+    const e={fr:[{t:0,r:fund[s]??0}]};
+    if(DER_P.has(tf)){const q=`?symbol=${encodeURIComponent(s)}&period=${tf}&limit=30`,F=API+'/futures/data';
+      const[oi,tp,gl]=await Promise.all([jd(F+'/openInterestHist'+q),jd(F+'/topLongShortPositionRatio'+q),jd(F+'/globalLongShortAccountRatio'+q)]);
+      const mp=(a,f)=>{const m=new Map();(Array.isArray(a)?a:[]).forEach(x=>{const v=f(x);if(v!=null)m.set(mKey(+x.timestamp),v)});return m};
+      e.oi=mp(oi,x=>+x.sumOpenInterest>0?{c:+x.sumOpenInterest,v:+x.sumOpenInterestValue}:null);
+      e.tp=mp(tp,x=>+x.longShortRatio>0?+x.longShortRatio:null);e.gl=mp(gl,x=>+x.longShortRatio>0?+x.longShortRatio:null)}
+    const d=calc(k),dd=derAlignRaw(k,ms,e);
+    dsRaw[ck]={next:k[i].t+2*ms+20e3,i,o:{k,sy:d.sy,cci:d.cci,oiC:dd.oiC,tp:dd.tp,gl:dd.gl,fr:dd.fr}};
+    const td=document.querySelector(`#mtb td[data-ds="${CSS.escape(s)}"]`);if(td)td.innerHTML=dsCell(s);
+  }catch(err){dsRaw[ck]={next:Date.now()+60e3}}
+}
+function dsNow(s){const h=dsRaw[s+'@'+store.ds.tf];if(!h||!h.o)return null;const r=dsState(h.o,h.i);
+  let since=0;if(r.v){let j=h.i;while(j>33&&dsState(h.o,j-1).v===r.v)j--;since=h.i-j}return Object.assign(r,{since})}
+function dsCell(s,q=true){const r=dsNow(s);if(!r)return q?'<span class="lbl">…</span>':'<span class="lbl" title="Се пресметува само за првите 40 реда">–</span>';
+  if(r.v)return `<span class="${r.v>0?'up':'dn'}" title="${esc(r.V.map(x=>x.n+' '+x.t).join(' · '))}"><b>${r.v>0?'▲ LONG':'▼ SHORT'}</b> ${r.v>0?r.up:r.dn}/${r.n}</span> <span class="lbl">${r.since?'пред '+r.since+' св.':'нов'}</span>`;
+  return `<span class="lbl" title="${esc(r.V.map(x=>x.n+' '+x.t).join(' · '))}">${r.veto?'⛔ '+esc(r.veto):'➖ '+r.up+'▲ '+r.dn+'▼ /'+r.n}</span>`}
+function dsSortVal(s){const r=dsNow(s);if(!r)return -0.1;return r.v>0?10+r.up-r.since*0.01:r.v<0?-10-r.dn+r.since*0.01:(r.up-r.dn)*0.1}
+// ---------- copy a price: right-click on a chart (PC) · tap the price in the chart header (phone) ----------
+// numbers are copied with a dot and the coin's decimals (ready to paste into a Binance order field)
+async function copyTxt(t){
+  try{await navigator.clipboard.writeText(t);st('📋 Копирано: '+t);return}catch(e){}
+  try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+    document.execCommand('copy');a.remove();st('📋 Копирано: '+t)}catch(e){st('Копирањето не успеа')}
+}
+const numTxt=(v,dec)=>v==null||!isFinite(v)?null:v.toFixed(dec);
+function ctxClose(){const m=$('cmenu');if(m)m.remove()}
+function ctxMenu(id,e){
+  ctxClose();const c=C[id];if(!c||!c.d)return;const d=c.d,k=d.k,cv=card(id).querySelector('.cv'),r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const pv=store.panels.find(z=>pid(z)===id),v=(pv&&pv.view)||'all',items=[];
+  if(v==='all'||v==='price'){const p=c.cs.coordinateToPrice(y);if(p!=null&&p>0)items.push(['Цена кај курсорот',numTxt(p,d.dec)])}
+  items.push(['Последна цена',numTxt(k[k.length-1].c,d.dec)]);
+  const lg=c.chart.timeScale().coordinateToLogical(x),i=lg==null?null:Math.max(0,Math.min(k.length-1,Math.round(lg)));
+  if(i!=null){const b=k[i];items.push(null,['High на свеќата',numTxt(b.h,d.dec)],['Low на свеќата',numTxt(b.l,d.dec)],['Close на свеќата',numTxt(b.c,d.dec)])}
+  const m=document.createElement('div');m.id='cmenu';
+  m.innerHTML=items.map(z=>z?(z[1]?`<button data-cp="${esc(z[1])}"><span>📋 ${esc(z[0])}</span><b>${esc(z[1])}</b></button>`:''):'<hr>').join('')+
+    '<hr><button data-img="1"><span>🖼 Зачувај слика (PNG)</span></button>';
+  document.body.appendChild(m);
+  const W=m.offsetWidth,H=m.offsetHeight;m.style.left=Math.min(e.clientX,innerWidth-W-6)+'px';m.style.top=Math.min(e.clientY,innerHeight-H-6)+'px';
+  m.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;ev.stopPropagation();
+    if(b.dataset.cp)copyTxt(b.dataset.cp);
+    else if(b.dataset.img){try{const a=document.createElement('a');a.href=c.chart.takeScreenshot().toDataURL('image/png');a.download=id.replace('@','_')+'.png';a.click()}catch(err){st('Сликата не успеа')}}
+    ctxClose()});
+}
+document.addEventListener('click',e=>{if(!e.target.closest('#cmenu'))ctxClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ctxClose()});
+addEventListener('scroll',ctxClose,{passive:true});
+$('charts').addEventListener('click',e=>{const px=e.target.closest('.hd .px');if(!px)return;const id=px.closest('.ch').dataset.id,c=C[id];
+  if(c&&c.d)copyTxt(numTxt(c.d.k[c.d.k.length-1].c,c.d.dec))});
 // ---------- A/D pane alerts (the Pine alertconditions, closed bars only) ----------
 // upper line: CCI crosses 0 (▲ green / ▼ red) · lower line: new OBV+A/D Sync ↑ / Sync ↓ / Desync (first bar of the state)
 function adMarks(id){
@@ -576,7 +715,7 @@ function legend(id){
   const d=c.d,L=d.k.length-1,i=c.hover??L,x=d.k[i],cl=x.c>=x.o?'up':'dn',s=id.split('@')[0];
   const dt=new Date(x.t).toLocaleString('mk-MK',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
   el.querySelector('.lg').innerHTML=`<span class="dt">${esc(dt)}</span><span class="${cl}">O ${esc(fmt(x.o,d.dec))} H ${esc(fmt(x.h,d.dec))} L ${esc(fmt(x.l,d.dec))} C ${esc(fmt(x.c,d.dec))}</span><span class="${cl}">${esc(x.o?pct((x.c-x.o)/x.o*100):'–')}</span>${c.hover!=null&&i<L&&x.c?`<span class="ns ${d.k[L].c>=x.c?'up':'dn'}">→ сега ${esc(pct((d.k[L].c-x.c)/x.c*100))}</span>`:''}<span class="m">Ампл. ${esc(x.l?((x.h-x.l)/x.l*100).toFixed(2).replace('.',',')+'%':'–')}</span><span class="m">Vol ${esc(big(x.v))}</span>`+
-    MAS.map(([n,col])=>`<span class="m" style="color:${col}">MA(${n}) ${esc(fmt(d.m[n][i],d.dec))}</span>`).join('')+sigLine(c,i);
+    MAS.map(([n,col])=>`<span class="m" style="color:${col}">MA(${n}) ${esc(fmt(d.m[n][i],d.dec))}</span>`).join('')+dsLine(id,c.hover)+sigLine(c,i);
   derLegend(id,i);
   const sy=d.sy[i],syT=sy===1?'Sync ↑':sy===-1?'Sync ↓':sy===2?'Desync':'Sync –',cv=d.cci[i];
   el.querySelector('.ol').innerHTML=`<span style="color:${cciCol(cv)}">A/D ${esc(big(d.ad[i]))} · CCI ${cv==null?'–':esc(cv.toFixed(0))}</span><span style="color:${syCol(sy)}">${syT}</span><span class="m">OBVn ${esc(d.obvN[i].toFixed(2))} · A/Dn ${esc(d.adN[i].toFixed(2))}</span>`;
@@ -614,7 +753,7 @@ function renderCards(){
   for(const id in C){C[id].ro&&C[id].ro.disconnect();C[id].io&&C[id].io.disconnect();C[id].chart.remove();delete C[id]}
   const seen=new Set();store.panels=store.panels.filter(p=>{const id=pid(p);if(seen.has(id))return false;seen.add(id);return true});save();
   $('charts').innerHTML=store.panels.map(p=>{const id=pid(p),fv=isFav(p.s);
-    return `<div class="ch" data-id="${esc(id)}"><div class="hd"><b>${esc(p.s.replace(/USDT$/,''))}</b><span class="px">–</span><span class="pc"></span><span class="cd"></span>
+    return `<div class="ch" data-id="${esc(id)}"><div class="hd"><b>${esc(p.s.replace(/USDT$/,''))}</b><span class="px" title="Клик = копирај ја цената">–</span><span class="pc"></span><span class="cd"></span>
     <span class="tools"><select class="ptf" aria-label="TF">${TFS.map(t=>`<option${t===p.tf?' selected':''}>${t}</option>`).join('')}</select>
     <select class="pv" aria-label="Приказ">${[['all','Сè'],['price','Цена'],['obv','A/D'],['der','Деривати']].map(([k,l])=>`<option value="${k}"${(p.view||'all')===k?' selected':''}>${l}</option>`).join('')}</select>
     <button data-a="mtf">MTF</button><button data-a="now" aria-label="Назад на сега">⟲</button><button data-a="big" aria-label="Голем приказ">⤢</button>
@@ -665,14 +804,15 @@ function renderMarket(){
   mRows=Object.keys(info).filter(s=>tick[s]).filter(s=>{const x=info[s];
     if(qy&&!s.includes(qy))return false;
     if(mCat==='all')return !x.tradfi;if(mCat==='fav')return fv.has(s.replace(/USDT$/,''));if(mCat==='tradfi')return x.tradfi;return x.cats.includes(mCat)})
-    .map(s=>({s,p:+tick[s].lastPrice,c:+tick[s].priceChangePercent,v:+tick[s].quoteVolume,f:fund[s]??0}));
+    .map(s=>({s,p:+tick[s].lastPrice,c:+tick[s].priceChangePercent,v:+tick[s].quoteVolume,f:fund[s]??0,g:dsSortVal(s)}));
   mRows.sort((a,b)=>mSort.k==='s'?mSort.dir*a.s.localeCompare(b.s):mSort.dir*(a[mSort.k]-b[mSort.k]));
-  $('mtb').innerHTML=mRows.slice(0,300).map(r=>{const on=fv.has(r.s.replace(/USDT$/,''));
+  $('mtb').innerHTML=mRows.slice(0,300).map((r,ix)=>{const on=fv.has(r.s.replace(/USDT$/,''));
     return `<tr data-s="${esc(r.s)}"><td class="st${on?' on':''}" data-fav="1">${on?'★':'☆'}</td><td><b>${esc(r.s.replace(/USDT$/,''))}</b> <span class="lbl">Perp</span></td>
     <td>${esc(fmt(r.p,decOf(r.p)))}</td><td class="${r.c>=0?'up':'dn'}">${esc(pct(r.c))}</td><td>${esc(big(r.v))}</td>
-    <td class="${r.f>=0?'up':'dn'}">${esc((r.f*100).toFixed(4).replace('.',','))}%</td></tr>`}).join('')||'<tr><td></td><td colspan="5" class="s">Нема коини.</td></tr>';
+    <td class="${r.f>=0?'up':'dn'}">${esc((r.f*100).toFixed(4).replace('.',','))}%</td><td data-ds="${esc(r.s)}">${dsCell(r.s,ix<40)}</td></tr>`}).join('')||'<tr><td></td><td colspan="6" class="s">Нема коини.</td></tr>';
   document.querySelectorAll('#v-market th[data-k]').forEach(th=>{th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.k===mSort.k?(mSort.dir>0?' ▲':' ▼'):'')});
   $('mOpen').textContent=`📈 Отвори ги првите ${Math.min(12,mRows.length)}`;
+  dsKick();
 }
 
 // ---------- scanner ----------
@@ -739,6 +879,7 @@ $('charts').addEventListener('click',e=>{const b=e.target.closest('button[data-a
 $('charts').addEventListener('change',e=>{const pv=e.target.closest('.pv');if(pv){const id=pv.closest('.ch').dataset.id,p=store.panels.find(x=>pid(x)===id);if(p){p.view=pv.value;save();applyView(id);derSig(id);legend(id)}return}const sel=e.target.closest('.ptf');if(!sel)return;const id=sel.closest('.ch').dataset.id;
   const p=store.panels.find(x=>pid(x)===id);if(p){p.tf=sel.value;renderCards()}});
 $('mSearch').addEventListener('input',renderMarket);
+dsMenus();$('dsTf').addEventListener('change',e=>{store.ds.tf=e.target.value;save();renderMarket()});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;mCat=b.dataset.c;
   document.querySelectorAll('#cats .chip').forEach(x=>x.classList.toggle('on',x===b));renderMarket()});
 document.querySelector('#v-market thead').addEventListener('click',e=>{const th=e.target.closest('th[data-k]');if(!th)return;
