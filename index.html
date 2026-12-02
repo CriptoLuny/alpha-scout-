@@ -1288,6 +1288,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--ui);display:flex;f
 //    Digest: OI@ gets "*" and the tags get "OI FIX n" when points were removed; OI24h
 //    cell gets "*"; CLEAN15 line gets "OIfix n". Trade-off: a REAL flush of >= 25% that
 //    fully rebuilds within 16 periods is hidden too -- the FIX tag says where to look.
+//  2026-12-02-a  🧭 Legend button in the coin detail (next to 📈 CoinGlass): opens BigT's own CoinGlass Legend
+//                workspace (LEGEND_URL, his indicators + drawings). The workspace URL has no coin in it, so the
+//                button copies e.g. EVAAUSDT to the clipboard first -> in Legend click the symbol and paste.
 //  2026-12-01-a  🟢 IGN SYNC / 🔴 DMP SYNC + ⚡ EARLY alarm OFF. TRUTH HANA 01.12: ⚡ EARLY 39 at 14:04 on 0.01928 with
 //    CHASE +21% (the move started 25-27.11 at ~0.0116) -- EARLY's 'base' is the last 24h of 15m bars, so in a multi-day
 //    run a new 24h high reads as a breakout. Bot /igstats over 10 days: EARLY pull-back long -0.19..-0.33R.
@@ -1433,7 +1436,15 @@ const APP_VER='2.7';
 const APP_CODENAME='STRUCT';
 // Build stamp: PWA-то кешира, па верзијата сама по себе не кажува кој билд е вчитан.
 // Секоја испорака добива нов стринг тука — без исклучок, дури и за две линии измена.
-const APP_BUILD='2026-12-01-a';
+const APP_BUILD='2026-12-02-a';
+// 🧭 BigT's CoinGlass Legend workspace (his layout, heatmaps, indicators). Change here if he makes a new one.
+const LEGEND_URL='https://legend.coinglass.com/chart/uHuDlgcx';
+function openLegend(coin){
+  // copy first (the page must still have focus), then open the workspace
+  const sym=coin+'USDT',ok=()=>toast(`📋 ${sym} копиран — во Legend допри го симболот горе лево и залепи (PC: Ctrl+V · телефон: држи прст → Залепи)`),no=()=>toast('🧭 Legend: внеси '+sym);
+  try{navigator.clipboard.writeText(sym).then(ok,no)}catch(e){no()}
+  window.open(LEGEND_URL,'_blank','noopener');
+}
 
 // -- SIGNAL INFO -------------------------------------------
 const SIG_INFO={
@@ -3510,7 +3521,7 @@ function populateDetail(s){
   document.getElementById('dpLinks').innerHTML=`
     <a class="ext-link" style="border-color:rgba(41,98,255,.3);color:#2962ff;cursor:pointer" onclick="openTV('${coin}','${s.tf}')">📐 TradingView</a>
     <a class="ext-link binance" onclick="openBinance('${coin}','${s.tf}')">📊 Binance</a>
-    <a class="ext-link cg-chart" href="https://legend.coinglass.com/chart/${coin}USDT" target="_blank" rel="noopener">📈 CoinGlass</a>
+    <a class="ext-link cg-chart" href="https://legend.coinglass.com/chart/${coin}USDT" target="_blank" rel="noopener">📈 CoinGlass</a><a class="ext-link cg-chart" style="cursor:pointer" onclick="openLegend('${coin}')" title="Твојот Legend распоред; симболот се копира">🧭 Legend</a>
     <a class="ext-link cg-tv" href="https://coinglass.com/tv/binance_${coin}USDT" target="_blank" rel="noopener">📺 CG TV</a>`;
   const bb=document.getElementById('dpBB');
   let bbTxt,bbBg,bbCol,bbBrd;
@@ -3911,7 +3922,7 @@ async function fetchAndShowDetail(coin){
   if(!Object.keys(_tMap).length){const[t,f]=await Promise.all([apiFetch('/ticker/24hr'),apiFetch('/premiumIndex')]);if(t)t.forEach(x=>{if(x.symbol.endsWith('USDT'))_tMap[x.symbol.replace('USDT','')]=x;});if(f)f.forEach(x=>{if(!x.symbol.endsWith('USDT'))return;const c=x.symbol.replace('USDT','');_fMap[c]=parseFloat(x.lastFundingRate||0)*100;_iMap[c]=parseFloat(x.indexPrice||0);_irMap[c]=parseFloat(x.interestRate||0.0001);});}
   const ticker=_tMap[coin];if(!ticker){document.getElementById('dpP').textContent='Не постои на Futures';return;}
   const fav=isFav(coin);const fb=document.getElementById('dpFavBtn');fb.textContent=fav?'★':'☆';fb.className='dp-fav-btn'+(fav?' on':'');
-  document.getElementById('dpLinks').innerHTML=`<a class="ext-link" style="border-color:rgba(41,98,255,.3);color:#2962ff;cursor:pointer" onclick="openTV('${coin}','1h')">📐 TradingView</a><a class="ext-link binance" onclick="openBinance('${coin}','1h')">📊 Binance</a><a class="ext-link cg-chart" href="https://legend.coinglass.com/chart/${coin}USDT" target="_blank" rel="noopener">📈 CoinGlass</a><a class="ext-link cg-tv" href="https://coinglass.com/tv/binance_${coin}USDT" target="_blank" rel="noopener">📺 CG TV</a>`;
+  document.getElementById('dpLinks').innerHTML=`<a class="ext-link" style="border-color:rgba(41,98,255,.3);color:#2962ff;cursor:pointer" onclick="openTV('${coin}','1h')">📐 TradingView</a><a class="ext-link binance" onclick="openBinance('${coin}','1h')">📊 Binance</a><a class="ext-link cg-chart" href="https://legend.coinglass.com/chart/${coin}USDT" target="_blank" rel="noopener">📈 CoinGlass</a><a class="ext-link cg-chart" style="cursor:pointer" onclick="openLegend('${coin}')" title="Твојот Legend распоред; симболот се копира">🧭 Legend</a><a class="ext-link cg-tv" href="https://coinglass.com/tv/binance_${coin}USDT" target="_blank" rel="noopener">📺 CG TV</a>`;
   const results=await Promise.all(TFS_FULL.map(tf=>analyzeOneTF(coin,ticker,_fMap[coin]||0,tf)));
   const best=results.filter(Boolean).sort((a,b)=>b.score-a.score)[0];
   if(best){populateDetail({...best,isAlpha:isAlpha(coin),isFav:isFav(coin)});loadMoneyFlow(coin,best.tf);}
