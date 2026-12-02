@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#181a20">
 <title>αSCOUT Charts</title>
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="bot/igsync.js"></script>
 <style>
 :root{--bg:#181a20;--panel:#1e2329;--line:#2b3139;--ink:#eaecef;--mut:#848e9c;--up:#2ebd85;--dn:#f6465d;--y:#f0b90b;--bh:360px}
 *{box-sizing:border-box;min-width:0}
@@ -52,6 +53,10 @@ label.lv{color:var(--mut);display:flex;gap:4px;align-items:center;font-size:13px
 /* crosshair price label on the right axis: price + % vs the last price (like Binance), replaces the built-in label */
 .xl{position:absolute;right:0;z-index:4;pointer-events:none;font-size:11px;line-height:13px;padding:2px 4px;background:#2b3139;color:#eaecef;border:1px solid #474d57;border-radius:3px;text-align:right;transform:translateY(-50%);white-space:nowrap;box-sizing:border-box}
 .lg .ns{font-weight:600}
+.lg .sg{flex-basis:100%;font-weight:600}
+/* 🧬 Деривати view: one title+value line per band */
+.dls{position:absolute;inset:0;z-index:3;pointer-events:none}
+.dl{position:absolute;left:4px;font-size:10.5px;color:#848e9c;text-shadow:0 0 3px #181a20;white-space:nowrap;overflow:hidden;max-width:calc(100% - 8px)}
 @media(max-width:700px){.lg .m,.lg .dt,.ol .m{display:none}.dense .hd b{font-size:14px}.dense .cd{display:none}.tools button{min-width:28px;padding:2px 3px}}
 .up{color:var(--up)}.dn{color:var(--dn)}
 .scroll{overflow-x:auto}
@@ -103,10 +108,12 @@ td.st{color:var(--mut);font-size:17px}td.st.on{color:var(--y)}
         <label><input type="checkbox" data-k="sync"> Sync↑ / Sync↓ (A/D долна)</label>
         <label><input type="checkbox" data-k="desync"> Desync (A/D долна)</label>
         <label><input type="checkbox" data-k="ls"> L/S скор од Скенер</label>
+        <label><input type="checkbox" data-k="igs"> 🧬 IGN / DMP SYNC со оценка A/B/C (4h, 1D)</label>
       </span></span>
     <button id="backBtn" hidden>← Назад</button>
   </div>
   <div id="charts"></div>
+  <p class="note">🧬 <b>Деривати</b> (приказ во менито Сè/Цена/A/D): OI во коини (жолто) и Notional во USDT (бело) · Taker нето = купи − продај (зелено/црвено) · Големи = top трејдери по позиции (жолто) наспроти Толпа = сите сметки (бело) · Funding. Binance ги чува само 30 дена и само за 5m–1d. <b>IGN / DMP SYNC</b> (4h, 1D, затворена свеќа) добива оценка од последните 3 свеќи: ✔ OI ≥ +1% со цената · ✔ Taker B/S ≥ 1,05 (≤ 0,95 за DMP) · ✔ Големите растат ≥ 1%, толпата не · A = 3 ✔, B = 2, C = 0–1 · ⛔ = толпата влегува а големите излегуваат, funding ≥ 0,05% на истата страна или CHASE 24h ≥ 20% · „·" = постаро од 30 дена (нема OI). Курсорот на свеќата со стрелката ги покажува сите проверки горе во легендата. Во тест — не е влез сам по себе.</p>
   <p class="note">Долу: A/D & CCI + OBV Sync — горната линија A/D обоена по CCI(20) (зелено &gt;0, црвено &lt;0), долната истата A/D обоена по синхронизацијата OBV/A/D за 12 свеќи (зелено = двете нагоре, црвено = двете надолу, портокалово = се разминуваат, сиво = неутрално) · „Сигнали ▾“: CCI крос 0 на горната, нов Sync↑ / Sync↓ / Desync на долната линија (затворена свеќа)<br>▲ L / ▼ S (исклучено по дифолт) = скенер-сигнал на затворена свеќа (скор ≥ +3 / ≤ −3, исти правила како Скенер) · сини стрелки = аларм од αSCOUT/Telegram · Fib = две допири (почеток=1, крај=0, како TradingView) · двоен клик/тап = тој графикон на цел екран + панелот (цена или A/D) · цртежите се чуваат по коин и се гледаат на секој TF<br>Влечи лево за историја · тркалце/pinch за зум · влечи ја скалата на цената за вертикален зум · MTF = истиот коин во 15m/1h/4h/1d · телефон: прст лево/десно = историја, pinch = зум, влечи по цените десно = растегни вертикално, двоен тап = цел екран · ⟲ сега · ⤢ голем приказ</p>
 </section>
 
@@ -141,7 +148,7 @@ td.st{color:var(--mut);font-size:17px}td.st.on{color:var(--y)}
 
 <script>
 {
-const CH_BUILD='2026-12-02-a';
+const CH_BUILD='2026-12-02-b';
 const API='https://fapi.binance.com';
 const TFS=['5m','15m','30m','1h','2h','4h','6h','8h','12h','1d','3d','1w'];
 const TFMS={'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'2h':72e5,'4h':144e5,'6h':216e5,'8h':288e5,'12h':432e5,'1d':864e5,'3d':2592e5,'1w':6048e5};
@@ -163,7 +170,7 @@ const st=t=>$('status').textContent=t;
 let store={};try{store=JSON.parse(localStorage.getItem('ascout-charts')||'{}')}catch(e){}
 store.panels=store.panels||['CLOUSDT','BEATUSDT','KITEUSDT','SIRENUSDT'].map(s=>({s,tf:'4h'}));
 store.tf=store.tf||'4h';store.grid=store.grid||4;store.sync=store.sync??true;store.live=store.live??true;
-store.stf=store.stf||['1h','4h'];store.mk=Object.assign({ls:false,ext:true,cci:true,sync:true,desync:true},store.mk||{});store.ext=store.ext||{};store.tab=store.tab||'charts';
+store.stf=store.stf||['1h','4h'];store.mk=Object.assign({ls:false,ext:true,cci:true,sync:true,desync:true,igs:true},store.mk||{});store.ext=store.ext||{};store.tab=store.tab||'charts';
 // Telegram sends ASCII codes (clickable links); turn them into the labels shown on the chart
 function mkLabel(x,sd){x=String(x||'');const M={GASI:'🧯 ГАСИ',PALI:'🔥 ПАЛИ',RUN:'🔥 RUN',EARLY:'⚡ EARLY'};
   if(M[x])return M[x];const c=x.match(/^C15([A-Z]{1,2})$/);if(c)return '✅'+c[1]+' '+sd;return x.slice(0,24)}
@@ -199,7 +206,7 @@ async function loadInfo(){if(info)return info;const e=await j('/fapi/v1/exchange
   e.symbols.forEach(s=>{if(s.quoteAsset!=='USDT'||s.status!=='TRADING')return;const ct=String(s.contractType||'');
     if(ct!=='PERPETUAL'&&!ct.includes('TRAD'))return;info[s.symbol]={tradfi:ct!=='PERPETUAL',cats:Array.isArray(s.underlyingSubType)?s.underlyingSubType:[]}});return info}
 async function klines(s,tf,limit,end,start){const k=await j(`/fapi/v1/klines?symbol=${encodeURIComponent(s)}&interval=${tf}&limit=${limit}`+(end?`&endTime=${end}`:'')+(start?`&startTime=${start}`:''));
-  return k.map(r=>({t:r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]}))}
+  return k.map(r=>({t:r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5],tb:+r[9]}))}
 function sma(a,n){const o=new Array(a.length).fill(null);let s=0;for(let i=0;i<a.length;i++){s+=a[i];if(i>=n)s-=a[i-n];if(i>=n-1)o[i]=s/n}return o}
 function ema(a,n){const o=new Array(a.length).fill(null),k=2/(n+1);let e=null;for(let i=0;i<a.length;i++){e=e==null?a[i]:a[i]*k+e*(1-k);o[i]=e}return o}
 function rsi(c,n=14){const o=new Array(c.length).fill(null);if(c.length<=n)return o;let g=0,l=0;
@@ -275,7 +282,13 @@ function makeChart(id){
   const obv=chart.addLineSeries({color:ADC.gray,lineWidth:2,priceScaleId:'left',priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,priceFormat:{type:'volume'}});   // A/D, CCI colour
   const obm=chart.addLineSeries({color:ADC.gray,lineWidth:2,priceScaleId:'left',priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,priceFormat:{type:'volume'}});   // A/D - offset, OBV sync colour
   chart.priceScale('left').applyOptions({scaleMargins:{top:0.8,bottom:0.01}});
-  const c=C[id]={chart,cs,ma,obv,obm,vol,d:null,hover:null,pl:[],tls:[]};
+  // 🧬 Деривати (hidden until that view): own overlay scales stacked in bands, values in the band titles
+  const dS=(kind,sc,o)=>chart[kind]({priceScaleId:sc,visible:false,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,...o});
+  const dOi=dS('addLineSeries','dOi',{color:'#f0b90b',lineWidth:2,priceFormat:{type:'volume'}}),dNv=dS('addLineSeries','dNv',{color:'#eaecef',lineWidth:1,priceFormat:{type:'volume'}}),
+    dTk=dS('addHistogramSeries','dTk',{priceFormat:{type:'volume'}}),dTp=dS('addLineSeries','dTp',{color:'#f0b90b',lineWidth:2}),
+    dGl=dS('addLineSeries','dGl',{color:'#eaecef',lineWidth:1}),dFr=dS('addHistogramSeries','dFr',{priceFormat:{type:'price',precision:4,minMove:0.0001}});
+  DB.forEach(([,top,bottom],b)=>DSC[b].forEach(sc=>chart.priceScale(sc).applyOptions({scaleMargins:{top,bottom}})));
+  const c=C[id]={chart,cs,ma,obv,obm,vol,dOi,dNv,dTk,dTp,dGl,dFr,d:null,hover:null,pl:[],tls:[]};
   chart.subscribeClick(p=>{if(mode)onClick(id,p)});bindDbl(id);
   // until the user touches this chart, keep it pinned to the newest candle: on every size change
   // (iPhone lays the page out late) and whenever it scrolls into view
@@ -302,7 +315,7 @@ function makeChart(id){
 function xLabel(id,p){
   const c=C[id],el=card(id),xl=el&&el.querySelector('.xl');if(!xl)return;
   const pv=store.panels.find(x=>pid(x)===id),v=(pv&&pv.view)||'all',y=p&&p.point?p.point.y:null;
-  const pr=(c&&c.d&&y!=null&&v!=='obv')?c.cs.coordinateToPrice(y):null,last=pr!=null?c.d.k[c.d.k.length-1].c:0;
+  const pr=(c&&c.d&&y!=null&&(v==='all'||v==='price'))?c.cs.coordinateToPrice(y):null,last=pr!=null?c.d.k[c.d.k.length-1].c:0;
   if(pr==null||!(pr>0)||!last){xl.hidden=true;return}
   const ch=(pr/last-1)*100;let w=0;try{w=c.chart.priceScale('right').width()}catch(e){}
   xl.style.top=y+'px';xl.style.minWidth=w?w+'px':'';
@@ -321,19 +334,21 @@ function setAll(id){
   for(const[n]of MAS){c.ma[n].applyOptions({priceFormat:pf});c.ma[n].setData(d.k.map((x,i)=>d.m[n][i]==null?null:{time:T(x.t),value:d.m[n][i]}).filter(Boolean))}
   c.obv.setData(d.k.map((x,i)=>({time:T(x.t),value:d.ad[i],color:cciCol(d.cci[i])})));
   c.obm.setData(d.k.map((x,i)=>({time:T(x.t),value:d.ad[i]-d.adOff,color:syCol(d.sy[i])})));
-  c.adOff=d.adOff;marks(id);adMarks(id);drawAll(id);applyView(id);
+  c.adOff=d.adOff;setDer(id);marks(id);adMarks(id);drawAll(id);applyView(id);
 }
 // ---------- pane view per chart: Сè / Цена (price full height) / OBV (OBV full height with its own axis) ----------
 function applyView(id){
   const c=C[id],el=card(id),p=store.panels.find(x=>pid(x)===id),v=(p&&p.view)||'all';if(!c||!el)return;
-  const P=v!=='obv',O=v!=='price';
+  const P=v==='all'||v==='price',O=v==='all'||v==='obv',Dv=v==='der';
+  [c.dOi,c.dNv,c.dTk,c.dTp,c.dGl,c.dFr].forEach(x=>x.applyOptions({visible:Dv}));
+  const dls=el.querySelector('.dls');if(dls){dls.hidden=!Dv;dls.querySelectorAll('.dl').forEach(x=>{x.style.top=`calc((100% - 28px) * ${DB[+x.dataset.b][0]})`})}
   c.cs.applyOptions({visible:P});for(const n in c.ma)c.ma[n].applyOptions({visible:P});(c.tls||[]).forEach(x=>x.applyOptions({visible:P}));
   c.vol.applyOptions({visible:P});c.obv.applyOptions({visible:O});c.obm.applyOptions({visible:O});
   c.chart.applyOptions({leftPriceScale:{visible:v==='obv',borderColor:'#2b3139'},rightPriceScale:{visible:P},crosshair:{horzLine:{labelVisible:v==='obv'}}});
   c.chart.priceScale('right').applyOptions({scaleMargins:v==='price'?{top:0.05,bottom:0.05}:{top:0.06,bottom:0.27}});
   c.chart.priceScale('vol').applyOptions({scaleMargins:v==='price'?{top:0.82,bottom:0}:{top:0.6,bottom:0.27}});
   c.chart.priceScale('left').applyOptions({scaleMargins:v==='obv'?{top:0.1,bottom:0.05}:{top:0.8,bottom:0.01}});
-  const ol=el.querySelector('.ol');ol.hidden=v==='price';ol.style.top=v==='obv'?'34px':'';
+  const ol=el.querySelector('.ol');ol.hidden=!O;ol.style.top=v==='obv'?'34px':'';
 }
 // ---------- signals on the chart ----------
 // L/S arrow = the first CLOSED bar where the scanner score crosses +-3 (same rules as the Скенер tab), never on the open bar.
@@ -345,7 +360,127 @@ function marks(id){
     if(z&&z!==prev&&(z!==last||i-li>=20)){out.push(z>0?{time:T(k[i].t),position:'belowBar',color:'#2ebd85',shape:'arrowUp',text:'L '+sc,size:SZ}:{time:T(k[i].t),position:'aboveBar',color:'#f6465d',shape:'arrowDown',text:'S '+sc,size:SZ});last=z;li=i}prev=z}}
   if(store.mk.ext)for(const e of (store.ext||{})[s]||[]){const j=findIdx(k,e.t);if(j<0)continue;
     out.push({time:T(k[j].t),position:e.side==='S'?'aboveBar':'belowBar',color:'#00c2ff',shape:e.side==='S'?'arrowDown':'arrowUp',text:e.label})}
+  if(store.mk.igs)igsMarks(id,out,SZ);else c.sg=null;
   out.sort((a,b)=>a.time-b.time);c.cs.setMarkers(out);
+}
+// ---------- 🧬 DERIVATIVES (Binance /futures/data) + IGN / DMP SYNC with a grade ----------
+// Binance gives these only for the last 30 days and only for 5m..1d (no 1m/3m/8h/3d/1w). A point with timestamp T
+// is the value at the CLOSE of the bar that opened at T - period (same convention as the scanner). The open bar
+// gets the live OI; everything else on the open bar stays empty (closed bars only).
+const DER_P=new Set(['5m','15m','30m','1h','2h','4h','6h','12h','1d']);
+const PROXY='https://api.allorigins.win/raw?url=';
+// bands in the Деривати view: [title line, scale top, scale bottom] (fractions of the pane) and the scales in each band
+const DB=[[0.09,0.14,0.62],[0.39,0.44,0.42],[0.59,0.64,0.20],[0.80,0.85,0.02]];
+const DSC=[['dOi','dNv'],['dTk'],['dTp','dGl'],['dFr']];
+const der={},dayK={};
+async function jd(url){
+  try{const r=await fetch(url,{signal:AbortSignal.timeout(8000)});if(r.ok)return await r.json()}catch(e){}
+  try{const r=await fetch(PROXY+encodeURIComponent(url),{signal:AbortSignal.timeout(10000)});if(r.ok)return await r.json()}catch(e){}
+  return null}
+const mKey=ms=>Math.round(ms/6e4);
+async function loadDer(id,force){
+  const[s,tf]=id.split('@');if(!DER_P.has(tf))return;const e=der[id];
+  if(e&&e.busy)return e.busy;if(e&&!force&&Date.now()-e.at<120e3)return;
+  const job=(async()=>{
+    const q=`?symbol=${encodeURIComponent(s)}&period=${tf}&limit=500`,F=API+'/futures/data';
+    const[oi,tp,ta,gl,fr,lo]=await Promise.all([jd(F+'/openInterestHist'+q),jd(F+'/topLongShortPositionRatio'+q),jd(F+'/topLongShortAccountRatio'+q),
+      jd(F+'/globalLongShortAccountRatio'+q),jd(`${API}/fapi/v1/fundingRate?symbol=${encodeURIComponent(s)}&limit=1000`),jd(`${API}/fapi/v1/openInterest?symbol=${encodeURIComponent(s)}`)]);
+    const mp=(a,f)=>{const m=new Map();(Array.isArray(a)?a:[]).forEach(x=>{const v=f(x);if(v!=null)m.set(mKey(+x.timestamp),v)});return m};
+    der[id]={at:Date.now(),
+      oi:mp(oi,x=>+x.sumOpenInterest>0?{c:+x.sumOpenInterest,v:+x.sumOpenInterestValue}:null),
+      tp:mp(tp,x=>+x.longShortRatio>0?+x.longShortRatio:null),ta:mp(ta,x=>+x.longShortRatio>0?+x.longShortRatio:null),gl:mp(gl,x=>+x.longShortRatio>0?+x.longShortRatio:null),
+      fr:(Array.isArray(fr)?fr:[]).map(x=>({t:+x.fundingTime,r:+x.fundingRate})).filter(x=>isFinite(x.r)).sort((a,b)=>a.t-b.t),
+      live:lo&&+lo.openInterest>0?{c:+lo.openInterest,t:+lo.time}:null};
+  })();
+  der[id]=Object.assign(e||{at:0},{busy:job});try{await job}finally{if(der[id])delete der[id].busy}
+}
+async function loadDay(s){
+  try{const k=await klines(s,'1d',160),now=Date.now();dayK[s]={at:now,kl:k.filter(x=>x.t+864e5<=now).map(x=>[x.t,x.o,x.h,x.l,x.c,x.v])}}
+  catch(e){dayK[s]={at:Date.now(),kl:[]}}
+}
+// everything aligned to the chart's bars
+function derAlign(id){
+  const c=C[id],e=der[id];if(!c||!c.d)return null;const k=c.d.k,ms=TFMS[id.split('@')[1]],n=k.length,A=()=>new Array(n).fill(null);
+  const o={n,has:!!(e&&e.oi&&e.oi.size),oiC:A(),oiV:A(),tp:A(),ta:A(),gl:A(),fr:A(),tk:A()};
+  for(let i=0;i<n;i++)if(k[i].tb>=0)o.tk[i]=2*k[i].tb-k[i].v;
+  if(e&&e.oi){let fj=0;
+    for(let i=0;i<n;i++){const ct=k[i].t+ms,key=mKey(ct),a=e.oi.get(key);
+      if(a){o.oiC[i]=a.c;o.oiV[i]=a.v}o.tp[i]=e.tp.get(key)??null;o.ta[i]=e.ta.get(key)??null;o.gl[i]=e.gl.get(key)??null;
+      while(fj<e.fr.length&&e.fr[fj].t<=ct)fj++;if(fj>0)o.fr[i]=e.fr[fj-1].r}
+    const L=n-1;if(k[L].t+ms>Date.now()&&e.live&&o.oiC[L]==null){o.oiC[L]=e.live.c;o.oiV[L]=e.live.c*k[L].c}}
+  return o;
+}
+function setDer(id){
+  const c=C[id];if(!c||!c.d)return;const dd=c.dd=derAlign(id),k=c.d.k;
+  const pt=(a,f)=>{const o=[];for(let i=0;i<k.length;i++){const v=a[i];if(v!=null&&isFinite(v))o.push(f?f(i,v):{time:T(k[i].t),value:v})}return o};
+  const gr=v=>v>=0?'rgba(46,189,133,.7)':'rgba(246,70,93,.7)';
+  c.dOi.setData(pt(dd.oiC));c.dNv.setData(pt(dd.oiV));c.dTp.setData(pt(dd.tp));c.dGl.setData(pt(dd.gl));
+  c.dTk.setData(pt(dd.tk,(i,v)=>({time:T(k[i].t),value:v,color:gr(v)})));
+  c.dFr.setData(pt(dd.fr,(i,v)=>({time:T(k[i].t),value:v*100,color:gr(v)})));
+}
+// loads what this chart needs: derivatives (Деривати view, or 4h/1D for the signal grade) and the closed 1D bars (4h HTF filter)
+async function derSig(id,force){
+  const c=C[id];if(!c)return;const[s,tf]=id.split('@'),pv=store.panels.find(x=>pid(x)===id),v=(pv&&pv.view)||'all';
+  const needSig=store.mk.igs&&(tf==='4h'||tf==='1d'),needDer=DER_P.has(tf)&&(v==='der'||needSig);
+  if(!needDer&&!needSig)return;
+  const jobs=[];if(needDer)jobs.push(loadDer(id,force));
+  if(needSig&&tf==='4h'&&(!dayK[s]||Date.now()-dayK[s].at>36e5))jobs.push(loadDay(s));
+  try{await Promise.all(jobs)}catch(e){}
+  if(!C[id]||!C[id].d)return;setDer(id);marks(id);legend(id);
+}
+// grade of one IGN (L) / DMP (S) bar from the derivatives, over the last 3 closed bars (i-3 -> i).
+// ✔ fuel: OI coins >= +1% with price in the signal direction (new positions, not revaluation) · ✗ OI <= -1%
+// ✔ aggressor: taker buy/sell >= 1.05 (L) / <= 0.95 (S) · ✗ the opposite
+// ✔ smart vs crowd: top-trader POSITIONS ratio +1% and the crowd (all accounts) flat/down (L); mirror for S
+//   ✗ + VETO: the crowd moves with the signal while the big positions move against it
+// VETO: funding >= +0.05% (L) / <= -0.05% (S) · CHASE: price over the last 24h >= +20% (L) / <= -20% (S)
+// grade: ⛔ veto · A = 3 ✔ · B = 2 ✔ · C = 0-1 ✔ · "·" = no OI and no L/S (older than 30 days)
+function grade(dd,k,i,side,tf){
+  const s=side==='L'?1:-1,j=i-3,chk=[];let ok=0,veto=null;if(j<0||!dd)return{g:'·',chk,veto};
+  const R=(good,bad)=>good?1:bad?-1:0;
+  const o1=dd.oiC[i],o0=dd.oiC[j],hasOI=o1>0&&o0>0;
+  if(hasOI){const dO=(o1/o0-1)*100,dP=(k[i].c/k[j].c-1)*100,r=R(dO>=1&&dP*s>0,dO<=-1);chk.push({n:'OI',v:pct(dO,1),r});if(r>0)ok++}
+  else chk.push({n:'OI',v:'нема',r:null});
+  let b=0,sl=0;for(let x=j+1;x<=i;x++)if(k[x].tb>=0){b+=k[x].tb;sl+=k[x].v-k[x].tb}
+  if(b>0&&sl>0){const q=b/sl,r=R(s>0?q>=1.05:q<=0.95,s>0?q<=0.95:q>=1.05);chk.push({n:'Taker',v:q.toFixed(2).replace('.',','),r});if(r>0)ok++}
+  else chk.push({n:'Taker',v:'нема',r:null});
+  const t1=dd.tp[i],t0=dd.tp[j],g1=dd.gl[i],g0=dd.gl[j],hasLS=t1>0&&t0>0&&g1>0&&g0>0;
+  if(hasLS){const dT=(t1/t0-1)*100,dG=(g1/g0-1)*100,good=s>0?dT>=1&&dG<=0:dT<=-1&&dG>=0,bad=s>0?dT<=-1&&dG>=1:dT>=1&&dG<=-1;
+    chk.push({n:'Големи/толпа',v:`${pct(dT,1)} / ${pct(dG,1)}`,r:R(good,bad)});if(good)ok++;if(bad)veto='толпата влегува, големите излегуваат'}
+  else chk.push({n:'Големи/толпа',v:'нема',r:null});
+  const f=dd.fr[i];if(f!=null){const fp=f*100,bad=s>0?fp>=0.05:fp<=-0.05;chk.push({n:'Funding',v:fp.toFixed(4).replace('.',',')+'%',r:bad?-1:0});if(bad)veto=veto||'funding '+fp.toFixed(3).replace('.',',')+'%'}
+  const j24=i-Math.max(1,Math.round(864e5/TFMS[tf]));
+  if(j24>=0){const ch=(k[i].c/k[j24].c-1)*100;if(s>0?ch>=20:ch<=-20)veto=veto||'CHASE 24h '+pct(ch,0)}
+  return{g:veto?'⛔':!hasOI&&!hasLS?'·':ok>=3?'A':ok===2?'B':'C',chk,veto};
+}
+const SGC={L:{A:'#00e676',B:'#2ebd85',C:'#6b8f7d','⛔':'#787b86','·':'#2ebd85'},S:{A:'#ff1744',B:'#f6465d',C:'#9c6b72','⛔':'#787b86','·':'#f6465d'}};
+// IGN / DMP SYNC (bot/igsync.js, the same engine as the scanner and the Telegram bot) on CLOSED 4h / 1D bars
+function igsMarks(id,out,SZ){
+  const c=C[id],[s,tf]=id.split('@');c.sg=null;if(!window.IGS||(tf!=='4h'&&tf!=='1d'))return;
+  if(tf==='4h'&&!dayK[s])return;   // wait for the 1D filter (derSig loads it)
+  const k=c.d.k,ms=TFMS[tf],now=Date.now();let n=k.length;while(n>0&&k[n-1].t+ms>now)n--;if(n<60)return;
+  const dk=tf==='4h'?dayK[s].kl:null,D=dk&&dk.length>=20?IGS.dayStates(dk):null;
+  let r;try{r=IGS.compute(k.slice(0,n).map(x=>[x.t,x.o,x.h,x.l,x.c,x.v]),tf==='1d',D)}catch(e){return}
+  const dd=c.dd&&c.dd.n===k.length?c.dd:derAlign(id);c.sg=new Map();
+  for(const g of r.sigs){const gr=grade(dd,k,g.i,g.side,tf),L=g.side==='L';c.sg.set(g.i,{g,gr});
+    out.push({time:T(k[g.i].t),position:L?'belowBar':'aboveBar',color:SGC[g.side][gr.g],shape:L?'arrowUp':'arrowDown',text:(L?'IGN ':'DMP ')+gr.g,size:SZ})}
+}
+// legend line for a signal bar: grade + every check
+function sigLine(c,i){
+  const x=c.sg&&c.sg.get(i);if(!x)return'';const{g,gr}=x,L=g.side==='L',ic=r=>r==null?'·':r>0?'✔':r<0?'✗':'➖';
+  return `<span class="sg" style="color:${SGC[g.side][gr.g]}">${L?'🟢 IGN':'🔴 DMP'} ${esc(gr.g)} · ${esc(g.mom.type)} → ${esc(g.flow.type)} · `+
+    gr.chk.map(q=>`${esc(q.n)} ${ic(q.r)} ${esc(q.v)}`).join(' · ')+(gr.veto?` · ⛔ ${esc(gr.veto)}`:'')+'</span>';
+}
+// band titles with the values of the hovered (or last) bar
+function derLegend(id,i){
+  const c=C[id],el=card(id),dls=el&&el.querySelector('.dls');if(!dls||dls.hidden)return;const tf=id.split('@')[1],B=[...dls.querySelectorAll('.dl')];
+  if(!DER_P.has(tf)){B[0].textContent='Binance дава OI / L/S само за 5m–1d (не за '+tf+')';B.slice(1).forEach(x=>x.textContent='');return}
+  const dd=c.dd;if(!dd||!der[id]){B[0].textContent='⏳ OI · L/S · funding…';B.slice(1).forEach(x=>x.textContent='');return}
+  const f=(v,d)=>v==null?'–':v.toFixed(d).replace('.',','),oc=dd.oiC[i],op=i>0?dd.oiC[i-1]:null,tk=dd.tk[i],kx=c.d.k[i];
+  B[0].innerHTML=`<span style="color:#f0b90b">OI ${esc(big(oc))}</span>${oc&&op?` <span class="${oc>=op?'up':'dn'}">${esc(pct((oc/op-1)*100))}</span>`:''} · <span style="color:#eaecef">Notional ${esc(big(dd.oiV[i]))}</span>${dd.has?'':' · нема OI (Binance чува 30 дена)'}`;
+  B[1].innerHTML=`Taker нето (купи − продај) <span class="${tk>=0?'up':'dn'}">${esc(big(tk))}</span>${kx&&kx.tb>0&&kx.v>kx.tb?' · B/S '+esc(f(kx.tb/(kx.v-kx.tb),2)):''}`;
+  B[2].innerHTML=`<span style="color:#f0b90b">Големи (top позиции) ${esc(f(dd.tp[i],2))}</span> · <span style="color:#eaecef">Толпа (сите сметки) ${esc(f(dd.gl[i],2))}</span> · top сметки ${esc(f(dd.ta[i],2))}`;
+  B[3].innerHTML=`Funding ${dd.fr[i]==null?'–':`<span class="${dd.fr[i]>=0?'up':'dn'}">${esc(f(dd.fr[i]*100,4))}%</span>`}`;
 }
 // ---------- A/D pane alerts (the Pine alertconditions, closed bars only) ----------
 // upper line: CCI crosses 0 (▲ green / ▼ red) · lower line: new OBV+A/D Sync ↑ / Sync ↓ / Desync (first bar of the state)
@@ -433,6 +568,7 @@ function updIdx(id,i){
   c.vol.update({time:t,value:x.v,color:x.c>=x.o?'rgba(46,189,133,.4)':'rgba(246,70,93,.4)'});
   c.cs.update({time:t,open:x.o,high:x.h,low:x.l,close:x.c});
   for(const[n]of MAS)if(d.m[n][i]!=null)c.ma[n].update({time:t,value:d.m[n][i]});
+  if(x.tb>=0)c.dTk.update({time:t,value:2*x.tb-x.v,color:2*x.tb>=x.v?'rgba(46,189,133,.7)':'rgba(246,70,93,.7)'});
   if(c.adOff==null)c.adOff=d.adOff;c.obv.update({time:t,value:d.ad[i],color:cciCol(d.cci[i])});c.obm.update({time:t,value:d.ad[i]-c.adOff,color:syCol(d.sy[i])});
 }
 function legend(id){
@@ -440,7 +576,8 @@ function legend(id){
   const d=c.d,L=d.k.length-1,i=c.hover??L,x=d.k[i],cl=x.c>=x.o?'up':'dn',s=id.split('@')[0];
   const dt=new Date(x.t).toLocaleString('mk-MK',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
   el.querySelector('.lg').innerHTML=`<span class="dt">${esc(dt)}</span><span class="${cl}">O ${esc(fmt(x.o,d.dec))} H ${esc(fmt(x.h,d.dec))} L ${esc(fmt(x.l,d.dec))} C ${esc(fmt(x.c,d.dec))}</span><span class="${cl}">${esc(x.o?pct((x.c-x.o)/x.o*100):'–')}</span>${c.hover!=null&&i<L&&x.c?`<span class="ns ${d.k[L].c>=x.c?'up':'dn'}">→ сега ${esc(pct((d.k[L].c-x.c)/x.c*100))}</span>`:''}<span class="m">Ампл. ${esc(x.l?((x.h-x.l)/x.l*100).toFixed(2).replace('.',',')+'%':'–')}</span><span class="m">Vol ${esc(big(x.v))}</span>`+
-    MAS.map(([n,col])=>`<span class="m" style="color:${col}">MA(${n}) ${esc(fmt(d.m[n][i],d.dec))}</span>`).join('');
+    MAS.map(([n,col])=>`<span class="m" style="color:${col}">MA(${n}) ${esc(fmt(d.m[n][i],d.dec))}</span>`).join('')+sigLine(c,i);
+  derLegend(id,i);
   const sy=d.sy[i],syT=sy===1?'Sync ↑':sy===-1?'Sync ↓':sy===2?'Desync':'Sync –',cv=d.cci[i];
   el.querySelector('.ol').innerHTML=`<span style="color:${cciCol(cv)}">A/D ${esc(big(d.ad[i]))} · CCI ${cv==null?'–':esc(cv.toFixed(0))}</span><span style="color:${syCol(sy)}">${syT}</span><span class="m">OBVn ${esc(d.obvN[i].toFixed(2))} · A/Dn ${esc(d.adN[i].toFixed(2))}</span>`;
   const t=tick[s],pc=t?+t.priceChangePercent:0,pcl=pc>=0?'up':'dn';
@@ -470,7 +607,7 @@ async function loadPanel(p){
   const id=pid(p);
   try{if(!cache[id]){const raw=await klines(p.s,p.tf,500);cache[id]={raw,done:raw.length<500,loading:false}}else await catchUp(p);
     if(!C[id])return;setAll(id);const n=cache[id].raw.length;
-    toNow(id,true);legend(id)}   // always open at the newest candle
+    toNow(id,true);legend(id);derSig(id)}   // always open at the newest candle
   catch(e){const el=card(id);if(el)el.querySelector('.lg').textContent='Нема податоци за '+p.s+' '+p.tf}
 }
 function renderCards(){
@@ -479,10 +616,10 @@ function renderCards(){
   $('charts').innerHTML=store.panels.map(p=>{const id=pid(p),fv=isFav(p.s);
     return `<div class="ch" data-id="${esc(id)}"><div class="hd"><b>${esc(p.s.replace(/USDT$/,''))}</b><span class="px">–</span><span class="pc"></span><span class="cd"></span>
     <span class="tools"><select class="ptf" aria-label="TF">${TFS.map(t=>`<option${t===p.tf?' selected':''}>${t}</option>`).join('')}</select>
-    <select class="pv" aria-label="Приказ">${[['all','Сè'],['price','Цена'],['obv','A/D']].map(([k,l])=>`<option value="${k}"${(p.view||'all')===k?' selected':''}>${l}</option>`).join('')}</select>
+    <select class="pv" aria-label="Приказ">${[['all','Сè'],['price','Цена'],['obv','A/D'],['der','Деривати']].map(([k,l])=>`<option value="${k}"${(p.view||'all')===k?' selected':''}>${l}</option>`).join('')}</select>
     <button data-a="mtf">MTF</button><button data-a="now" aria-label="Назад на сега">⟲</button><button data-a="big" aria-label="Голем приказ">⤢</button>
     <button data-a="fav" class="fv${fv?' on':''}" aria-label="Favorite">${fv?'★':'☆'}</button><button data-a="x" aria-label="Отстрани">×</button></span></div>
-    <div class="box"><div class="lg"></div><div class="ol"></div><div class="cv"></div><div class="xl" hidden></div></div></div>`}).join('')||'<p class="note">Нема графикони. Додај коин или отвори од Пазар/Скенер.</p>';
+    <div class="box"><div class="lg"></div><div class="ol"></div><div class="cv"></div><div class="xl" hidden></div><div class="dls" hidden>${[0,1,2,3].map(b=>`<div class="dl" data-b="${b}"></div>`).join('')}</div></div></div>`}).join('')||'<p class="note">Нема графикони. Додај коин или отвори од Пазар/Скенер.</p>';
   $('backBtn').hidden=!store.stash;
   renderTfAll();layout();
   if(!LW){st('Библиотеката за графикони не се вчита (потребен е интернет до unpkg.com).');return}
@@ -508,6 +645,7 @@ async function refresh(){
       if(!c)return;
       if(touched==='full'||touched.length>2){setAll(id);if(atEnd||!c.user)toNow(id)}   // gap -> redraw all, stay at "now"
       else{c.d=calc(e.raw);touched.forEach(i=>updIdx(id,i));if(touched.length>1){marks(id);adMarks(id)}}
+      if(touched==='full'||touched.length>1)derSig(id,true);
       legend(id)}catch(err){}}));
   if(store.tab==='market')renderMarket();
   st('Live · '+new Date().toLocaleTimeString('mk-MK'));
@@ -587,7 +725,7 @@ document.querySelectorAll('#mkMenu input').forEach(x=>x.checked=!!store.mk[x.dat
 $('mkBtn').addEventListener('click',e=>{e.stopPropagation();const m=$('mkMenu');m.hidden=!m.hidden;$('mkBtn').setAttribute('aria-expanded',String(!m.hidden))});
 $('mkMenu').addEventListener('click',e=>e.stopPropagation());
 document.addEventListener('click',()=>{if(!$('mkMenu').hidden){$('mkMenu').hidden=true;$('mkBtn').setAttribute('aria-expanded','false')}});
-$('mkMenu').addEventListener('change',e=>{const x=e.target.closest('input[data-k]');if(!x)return;store.mk[x.dataset.k]=x.checked;save();for(const id in C){marks(id);adMarks(id)}});
+$('mkMenu').addEventListener('change',e=>{const x=e.target.closest('input[data-k]');if(!x)return;store.mk[x.dataset.k]=x.checked;save();for(const id in C){marks(id);adMarks(id);if(x.dataset.k==='igs'&&x.checked)derSig(id)}});
 $('favLoad').addEventListener('click',()=>{const f=[...favSet()];if(!f.length){st('Немаш Favorites – додај со ☆.');return}setPanels(f.map(norm).slice(0,24))});
 $('backBtn').addEventListener('click',()=>{if(!store.stash)return;store.panels=store.stash.panels;store.grid=store.stash.grid;store.stash=null;renderCards()});
 $('charts').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;
@@ -598,7 +736,7 @@ $('charts').addEventListener('click',e=>{const b=e.target.closest('button[data-a
   else if(a==='fav'){toggleFav(s);const on=isFav(s);b.classList.toggle('on',on);b.textContent=on?'★':'☆'}
   else if(a==='mtf'){if(!store.stash)store.stash={panels:store.panels,grid:store.grid};store.panels=['15m','1h','4h','1d'].map(tf=>({s,tf}));store.grid=4;renderCards()}
   else if(a==='x'){store.panels=store.panels.filter(p=>pid(p)!==id);if(c){c.ro&&c.ro.disconnect();c.io&&c.io.disconnect();c.chart.remove();delete C[id]}save();el.remove();renderTfAll()}});
-$('charts').addEventListener('change',e=>{const pv=e.target.closest('.pv');if(pv){const id=pv.closest('.ch').dataset.id,p=store.panels.find(x=>pid(x)===id);if(p){p.view=pv.value;save();applyView(id)}return}const sel=e.target.closest('.ptf');if(!sel)return;const id=sel.closest('.ch').dataset.id;
+$('charts').addEventListener('change',e=>{const pv=e.target.closest('.pv');if(pv){const id=pv.closest('.ch').dataset.id,p=store.panels.find(x=>pid(x)===id);if(p){p.view=pv.value;save();applyView(id);derSig(id);legend(id)}return}const sel=e.target.closest('.ptf');if(!sel)return;const id=sel.closest('.ch').dataset.id;
   const p=store.panels.find(x=>pid(x)===id);if(p){p.tf=sel.value;renderCards()}});
 $('mSearch').addEventListener('input',renderMarket);
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;mCat=b.dataset.c;
