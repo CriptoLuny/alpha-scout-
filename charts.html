@@ -122,6 +122,7 @@ td.st{color:var(--mut);font-size:17px}td.st.on{color:var(--y)}
   </div>
   <div id="charts"></div>
   <p class="note">🧬 <b>Деривати</b> (приказ во менито Сè/Цена/A/D): OI во коини (жолто) и Notional во USDT (бело) · Taker нето = купи − продај (зелено/црвено) · Големи = top трејдери по позиции (жолто) наспроти Толпа = сите сметки (бело) · Funding. Binance ги чува само 30 дена и само за 5m–1d. <b>IGN / DMP SYNC</b> (4h, 1D, затворена свеќа) добива оценка од последните 3 свеќи: ✔ OI ≥ +1% со цената · ✔ Taker B/S ≥ 1,05 (≤ 0,95 за DMP) · ✔ Големите растат ≥ 1%, толпата не · A = 3 ✔, B = 2, C = 0–1 · ⛔ = толпата влегува а големите излегуваат, funding ≥ 0,05% на истата страна или CHASE 24h ≥ 20% · „·" = постаро од 30 дена (нема OI). Курсорот на свеќата со стрелката ги покажува сите проверки горе во легендата. Во тест — не е влез сам по себе.</p>
+  <p class="note">🧬 <b>L / S стрелки</b> (🧬 Сигнал ▾): <b>кога</b> одлучува OBV + A/D Sync ↑ / ↓ (и CCI на истата страна) на затворена свеќа · <b>колку силно</b> = x/3 потврди од последните 3 свеќи: OI (нови позиции во насоката; flush / squeeze = ➖), Taker, Големи наспроти толпа · ? = Binance не дал податок (стрелката сепак се гледа) · посветла стрелка = повеќе потврди · Funding вето. Во тест.</p>
   <p class="note">Долу: A/D & CCI + OBV Sync — горната линија A/D обоена по CCI(20) (зелено &gt;0, црвено &lt;0), долната истата A/D обоена по синхронизацијата OBV/A/D за 12 свеќи (зелено = двете нагоре, црвено = двете надолу, портокалово = се разминуваат, сиво = неутрално) · „Сигнали ▾“: CCI крос 0 на горната, нов Sync↑ / Sync↓ / Desync на долната линија (затворена свеќа)<br>▲ L / ▼ S (исклучено по дифолт) = скенер-сигнал на затворена свеќа (скор ≥ +3 / ≤ −3, исти правила како Скенер) · сини стрелки = аларм од αSCOUT/Telegram · Fib = две допири (почеток=1, крај=0, како TradingView) · двоен клик/тап = тој графикон на цел екран + панелот (цена или A/D) · цртежите се чуваат по коин и се гледаат на секој TF<br>Влечи лево за историја · тркалце/pinch за зум · влечи ја скалата на цената за вертикален зум · MTF = истиот коин во 15m/1h/4h/1d · телефон: прст лево/десно = историја, pinch = зум, влечи по цените десно = растегни вертикално, двоен тап = цел екран · ⟲ сега · ⤢ голем приказ</p>
 </section>
 
@@ -158,7 +159,7 @@ td.st{color:var(--mut);font-size:17px}td.st.on{color:var(--y)}
 
 <script>
 {
-const CH_BUILD='2026-12-02-d';
+const CH_BUILD='2026-12-03-a';
 const API='https://fapi.binance.com';
 const TFS=['5m','15m','30m','1h','2h','4h','6h','8h','12h','1d','3d','1w'];
 const TFMS={'5m':3e5,'15m':9e5,'30m':18e5,'1h':36e5,'2h':72e5,'4h':144e5,'6h':216e5,'8h':288e5,'12h':432e5,'1d':864e5,'3d':2592e5,'1w':6048e5};
@@ -181,7 +182,7 @@ let store={};try{store=JSON.parse(localStorage.getItem('ascout-charts')||'{}')}c
 store.panels=store.panels||['CLOUSDT','BEATUSDT','KITEUSDT','SIRENUSDT'].map(s=>({s,tf:'4h'}));
 store.tf=store.tf||'4h';store.grid=store.grid||4;store.sync=store.sync??true;store.live=store.live??true;
 store.stf=store.stf||['1h','4h'];
-store.ds=Object.assign({on:true,need:'n1',tf:'1h'},store.ds||{});if(store.ds.v!==2){store.ds.need='n1';store.ds.v=2}store.ds.ind=Object.assign({oi:true,tk:true,ls:true,sync:true,cci:true,fr:true},store.ds.ind||{});store.mk=Object.assign({ls:false,ext:true,cci:true,sync:true,desync:true,igs:true},store.mk||{});store.ext=store.ext||{};store.tab=store.tab||'charts';
+store.ds=Object.assign({on:true,need:'n1',tf:'1h'},store.ds||{});if(store.ds.v!==3){store.ds.min=0;store.ds.v=3;if(store.ds.ind)store.ds.ind.cci=true}store.ds.min=store.ds.min??0;store.ds.ind=Object.assign({oi:true,tk:true,ls:true,sync:true,cci:true,fr:true},store.ds.ind||{});store.mk=Object.assign({ls:false,ext:true,cci:true,sync:true,desync:true,igs:true},store.mk||{});store.ext=store.ext||{};store.tab=store.tab||'charts';
 // Telegram sends ASCII codes (clickable links); turn them into the labels shown on the chart
 function mkLabel(x,sd){x=String(x||'');const M={GASI:'🧯 ГАСИ',PALI:'🔥 ПАЛИ',RUN:'🔥 RUN',EARLY:'⚡ EARLY'};
   if(M[x])return M[x];const c=x.match(/^C15([A-Z]{1,2})$/);if(c)return '✅'+c[1]+' '+sd;return x.slice(0,24)}
@@ -449,6 +450,10 @@ async function derSig(id,force){
   if(needSig&&tf==='4h'&&(!dayK[s]||Date.now()-dayK[s].at>36e5))jobs.push(loadDay(s));
   try{await Promise.all(jobs)}catch(e){}
   if(!C[id]||!C[id].d)return;setDer(id);marks(id);legend(id);
+  // newest closed bar without OI / L/S (Binance refused or late) -> try again in 1 min, max 3 times per bar
+  const e=der[id],dd=C[id].dd,k=C[id].d.k,lc=lastClosed(k,TFMS[tf]);
+  if(needDer&&e&&dd&&lc>=0&&(dd.oiC[lc]==null||dd.tp[lc]==null||dd.gl[lc]==null)){
+    if(e.rk!==k[lc].t){e.rk=k[lc].t;e.rn=0}if(e.rn<3){e.rn++;clearTimeout(e.rt);e.rt=setTimeout(()=>{if(C[id])derSig(id,true)},60e3)}}
 }
 // grade of one IGN (L) / DMP (S) bar from the derivatives, over the last 3 closed bars (i-3 -> i).
 // ✔ fuel: OI coins >= +1% with price in the signal direction (new positions, not revaluation) · ✗ OI <= -1%
@@ -504,38 +509,41 @@ function derLegend(id,i){
   B[2].innerHTML=`<span style="color:#f0b90b">Големи (top позиции) ${esc(f(dd.tp[i],2))}</span> · <span style="color:#eaecef">Толпа (сите сметки) ${esc(f(dd.gl[i],2))}</span> · top сметки ${esc(f(dd.ta[i],2))}`;
   B[3].innerHTML=`Funding ${dd.fr[i]==null?'–':`<span class="${dd.fr[i]>=0?'up':'dn'}">${esc(f(dd.fr[i]*100,4))}%</span>`}`;
 }
-// ---------- 🧬 СИГНАЛ: one LONG / SHORT from the indicators you pick (Сигнал ▾ / Индикатори ▾) ----------
-// Votes on a CLOSED bar i (OI / Taker / Големи over the last 3 closed bars i-3 -> i):
-//   OI    ▲ OI coins up more than usual (dsThr) and price up (new longs) · ▼ same with price down (new shorts) · else ➖
-//   Taker ▲ buy/sell >= 1,05 · ▼ <= 0,95
-//   Големи ▲ top-positions change minus crowd change above the usual (dsThr) · ▼ mirror
-//   Sync  ▲ OBV + A/D sync up · ▼ down (same 12-bar sync as the A/D pane)
-//   CCI   ▲ CCI(20) > 0 · ▼ < 0
-// LONG = every picked indicator with data says ▲ ("сите"), or all but one with none against ("сите освен еден").
-// Funding veto (if picked): no LONG at funding >= +0,05%, no SHORT at <= -0,05%. Needs at least 2 indicators with data.
-// Chart: an arrow on the first bar of a new LONG / SHORT state (same side again only after 5 bars).
-const DSI=[['oi','OI — нови позиции (поголем раст од вообичаеното)'],['tk','Taker купи / продај'],['ls','Големи наспроти толпа (top позиции − сите сметки)'],['sync','OBV + A/D Sync'],['cci','CCI(20) над / под 0'],['fr','Funding вето (≥ 0,05% / ≤ −0,05%)']];
+// ---------- 🧬 СИГНАЛ (2026-12-03-a): OBV + A/D decide WHEN, the derivatives say HOW STRONG ----------
+// EVAA 03.12 15m: -50% (19,5 -> 9,5) without one arrow, while the A/D pane had Sync↓ + CCI↓ at the top. Two reasons:
+// a missing top/crowd L/S series blocked everything (2026-12-02-d rule), and a flush (OI falling with price) never
+// voted short (OI voted only on new positions). Now:
+//   ZONE   LONG = OBV + A/D Sync ↑ (both rising, 12-bar sync of the A/D pane) [+ CCI(20) > 0 if picked]; SHORT mirror.
+//          Arrow on the first CLOSED bar of a new zone (same side again only after 5 bars).
+//   GRADE  x/3 confirmations over the last 3 closed bars (i-3 -> i), each ✔ with the zone, ✗ against, ➖ neither, ? no data:
+//          OI     new positions in the zone's direction (OI coins up more than usual, dsThr). Labels: нови лонгови /
+//                 нови шортови / flush (OI down, price down) / squeeze (OI down, price up) -- flush and squeeze are ➖.
+//          Taker  buy/sell >= 1,05 ✔ for LONG (<= 0,95 for SHORT)
+//          Големи top-positions change minus crowd change above the usual (dsThr), in the zone's direction
+//   Missing data never hides the arrow: it shows "?" and the grade counts only what is there.
+//   Funding veto (if picked): no LONG arrow at funding >= +0,05%, no SHORT at <= -0,05%.
+//   "Стрелки" filter: all arrows with their grade, or only those with >= 1 / 2 / 3 confirmations.
+const DSI=[['cci','+ CCI(20) на истата страна (тригер)'],['oi','OI — нови позиции / flush (потврда)'],['tk','Taker купи / продај (потврда)'],['ls','Големи наспроти толпа (потврда)'],['fr','Funding вето (≥ 0,05% / ≤ −0,05%)']];
 function dsState(o,i){
-  const I=store.ds.ind,k=o.k,j=i-3,V=[];if(j<0||!k[i])return{v:0,V,up:0,dn:0,n:0,veto:null};
-  const tx=(v,t)=>pct(v,1)+' (праг '+t.toFixed(1).replace('.',',')+'%)';
-  if(I.oi){const a=o.oiC[i],b=o.oiC[j];if(a>0&&b>0){const dO=(a/b-1)*100,dP=k[i].c-k[j].c,th=dsThr(o,'oi',i,0.3);
-      V.push({n:'OI',v:dO>=th?(dP>0?1:dP<0?-1:0):0,t:tx(dO,th)})}else V.push({n:'OI',v:null,t:'нема'})}
+  const I=store.ds.ind,k=o.k,j=i-3,C=[];if(j<0||!k[i])return{v:0,C,g:0,n:0,miss:0,veto:null,sy:0,cci:null};
+  const y=o.sy[i],cc=o.cci[i];
+  let v=y===1&&(!I.cci||cc>0)?1:y===-1&&(!I.cci||cc<0)?-1:0;
+  const side=v||(y===1?1:y===-1?-1:(cc>0?1:-1)),tx=(x,t)=>pct(x,1)+' (праг '+t.toFixed(1).replace('.',',')+'%)';
+  if(I.oi){const a=o.oiC[i],b=o.oiC[j];
+    if(a>0&&b>0){const dO=(a/b-1)*100,dP=k[i].c-k[j].c,th=dsThr(o,'oi',i,0.3);
+      const d=dO>=th?(dP>0?1:dP<0?-1:0):0,tag=dO>=th?(dP>0?'нови лонгови':dP<0?'нови шортови':''):dO<=-th?(dP<0?'flush':dP>0?'squeeze':''):'';
+      C.push({n:'OI',d,t:(tag?tag+' ':'')+tx(dO,th)})}else C.push({n:'OI',d:null,t:'нема'})}
   if(I.tk){let b=0,s=0;for(let x=j+1;x<=i;x++)if(k[x].tb>=0){b+=k[x].tb;s+=k[x].v-k[x].tb}
-    const q=b>0&&s>0?b/s:null;V.push({n:'Taker',v:q==null?null:q>=1.05?1:q<=0.95?-1:0,t:q==null?'нема':q.toFixed(2).replace('.',',')})}
+    const q=b>0&&s>0?b/s:null;C.push({n:'Taker',d:q==null?null:q>=1.05?1:q<=0.95?-1:0,t:q==null?'нема':q.toFixed(2).replace('.',',')})}
   if(I.ls){const t1=o.tp[i],t0=o.tp[j],g1=o.gl[i],g0=o.gl[j];
     if(t1>0&&t0>0&&g1>0&&g0>0){const dT=(t1/t0-1)*100,dG=(g1/g0-1)*100,x=dT-dG,th=dsThr(o,'ls',i,0.3);
-      V.push({n:'Големи',v:x>=th?1:x<=-th?-1:0,t:'top '+pct(dT,1)+' − толпа '+pct(dG,1)+' = '+tx(x,th)})}
-    else V.push({n:'Големи',v:null,t:'нема'})}
-  if(I.sync){const y=o.sy[i];V.push({n:'Sync',v:y===1?1:y===-1?-1:0,t:y===1?'↑':y===-1?'↓':y===2?'desync':'–'})}
-  if(I.cci){const c=o.cci[i];V.push({n:'CCI',v:c==null?null:c>0?1:c<0?-1:0,t:c==null?'–':c.toFixed(0)})}
-  const H=V.filter(x=>x.v!=null),n=H.length,up=H.filter(x=>x.v>0).length,dn=H.filter(x=>x.v<0).length,all=store.ds.need==='all'||n<3;
-  // 2026-12-02-d: a picked OI / Големи without data on this bar (older than what Binance gives) = no signal,
-  // instead of a weaker signal from the remaining indicators. TFs Binance has no OI for (8h, 3d, 1w) skip them.
-  if(o.der&&V.some(x=>x.v==null&&(x.n==='OI'||x.n==='Големи')))return{v:0,V,up,dn,n,veto:null,miss:true};
-  let v=0;if(n>=2){if(all?up===n:up>=n-1&&dn===0)v=1;else if(all?dn===n:dn>=n-1&&up===0)v=-1}
+      C.push({n:'Големи',d:x>=th?1:x<=-th?-1:0,t:'top '+pct(dT,1)+' − толпа '+pct(dG,1)+' = '+tx(x,th)})}
+    else C.push({n:'Големи',d:null,t:'нема'})}
+  C.forEach(x=>x.r=x.d==null?null:x.d===side?1:x.d===-side?-1:0);
+  const g=C.filter(x=>x.r===1).length,miss=C.filter(x=>x.r==null).length;
   let veto=null;const f=o.fr?o.fr[i]:null;
   if(I.fr&&v&&f!=null&&(v>0?f>=0.0005:f<=-0.0005)){veto='funding '+(f*100).toFixed(3).replace('.',',')+'%';v=0}
-  return{v,V,up,dn,n,veto};
+  return{v,C,g,n:C.length,miss,veto,sy:y,cci:cc};
 }
 // 2026-12-02-d: thresholds follow the coin and the TF. A move counts only when it is bigger than usual:
 // 1,5 x the median |3-bar change| of the previous 50 closed bars (floor 0,3%). OI: % change of OI coins.
@@ -552,28 +560,33 @@ function dsThr(o,key,i,floor){
 function dsObj(id){const c=C[id];if(!c||!c.d)return null;const dd=c.dd&&c.dd.n===c.d.k.length?c.dd:derAlign(id);
   return{k:c.d.k,sy:c.d.sy,cci:c.d.cci,oiC:dd.oiC,tp:dd.tp,gl:dd.gl,fr:dd.fr,der:DER_P.has(id.split('@')[1])}}
 const lastClosed=(k,ms)=>{let n=k.length;while(n>0&&k[n-1].t+ms>Date.now())n--;return n-1};
+function dsColor(L,g,n){return g>=n&&n>0?(L?'#00e676':'#ff1744'):g>=2?(L?'#2ebd85':'#f6465d'):(L?'#5f8f7a':'#a0646c')}
 function dsMarks(id,out,SZ){
-  const o=dsObj(id);if(!o)return;const k=o.k,i1=lastClosed(k,TFMS[id.split('@')[1]]);let prev=0,lastL=-99,lastS=-99;
+  const o=dsObj(id);if(!o)return;const k=o.k,i1=lastClosed(k,TFMS[id.split('@')[1]]),mn=+store.ds.min||0;let prev=0,lastL=-99,lastS=-99;
   for(let i=30;i<=i1;i++){const r=dsState(o,i);
     if(r.v&&r.v!==prev&&(r.v>0?i-lastL:i-lastS)>=5){const L=r.v>0;
-      out.push({time:T(k[i].t),position:L?'belowBar':'aboveBar',color:L?'#00e676':'#ff1744',shape:L?'arrowUp':'arrowDown',text:(L?'L ':'S ')+(L?r.up:r.dn)+'/'+r.n,size:SZ});
+      if(r.g>=mn)out.push({time:T(k[i].t),position:L?'belowBar':'aboveBar',color:dsColor(L,r.g,r.n),shape:L?'arrowUp':'arrowDown',text:(L?'L ':'S ')+r.g+'/'+r.n+(r.miss?'?':''),size:SZ});
       if(L)lastL=i;else lastS=i}
     prev=r.v}
 }
-// legend line: the votes of the hovered bar (or the last CLOSED bar when the cursor is off the chart)
+// legend line: zone + confirmations of the hovered bar (or the last CLOSED bar when the cursor is off the chart)
 function dsLine(id,hv){
   if(!store.ds.on)return'';const o=dsObj(id);if(!o)return'';const k=o.k,ms=TFMS[id.split('@')[1]],lc=lastClosed(k,ms);
   const i=hv==null?lc:hv;if(i<3)return'';const r=dsState(o,i),open=i>lc;
-  const ic=v=>v==null?'·':v>0?'▲':v<0?'▼':'➖',col=r.v>0?'#00e676':r.v<0?'#ff1744':'#848e9c';
-  const head=r.miss?'🧬 нема OI / L/S за оваа свеќа (влечи понатаму — до 30 дена)':r.v>0?`🧬 LONG ${r.up}/${r.n}`:r.v<0?`🧬 SHORT ${r.dn}/${r.n}`:`🧬 нема сигнал (${r.up}▲ ${r.dn}▼ од ${r.n})`;
+  const sy=r.sy===1?'Sync↑':r.sy===-1?'Sync↓':r.sy===2?'desync':'Sync –',cc=r.cci==null?'–':r.cci.toFixed(0);
+  const ic=x=>r.v?(x.r==null?'?':x.r>0?'✔':x.r<0?'✗':'➖'):(x.d==null?'?':x.d>0?'▲':x.d<0?'▼':'➖');
+  const col=r.v?dsColor(r.v>0,r.g,r.n):'#848e9c';
+  const head=r.v?`🧬 ${r.v>0?'LONG':'SHORT'} ${r.g}/${r.n}${r.miss?'?':''} (${sy} · CCI ${cc})`:`🧬 нема зона (${sy} · CCI ${cc})`;
   return `<span class="sg" style="color:${col}">${esc(head)}${open?' · свеќата е отворена':hv==null?' · последна затворена':''} · `+
-    r.V.map(x=>`${esc(x.n)} ${ic(x.v)} ${esc(x.t)}`).join(' · ')+(r.veto?` · ⛔ ${esc(r.veto)}`:'')+'</span>';
+    r.C.map(x=>`${esc(x.n)} ${ic(x)} ${esc(x.t)}`).join(' · ')+(r.veto?` · ⛔ ${esc(r.veto)}`:'')+'</span>';
 }
 // ---- menu (same in Графикони and Пазар)
 function dsMenus(){
-  const h=`<label><input type="checkbox" data-ds="on"${store.ds.on?' checked':''}> Прикажи 🧬 L / S на графиконот</label><div class="mh">Индикатори:</div>`+
+  const mn=+store.ds.min||0,O=[[0,'сите (со оценка x/3)'],[1,'мин. 1 потврда'],[2,'мин. 2 потврди'],[3,'само 3/3']];
+  const h=`<label><input type="checkbox" data-ds="on"${store.ds.on?' checked':''}> Прикажи 🧬 L / S на графиконот</label>`+
+    `<div class="mh">Тригер: OBV + A/D Sync ↑ / ↓</div>`+
     DSI.map(([k,l])=>`<label><input type="checkbox" data-di="${k}"${store.ds.ind[k]?' checked':''}> ${esc(l)}</label>`).join('')+
-    `<div class="mh">Праг:</div><label><select data-ds="need"><option value="all"${store.ds.need==='all'?' selected':''}>сите избрани да се согласат</option><option value="n1"${store.ds.need==='n1'?' selected':''}>сите освен еден (ниту еден против)</option></select></label>`;
+    `<div class="mh">Стрелки:</div><label><select data-ds="min">${O.map(([v,l])=>`<option value="${v}"${v===mn?' selected':''}>${l}</option>`).join('')}</select></label>`;
   document.querySelectorAll('.dsMenu').forEach(m=>m.innerHTML=h);
   const t=$('dsTf');if(t)t.innerHTML=TFS.map(x=>`<option${x===store.ds.tf?' selected':''}>${x}</option>`).join('');
 }
@@ -583,7 +596,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.dsBtn');
     m.hidden=mine?!m.hidden:true;const bb=m.parentNode.querySelector('.dsBtn');if(bb)bb.setAttribute('aria-expanded',String(!m.hidden))});
   if(b)e.stopPropagation()});
 document.addEventListener('change',e=>{const x=e.target;if(!x.closest||!x.closest('.dsMenu'))return;
-  if(x.dataset.di){store.ds.ind[x.dataset.di]=x.checked}else if(x.dataset.ds==='on')store.ds.on=x.checked;else if(x.dataset.ds==='need')store.ds.need=x.value;dsChanged()});
+  if(x.dataset.di){store.ds.ind[x.dataset.di]=x.checked}else if(x.dataset.ds==='on')store.ds.on=x.checked;else if(x.dataset.ds==='min')store.ds.min=+x.value;dsChanged()});
 // ---- Пазар column: the same signal on the last CLOSED bar of the chosen TF, for the first 40 rows of the table
 // (Binance limits /futures/data, so not all coins at once; a row is re-read after its next bar closes)
 const dsRaw={};let dsBusy=false,dsTimer=null;
@@ -613,9 +626,10 @@ async function dsCoin(s,tf){
 function dsNow(s){const h=dsRaw[s+'@'+store.ds.tf];if(!h||!h.o)return null;const r=dsState(h.o,h.i);
   let since=0;if(r.v){let j=h.i;while(j>33&&dsState(h.o,j-1).v===r.v)j--;since=h.i-j}return Object.assign(r,{since})}
 function dsCell(s,q=true){const r=dsNow(s);if(!r)return q?'<span class="lbl">…</span>':'<span class="lbl" title="Се пресметува само за првите 40 реда">–</span>';
-  if(r.v)return `<span class="${r.v>0?'up':'dn'}" title="${esc(r.V.map(x=>x.n+' '+x.t).join(' · '))}"><b>${r.v>0?'▲ LONG':'▼ SHORT'}</b> ${r.v>0?r.up:r.dn}/${r.n}</span> <span class="lbl">${r.since?'пред '+r.since+' св.':'нов'}</span>`;
-  return `<span class="lbl" title="${esc(r.V.map(x=>x.n+' '+x.t).join(' · '))}">${r.miss?'· нема OI / L/S':r.veto?'⛔ '+esc(r.veto):'➖ '+r.up+'▲ '+r.dn+'▼ /'+r.n}</span>`}
-function dsSortVal(s){const r=dsNow(s);if(!r)return -0.1;return r.v>0?10+r.up-r.since*0.01:r.v<0?-10-r.dn+r.since*0.01:(r.up-r.dn)*0.1}
+  const tip=esc(r.C.map(x=>x.n+' '+(x.r==null?'?':x.r>0?'✔':x.r<0?'✗':'➖')+' '+x.t).join(' · '));
+  if(r.v)return `<span style="color:${dsColor(r.v>0,r.g,r.n)}" title="${tip}"><b>${r.v>0?'▲ LONG':'▼ SHORT'}</b> ${r.g}/${r.n}${r.miss?'?':''}</span> <span class="lbl">${r.since?'пред '+r.since+' св.':'нов'}</span>`;
+  return `<span class="lbl" title="${tip}">${r.veto?'⛔ '+esc(r.veto):'➖ '+(r.sy===2?'desync':'нема зона')}</span>`}
+function dsSortVal(s){const r=dsNow(s);if(!r)return -0.1;return r.v>0?10+r.g-r.since*0.01:r.v<0?-10-r.g+r.since*0.01:0}
 // ---------- copy a price: right-click on a chart (PC) · tap the price in the chart header (phone) ----------
 // numbers are copied with a dot and the coin's decimals (ready to paste into a Binance order field)
 async function copyTxt(t){
