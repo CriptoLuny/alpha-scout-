@@ -40,7 +40,8 @@ export function series(kl) {
   S.n = S.T.length; return S;
 }
 export function oiSeries(d) {
-  return (d || []).map(x => ({ t: +x.timestamp, c: +x.sumOpenInterest })).filter(x => x.c > 0).sort((a, b) => a.t - b.t);
+  // c = coins, v = USD (2026-12-07: after a -97% move coins can rise +200% while the USD side collapses)
+  return (d || []).map(x => ({ t: +x.timestamp, c: +x.sumOpenInterest, v: +x.sumOpenInterestValue })).filter(x => x.c > 0).sort((a, b) => a.t - b.t);
 }
 // last OI point at or before t (binary search)
 function oiAt(oi, t) {
@@ -49,6 +50,7 @@ function oiAt(oi, t) {
   return r;
 }
 const pctChg = (a, b) => (a && b && a.c > 0 && b.c > 0) ? (b.c / a.c - 1) * 100 : null;
+const pctUsd = (a, b) => (a && b && a.v > 0 && b.v > 0) ? (b.v / a.v - 1) * 100 : null;
 
 // pivots with wing w on bars [from, i-w]
 function pivots(S, i, w = 2, back = 160) {
@@ -100,6 +102,7 @@ export function phaseAt(S, oi, i) {
   const bos = swing != null && age >= 1 && c < swing;
   const oNow = oi.length ? oiAt(oi, tClose) : null, oPk = oi.length ? oiAt(oi, S.T[pk] + H1) : null, o24 = oi.length ? oiAt(oi, tClose - 24 * H1) : null;
   const oiPk = oNow && oPk && oNow.t > oPk.t ? pctChg(oPk, oNow) : null, oi24 = pctChg(o24, oNow);
+  const oiPkUsd = oNow && oPk && oNow.t > oPk.t ? pctUsd(oPk, oNow) : null, oi24Usd = pctUsd(o24, oNow);
   const oiOk = oiPk != null && (oiPk <= CT.oiConfirm || oiPk >= 1);
 
   let ph = 'NONE';
@@ -112,7 +115,7 @@ export function phaseAt(S, oi, i) {
   else if (leg >= CT.bigLeg && retr < 0.382) ph = 'PAUSE';
   else if (leg >= CT.bigLeg) ph = 'PULLBACK';
   else if (rng <= CT.baseRng) ph = (c >= bh - (bh - bl) * 0.1 && volx3 >= CT.wakeVol) ? 'WAKE' : 'BASE';
-  return { ph, t: tClose, px: c, leg, retr, age, pkH, pkT: S.T[pk], l0, rng, bh, bl, brk, volx3, up, bos, swing, oiPk, oi24 };
+  return { ph, t: tClose, px: c, leg, retr, age, pkH, pkT: S.T[pk], l0, rng, bh, bl, brk, volx3, up, bos, swing, oiPk, oi24, oiPkUsd, oi24Usd };
 }
 
 // Hysteresis: FAST phases switch at once, the rest after CT.confirm checks in a row.
@@ -141,7 +144,7 @@ export function replay(S, oi, bars = 336) {
 }
 export function ev(r, from) {
   return { t: r.t, from: from || null, ph: r.ph, px: r.px, leg: +r.leg.toFixed(3), retr: +r.retr.toFixed(3), oi24: r.oi24 == null ? null : +r.oi24.toFixed(1),
-    oiPk: r.oiPk == null ? null : +r.oiPk.toFixed(1), lvl: r.brk ? r.brk.lvl : null, volx: r.brk ? +r.brk.volx.toFixed(1) : null };
+    oiPk: r.oiPk == null ? null : +r.oiPk.toFixed(1), oi24Usd: r.oi24Usd == null ? null : +r.oi24Usd.toFixed(1), oiPkUsd: r.oiPkUsd == null ? null : +r.oiPkUsd.toFixed(1), lvl: r.brk ? r.brk.lvl : null, volx: r.brk ? +r.brk.volx.toFixed(1) : null };
 }
 
 // Forward outcome of a transition on 1h klines starting after its bar close

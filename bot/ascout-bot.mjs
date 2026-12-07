@@ -123,6 +123,7 @@ async function fullScan() {
   if (!r.n) throw new Error('scan returned 0 signals (Binance API?)');
   state.lastFull = { ts: Date.now(), dur: Date.now() - t0, ...r, ...pageInfo };
   try { state.ctFavs = await page.evaluate(() => (typeof S === 'object' && S.favorites) ? [...S.favorites] : []); } catch {}
+  try { const rg = await page.evaluate(() => (typeof REG === 'object' && REG.breadth != null) ? { b: REG.breadth, ts: REG.ts || Date.now() } : null); if (rg) state.ctReg = { ...rg, at: Date.now() }; } catch {}   // 2026-12-07 for /ctstats OFF/ON
   try { state.igsSkip = await page.evaluate(() => Object.keys(_tMap).filter(c => (typeof isTradFi === 'function' && isTradFi(c)) || (typeof blockReason === 'function' && blockReason(c)))); } catch {}
   save();
   try { const mk = await page.evaluate(() => typeof _ignMkt === 'object' ? _ignMkt : null); if (mk && apage && !apage.isClosed()) await apage.evaluate(m => { _ignMkt = m; }, mk); } catch {}
@@ -619,6 +620,9 @@ async function bget(url, ms = 10000) {
   try { const r = await fetch(url, { signal: AbortSignal.timeout(ms) }); return r.ok ? await r.json() : null; } catch { return null; }
 }
 const pcs = v => v == null ? 'n/a' : (v >= 0 ? '+' : '') + (+v).toFixed(1) + '%';
+// 2026-12-07: OI in coins AND in USD (EVAA -97%: coins +207% from the peak, USD side collapsed)
+const oiTxt = (c, u) => `◆ ${pcs(c)} / $ ${pcs(u)}`;
+const ctRegNow = () => { const r = state.ctReg; if (!r || Date.now() - r.at > 3 * 3600e3) return null; return r.b >= 0.6 ? 'ON' : r.b <= 0.3 ? 'OFF' : 'MID'; };
 const dm = t => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Skopje', day: '2-digit', month: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(t);
   const g = k => p.find(x => x.type === k)?.value || ''; return `${g('day')}.${g('month')} ${g('hour')}h`; };
 function ctWatch(coin, why, t = Date.now()) {
@@ -646,7 +650,7 @@ async function ctEvalCoin(c, now = Date.now()) {
       const r = CTM.phaseAt(S, O, i), s = CTM.step(w.st, r); w.st = s.st;
       if (s.changed) {
         const e = CTM.ev(r, s.from); w.hist.push(e);
-        state.ctEv.push({ coin: c, ...e, res: null });
+        state.ctEv.push({ coin: c, ...e, reg: ctRegNow(), res: null });
         if (CTM.ALERT.has(e.ph) && i === S.n - 1) out.push({ c, e, r });
       }
       if (i === S.n - 1 && r) { w.last = CTM.ev(r, null); w.lastR = r; }
@@ -654,14 +658,14 @@ async function ctEvalCoin(c, now = Date.now()) {
   }
   w.lastBar = S.T[S.n - 1]; w.hist = w.hist.slice(-30);
   if (w.lastR) w.lastR = { leg: w.lastR.leg, retr: w.lastR.retr, age: w.lastR.age, pkH: w.lastR.pkH, pkT: w.lastR.pkT, l0: w.lastR.l0, bh: w.lastR.bh, bl: w.lastR.bl, px: w.lastR.px,
-    oi24: w.lastR.oi24, oiPk: w.lastR.oiPk, brk: w.lastR.brk ? { lvl: w.lastR.brk.lvl, volx: w.lastR.brk.volx } : null };
+    oi24: w.lastR.oi24, oiPk: w.lastR.oiPk, oi24Usd: w.lastR.oi24Usd, oiPkUsd: w.lastR.oiPkUsd, brk: w.lastR.brk ? { lvl: w.lastR.brk.lvl, volx: w.lastR.brk.volx } : null };
   return out;
 }
 function ctMsg({ c, e, r }) {
   const w = state.ct[c], story = w.hist.filter(h => h.ph !== 'NONE').slice(-7).map(h => `${dm(h.t)} ${CTM.PH[h.ph]}`).join(' → ');
   return [
     `🧭 <b>${esc(c)}.P · ${e.from ? CTM.PH[e.from] + ' → ' : ''}${CTM.PH[e.ph]}</b>${(state.ctFavs || []).includes(c) ? ' ⭐' : ''}`,
-    `PX ${fp(r.px)}${r.brk ? ` · пробив ${fp(r.brk.lvl)} (vol ×${r.brk.volx.toFixed(1)})` : ''} · OI 24h ${pcs(r.oi24)}${r.oiPk != null ? ` · OI од врвот ${pcs(r.oiPk)}` : ''}`,
+    `PX ${fp(r.px)}${r.brk ? ` · пробив ${fp(r.brk.lvl)} (vol ×${r.brk.volx.toFixed(1)})` : ''} · OI 24h ${oiTxt(r.oi24, r.oi24Usd)}${r.oiPk != null ? ` · од врвот ${oiTxt(r.oiPk, r.oiPkUsd)}` : ''}`,
     `потег 14д ${pc(r.leg)} (${fp(r.l0)} → ${fp(r.pkH)}, ${dm(r.pkT)}) · повраток ${(r.retr * 100).toFixed(0)}%${e.ph === 'NEWBASE' ? ` · база ${fp(r.bl)}–${fp(r.bh)}` : ''}`,
     `историја: ${story}`,
     CT_PLAN[e.ph] || '',
@@ -685,9 +689,9 @@ function ctStory(c) {
   const r = w.lastR, st = w.st;
   let t = `🧭 <b>${esc(c)}.P · ${st ? CTM.PH[st.ph] : '—'}</b>${st?.since ? ' од ' + dm(st.since) : ''}${st?.pend ? ` · можна ${CTM.PH[st.pend.ph]} (${st.pend.n}/${CTM.CT.confirm})` : ''}\n`;
   if (w.err) t += `⚠ ${esc(w.err)}\n`;
-  if (r) t += `PX ${fp(r.px)} · потег 14д ${pc(r.leg)} (${fp(r.l0)} → ${fp(r.pkH)}, ${dm(r.pkT)}) · повраток ${(r.retr * 100).toFixed(0)}% · OI 24h ${pcs(r.oi24)} · OI од врвот ${pcs(r.oiPk)}\n`;
+  if (r) t += `PX ${fp(r.px)} · потег 14д ${pc(r.leg)} (${fp(r.l0)} → ${fp(r.pkH)}, ${dm(r.pkT)}) · повраток ${(r.retr * 100).toFixed(0)}% · OI 24h ${oiTxt(r.oi24, r.oi24Usd)} · од врвот ${oiTxt(r.oiPk, r.oiPkUsd)}\n`;
   t += `следен од ${dm(w.added)} · причина ${esc(w.why.join(' '))}\n\n<b>Историја</b> (1h, Skopje)\n`;
-  t += w.hist.filter(h => h.ph !== 'NONE').slice(-15).map(h => `${dm(h.t)} ${CTM.PH[h.ph]} @ ${fp(h.px)} · повраток ${(h.retr * 100).toFixed(0)}% · OI24 ${pcs(h.oi24)}${h.lvl ? ' · пробив ' + fp(h.lvl) : ''}`).join('\n');
+  t += w.hist.filter(h => h.ph !== 'NONE').slice(-15).map(h => `${dm(h.t)} ${CTM.PH[h.ph]} @ ${fp(h.px)} · повраток ${(h.retr * 100).toFixed(0)}% · OI24 ${h.oi24Usd != null ? oiTxt(h.oi24, h.oi24Usd) : pcs(h.oi24)}${h.lvl ? ' · пробив ' + fp(h.lvl) : ''}`).join('\n');
   return t + '\n' + binLinks(c);
 }
 let ctResolving = false;
@@ -705,14 +709,31 @@ async function ctResolve() {
   } finally { ctResolving = false; }
 }
 function ctStats(days) {
+  // 2026-12-07: every phase is compared with the market of the SAME hours. Baseline of one transition =
+  // median 72h end of all other coins' finished transitions within ±6h of it (>= 5 of them). In a week the
+  // market fell -15.5% every phase ended red; "vs пазар" is what is left after that. OFF/ON = breadth20 of
+  // the scanner at the transition (logged from 07.12; older ones have none).
   const cut = Date.now() - days * 86400e3, E = state.ctEv.filter(x => x.t >= cut), D = E.filter(x => x.res && !x.res.na);
   if (!E.length) return '🧭 Уште нема живи промени на фаза (историјата од почетното пуштање не се брои).';
   const med = a => { const v = a.filter(x => x != null && isFinite(x)).sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)] : null; };
-  let t = `<b>🧭 Што следи по фазата · ${days}д</b>\nпромени ${E.length} · завршени 72h ${D.length}\n<i>макс раст / макс пад / крај 72h (медијани) · прво ±15%</i>\n`;
-  const row = (name, a) => a.length ? `\n<b>${name}</b> · ${a.length}\n24h ${pc(med(a.map(x => x.res.up24)))} / ${pc(med(a.map(x => x.res.dn24)))} · 72h ${pc(med(a.map(x => x.res.up72)))} / ${pc(med(a.map(x => x.res.dn72)))} · крај ${pc(med(a.map(x => x.res.end72)))} · +15% прво ${a.filter(x => x.res.first === 'W').length} / −15% прво ${a.filter(x => x.res.first === 'L').length}\n` : '';
+  const W = 6 * 3600e3, byT = D.slice().sort((p, q) => p.t - q.t);
+  for (const x of D) {
+    const o = []; for (const y of byT) { if (y.t < x.t - W) continue; if (y.t > x.t + W) break; if (y.coin !== x.coin) o.push(y.res.end72); }
+    x.base = o.length >= 5 ? med(o) : null; x.rel = x.base == null ? null : x.res.end72 - x.base;
+  }
+  const B = D.filter(x => x.base != null);
+  let t = `<b>🧭 Што следи по фазата · ${days}д</b>\nпромени ${E.length} · завршени 72h ${D.length} · со пазар ${B.length}\n`;
+  t += `<i>пазар = медијана на сите следени коини во истите часови (±6h): крај 72h ${pc(med(B.map(x => x.base)))}</i>\n<i>Δ = крај на коинот − пазар (медијана) · подобро = % над пазарот · прво ±15%</i>\n`;
+  const regs = a => { const k = ['OFF', 'MID', 'ON'].map(r => { const g = a.filter(x => x.reg === r && x.rel != null); return g.length ? `${r} ${g.length}: Δ ${pc(med(g.map(x => x.rel)))}` : ''; }).filter(Boolean); const na = a.filter(x => !x.reg).length; return k.length ? `режим: ${k.join(' · ')}${na ? ` · без режим ${na}` : ''}\n` : ''; };
+  const row = (name, a) => {
+    if (!a.length) return '';
+    const r = a.filter(x => x.rel != null), better = r.length ? Math.round(100 * r.filter(x => x.rel > 0).length / r.length) : null;
+    return `\n<b>${name}</b> · ${a.length}\n72h ${pc(med(a.map(x => x.res.up72)))} / ${pc(med(a.map(x => x.res.dn72)))} · крај ${pc(med(a.map(x => x.res.end72)))} · +15% прво ${a.filter(x => x.res.first === 'W').length} / −15% прво ${a.filter(x => x.res.first === 'L').length}\n`
+      + (r.length ? `<b>vs пазар: Δ ${pc(med(r.map(x => x.rel)))} · подобро ${better}%</b> (n ${r.length})\n` : '') + regs(a);
+  };
   for (const ph of CTM.ORDER) t += row(CTM.PH[ph], D.filter(x => x.ph === ph));
   t += row('⚡ НОВА БАЗА → 🔥 ПАЛЕЊЕ', D.filter(x => x.from === 'NEWBASE' && x.ph === 'IGNITE'));
-  return t + (D.length < 30 ? '\n⚠ Под 30 завршени: анегдоти, не статистика.' : '');
+  return t + (D.length < 30 ? '\n⚠ Под 30 завршени: анегдоти, не статистика.' : '\n⚠ Една недела = еден пазар. Δ вреди кога ќе има неколку недели и двата режима.');
 }
 let ctBusy = false;
 async function ctCycle() {
