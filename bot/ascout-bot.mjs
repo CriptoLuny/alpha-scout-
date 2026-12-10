@@ -517,7 +517,9 @@ const chartUrl = (c, label, side, ms) => CFG.pageUrl.replace(/\/?$/, '/') + 'cha
   (ms > 0 ? '&mk=' + encodeURIComponent(label + '~' + side + '~' + Math.round(ms)) : '');
 // href is HTML-escaped (&amp;) and the label is a plain ASCII code (charts.html turns it back into the emoji label):
 // a raw '&' and emoji in the href made the link unclickable in Telegram Desktop/Web
-const binLinks = (c, mk) => `<a href="${esc(chartUrl(c, mk?.label || '', mk?.side || 'L', mk?.t || 0))}">📈 Графикон</a> · <a href="https://www.binance.com/en/futures/${c}USDT">Binance</a> · <a href="https://app.binance.com/en/futures/${c}USDT">📱 App</a> · <a href="https://www.coinglass.com/tv/Binance_${c}USDT">CoinGlass</a>`;
+const binLinks = (c, mk) => `<a href="${esc(chartUrl(c, mk?.label || '', mk?.side || 'L', mk?.t || 0))}">📈 Графикон</a> · <a href="https://www.binance.com/en/futures/${c}USDT">Binance</a> · <a href="https://app.binance.com/en/futures/${c}USDT">📱 App</a> · <a href="${esc(LEGEND_URL + '?symbol=' + c + 'USDT&exchange=Binance')}">🧭 Legend</a>`;
+// 2026-12-10: CoinGlass link -> BigT's Legend workspace on the coin (coinglass.com/tv retires 31.12.2026)
+const LEGEND_URL = process.env.LEGEND_URL || 'https://legend.coinglass.com/chart/uHuDlgcx';
 // 2026-11-28: '📱 App' = Binance universal link (app.binance.com): opens the Binance app on a phone that has it, the web on a PC
 function leadTxt(e) {
   const L = state.igLog[e.coin]?.first;
