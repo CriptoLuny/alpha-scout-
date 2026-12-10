@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-10T19:00:24.543Z",
- "generatedSk": "2026-12-10 20:00",
+ "generated": "2026-12-10T19:15:25.891Z",
+ "generatedSk": "2026-12-10 20:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,76 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 3,
+  "CT": 7,
   "PALI": 11,
   "GASI": 1,
   "RUN": 2,
-  "CT": 6,
-  "DMP": 2,
-  "CLEAN15": 2
+  "DMP": 2
  },
  "events": [
+  {
+   "t": 1796930100000,
+   "sk": "2026-12-10 20:15",
+   "type": "CLEAN15",
+   "coin": "ICNT",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.26580",
+   "et": "MKT",
+   "sl": "0.26805",
+   "slAtr": 0.791749,
+   "tp1": "0.26120",
+   "rr": 2.04073,
+   "tp2": "0.25800",
+   "lev": 20,
+   "trend": "DOWN",
+   "votes": -3,
+   "loc": "AT-S",
+   "score": 9,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.11%)",
+    "4h фитил против"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 0.26560 swingL"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1796929200000,
+   "sk": "2026-12-10 20:00",
+   "type": "CT",
+   "coin": "XPL",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.02561,
+   "brkLvl": 0.02509,
+   "brkVolX": 7.63794,
+   "oi24Pct": 3.65195,
+   "oi24UsdPct": 11.7265,
+   "oiPkPct": -1.74049,
+   "leg14d": 0.135797,
+   "l0": 0.0433,
+   "peak": 0.04918,
+   "retr": 4.0085,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-21 01:00 BASE",
+    "11-25 19:00 IGNITE",
+    "11-26 02:00 BASE",
+    "12-03 17:00 IGNITE",
+    "12-03 19:00 BASE",
+    "12-08 19:00 BASE",
+    "12-10 20:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1796928370430,
    "sk": "2026-12-10 19:46",
