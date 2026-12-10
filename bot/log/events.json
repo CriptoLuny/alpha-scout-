@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-10T09:57:55.352Z",
- "generatedSk": "2026-12-10 10:57",
+ "generated": "2026-12-10T10:00:26.010Z",
+ "generatedSk": "2026-12-10 11:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,10 +19,44 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 1,
+  "CLEAN15": 2,
   "PALI": 1
  },
  "events": [
+  {
+   "t": 1796896800000,
+   "sk": "2026-12-10 11:00",
+   "type": "CLEAN15",
+   "coin": "CRV",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.13076",
+   "et": "LIMIT",
+   "sl": "0.13167",
+   "slAtr": 1.02531,
+   "tp1": "0.12940",
+   "rr": 1.49011,
+   "tp2": "0.12900",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 0,
+   "loc": "AT-S",
+   "score": 10,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.04%)",
+    "TP1 1.5R без TP2≥2R",
+    "4h фитил против"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 0.13062 MA200",
+    "EXT↓ MOMz -3.61 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1796895900000,
    "sk": "2026-12-10 10:45",
