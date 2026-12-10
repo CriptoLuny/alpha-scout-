@@ -28,6 +28,11 @@ if [ ! -f .env ]; then
   read -rp "BOT_TOKEN: " TOK
   printf 'BOT_TOKEN=%s\nCHAT_ID=\nPAGE_URL=https://criptoluny.github.io/alpha-scout-/\nPRE_MIN=7\nDELAY_SEC=15\nCOOLDOWN_MIN=60\n' "$TOK" > .env
 fi
+if ! grep -q '^GH_TOKEN=' .env; then   # 📒 bot v2.1: signal log -> GitHub (branch botlog), read by Claude's digest
+  echo "GitHub token за дневникот (fine-grained, само repo alpha-scout-, Contents: Read and write). Enter = прескокни."
+  read -rp "GH_TOKEN: " GHT
+  if [ -n "$GHT" ]; then printf 'GH_TOKEN=%s\nGH_REPO=CriptoLuny/alpha-scout-\nGH_BRANCH=botlog\n' "$GHT" >> .env; fi
+fi
 chmod 600 .env
 chown -R ascout:ascout $APP
 

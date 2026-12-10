@@ -1,4 +1,4 @@
-// aSCOUT Telegram bot v2.0.1 (igsync.js optional: bot keeps running without it; 🟢 IGN SYNC / 🔴 DMP SYNC 4h+1D + /syncstats, ⚡ EARLY alarm off; 🧭 КОНТИНУИТЕТ: phase + story per coin, /story /ct /ctstats; 🔥⚡🧯 ALARM + /igstats trade-variant sims, B-flag split incl. TP1 1-2R, /why, /near, /nearstats, quiet hours) - runs the REAL aSCOUT page (GitHub Pages) in headless Chromium.
+// aSCOUT Telegram bot v2.1 (📒 signal log -> GitHub bot/log/events.json, /log; igsync.js optional: bot keeps running without it; 🟢 IGN SYNC / 🔴 DMP SYNC 4h+1D + /syncstats, ⚡ EARLY alarm off; 🧭 КОНТИНУИТЕТ: phase + story per coin, /story /ct /ctstats; 🔥⚡🧯 ALARM + /igstats trade-variant sims, B-flag split incl. TP1 1-2R, /why, /near, /nearstats, quiet hours) - runs the REAL aSCOUT page (GitHub Pages) in headless Chromium.
 // Every build you commit is picked up on the next full scan: zero porting, same logic as the phone.
 // Cycle per 15m bar:  close-PRE_MIN -> full scan (shortlist)  |  close+DELAY_SEC -> CLEAN15 on the
 // just-closed bar -> A/B alerts (+ Setups v2 GO/WATCH gate via suGate).
@@ -45,6 +45,137 @@ const state = Object.assign({ offset: 0, chatId: '', muteUntil: 0, strict: false
 if (CFG.chatId) state.chatId = CFG.chatId;
 if (state.quiet === undefined) state.quiet = /^off$/i.test(CFG.quiet) ? null : CFG.quiet;
 const save = () => { try { fs.writeFileSync(STATE_FILE, JSON.stringify(state)); } catch (e) { console.error('state', e.message); } };
+
+// ---------- 📒 SIGNAL LOG -> GitHub (bot v2.1, 2026-12-10) ----------
+// Every signal the bot produces (CLEAN15 A/B, 🔥 ПАЛИ / RUN / ⚡ EARLY / 🧯 ГАСИ, 🟢 IGN / 🔴 DMP SYNC, 🧭 phase
+// changes) is logged here, ALSO during /quiet, /mute and with /sync off (sent:false). After every 15m CLEAN15
+// cycle the last LOG_HOURS (48h) + outcomes are committed as bot/log/events.json to the branch GH_BRANCH
+// (default botlog, so main / GitHub Pages is not rebuilt every 15 min). Claude's scheduled digest reads:
+//   https://raw.githubusercontent.com/CriptoLuny/alpha-scout-/botlog/bot/log/events.json
+// .env: GH_TOKEN = fine-grained token, only repo alpha-scout-, permission Contents: Read and write.
+const GH = {
+  token: process.env.GH_TOKEN || '',
+  repo: process.env.GH_REPO || 'CriptoLuny/alpha-scout-',
+  branch: process.env.GH_BRANCH || 'botlog',
+  file: process.env.GH_LOG_PATH || 'bot/log/events.json',
+  hours: +(process.env.LOG_HOURS || 48),
+};
+const BOT_VER = '2.1';
+if (!Array.isArray(state.evLog)) state.evLog = [];
+if (!state.evSeen) state.evSeen = {};
+if (!state.ghLog) state.ghLog = { last: 0, ok: 0, err: '', n: 0 };
+let evDirty = false;
+const r6 = v => (v == null || !isFinite(+v)) ? null : +(+v).toPrecision(6);
+const skIso = ts => new Date(ts).toLocaleString('sv-SE', { timeZone: 'Europe/Skopje' }).slice(0, 16);   // 2026-12-10 08:05
+function evlog(e) {
+  const t = e.t || Date.now();
+  state.evLog.push({ t, sk: skIso(t), ...e });
+  const cut = Date.now() - 7 * 86400e3;
+  state.evLog = state.evLog.filter(x => x.t >= cut).slice(-5000);
+  evDirty = true;
+}
+// CLEAN15 rows repeat every bar while the setup lives: log a coin+side again only after COOLDOWN_MIN or on an upgrade
+function evClean(rows, sent) {
+  const now = Date.now();
+  for (const x of rows) {
+    const k = x.coin + ':' + x.side, p = state.evSeen[k];
+    const better = p && ((p.grade === 'B' && x.grade === 'A') || (p.go !== 'GO' && x.go === 'GO'));
+    if (p && now - p.ts < CFG.cooldownMin * 60e3 && !better) continue;
+    state.evSeen[k] = { ts: now, grade: x.grade, go: x.go };
+    evlog({ type: 'CLEAN15', t: x.closeT || now, coin: x.coin, side: x.side, grade: x.grade, go: x.go, mode: x.mode,
+      entry: x.entry, et: x.et, sl: x.sl, slAtr: r6(x.slAtr), tp1: x.tp1, rr: r6(x.rr), tp2: x.tp2, lev: x.lev,
+      trend: x.trend, votes: x.votes, loc: x.loc, score: x.score, alpha: !!x.alpha, fav: !!x.fav,
+      flags: x.flags, why: x.why, sent: sent.has(x) });
+  }
+  for (const k in state.evSeen) if (now - state.evSeen[k].ts > 24 * 3600e3) delete state.evSeen[k];
+}
+function evAlarm(e, sent) {
+  const base = { t: e.t || Date.now(), coin: e.coin, px: r6(e.pxN), score: e.score, chg24: r6(e.chg24), sent };
+  if (e.kind === 'GASI') return evlog({ type: 'GASI', side: 'S', ...base, peak: r6(e.peakN), legLow: r6(e.legLowN), leg: r6(e.leg), dd: r6(e.dd), ddAtr: r6(e.ddAtr),
+    retr: r6(e.retr), barsNoHigh: e.sp, taker: r6(e.taker), obvDiv: e.obvDiv, adDiv: e.adDiv, oiFromPeakPct: r6(e.oiChg), trapped: e.trapped, unwind: e.unwind,
+    f236: r6(e.f236N), f382: r6(e.f382N), f5: r6(e.f5N) });
+  const up = e.dir > 0;
+  let lv = null;
+  if (e.kind === 'RUN' && up && e.loN > 0 && e.pxN > e.loN) { const leg = e.pxN - e.loN; lv = { sl: r6(e.pxN + 0.236 * leg), tp1: r6(e.pxN - 0.382 * leg), tp2: r6(e.pxN - 0.5 * leg) }; }
+  return evlog({ type: e.kind === 'IGNITE' ? 'PALI' : e.kind, side: up ? 'L' : 'S', ...base, phase: e.phase, d5: r6(e.d5), d15: r6(e.d15),
+    baseLo: r6(e.loN), baseHi: r6(e.hiN), volX: r6(e.volX), barX: r6(e.barX), brk: r6(e.brk), oiPct: r6(e.oi), taker: r6(e.taker),
+    obv: e.obv, ad: e.ad, chase: e.chase || '', shortPlan: lv });
+}
+function evOutcomes(cut) {
+  const c15 = (state.track || []).filter(x => x.t0 >= cut && x.res && /^(A|B)/.test(x.gate)).map(x => ({ t: x.t0, sk: skIso(x.t0), coin: x.coin, side: x.side, gate: x.gate,
+    entry: r6(x.entry), sl: r6(x.sl), tp1: r6(x.tp1), tp2: r6(x.tp2), res: x.res.res, tp2hit: !!x.res.tp2, R: x.res.R }));
+  const alarms = (state.igTrack || []).filter(x => x.t >= cut && x.sims).map(x => {
+    const z = x.sims.A || x.sims.R1 || x.sims.P;
+    return { t: x.t, sk: skIso(x.t), type: x.kind === 'IGNITE' ? 'PALI' : x.kind, coin: x.coin, px: r6(x.px), sim: z ? { v: x.sims.A ? 'A' : x.sims.R1 ? 'R1' : 'P', res: z.res, tp2hit: !!z.tp2, R: z.R } : null,
+      after4h: x.res && !x.res.na ? { up: r6(x.res.up4), dn: r6(x.res.dn4), end: r6(x.res.end4) } : null };
+  });
+  const sync = (state.igsTrack || []).filter(x => x.t >= cut && (x.m?.d1 || x.sim)).map(x => ({ t: x.t, sk: skIso(x.t), type: x.side === 'L' ? 'IGN' : 'DMP', tf: x.tf, coin: x.coin, px: r6(x.px),
+    d1: x.m?.d1 ? { fav: r6(x.m.d1.fav), adv: r6(x.m.d1.adv), end: r6(x.m.d1.end) } : null, sim: x.done && x.sim ? { res: x.sim.res, R: x.sim.Rnet ?? null } : null }));
+  const sum = a => ({ n: a.length, TP: a.filter(x => (x.res || x.sim?.res) === 'TP1').length, SL: a.filter(x => (x.res || x.sim?.res) === 'SL').length });
+  return { clean15: c15, alarms, sync, summary: { clean15: sum(c15), alarms: sum(alarms.map(x => ({ res: x.sim?.res }))) } };
+}
+function evDoc() {
+  const now = Date.now(), cut = now - GH.hours * 3600e3, ev = state.evLog.filter(x => x.t >= cut).sort((a, b) => b.t - a.t);
+  const counts = {}; for (const x of ev) counts[x.type] = (counts[x.type] || 0) + 1;
+  return {
+    bot: 'aSCOUT @ascout_luni_bot', botVer: BOT_VER, scanner: state.lastFull ? { ver: state.lastFull.ver, code: state.lastFull.code, build: state.lastFull.build } : null,
+    generated: new Date(now).toISOString(), generatedSk: skIso(now), tz: 'Europe/Skopje', windowH: GH.hours,
+    settings: { alarm: !!state.alarm, sync: state.igsOn !== false, ct: state.ctOn !== false, quiet: state.quiet || null, strict: !!state.strict },
+    note: 'sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.',
+    counts, events: ev, outcomes: evOutcomes(cut),
+  };
+}
+let ghSha = null, ghBusy = false;
+async function ghApi(method, p, body) {
+  const r = await fetch(`https://api.github.com/repos/${GH.repo}${p}`, { method, signal: AbortSignal.timeout(20000),
+    headers: { authorization: `Bearer ${GH.token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'ascout-bot', ...(body ? { 'content-type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  return { status: r.status, j };
+}
+async function ghEnsureBranch() {
+  const b = await ghApi('GET', `/git/ref/heads/${encodeURIComponent(GH.branch)}`);
+  if (b.status === 200) return;
+  const repo = await ghApi('GET', '');
+  const def = repo.j?.default_branch || 'main', m = await ghApi('GET', `/git/ref/heads/${def}`);
+  if (m.status !== 200) throw new Error(`GitHub ${m.status}: ${m.j?.message || 'нема пристап до репото'}`);
+  const c = await ghApi('POST', '/git/refs', { ref: `refs/heads/${GH.branch}`, sha: m.j.object.sha });
+  if (c.status !== 201) throw new Error(`GitHub branch ${c.status}: ${c.j?.message || ''}`);
+  log('gh: branch created', GH.branch);
+}
+async function publishLog(force) {
+  if (!GH.token || ghBusy || (!evDirty && !force && Date.now() - state.ghLog.last < 3600e3)) return null;
+  ghBusy = true;
+  try {
+    const doc = evDoc(), content = Buffer.from(JSON.stringify(doc, null, 1)).toString('base64');
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (!ghSha) {
+        const g = await ghApi('GET', `/contents/${GH.file}?ref=${encodeURIComponent(GH.branch)}`);
+        if (g.status === 200) ghSha = g.j.sha;
+        else if (g.status === 404) { await ghEnsureBranch(); ghSha = ''; }
+        else throw new Error(`GitHub ${g.status}: ${g.j?.message || ''}`);
+      }
+      const p = await ghApi('PUT', `/contents/${GH.file}`, { message: `bot log ${doc.generatedSk} (${doc.events.length} ev)`, content, branch: GH.branch, ...(ghSha ? { sha: ghSha } : {}) });
+      if (p.status === 200 || p.status === 201) {
+        ghSha = p.j.content.sha; evDirty = false;
+        state.ghLog = { last: Date.now(), ok: Date.now(), err: '', n: doc.events.length }; save();
+        log('gh: log published', doc.events.length);
+        return doc.events.length;
+      }
+      if (p.status === 409 || p.status === 422) { ghSha = null; continue; }   // stale sha -> refetch once
+      throw new Error(`GitHub ${p.status}: ${p.j?.message || ''}`);
+    }
+    throw new Error('GitHub: sha конфликт');
+  } catch (e) {
+    const first = !state.ghLog.err;
+    state.ghLog = { ...state.ghLog, last: Date.now(), err: String(e.message).slice(0, 160) }; save();
+    log('gh', e.message);
+    if (first && !inQuiet()) send('⚠️ 📒 Дневникот не се качи на GitHub: ' + esc(e.message) + '\nПровери GH_TOKEN во .env (Contents: Read and write за alpha-scout-) · /log');
+    return null;
+  } finally { ghBusy = false; }
+}
+const logStatus = () => !GH.token ? '📒 Дневник: само локално (нема GH_TOKEN во .env)'
+  : `📒 Дневник → ${esc(GH.repo)}@${esc(GH.branch)} · ${state.ghLog.ok ? 'качен ' + hhmm(state.ghLog.ok) + ' · ' + state.ghLog.n + ' настани/' + GH.hours + 'h' : 'уште не е качен'}${state.ghLog.err ? '\n⚠️ ' + esc(state.ghLog.err) : ''}`;
 
 // ---------- UTILS ----------
 const sleep = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
@@ -367,7 +498,7 @@ async function loadAlarmPage() {
             window.__igQ.push({ kind: 'GASI', coin: r.coin, t: r.t, chg24: r.chg24, px: fmt(r.px), pxN: r.px, score: g.score,
               peak: fmt(g.peak), peakN: g.peak, legLowN: g.legLow, leg: g.leg, dd: g.dd, ddAtr: g.ddAtr, retr: g.retr, sp: g.sp, taker: g.taker,
               obvDiv: !!g.obvDiv, adDiv: !!g.adDiv, oiChg: g.oiChg, trapped: !!g.trapped, unwind: !!g.unwind, mom: !!g.mom, wick: g.wick,
-              f236: fmt(g.f236), f382: fmt(g.f382), f5: fmt(g.f5), f382N: g.f382, f5N: g.f5 });
+              f236: fmt(g.f236), f382: fmt(g.f382), f5: fmt(g.f5), f236N: g.f236, f382N: g.f382, f5N: g.f5 });
           });
         } catch (e) {}
         return og.apply(this, arguments);
@@ -456,7 +587,8 @@ async function alarmPoll() {
     if (!ev.length) { if (snap.cands) save(); return; }
     const now = Date.now(), key = e => e.coin + '#' + (e.kind === 'EARLY' ? 'E' : e.kind === 'GASI' ? 'G' : 'I');
     const out = ev.filter(e => !(state.igSent[key(e)] && now - state.igSent[key(e)] < 4 * 3600e3));
-    out.forEach(e => { state.igSent[key(e)] = now; trackAlarm(e); });
+    const aSend = !(inQuiet() || now < state.muteUntil);
+    out.forEach((e, i) => { state.igSent[key(e)] = now; trackAlarm(e); evAlarm(e, aSend && i < 5); });
     for (const k in state.igSent) if (now - state.igSent[k] > 24 * 3600e3) delete state.igSent[k];
     save();
     if (!out.length || inQuiet() || now < state.muteUntil) return;
@@ -754,6 +886,10 @@ async function ctCycle() {
     state.ctEv = state.ctEv.filter(x => now - x.t < 60 * 86400e3).slice(-4000);
     state.ctLast = now;
     const out = alerts.filter(a => { const w = state.ct[a.c], k = a.e.ph; if (w.sent[k] && now - w.sent[k] < 12 * 3600e3) return false; w.sent[k] = now; return true; });
+    const cSend = state.ctOn !== false && !inQuiet() && now >= state.muteUntil;
+    out.forEach(({ c, e, r }, i) => evlog({ type: 'CT', t: e.t || now, coin: c, phase: e.ph, from: e.from || null, px: r6(r.px), brkLvl: r6(r.brk?.lvl), brkVolX: r6(r.brk?.volx),
+      oi24Pct: r6(r.oi24), oi24UsdPct: r6(r.oi24Usd), oiPkPct: r6(r.oiPk), leg14d: r6(r.leg), l0: r6(r.l0), peak: r6(r.pkH), retr: r6(r.retr),
+      baseLo: e.ph === 'NEWBASE' ? r6(r.bl) : null, baseHi: e.ph === 'NEWBASE' ? r6(r.bh) : null, story: (state.ct[c].hist || []).filter(h => h.ph !== 'NONE').slice(-7).map(h => skIso(h.t).slice(5) + ' ' + h.ph), sent: cSend && i < 6 }));
     save();
     log('ct', coins.length, 'coins,', out.length, 'alerts');
     if (out.length && state.ctOn !== false && !inQuiet() && now >= state.muteUntil) await send(out.slice(0, 6).map(ctMsg).join('\n\n'));
@@ -836,6 +972,10 @@ async function igsCycle(force) {
     }
     const fresh = hits.filter(h => { const k = `${h.c}|${h.tf}|${h.sig.side}|${h.sig.t}`; if (state.igsSent[k]) return false; state.igsSent[k] = now; return true; });
     for (const k in state.igsSent) if (now - state.igsSent[k] > 10 * IGS_DAY) delete state.igsSent[k];
+    const sOk = state.igsOn !== false && !inQuiet() && now >= state.muteUntil;
+    for (const h of fresh) evlog({ type: h.sig.side === 'L' ? 'IGN' : 'DMP', t: h.closeT, coin: h.c, side: h.sig.side, tf: h.tf, px: r6(h.sig.px), inv: r6(h.sig.inv),
+      riskPct: r6(Math.abs(h.sig.px - h.sig.inv) / h.sig.px * 100), mom: h.sig.mom.type, momT: h.sig.mom.t, flow: h.sig.flow.type, htf1D: h.sig.htf ?? null, vol24: Math.round(h.vol),
+      sent: sOk && !(h.sig.side === 'S' && state.igsMode === 'ign') && fresh.filter(z => z.tf === h.tf && z.sig.side === h.sig.side).indexOf(h) < 15 });
     for (const h of fresh) state.igsTrack.push({ coin: h.c, tf: h.tf, side: h.sig.side, t: h.closeT, px: h.sig.px, inv: h.sig.inv, htf: h.sig.htf, mom: h.sig.mom.type, flow: h.sig.flow.type, m: {}, sim: null, done: false });
     state.igsTrack = state.igsTrack.filter(x => now - x.t < 30 * IGS_DAY).slice(-3000);
     state.igsLast = { ts: now, dur: now - t0, n: uni.length, ok: done, h4: fresh.filter(h => h.tf === '4h').length, d1: fresh.filter(h => h.tf === '1D').length };
@@ -960,6 +1100,7 @@ const HELP = [
   '/ctstats 14 — што следи по секоја фаза (72h)',
   '/mute 60 · /unmute',
   '/quiet 01:00-08:30 · /quiet off — ноќна тишина',
+  '/log — 📒 дневник на сигнали (GitHub) · /log now — качи сега',
   '/status',
 ].join('\n');
 
@@ -1012,6 +1153,12 @@ async function handle(text) {
     case '/favs': {
       const l = await job(async () => { if (!page) await loadPage(); return inPage(() => [...S.favorites].sort()); });
       return send(l.length ? '⭐ ' + esc(l.join(', ')) : 'Нема favorites');
+    }
+    case '/log': {
+      if (/^now$/i.test(argRaw || '')) { if (!GH.token) return send(logStatus()); const n = await publishLog(true); return send(n != null ? `📒 Качено: ${n} настани (${GH.hours}h)` : '⚠️ ' + esc(state.ghLog.err || 'не успеа')); }
+      const cut = Date.now() - GH.hours * 3600e3, ev = state.evLog.filter(x => x.t >= cut), c = {};
+      for (const x of ev) c[x.type] = (c[x.type] || 0) + 1;
+      return send(logStatus() + `\n${GH.hours}h: ` + (Object.keys(c).length ? Object.entries(c).map(([k, v]) => `${k} ${v}`).join(' · ') : 'нема настани') + (GH.token ? `\n<a href="https://raw.githubusercontent.com/${esc(GH.repo)}/${esc(GH.branch)}/${esc(GH.file)}">events.json</a>` : ''));
     }
     case '/strict': state.strict = !state.strict; save(); return send(`Само 🟢GO: ${state.strict ? 'ON' : 'OFF'}`);
     case '/igstats': { const h = Math.min(240, Math.max(1, parseInt(argRaw) || 72)); await resolveIg(); return send(igStats(h)); }
@@ -1070,6 +1217,7 @@ async function handle(text) {
         `📊 Следење: ${state.track.filter(x => !x.res).length} отворени · ${state.track.filter(x => x.res).length} завршени`,
         await alarmStatus(),
         `🧭 Континуитет: ${Object.keys(state.ct).length} коини · ${state.ctLast ? 'проверка ' + hhmm(state.ctLast) : '—'} · пораки ${state.ctOn !== false ? 'ON' : 'OFF'}`,
+        logStatus(),
         !IGS ? `⚠️ IGN SYNC: исклучен — фали igsync.js (види /sync)` : `🟢 IGN SYNC: ${state.igsOn !== false ? 'ON' : 'OFF'} (${state.igsMode === 'ign' ? 'IGN' : 'IGN+DMP'}) · ${state.igsLast ? `проверка ${hhmm(state.igsLast.ts)} · ${state.igsLast.ok}/${state.igsLast.n} коини · нови 4h ${state.igsLast.h4} / 1D ${state.igsLast.d1}` : 'прва проверка по следното 4h затворање'} · следење ${state.igsTrack.length}`,
       ].join('\n'));
     }
@@ -1121,8 +1269,11 @@ async function schedLoop() {
         state.errNotified = false;
         resolveTracks().catch(e => log('track', e.message));
         resolveIg().catch(e => log('igtrack', e.message));
-        if (inQuiet() || Date.now() < state.muteUntil) continue;   // silent: nothing marked as sent
-        const out = fresh(r.rows); save();
+        const silent = inQuiet() || Date.now() < state.muteUntil;   // silent: nothing marked as sent (still logged)
+        const out = silent ? [] : fresh(r.rows);
+        evClean(r.rows, new Set(out)); save();
+        publishLog().catch(e => log('gh', e.message));
+        if (silent) continue;
         if (out.length) await send(head(r) + '\n\n' + out.map(card).join('\n\n'));
         if (state.near && r.near9?.length) {
           const now = Date.now(), nn = r.near9.filter(z => {
@@ -1142,7 +1293,7 @@ async function schedLoop() {
 // ---------- MAIN ----------
 log('aSCOUT bot starting, chat', state.chatId || '(waiting /start)');
 pollLoop();
-job(fullScan).then(() => send(`🟢 αSCOUT бот стартуван · ${esc(state.lastFull.ver)} ${esc(state.lastFull.code)} · ${esc(state.lastFull.build)}`)).catch(onError);
+job(fullScan).then(() => send(`🟢 αSCOUT бот v${BOT_VER} стартуван · ${esc(state.lastFull.ver)} ${esc(state.lastFull.code)} · ${esc(state.lastFull.build)}\n` + logStatus())).then(() => publishLog(true)).catch(onError);
 schedLoop();
 setInterval(() => { alarmPoll().catch(() => {}); }, 20000);
 ctLoop();
