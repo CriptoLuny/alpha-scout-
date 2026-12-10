@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-10T10:00:26.010Z",
- "generatedSk": "2026-12-10 11:00",
+ "generated": "2026-12-10T10:15:25.640Z",
+ "generatedSk": "2026-12-10 11:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,6 +20,7 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "CLEAN15": 2,
+  "CT": 3,
   "PALI": 1
  },
  "events": [
@@ -54,6 +55,94 @@
    "why": [
     "шорт во поддршка · LOC15 AT-S 0.13062 MA200",
     "EXT↓ MOMz -3.61 · не брзај"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1796896800000,
+   "sk": "2026-12-10 11:00",
+   "type": "CT",
+   "coin": "API3",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.1673,
+   "brkLvl": 0.1536,
+   "brkVolX": 165.067,
+   "oi24Pct": 45.4914,
+   "oi24UsdPct": 65.0528,
+   "oiPkPct": 23.9554,
+   "leg14d": 0.246184,
+   "l0": 0.1507,
+   "peak": 0.1878,
+   "retr": 0.552561,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-26 11:00 BASE",
+    "12-01 04:00 IGNITE",
+    "12-01 11:00 BASE",
+    "12-07 00:00 BASE",
+    "12-10 11:00 IGNITE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1796896800000,
+   "sk": "2026-12-10 11:00",
+   "type": "CT",
+   "coin": "TAKE",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.04405,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -2.6893,
+   "oi24UsdPct": -8.95965,
+   "oiPkPct": 8.85965,
+   "leg14d": 1.47865,
+   "l0": 0.03209,
+   "peak": 0.07954,
+   "retr": 0.747945,
+   "baseLo": 0.04014,
+   "baseHi": 0.05321,
+   "story": [
+    "12-05 10:00 IGNITE",
+    "12-05 13:00 PULLBACK",
+    "12-06 05:00 PAUSE",
+    "12-06 12:00 PULLBACK",
+    "12-06 14:00 PAUSE",
+    "12-07 06:00 PULLBACK",
+    "12-10 11:00 NEWBASE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1796896800000,
+   "sk": "2026-12-10 11:00",
+   "type": "CT",
+   "coin": "ESP",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.09646,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -3.03408,
+   "oi24UsdPct": 0.42084,
+   "oiPkPct": -16.662,
+   "leg14d": 1.02303,
+   "l0": 0.06426,
+   "peak": 0.13,
+   "retr": 0.510192,
+   "baseLo": 0.08725,
+   "baseHi": 0.10318,
+   "story": [
+    "12-06 18:00 TREND",
+    "12-07 21:00 PAUSE",
+    "12-08 05:00 GASI",
+    "12-08 10:00 PAUSE",
+    "12-08 12:00 GASI",
+    "12-08 18:00 PULLBACK",
+    "12-10 11:00 NEWBASE"
    ],
    "sent": true
   },
