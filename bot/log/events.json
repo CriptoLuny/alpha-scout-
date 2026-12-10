@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-10T18:30:25.940Z",
- "generatedSk": "2026-12-10 19:30",
+ "generated": "2026-12-10T19:00:24.543Z",
+ "generatedSk": "2026-12-10 20:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,39 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 11,
   "GASI": 1,
-  "PALI": 10,
   "RUN": 2,
   "CT": 6,
   "DMP": 2,
   "CLEAN15": 2
  },
  "events": [
+  {
+   "t": 1796928370430,
+   "sk": "2026-12-10 19:46",
+   "type": "PALI",
+   "side": "L",
+   "coin": "XPL",
+   "px": 0.0258,
+   "score": 62,
+   "chg24": 8.04,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0240602,
+   "d15": 0.0311817,
+   "baseLo": 0.02303,
+   "baseHi": 0.02502,
+   "volX": 8.85891,
+   "barX": 12.2605,
+   "brk": 0.0323741,
+   "oiPct": 3.56688,
+   "taker": 0.516571,
+   "obv": false,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1796926690458,
    "sk": "2026-12-10 19:18",
@@ -756,42 +781,6 @@
   ],
   "alarms": [
    {
-    "t": 1796754806190,
-    "sk": "2026-12-08 19:33",
-    "type": "PALI",
-    "coin": "ESPORTS",
-    "px": 0.007922,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0414037,
-     "dn": -0.0383741,
-     "end": -0.0169149
-    }
-   },
-   {
-    "t": 1796755225538,
-    "sk": "2026-12-08 19:40",
-    "type": "PALI",
-    "coin": "ENA",
-    "px": 0.10588,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0664904,
-     "dn": -0.0292784,
-     "end": 0.0323952
-    }
-   },
-   {
     "t": 1796758575841,
     "sk": "2026-12-08 20:36",
     "type": "PALI",
@@ -1358,7 +1347,7 @@
     "SL": 6
    },
    "alarms": {
-    "n": 33,
+    "n": 31,
     "TP": 2,
     "SL": 9
    }
