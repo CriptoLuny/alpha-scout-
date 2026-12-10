@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-10T10:15:25.640Z",
- "generatedSk": "2026-12-10 11:15",
+ "generated": "2026-12-10T11:15:24.457Z",
+ "generatedSk": "2026-12-10 12:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,11 +19,41 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 4,
   "CLEAN15": 2,
-  "CT": 3,
   "PALI": 1
  },
  "events": [
+  {
+   "t": 1796900400000,
+   "sk": "2026-12-10 12:00",
+   "type": "CT",
+   "coin": "XVG",
+   "phase": "GASI",
+   "from": "PAUSE",
+   "px": 0.001547,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -2.07844,
+   "oi24UsdPct": -2.07654,
+   "oiPkPct": -18.4165,
+   "leg14d": 0.620321,
+   "l0": 0.001122,
+   "peak": 0.001818,
+   "retr": 0.389368,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-24 18:00 BASE",
+    "12-06 09:00 IGNITE",
+    "12-07 17:00 IGNITE",
+    "12-07 20:00 PAUSE",
+    "12-09 15:00 TREND",
+    "12-10 03:00 PAUSE",
+    "12-10 12:00 GASI"
+   ],
+   "sent": true
+  },
   {
    "t": 1796896800000,
    "sk": "2026-12-10 11:00",
@@ -304,60 +334,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1796724995316,
-    "sk": "2026-12-08 11:16",
-    "type": "PALI",
-    "coin": "PORTAL",
-    "px": 0.01306,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0222052,
-     "dn": -0.0750383,
-     "end": -0.0168453
-    }
-   },
-   {
-    "t": 1796725835051,
-    "sk": "2026-12-08 11:30",
-    "type": "PALI",
-    "coin": "LYN",
-    "px": 0.01874,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0789755,
-     "dn": -0.076841,
-     "end": -0.00640342
-    }
-   },
-   {
-    "t": 1796728354826,
-    "sk": "2026-12-08 12:12",
-    "type": "PALI",
-    "coin": "LPT",
-    "px": 1.01,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.0970297,
-     "dn": -0.0613861,
-     "end": -0.0584158
-    }
-   },
    {
     "t": 1796731715087,
     "sk": "2026-12-08 13:08",
@@ -1105,9 +1081,9 @@
     "SL": 4
    },
    "alarms": {
-    "n": 44,
+    "n": 41,
     "TP": 1,
-    "SL": 9
+    "SL": 8
    }
   }
  }
