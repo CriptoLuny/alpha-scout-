@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-02-b"
  },
- "generated": "2026-12-10T09:33:01.006Z",
- "generatedSk": "2026-12-10 10:33",
+ "generated": "2026-12-10T09:45:26.353Z",
+ "generatedSk": "2026-12-10 10:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -18,8 +18,67 @@
   "strict": false
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
- "counts": {},
- "events": [],
+ "counts": {
+  "CLEAN15": 1,
+  "PALI": 1
+ },
+ "events": [
+  {
+   "t": 1796895900000,
+   "sk": "2026-12-10 10:45",
+   "type": "CLEAN15",
+   "coin": "AERO",
+   "side": "L",
+   "grade": "B",
+   "go": "GO",
+   "mode": "SWEEP",
+   "entry": "0.33110",
+   "et": "MKT",
+   "sl": "0.32945",
+   "slAtr": 0.65854,
+   "tp1": "0.33330",
+   "rr": 1.33087,
+   "tp2": "0.33490",
+   "lev": 20,
+   "trend": "UP",
+   "votes": 3,
+   "loc": "AT-S",
+   "score": 12,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.13%)",
+    "TP1 1.3R делумно → TP2 2.3R"
+   ],
+   "why": [],
+   "sent": true
+  },
+  {
+   "t": 1796895743629,
+   "sk": "2026-12-10 10:42",
+   "type": "PALI",
+   "side": "L",
+   "coin": "API3",
+   "px": 0.1715,
+   "score": 71,
+   "chg24": 15.957,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0763091,
+   "d15": null,
+   "baseLo": 0.1465,
+   "baseHi": 0.1536,
+   "volX": 12.4349,
+   "barX": 66.4386,
+   "brk": 0.0234375,
+   "oiPct": 5.2809,
+   "taker": 0.561069,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  }
+ ],
  "outcomes": {
   "clean15": [
    {
