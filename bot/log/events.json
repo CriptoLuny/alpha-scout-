@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T05:15:24.719Z",
- "generatedSk": "2026-12-11 06:15",
+ "generated": "2026-12-11T06:00:25.353Z",
+ "generatedSk": "2026-12-11 07:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 19,
+  "PALI": 21,
   "RUN": 3,
   "CT": 11,
   "DMP": 8,
@@ -28,6 +28,56 @@
   "IGN": 3
  },
  "events": [
+  {
+   "t": 1796968671168,
+   "sk": "2026-12-11 06:57",
+   "type": "PALI",
+   "side": "L",
+   "coin": "HEMI",
+   "px": 0.002654,
+   "score": 57,
+   "chg24": 16.813,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0221476,
+   "d15": -0.00562008,
+   "baseLo": 0.002194,
+   "baseHi": 0.00265,
+   "volX": 19.4642,
+   "barX": 25.9812,
+   "brk": 0.0109434,
+   "oiPct": 3.49285,
+   "taker": 0.475101,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
+  {
+   "t": 1796968041152,
+   "sk": "2026-12-11 06:47",
+   "type": "PALI",
+   "side": "L",
+   "coin": "AT",
+   "px": 0.05204,
+   "score": 88,
+   "chg24": 19.194,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.207588,
+   "d15": 0.270829,
+   "baseLo": 0.04039,
+   "baseHi": 0.04428,
+   "volX": 21.3899,
+   "barX": 124.626,
+   "brk": 0.118112,
+   "oiPct": 8.22002,
+   "taker": 0.59125,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1796965311155,
    "sk": "2026-12-11 06:01",
@@ -1453,6 +1503,20 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1796950800000,
+    "sk": "2026-12-11 02:00",
+    "coin": "EUL",
+    "side": "L",
+    "gate": "B·мал flush",
+    "entry": 0.727018,
+    "sl": 0.720149,
+    "tp1": 0.7401,
+    "tp2": 0.7426,
+    "res": "TP1",
+    "tp2hit": true,
+    "R": 2.27
    }
   ],
   "alarms": [
@@ -2157,8 +2221,8 @@
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 7,
-    "TP": 0,
+    "n": 8,
+    "TP": 1,
     "SL": 7
    },
    "alarms": {
