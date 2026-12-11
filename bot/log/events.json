@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T15:45:25.447Z",
- "generatedSk": "2026-12-11 16:45",
+ "generated": "2026-12-11T16:15:25.461Z",
+ "generatedSk": "2026-12-11 17:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,83 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "DMP": 12,
+  "IGN": 7,
   "CLEAN15": 9,
   "PALI": 39,
   "CT": 18,
-  "DMP": 11,
   "RUN": 5,
-  "IGN": 4,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797004800000,
+   "sk": "2026-12-11 17:00",
+   "type": "DMP",
+   "coin": "ICP",
+   "side": "S",
+   "tf": "4h",
+   "px": 1.508,
+   "inv": 1.646,
+   "riskPct": 9.15119,
+   "mom": "CCI DIV",
+   "momT": 1796976000000,
+   "flow": "sync DOWN",
+   "htf1D": -1,
+   "vol24": 15940317,
+   "sent": false
+  },
+  {
+   "t": 1797004800000,
+   "sk": "2026-12-11 17:00",
+   "type": "IGN",
+   "coin": "BANK",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.01107,
+   "inv": 0.01026,
+   "riskPct": 7.31707,
+   "mom": "Mom DIV",
+   "momT": 1796947200000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 3348253,
+   "sent": false
+  },
+  {
+   "t": 1797004800000,
+   "sk": "2026-12-11 17:00",
+   "type": "IGN",
+   "coin": "COMP",
+   "side": "L",
+   "tf": "4h",
+   "px": 11.19,
+   "inv": 10.58,
+   "riskPct": 5.4513,
+   "mom": "Mom DIV",
+   "momT": 1796947200000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 4157026,
+   "sent": false
+  },
+  {
+   "t": 1797004800000,
+   "sk": "2026-12-11 17:00",
+   "type": "IGN",
+   "coin": "AKE",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.0006622,
+   "inv": 0.0005092,
+   "riskPct": 23.1048,
+   "mom": "CCI DIV",
+   "momT": 1796976000000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 30314226,
+   "sent": false
+  },
   {
    "t": 1797003900000,
    "sk": "2026-12-11 16:45",
@@ -3164,6 +3232,24 @@
      "dn": -0.0980188,
      "end": -0.0750782
     }
+   },
+   {
+    "t": 1796974341146,
+    "sk": "2026-12-11 08:32",
+    "type": "PALI",
+    "coin": "PRL",
+    "px": 0.06103,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": -0.01
+    },
+    "after4h": {
+     "up": 0.0612813,
+     "dn": -0.0693102,
+     "end": -0.0480092
+    }
    }
   ],
   "sync": [],
@@ -3174,7 +3260,7 @@
     "SL": 7
    },
    "alarms": {
-    "n": 42,
+    "n": 43,
     "TP": 5,
     "SL": 13
    }
