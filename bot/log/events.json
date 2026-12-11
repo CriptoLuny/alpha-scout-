@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T07:45:25.609Z",
- "generatedSk": "2026-12-11 08:45",
+ "generated": "2026-12-11T08:15:24.475Z",
+ "generatedSk": "2026-12-11 09:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,49 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "IGN": 4,
+  "DMP": 9,
   "CLEAN15": 7,
   "PALI": 26,
   "CT": 13,
   "RUN": 3,
-  "DMP": 8,
-  "GASI": 2,
-  "IGN": 3
+  "GASI": 2
  },
  "events": [
+  {
+   "t": 1796976000000,
+   "sk": "2026-12-11 09:00",
+   "type": "IGN",
+   "coin": "BTW",
+   "side": "L",
+   "tf": "4h",
+   "px": 3.7836,
+   "inv": 1.6578,
+   "riskPct": 56.1846,
+   "mom": "CCI DIV",
+   "momT": 1796832000000,
+   "flow": "CCI↑0",
+   "htf1D": 0,
+   "vol24": 278665417,
+   "sent": false
+  },
+  {
+   "t": 1796976000000,
+   "sk": "2026-12-11 09:00",
+   "type": "DMP",
+   "coin": "ICNT",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.2521,
+   "inv": 0.3066,
+   "riskPct": 21.6184,
+   "mom": "CCI DIV",
+   "momT": 1796875200000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 6379658,
+   "sent": false
+  },
   {
    "t": 1796975100000,
    "sk": "2026-12-11 08:45",
@@ -1738,24 +1772,6 @@
   ],
   "alarms": [
    {
-    "t": 1796803363692,
-    "sk": "2026-12-09 09:02",
-    "type": "PALI",
-    "coin": "JOE",
-    "px": 0.01682,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.0457788,
-     "dn": -0.0362663,
-     "end": -0.0237812
-    }
-   },
-   {
     "t": 1796805043914,
     "sk": "2026-12-09 09:30",
     "type": "PALI",
@@ -2425,9 +2441,9 @@
     "SL": 7
    },
    "alarms": {
-    "n": 38,
+    "n": 37,
     "TP": 3,
-    "SL": 13
+    "SL": 12
    }
   }
  }
