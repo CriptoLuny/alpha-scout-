@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T04:15:25.977Z",
- "generatedSk": "2026-12-11 05:15",
+ "generated": "2026-12-11T05:15:24.719Z",
+ "generatedSk": "2026-12-11 06:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,69 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 19,
+  "RUN": 3,
   "CT": 11,
   "DMP": 8,
-  "PALI": 18,
   "GASI": 2,
   "CLEAN15": 6,
-  "IGN": 3,
-  "RUN": 2
+  "IGN": 3
  },
  "events": [
+  {
+   "t": 1796965311155,
+   "sk": "2026-12-11 06:01",
+   "type": "PALI",
+   "side": "L",
+   "coin": "BLUR",
+   "px": 0.003511,
+   "score": 79,
+   "chg24": 4.494,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0350856,
+   "d15": 0.039794,
+   "baseLo": 0.003284,
+   "baseHi": 0.003403,
+   "volX": 8.46659,
+   "barX": 42.5977,
+   "brk": 0.0273288,
+   "oiPct": 10.6294,
+   "taker": 0.480791,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
+  {
+   "t": 1796965311155,
+   "sk": "2026-12-11 06:01",
+   "type": "RUN",
+   "side": "L",
+   "coin": "EVAA",
+   "px": 0.5583,
+   "score": 67,
+   "chg24": 32.676,
+   "sent": true,
+   "phase": "RUN",
+   "d5": -0.0814468,
+   "d15": 0.120973,
+   "baseLo": 0.3825,
+   "baseHi": 0.4722,
+   "volX": 9.08879,
+   "barX": 34.5376,
+   "brk": 0.21601,
+   "oiPct": -2.26866,
+   "taker": 0.501052,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +33%",
+   "shortPlan": {
+    "sl": 0.599789,
+    "tp1": 0.491144,
+    "tp2": 0.4704
+   }
+  },
   {
    "t": 1796961600000,
    "sk": "2026-12-11 05:00",
@@ -1303,20 +1357,6 @@
  "outcomes": {
   "clean15": [
    {
-    "t": 1796793300000,
-    "sk": "2026-12-09 06:15",
-    "coin": "APR",
-    "side": "S",
-    "gate": "B·мал flush",
-    "entry": 0.0229668,
-    "sl": 0.0233999,
-    "tp1": 0.02244,
-    "tp2": 0.01997,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
-   {
     "t": 1796862600000,
     "sk": "2026-12-10 01:30",
     "coin": "FIGHT",
@@ -1399,63 +1439,23 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1796949000000,
+    "sk": "2026-12-11 01:30",
+    "coin": "IOTX",
+    "side": "L",
+    "gate": "B·TP1 1-2R",
+    "entry": 0.003729,
+    "sl": 0.00360579,
+    "tp1": 0.003854,
+    "tp2": 0.00389323,
+    "res": "SL",
+    "tp2hit": false,
+    "R": -1
    }
   ],
   "alarms": [
-   {
-    "t": 1796789856140,
-    "sk": "2026-12-09 05:17",
-    "type": "PALI",
-    "coin": "KAT",
-    "px": 0.002824,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0800283,
-     "dn": -0.0694051,
-     "end": 0.00956091
-    }
-   },
-   {
-    "t": 1796789856140,
-    "sk": "2026-12-09 05:17",
-    "type": "PALI",
-    "coin": "AUCTION",
-    "px": 2.223,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": -0.45
-    },
-    "after4h": {
-     "up": 0.0328385,
-     "dn": -0.0931174,
-     "end": -0.0409357
-    }
-   },
-   {
-    "t": 1796792376354,
-    "sk": "2026-12-09 05:59",
-    "type": "PALI",
-    "coin": "BMT",
-    "px": 0.01448,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": -0.18
-    },
-    "after4h": {
-     "up": 0.0483425,
-     "dn": -0.0794199,
-     "end": -0.0276243
-    }
-   },
    {
     "t": 1796800423934,
     "sk": "2026-12-09 08:13",
@@ -2134,6 +2134,24 @@
      "dn": -0.10155,
      "end": -0.0848837
     }
+   },
+   {
+    "t": 1796935720433,
+    "sk": "2026-12-10 21:48",
+    "type": "PALI",
+    "coin": "SHELL",
+    "px": 0.03695,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.132612,
+     "dn": -0.0175913,
+     "end": 0.011908
+    }
    }
   ],
   "sync": [],
@@ -2144,7 +2162,7 @@
     "SL": 7
    },
    "alarms": {
-    "n": 41,
+    "n": 39,
     "TP": 3,
     "SL": 14
    }
