@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T10:00:24.344Z",
- "generatedSk": "2026-12-11 11:00",
+ "generated": "2026-12-11T10:15:25.224Z",
+ "generatedSk": "2026-12-11 11:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 31,
-  "CT": 14,
+  "PALI": 32,
+  "CT": 15,
   "IGN": 4,
   "DMP": 9,
   "CLEAN15": 7,
@@ -28,6 +28,61 @@
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1796983781725,
+   "sk": "2026-12-11 11:09",
+   "type": "PALI",
+   "side": "L",
+   "coin": "PHAROS",
+   "px": 0.8003,
+   "score": 82,
+   "chg24": 29.708,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0665531,
+   "d15": null,
+   "baseLo": 0.5982,
+   "baseHi": 0.6386,
+   "volX": 48.0304,
+   "barX": 182.92,
+   "brk": 0.185719,
+   "oiPct": 5.26413,
+   "taker": 0.562057,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +30%",
+   "shortPlan": null
+  },
+  {
+   "t": 1796983200000,
+   "sk": "2026-12-11 11:00",
+   "type": "CT",
+   "coin": "PHAROS",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.7572,
+   "brkLvl": 0.6642,
+   "brkVolX": 52.349,
+   "oi24Pct": -1.31969,
+   "oi24UsdPct": 20.4355,
+   "oiPkPct": null,
+   "leg14d": 0.507825,
+   "l0": 0.5112,
+   "peak": 0.7708,
+   "retr": 0.0523883,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-28 19:00 PULLBACK",
+    "11-30 11:00 GASI",
+    "11-30 15:00 IGNITE",
+    "11-30 21:00 PAUSE",
+    "12-03 13:00 PULLBACK",
+    "12-08 14:00 BASE",
+    "12-11 11:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1796982741166,
    "sk": "2026-12-11 10:52",
@@ -2586,6 +2641,24 @@
      "dn": -0.0686747,
      "end": 0.086747
     }
+   },
+   {
+    "t": 1796953561031,
+    "sk": "2026-12-11 02:46",
+    "type": "PALI",
+    "coin": "SQD",
+    "px": 0.01608,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.0460199,
+     "dn": -0.151119,
+     "end": -0.110075
+    }
    }
   ],
   "sync": [],
@@ -2596,9 +2669,9 @@
     "SL": 7
    },
    "alarms": {
-    "n": 37,
+    "n": 38,
     "TP": 4,
-    "SL": 12
+    "SL": 13
    }
   }
  }
