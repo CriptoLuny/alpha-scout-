@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T16:30:24.930Z",
- "generatedSk": "2026-12-11 17:30",
+ "generated": "2026-12-11T17:15:26.265Z",
+ "generatedSk": "2026-12-11 18:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 19,
   "PALI": 41,
   "DMP": 12,
   "IGN": 7,
   "CLEAN15": 9,
-  "CT": 18,
   "RUN": 5,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797008400000,
+   "sk": "2026-12-11 18:00",
+   "type": "CT",
+   "coin": "RESOLV",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.01056,
+   "brkLvl": 0.01045,
+   "brkVolX": 8.63665,
+   "oi24Pct": 0.75695,
+   "oi24UsdPct": 4.59881,
+   "oiPkPct": -7.57599,
+   "leg14d": 0.399833,
+   "l0": 0.01198,
+   "peak": 0.01677,
+   "retr": 1.29645,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-21 02:00 BASE",
+    "11-27 18:00 IGNITE",
+    "11-27 20:00 BASE",
+    "11-27 23:00 IGNITE",
+    "11-28 01:00 BASE",
+    "12-07 17:00 BASE",
+    "12-11 18:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797005821705,
    "sk": "2026-12-11 17:17",
@@ -2533,42 +2563,6 @@
   ],
   "alarms": [
    {
-    "t": 1796834853558,
-    "sk": "2026-12-09 17:47",
-    "type": "PALI",
-    "coin": "ALLO",
-    "px": 0.16165,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.197031,
-     "dn": -0.0718837,
-     "end": 0.0435509
-    }
-   },
-   {
-    "t": 1796834853558,
-    "sk": "2026-12-09 17:47",
-    "type": "PALI",
-    "coin": "CHIP",
-    "px": 0.0206,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": 1.09
-    },
-    "after4h": {
-     "up": 0.0325243,
-     "dn": -0.042233,
-     "end": -0.0262136
-    }
-   },
-   {
     "t": 1796836533795,
     "sk": "2026-12-09 18:15",
     "type": "PALI",
@@ -3299,6 +3293,42 @@
      "up": 0.0612813,
      "dn": -0.0693102,
      "end": -0.0480092
+    }
+   },
+   {
+    "t": 1796978121629,
+    "sk": "2026-12-11 09:35",
+    "type": "PALI",
+    "coin": "BLUAI",
+    "px": 0.006588,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0470553,
+     "dn": -0.0513054,
+     "end": -0.027626
+    }
+   },
+   {
+    "t": 1796979171408,
+    "sk": "2026-12-11 09:52",
+    "type": "PALI",
+    "coin": "LUMIA",
+    "px": 0.04082,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": 0.05
+    },
+    "after4h": {
+     "up": 0.0609995,
+     "dn": -0.0837825,
+     "end": -0.0654091
     }
    }
   ],
