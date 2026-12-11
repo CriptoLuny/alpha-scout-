@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T18:15:25.648Z",
- "generatedSk": "2026-12-11 19:15",
+ "generated": "2026-12-11T19:15:24.693Z",
+ "generatedSk": "2026-12-11 20:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 20,
   "CLEAN15": 10,
-  "CT": 19,
   "PALI": 41,
   "DMP": 12,
   "IGN": 7,
@@ -28,6 +28,36 @@
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797015600000,
+   "sk": "2026-12-11 20:00",
+   "type": "CT",
+   "coin": "O",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.662,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -1.27523,
+   "oi24UsdPct": 0.979005,
+   "oiPkPct": -17.9577,
+   "leg14d": 1.25655,
+   "l0": 0.55,
+   "peak": 1.2411,
+   "retr": 0.83794,
+   "baseLo": 0.6315,
+   "baseHi": 0.8331,
+   "story": [
+    "11-28 21:00 PULLBACK",
+    "12-03 19:00 NEWBASE",
+    "12-05 07:00 TREND",
+    "12-05 23:00 PULLBACK",
+    "12-08 00:00 NEWBASE",
+    "12-10 18:00 PULLBACK",
+    "12-11 20:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797012900000,
    "sk": "2026-12-11 19:15",
@@ -2606,24 +2636,6 @@
   ],
   "alarms": [
    {
-    "t": 1796841153557,
-    "sk": "2026-12-09 19:32",
-    "type": "PALI",
-    "coin": "BIO",
-    "px": 0.0128,
-    "sim": {
-     "v": "P",
-     "res": "TP1",
-     "tp2hit": false,
-     "R": 3.68
-    },
-    "after4h": {
-     "up": 0.0703125,
-     "dn": -0.0226563,
-     "end": 0.003125
-    }
-   },
-   {
     "t": 1796855424173,
     "sk": "2026-12-09 23:30",
     "type": "PALI",
@@ -3373,6 +3385,60 @@
      "dn": -0.18827,
      "end": 0.0272036
     }
+   },
+   {
+    "t": 1796983781725,
+    "sk": "2026-12-11 11:09",
+    "type": "PALI",
+    "coin": "PHAROS",
+    "px": 0.8003,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": -0.66
+    },
+    "after4h": {
+     "up": 0.358241,
+     "dn": -0.125328,
+     "end": 0.0659753
+    }
+   },
+   {
+    "t": 1796985041971,
+    "sk": "2026-12-11 11:30",
+    "type": "RUN",
+    "coin": "POWER",
+    "px": 0.17812,
+    "sim": {
+     "v": "R1",
+     "res": "TP1",
+     "tp2hit": true,
+     "R": 2.12
+    },
+    "after4h": {
+     "up": 0.0165619,
+     "dn": -0.474231,
+     "end": -0.433135
+    }
+   },
+   {
+    "t": 1796986091518,
+    "sk": "2026-12-11 11:48",
+    "type": "RUN",
+    "coin": "PREDICT",
+    "px": 0.7946,
+    "sim": {
+     "v": "R1",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.213189,
+     "dn": -0.140196,
+     "end": -0.103574
+    }
    }
   ],
   "sync": [],
@@ -3383,9 +3449,9 @@
     "SL": 8
    },
    "alarms": {
-    "n": 43,
+    "n": 45,
     "TP": 5,
-    "SL": 13
+    "SL": 14
    }
   }
  }
