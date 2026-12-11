@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T22:30:24.076Z",
- "generatedSk": "2026-12-11 23:30",
+ "generated": "2026-12-11T23:15:25.041Z",
+ "generatedSk": "2026-12-12 00:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 42,
   "CT": 21,
   "IGN": 9,
   "CLEAN15": 10,
-  "PALI": 41,
   "DMP": 12,
   "RUN": 5,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797030152247,
+   "sk": "2026-12-12 00:02",
+   "type": "PALI",
+   "side": "L",
+   "coin": "BIO",
+   "px": 0.01362,
+   "score": 85,
+   "chg24": 13.5,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0159906,
+   "d15": 0.0345485,
+   "baseLo": 0.01189,
+   "baseHi": 0.01264,
+   "volX": 14.503,
+   "barX": 32.838,
+   "brk": 0.0656646,
+   "oiPct": 6.5426,
+   "taker": 0.571983,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1797022800000,
    "sk": "2026-12-11 22:00",
@@ -2710,27 +2735,23 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1797012900000,
+    "sk": "2026-12-11 19:15",
+    "coin": "SQD",
+    "side": "S",
+    "gate": "B",
+    "entry": 0.0137912,
+    "sl": 0.0143953,
+    "tp1": 0.01255,
+    "tp2": 0.0113088,
+    "res": "NOFILL",
+    "tp2hit": false,
+    "R": 0
    }
   ],
   "alarms": [
-   {
-    "t": 1796855424173,
-    "sk": "2026-12-09 23:30",
-    "type": "PALI",
-    "coin": "XVG",
-    "px": 0.001705,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": -0.52
-    },
-    "after4h": {
-     "up": 0.0662757,
-     "dn": -0.0516129,
-     "end": -0.0316716
-    }
-   },
    {
     "t": 1796864448163,
     "sk": "2026-12-10 02:00",
@@ -3571,12 +3592,30 @@
      "dn": -0.0738383,
      "end": 0.0593571
     }
+   },
+   {
+    "t": 1797000371512,
+    "sk": "2026-12-11 15:46",
+    "type": "PALI",
+    "coin": "ZKC",
+    "px": 0.02154,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": -0.15
+    },
+    "after4h": {
+     "up": 0.176416,
+     "dn": -0.0691736,
+     "end": -0.0413185
+    }
    }
   ],
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 11,
+    "n": 12,
     "TP": 2,
     "SL": 9
    },
