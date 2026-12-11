@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T00:15:26.308Z",
- "generatedSk": "2026-12-11 01:15",
+ "generated": "2026-12-11T00:30:25.137Z",
+ "generatedSk": "2026-12-11 01:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,47 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 5,
   "CT": 8,
   "DMP": 5,
   "IGN": 3,
-  "CLEAN15": 4,
   "PALI": 12,
   "GASI": 1,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1796949000000,
+   "sk": "2026-12-11 01:30",
+   "type": "CLEAN15",
+   "coin": "IOTX",
+   "side": "L",
+   "grade": "B",
+   "go": "GO",
+   "mode": "SWEEP",
+   "entry": "0.00372900",
+   "et": "MKT",
+   "sl": "0.00360579",
+   "slAtr": 1.26544,
+   "tp1": "0.00385400",
+   "rr": 1.01453,
+   "tp2": "0.00389323",
+   "lev": 14,
+   "trend": "UP",
+   "votes": 2,
+   "loc": "AT-S",
+   "score": 11,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "TP1 1.0R без TP2≥2R",
+    "OI ≈ 30d max (97%)",
+    "4h фитил против",
+    "1D фитил против"
+   ],
+   "why": [],
+   "sent": true
+  },
   {
    "t": 1796947200000,
    "sk": "2026-12-11 01:00",
