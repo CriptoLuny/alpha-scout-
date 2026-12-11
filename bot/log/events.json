@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T08:15:24.475Z",
- "generatedSk": "2026-12-11 09:15",
+ "generated": "2026-12-11T08:45:25.560Z",
+ "generatedSk": "2026-12-11 09:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 27,
   "IGN": 4,
   "DMP": 9,
   "CLEAN15": 7,
-  "PALI": 26,
   "CT": 13,
   "RUN": 3,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1796978121629,
+   "sk": "2026-12-11 09:35",
+   "type": "PALI",
+   "side": "L",
+   "coin": "BLUAI",
+   "px": 0.006588,
+   "score": 72,
+   "chg24": 21.662,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.024062,
+   "d15": 0.0209054,
+   "baseLo": 0.005161,
+   "baseHi": 0.006098,
+   "volX": 28.3583,
+   "barX": 62.1924,
+   "brk": 0.0600197,
+   "oiPct": 3.12651,
+   "taker": 0.469576,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +22%",
+   "shortPlan": null
+  },
   {
    "t": 1796976000000,
    "sk": "2026-12-11 09:00",
@@ -1772,42 +1797,6 @@
   ],
   "alarms": [
    {
-    "t": 1796805043914,
-    "sk": "2026-12-09 09:30",
-    "type": "PALI",
-    "coin": "ONDO",
-    "px": 0.234,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0128205,
-     "dn": -0.0269231,
-     "end": -0.0136752
-    }
-   },
-   {
-    "t": 1796805883695,
-    "sk": "2026-12-09 09:44",
-    "type": "PALI",
-    "coin": "FIDA",
-    "px": 0.01226,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": -0.64
-    },
-    "after4h": {
-     "up": 0.0905383,
-     "dn": -0.0766721,
-     "end": -0.0709625
-    }
-   },
-   {
     "t": 1796810084140,
     "sk": "2026-12-09 10:54",
     "type": "PALI",
@@ -2441,7 +2430,7 @@
     "SL": 7
    },
    "alarms": {
-    "n": 37,
+    "n": 35,
     "TP": 3,
     "SL": 12
    }
