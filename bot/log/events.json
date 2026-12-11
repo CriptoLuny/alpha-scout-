@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-11T07:00:25.625Z",
- "generatedSk": "2026-12-11 08:00",
+ "generated": "2026-12-11T07:15:35.931Z",
+ "generatedSk": "2026-12-11 08:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 24,
-  "CT": 12,
+  "PALI": 25,
+  "CT": 13,
   "RUN": 3,
   "DMP": 8,
   "GASI": 2,
@@ -28,6 +28,60 @@
   "IGN": 3
  },
  "events": [
+  {
+   "t": 1796972451172,
+   "sk": "2026-12-11 08:00",
+   "type": "PALI",
+   "side": "L",
+   "coin": "JCT",
+   "px": 0.000959,
+   "score": 63,
+   "chg24": 7.031,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.054572,
+   "d15": 0.0527501,
+   "baseLo": 0.000825,
+   "baseHi": 0.00091,
+   "volX": 4.80099,
+   "barX": 8.18533,
+   "brk": 0.0384615,
+   "oiPct": 2.68985,
+   "taker": 0.506208,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
+  {
+   "t": 1796972400000,
+   "sk": "2026-12-11 08:00",
+   "type": "CT",
+   "coin": "BABY",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.005635,
+   "brkLvl": 0.005226,
+   "brkVolX": 47.4263,
+   "oi24Pct": 22.5045,
+   "oi24UsdPct": 37.1846,
+   "oiPkPct": 29.2416,
+   "leg14d": 0.365715,
+   "l0": 0.007216,
+   "peak": 0.009855,
+   "retr": 1.59909,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-16 21:00 BASE",
+    "11-25 16:00 BASE",
+    "11-26 06:00 IGNITE",
+    "11-27 22:00 BASE",
+    "12-10 10:00 BASE",
+    "12-11 08:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1796971611151,
    "sk": "2026-12-11 07:46",
@@ -1626,24 +1680,6 @@
   ],
   "alarms": [
    {
-    "t": 1796800423934,
-    "sk": "2026-12-09 08:13",
-    "type": "PALI",
-    "coin": "MANTRA",
-    "px": 0.001832,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.00600437,
-     "dn": -0.0622271,
-     "end": -0.0616812
-    }
-   },
-   {
     "t": 1796803363692,
     "sk": "2026-12-09 09:02",
     "type": "PALI",
@@ -2331,9 +2367,9 @@
     "SL": 7
    },
    "alarms": {
-    "n": 39,
+    "n": 38,
     "TP": 3,
-    "SL": 14
+    "SL": 13
    }
   }
  }
