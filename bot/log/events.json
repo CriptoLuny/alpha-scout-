@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-12T18:45:24.973Z",
- "generatedSk": "2026-12-12 19:45",
+ "generated": "2026-12-12T19:15:25.777Z",
+ "generatedSk": "2026-12-12 20:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 44,
   "CT": 26,
+  "PALI": 43,
   "RUN": 5,
-  "CLEAN15": 13,
+  "CLEAN15": 12,
   "IGN": 15,
   "DMP": 11,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1797102000000,
+   "sk": "2026-12-12 20:00",
+   "type": "CT",
+   "coin": "STAR",
+   "phase": "NEWBASE",
+   "from": "PAUSE",
+   "px": 0.03526,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -3.8854,
+   "oi24UsdPct": -4.26823,
+   "oiPkPct": -22.397,
+   "leg14d": 1.5504,
+   "l0": 0.01508,
+   "peak": 0.03846,
+   "retr": 0.136869,
+   "baseLo": 0.03256,
+   "baseHi": 0.03837,
+   "story": [
+    "12-10 11:00 TREND",
+    "12-10 13:00 PAUSE",
+    "12-11 11:00 TREND",
+    "12-11 14:00 PAUSE",
+    "12-12 13:00 TREND",
+    "12-12 18:00 PAUSE",
+    "12-12 20:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797100243230,
    "sk": "2026-12-12 19:30",
@@ -2844,111 +2874,10 @@
    "htf1D": -1,
    "vol24": 6543179,
    "sent": false
-  },
-  {
-   "t": 1796930100000,
-   "sk": "2026-12-10 20:15",
-   "type": "CLEAN15",
-   "coin": "ICNT",
-   "side": "S",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.26580",
-   "et": "MKT",
-   "sl": "0.26805",
-   "slAtr": 0.791749,
-   "tp1": "0.26120",
-   "rr": 2.04073,
-   "tp2": "0.25800",
-   "lev": 20,
-   "trend": "DOWN",
-   "votes": -3,
-   "loc": "AT-S",
-   "score": 9,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.11%)",
-    "4h фитил против"
-   ],
-   "why": [
-    "шорт во поддршка · LOC15 AT-S 0.26560 swingL"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1796929200000,
-   "sk": "2026-12-10 20:00",
-   "type": "CT",
-   "coin": "XPL",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 0.02561,
-   "brkLvl": 0.02509,
-   "brkVolX": 7.63794,
-   "oi24Pct": 3.65195,
-   "oi24UsdPct": 11.7265,
-   "oiPkPct": -1.74049,
-   "leg14d": 0.135797,
-   "l0": 0.0433,
-   "peak": 0.04918,
-   "retr": 4.0085,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "11-21 01:00 BASE",
-    "11-25 19:00 IGNITE",
-    "11-26 02:00 BASE",
-    "12-03 17:00 IGNITE",
-    "12-03 19:00 BASE",
-    "12-08 19:00 BASE",
-    "12-10 20:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1796928370430,
-   "sk": "2026-12-10 19:46",
-   "type": "PALI",
-   "side": "L",
-   "coin": "XPL",
-   "px": 0.0258,
-   "score": 62,
-   "chg24": 8.04,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0240602,
-   "d15": 0.0311817,
-   "baseLo": 0.02303,
-   "baseHi": 0.02502,
-   "volX": 8.85891,
-   "barX": 12.2605,
-   "brk": 0.0323741,
-   "oiPct": 3.56688,
-   "taker": 0.516571,
-   "obv": false,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1796930100000,
-    "sk": "2026-12-10 20:15",
-    "coin": "ICNT",
-    "side": "S",
-    "gate": "B·мал flush",
-    "entry": 0.2658,
-    "sl": 0.268054,
-    "tp1": 0.2612,
-    "tp2": 0.258,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
    {
     "t": 1796940000000,
     "sk": "2026-12-10 23:00",
@@ -3119,24 +3048,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1796928370430,
-    "sk": "2026-12-10 19:46",
-    "type": "PALI",
-    "coin": "XPL",
-    "px": 0.0258,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.0100775,
-     "dn": -0.10155,
-     "end": -0.0848837
-    }
-   },
    {
     "t": 1796935720433,
     "sk": "2026-12-10 21:48",
@@ -3933,14 +3844,14 @@
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 13,
+    "n": 12,
     "TP": 5,
-    "SL": 6
+    "SL": 5
    },
    "alarms": {
-    "n": 45,
+    "n": 44,
     "TP": 4,
-    "SL": 12
+    "SL": 11
    }
   }
  }
