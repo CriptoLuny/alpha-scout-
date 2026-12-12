@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-12T05:45:23.971Z",
- "generatedSk": "2026-12-12 06:45",
+ "generated": "2026-12-12T06:15:26.189Z",
+ "generatedSk": "2026-12-12 07:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,41 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 24,
   "PALI": 46,
   "CLEAN15": 14,
-  "CT": 23,
   "IGN": 15,
   "RUN": 6,
   "DMP": 13,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797055200000,
+   "sk": "2026-12-12 07:00",
+   "type": "CT",
+   "coin": "DOOD",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.001127,
+   "brkLvl": 0.00111,
+   "brkVolX": 149.676,
+   "oi24Pct": 57.2621,
+   "oi24UsdPct": 70.5348,
+   "oiPkPct": 41.7436,
+   "leg14d": 0.159539,
+   "l0": 0.001216,
+   "peak": 0.00141,
+   "retr": 1.45876,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-21 13:00 BASE",
+    "12-11 09:00 BASE",
+    "12-12 07:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797053452367,
    "sk": "2026-12-12 06:30",
