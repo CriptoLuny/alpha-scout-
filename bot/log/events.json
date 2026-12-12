@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-12T16:30:24.477Z",
- "generatedSk": "2026-12-12 17:30",
+ "generated": "2026-12-12T17:15:24.974Z",
+ "generatedSk": "2026-12-12 18:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,7 +20,7 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "PALI": 44,
-  "CT": 24,
+  "CT": 25,
   "RUN": 6,
   "CLEAN15": 13,
   "IGN": 15,
@@ -28,6 +28,61 @@
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797094993237,
+   "sk": "2026-12-12 18:03",
+   "type": "PALI",
+   "side": "L",
+   "coin": "PONS",
+   "px": 0.1524,
+   "score": 75,
+   "chg24": 29.813,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0203713,
+   "d15": 0.0497047,
+   "baseLo": 0.1148,
+   "baseHi": 0.1421,
+   "volX": 6.78504,
+   "barX": 16.8321,
+   "brk": 0.0668543,
+   "oiPct": 6.21647,
+   "taker": 0.515802,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +30%",
+   "shortPlan": null
+  },
+  {
+   "t": 1797094800000,
+   "sk": "2026-12-12 18:00",
+   "type": "CT",
+   "coin": "SOXL",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 34.55,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -8.50418,
+   "oi24UsdPct": -6.81728,
+   "oiPkPct": -14.3662,
+   "leg14d": 1.02393,
+   "l0": 24.66,
+   "peak": 49.91,
+   "retr": 0.608317,
+   "baseLo": 28.29,
+   "baseHi": 34.79,
+   "story": [
+    "12-03 22:00 IGNITE",
+    "12-04 00:00 TREND",
+    "12-04 05:00 PAUSE",
+    "12-04 06:00 GASI",
+    "12-10 01:00 IGNITE",
+    "12-10 04:00 PULLBACK",
+    "12-12 18:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797092263480,
    "sk": "2026-12-12 17:17",
@@ -2902,31 +2957,6 @@
     "tp1": 0.0908054,
     "tp2": 0.083205
    }
-  },
-  {
-   "t": 1796922910425,
-   "sk": "2026-12-10 18:15",
-   "type": "PALI",
-   "side": "L",
-   "coin": "CKB",
-   "px": 0.0015589,
-   "score": 84,
-   "chg24": 19.603,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0369788,
-   "d15": 0.0442564,
-   "baseLo": 0.0012462,
-   "baseHi": 0.0014849,
-   "volX": 5.41478,
-   "barX": 11.813,
-   "brk": 0.0513839,
-   "oiPct": 13.0409,
-   "taker": 0.544575,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3115,24 +3145,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1796922910425,
-    "sk": "2026-12-10 18:15",
-    "type": "PALI",
-    "coin": "CKB",
-    "px": 0.0015589,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.00744114,
-     "dn": -0.0546539,
-     "end": -0.020399
-    }
-   },
    {
     "t": 1796923960421,
     "sk": "2026-12-10 18:32",
@@ -3983,7 +3995,7 @@
     "SL": 6
    },
    "alarms": {
-    "n": 48,
+    "n": 47,
     "TP": 4,
     "SL": 13
    }
