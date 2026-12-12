@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-12T18:15:26.299Z",
- "generatedSk": "2026-12-12 19:15",
+ "generated": "2026-12-12T18:45:24.973Z",
+ "generatedSk": "2026-12-12 19:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 44,
   "CT": 26,
-  "PALI": 43,
   "RUN": 5,
   "CLEAN15": 13,
   "IGN": 15,
   "DMP": 11,
-  "GASI": 2
+  "GASI": 1
  },
  "events": [
+  {
+   "t": 1797100243230,
+   "sk": "2026-12-12 19:30",
+   "type": "PALI",
+   "side": "L",
+   "coin": "IDOL",
+   "px": 0.026491,
+   "score": 57,
+   "chg24": 14.789,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.0304056,
+   "d15": 0.0152901,
+   "baseLo": 0.02251,
+   "baseHi": 0.025331,
+   "volX": 46.8416,
+   "barX": 193.935,
+   "brk": 0.0411354,
+   "oiPct": 5.13086,
+   "taker": 0.509261,
+   "obv": false,
+   "ad": false,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1797098400000,
    "sk": "2026-12-12 19:00",
@@ -2906,33 +2931,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1796926690458,
-   "sk": "2026-12-10 19:18",
-   "type": "GASI",
-   "side": "S",
-   "coin": "SAPIEN",
-   "px": 0.03231,
-   "score": 74,
-   "chg24": 7.271,
-   "sent": true,
-   "peak": 0.03616,
-   "legLow": 0.02943,
-   "leg": 0.228678,
-   "dd": 0.107577,
-   "ddAtr": 9.2619,
-   "retr": 0.578009,
-   "barsNoHigh": 23,
-   "taker": 0.462664,
-   "obvDiv": true,
-   "adDiv": true,
-   "oiFromPeakPct": -18.3651,
-   "trapped": false,
-   "unwind": true,
-   "f236": 0.0345717,
-   "f382": 0.0335891,
-   "f5": 0.032795
   }
  ],
  "outcomes": {
@@ -3121,19 +3119,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1796926690458,
-    "sk": "2026-12-10 19:18",
-    "type": "GASI",
-    "coin": "SAPIEN",
-    "px": 0.03231,
-    "sim": null,
-    "after4h": {
-     "up": 0.0259981,
-     "dn": -0.00185701,
-     "end": 0.0160941
-    }
-   },
    {
     "t": 1796928370430,
     "sk": "2026-12-10 19:46",
@@ -3924,6 +3909,24 @@
      "up": 0.102327,
      "dn": -0.116106,
      "end": -0.101536
+    }
+   },
+   {
+    "t": 1797070642829,
+    "sk": "2026-12-12 11:17",
+    "type": "PALI",
+    "coin": "RIVER",
+    "px": 1.1883,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.08752,
+     "dn": -0.0483043,
+     "end": -0.0150635
     }
    }
   ],
