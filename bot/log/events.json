@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-12T04:15:24.573Z",
- "generatedSk": "2026-12-12 05:15",
+ "generated": "2026-12-12T05:30:24.953Z",
+ "generatedSk": "2026-12-12 06:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -2998,20 +2998,6 @@
  "outcomes": {
   "clean15": [
    {
-    "t": 1796878800000,
-    "sk": "2026-12-10 06:00",
-    "coin": "GIGGLE",
-    "side": "S",
-    "gate": "B·мал flush",
-    "entry": 16.26,
-    "sl": 16.336,
-    "tp1": 16.1275,
-    "tp2": 16.09,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
-   {
     "t": 1796895900000,
     "sk": "2026-12-10 10:45",
     "coin": "AERO",
@@ -3150,6 +3136,20 @@
     "res": "NOFILL",
     "tp2hit": false,
     "R": 0
+   },
+   {
+    "t": 1797035400000,
+    "sk": "2026-12-12 01:30",
+    "coin": "XRP",
+    "side": "L",
+    "gate": "B·TP1 1-2R",
+    "entry": 0.7773,
+    "sl": 0.772971,
+    "tp1": 0.783,
+    "tp2": 0.7847,
+    "res": "NONE",
+    "tp2hit": false,
+    "R": 0.51
    }
   ],
   "alarms": [
@@ -4072,7 +4072,7 @@
    "clean15": {
     "n": 11,
     "TP": 2,
-    "SL": 8
+    "SL": 7
    },
    "alarms": {
     "n": 51,
