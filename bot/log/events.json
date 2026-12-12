@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-12T00:15:24.932Z",
- "generatedSk": "2026-12-12 01:15",
+ "generated": "2026-12-12T00:30:25.231Z",
+ "generatedSk": "2026-12-12 01:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,47 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 11,
   "IGN": 12,
   "DMP": 13,
   "PALI": 42,
   "CT": 21,
-  "CLEAN15": 10,
   "RUN": 5,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797035400000,
+   "sk": "2026-12-12 01:30",
+   "type": "CLEAN15",
+   "coin": "XRP",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.77730",
+   "et": "MKT",
+   "sl": "0.77297",
+   "slAtr": 1.39847,
+   "tp1": "0.78300",
+   "rr": 1.31683,
+   "tp2": "0.78470",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 1,
+   "loc": "AT-R",
+   "score": 11,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "TP1 1.3R без TP2≥2R",
+    "сабота 00–06 UTC"
+   ],
+   "why": [
+    "лонг во отпор · LOC15 AT-R 0.77800 swingL"
+   ],
+   "sent": true
+  },
   {
    "t": 1797033600000,
    "sk": "2026-12-12 01:00",
@@ -2651,20 +2683,6 @@
  "outcomes": {
   "clean15": [
    {
-    "t": 1796862600000,
-    "sk": "2026-12-10 01:30",
-    "coin": "FIGHT",
-    "side": "L",
-    "gate": "B·мал flush",
-    "entry": 0.0282247,
-    "sl": 0.0272814,
-    "tp1": 0.02952,
-    "tp2": 0.0304,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
-   {
     "t": 1796878800000,
     "sk": "2026-12-10 06:00",
     "coin": "GIGGLE",
@@ -3737,9 +3755,9 @@
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 12,
+    "n": 11,
     "TP": 2,
-    "SL": 9
+    "SL": 8
    },
    "alarms": {
     "n": 51,
