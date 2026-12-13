@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-13T01:30:25.394Z",
- "generatedSk": "2026-12-13 02:30",
+ "generated": "2026-12-13T01:45:24.754Z",
+ "generatedSk": "2026-12-13 02:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -28,6 +28,31 @@
   "IGN": 12
  },
  "events": [
+  {
+   "t": 1797125623893,
+   "sk": "2026-12-13 02:33",
+   "type": "PALI",
+   "side": "L",
+   "coin": "DATAIP",
+   "px": 0.06088,
+   "score": 84,
+   "chg24": 8.173,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0311342,
+   "d15": 0.0482094,
+   "baseLo": 0.05217,
+   "baseHi": 0.05768,
+   "volX": 21.9165,
+   "barX": 45.3401,
+   "brk": 0.0286061,
+   "oiPct": 13.1746,
+   "taker": 0.510347,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1797124784322,
    "sk": "2026-12-13 02:19",
@@ -2926,31 +2951,6 @@
    "ad": false,
    "chase": "CHASE +20%",
    "shortPlan": null
-  },
-  {
-   "t": 1796953141040,
-   "sk": "2026-12-11 02:39",
-   "type": "PALI",
-   "side": "L",
-   "coin": "HEMI",
-   "px": 0.00249,
-   "score": 70,
-   "chg24": 13.13,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0194998,
-   "d15": 0.0379279,
-   "baseLo": 0.002169,
-   "baseHi": 0.002357,
-   "volX": 6.2299,
-   "barX": 20.5168,
-   "brk": 0.0271532,
-   "oiPct": 8.22069,
-   "taker": 0.522336,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3094,27 +3094,23 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1797110100000,
+    "sk": "2026-12-12 22:15",
+    "coin": "1000PEPE",
+    "side": "S",
+    "gate": "B·мал flush",
+    "entry": 0.0035444,
+    "sl": 0.00356084,
+    "tp1": 0.0035255,
+    "tp2": 0.0035203,
+    "res": "TP1",
+    "tp2hit": true,
+    "R": 1.47
    }
   ],
   "alarms": [
-   {
-    "t": 1796953141040,
-    "sk": "2026-12-11 02:39",
-    "type": "PALI",
-    "coin": "HEMI",
-    "px": 0.00249,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.101606,
-     "dn": -0.0686747,
-     "end": 0.086747
-    }
-   },
    {
     "t": 1796953561031,
     "sk": "2026-12-11 02:46",
@@ -3911,14 +3907,14 @@
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 10,
-    "TP": 4,
+    "n": 11,
+    "TP": 5,
     "SL": 4
    },
    "alarms": {
-    "n": 45,
+    "n": 44,
     "TP": 5,
-    "SL": 11
+    "SL": 10
    }
   }
  }
