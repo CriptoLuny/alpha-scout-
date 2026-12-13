@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-13T04:00:24.781Z",
- "generatedSk": "2026-12-13 05:00",
+ "generated": "2026-12-13T04:15:25.184Z",
+ "generatedSk": "2026-12-13 05:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,12 +20,12 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "CLEAN15": 12,
+  "CT": 26,
+  "IGN": 13,
+  "DMP": 9,
   "PALI": 44,
-  "DMP": 8,
-  "CT": 25,
   "GASI": 1,
-  "RUN": 5,
-  "IGN": 12
+  "RUN": 5
  },
  "events": [
   {
@@ -57,6 +57,70 @@
    ],
    "why": [],
    "sent": true
+  },
+  {
+   "t": 1797134400000,
+   "sk": "2026-12-13 05:00",
+   "type": "CT",
+   "coin": "CYPH",
+   "phase": "NEWBASE",
+   "from": "PAUSE",
+   "px": 10.413,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -6.55381,
+   "oi24UsdPct": -6.18269,
+   "oiPkPct": 52.1325,
+   "leg14d": 9.29123,
+   "l0": 1.14,
+   "peak": 11.732,
+   "retr": 0.124528,
+   "baseLo": 9.824,
+   "baseHi": 11.611,
+   "story": [
+    "12-11 05:00 TREND",
+    "12-11 12:00 PAUSE",
+    "12-11 16:00 TREND",
+    "12-11 19:00 PAUSE",
+    "12-12 14:00 TREND",
+    "12-13 00:00 PAUSE",
+    "12-13 05:00 NEWBASE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797134400000,
+   "sk": "2026-12-13 05:00",
+   "type": "IGN",
+   "coin": "BULLA",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.006326,
+   "inv": 0.00542,
+   "riskPct": 14.3218,
+   "mom": "CCI DIV",
+   "momT": 1796990400000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 7173570,
+   "sent": false
+  },
+  {
+   "t": 1797134400000,
+   "sk": "2026-12-13 05:00",
+   "type": "DMP",
+   "coin": "NMR",
+   "side": "S",
+   "tf": "4h",
+   "px": 7.72,
+   "inv": 8.49,
+   "riskPct": 9.97409,
+   "mom": "CCI DIV",
+   "momT": 1797048000000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 7448051,
+   "sent": false
   },
   {
    "t": 1797130873884,
