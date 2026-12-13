@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-13T21:30:24.705Z",
- "generatedSk": "2026-12-13 22:30",
+ "generated": "2026-12-13T22:45:25.610Z",
+ "generatedSk": "2026-12-13 23:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,42 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "GASI": 2,
   "IGN": 12,
   "PALI": 34,
   "CLEAN15": 12,
   "CT": 28,
   "DMP": 5,
-  "GASI": 1,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1797201132705,
+   "sk": "2026-12-13 23:32",
+   "type": "GASI",
+   "side": "S",
+   "coin": "SQD",
+   "px": 0.00952,
+   "score": 83,
+   "chg24": 6.846,
+   "sent": true,
+   "peak": 0.01113,
+   "legLow": 0.0086,
+   "leg": 0.294186,
+   "dd": 0.140162,
+   "ddAtr": 9.02479,
+   "retr": 0.616601,
+   "barsNoHigh": 17,
+   "taker": 0.447478,
+   "obvDiv": true,
+   "adDiv": true,
+   "oiFromPeakPct": -8.33981,
+   "trapped": false,
+   "unwind": true,
+   "f236": 0.0105329,
+   "f382": 0.0101635,
+   "f5": 0.009865
+  },
   {
    "t": 1797192000000,
    "sk": "2026-12-13 21:00",
@@ -2612,6 +2639,20 @@
     "res": "NONE",
     "tp2hit": false,
     "R": -0.04
+   },
+   {
+    "t": 1797183900000,
+    "sk": "2026-12-13 18:45",
+    "coin": "GOAT",
+    "side": "S",
+    "gate": "B",
+    "entry": 0.01015,
+    "sl": 0.0102521,
+    "tp1": 0.00993,
+    "tp2": 0.00976,
+    "res": "TP1",
+    "tp2hit": false,
+    "R": 2.16
    }
   ],
   "alarms": [
@@ -3185,19 +3226,73 @@
      "dn": -0.0164051,
      "end": 0.0559914
     }
+   },
+   {
+    "t": 1797167752406,
+    "sk": "2026-12-13 14:15",
+    "type": "PALI",
+    "coin": "JOE",
+    "px": 0.02514,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.104614,
+     "dn": -0.0791567,
+     "end": 0.0278441
+    }
+   },
+   {
+    "t": 1797167752406,
+    "sk": "2026-12-13 14:15",
+    "type": "PALI",
+    "coin": "CKB",
+    "px": 0.0012818,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": -0.14
+    },
+    "after4h": {
+     "up": 0.0247308,
+     "dn": -0.046029,
+     "end": -0.0440006
+    }
+   },
+   {
+    "t": 1797169642218,
+    "sk": "2026-12-13 14:47",
+    "type": "PALI",
+    "coin": "INIT",
+    "px": 0.18276,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.310571,
+     "dn": -0.00766032,
+     "end": 0.0464544
+    }
    }
   ],
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 10,
-    "TP": 4,
+    "n": 11,
+    "TP": 5,
     "SL": 4
    },
    "alarms": {
-    "n": 32,
+    "n": 35,
     "TP": 4,
-    "SL": 6
+    "SL": 7
    }
   }
  }
