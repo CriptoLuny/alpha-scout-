@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-13T19:15:27.398Z",
- "generatedSk": "2026-12-13 20:15",
+ "generated": "2026-12-13T20:15:26.916Z",
+ "generatedSk": "2026-12-13 21:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,32 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "IGN": 12,
   "PALI": 34,
   "CLEAN15": 12,
   "CT": 29,
-  "IGN": 13,
   "DMP": 5,
   "GASI": 1,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1797192000000,
+   "sk": "2026-12-13 21:00",
+   "type": "IGN",
+   "coin": "LIT",
+   "side": "L",
+   "tf": "4h",
+   "px": 2.122,
+   "inv": 1.8044,
+   "riskPct": 14.967,
+   "mom": "CCI DIV",
+   "momT": 1797076800000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 26581613,
+   "sent": false
+  },
   {
    "t": 1797184972407,
    "sk": "2026-12-13 19:02",
@@ -2482,40 +2499,6 @@
     "12-11 22:00 GASI"
    ],
    "sent": true
-  },
-  {
-   "t": 1797019200000,
-   "sk": "2026-12-11 21:00",
-   "type": "IGN",
-   "coin": "BULLA",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.006283,
-   "inv": 0.00542,
-   "riskPct": 13.7355,
-   "mom": "CCI DIV",
-   "momT": 1796990400000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 12005954,
-   "sent": false
-  },
-  {
-   "t": 1797019200000,
-   "sk": "2026-12-11 21:00",
-   "type": "IGN",
-   "coin": "GRAM",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.78,
-   "inv": 0.73,
-   "riskPct": 6.41026,
-   "mom": "Mom DIV",
-   "momT": 1796932800000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 9241747,
-   "sent": false
   }
  ],
  "outcomes": {
@@ -3196,6 +3179,24 @@
      "dn": -0.113005,
      "end": -0.0976553
     }
+   },
+   {
+    "t": 1797160621425,
+    "sk": "2026-12-13 12:17",
+    "type": "PALI",
+    "coin": "ICNT",
+    "px": 0.3303,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.071753,
+     "dn": -0.0178625,
+     "end": 0.0236149
+    }
    }
   ],
   "sync": [],
@@ -3206,7 +3207,7 @@
     "SL": 4
    },
    "alarms": {
-    "n": 30,
+    "n": 31,
     "TP": 4,
     "SL": 6
    }
