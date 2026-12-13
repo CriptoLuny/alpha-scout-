@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-13T14:00:25.903Z",
- "generatedSk": "2026-12-13 15:00",
+ "generated": "2026-12-13T14:15:26.136Z",
+ "generatedSk": "2026-12-13 15:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 39,
-  "CT": 28,
+  "CT": 29,
+  "PALI": 38,
   "CLEAN15": 13,
   "IGN": 16,
   "DMP": 6,
@@ -28,6 +28,36 @@
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1797170400000,
+   "sk": "2026-12-13 15:00",
+   "type": "CT",
+   "coin": "GIGGLE",
+   "phase": "GASI",
+   "from": "PAUSE",
+   "px": 18.95,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -8.95231,
+   "oi24UsdPct": -14.1479,
+   "oiPkPct": -12.5986,
+   "leg14d": 0.607843,
+   "l0": 13.77,
+   "peak": 22.14,
+   "retr": 0.381123,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-12 20:00 TREND",
+    "12-12 22:00 PAUSE",
+    "12-13 00:00 TREND",
+    "12-13 03:00 PAUSE",
+    "12-13 06:00 TREND",
+    "12-13 10:00 PAUSE",
+    "12-13 15:00 GASI"
+   ],
+   "sent": true
+  },
   {
    "t": 1797169642218,
    "sk": "2026-12-13 14:47",
@@ -2683,31 +2713,6 @@
    "ad": true,
    "chase": "CHASE +20%",
    "shortPlan": null
-  },
-  {
-   "t": 1796997851512,
-   "sk": "2026-12-11 15:04",
-   "type": "PALI",
-   "side": "L",
-   "coin": "AKE",
-   "px": 0.0006284,
-   "score": 58,
-   "chg24": 19.878,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.00386685,
-   "d15": 0.0374765,
-   "baseLo": 0.0005092,
-   "baseHi": 0.0005969,
-   "volX": 3.4466,
-   "barX": 7.61356,
-   "brk": 0.0462389,
-   "oiPct": 2.63122,
-   "taker": 0.519509,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2882,24 +2887,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1796997851512,
-    "sk": "2026-12-11 15:04",
-    "type": "PALI",
-    "coin": "AKE",
-    "px": 0.0006284,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0757479,
-     "dn": -0.0738383,
-     "end": 0.0593571
-    }
-   },
    {
     "t": 1797000371512,
     "sk": "2026-12-11 15:46",
@@ -3509,7 +3496,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 33,
+    "n": 32,
     "TP": 4,
     "SL": 5
    }
