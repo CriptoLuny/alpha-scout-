@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-14T11:45:24.761Z",
- "generatedSk": "2026-12-14 12:45",
+ "generated": "2026-12-14T12:15:26.112Z",
+ "generatedSk": "2026-12-14 13:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,163 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 36,
+  "CT": 32,
+  "DMP": 6,
+  "IGN": 10,
   "CLEAN15": 10,
-  "CT": 29,
-  "PALI": 35,
   "GASI": 3,
-  "DMP": 5,
-  "RUN": 2,
-  "IGN": 8
+  "RUN": 2
  },
  "events": [
+  {
+   "t": 1797249623501,
+   "sk": "2026-12-14 13:00",
+   "type": "PALI",
+   "side": "L",
+   "coin": "ERA",
+   "px": 0.04726,
+   "score": 58,
+   "chg24": 5.845,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0266238,
+   "d15": 0.039131,
+   "baseLo": 0.04429,
+   "baseHi": 0.04587,
+   "volX": 12.6596,
+   "barX": 68.4418,
+   "brk": 0.0172226,
+   "oiPct": 2.44023,
+   "taker": 0.607994,
+   "obv": true,
+   "ad": false,
+   "chase": "",
+   "shortPlan": null
+  },
+  {
+   "t": 1797249600000,
+   "sk": "2026-12-14 13:00",
+   "type": "CT",
+   "coin": "SKYAI",
+   "phase": "IGNITE",
+   "from": "PAUSE",
+   "px": 0.05905,
+   "brkLvl": 0.05784,
+   "brkVolX": 6.78636,
+   "oi24Pct": -21.8428,
+   "oi24UsdPct": 8.2196,
+   "oiPkPct": -12.5559,
+   "leg14d": 2.49946,
+   "l0": 0.01852,
+   "peak": 0.06481,
+   "retr": 0.124433,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-10 15:00 TREND",
+    "12-11 03:00 PAUSE",
+    "12-11 13:00 TREND",
+    "12-12 06:00 PAUSE",
+    "12-12 21:00 PULLBACK",
+    "12-13 17:00 PAUSE",
+    "12-14 13:00 IGNITE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797249600000,
+   "sk": "2026-12-14 13:00",
+   "type": "CT",
+   "coin": "ERA",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.04666,
+   "brkLvl": 0.04627,
+   "brkVolX": 17.116,
+   "oi24Pct": -2.93768,
+   "oi24UsdPct": -2.1551,
+   "oiPkPct": -26.3943,
+   "leg14d": 0.0779042,
+   "l0": 0.05802,
+   "peak": 0.06254,
+   "retr": 3.51327,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-21 01:00 BASE",
+    "11-30 01:00 BASE",
+    "12-01 10:00 BASE",
+    "12-06 20:00 IGNITE",
+    "12-08 23:00 BASE",
+    "12-14 13:00 IGNITE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797249600000,
+   "sk": "2026-12-14 13:00",
+   "type": "CT",
+   "coin": "TRUST",
+   "phase": "NEWBASE",
+   "from": "PAUSE",
+   "px": 0.08049,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -2.85489,
+   "oi24UsdPct": 4.91833,
+   "oiPkPct": -3.57523,
+   "leg14d": 1.54223,
+   "l0": 0.03611,
+   "peak": 0.0918,
+   "retr": 0.203089,
+   "baseLo": 0.0711,
+   "baseHi": 0.08141,
+   "story": [
+    "12-11 14:00 TREND",
+    "12-11 17:00 PAUSE",
+    "12-11 19:00 TREND",
+    "12-11 23:00 PAUSE",
+    "12-12 10:00 TREND",
+    "12-12 13:00 PAUSE",
+    "12-14 13:00 NEWBASE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797249600000,
+   "sk": "2026-12-14 13:00",
+   "type": "DMP",
+   "coin": "XLM",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.12176,
+   "inv": 0.12797,
+   "riskPct": 5.1002,
+   "mom": "Mom DIV",
+   "momT": 1797148800000,
+   "flow": "CCI↓0",
+   "htf1D": 0,
+   "vol24": 20333678,
+   "sent": false
+  },
+  {
+   "t": 1797249600000,
+   "sk": "2026-12-14 13:00",
+   "type": "IGN",
+   "coin": "TIA",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.2418,
+   "inv": 0.2295,
+   "riskPct": 5.08685,
+   "mom": "CCI DIV",
+   "momT": 1797134400000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 22625663,
+   "sent": false
+  },
   {
    "t": 1797248700000,
    "sk": "2026-12-14 12:45",
@@ -682,6 +830,23 @@
    "flow": "sync UP",
    "htf1D": null,
    "vol24": 5604922,
+   "sent": false
+  },
+  {
+   "t": 1797206400000,
+   "sk": "2026-12-14 01:00",
+   "type": "IGN",
+   "coin": "MAGIC",
+   "side": "L",
+   "tf": "1D",
+   "px": 0.07227,
+   "inv": 0.05096,
+   "riskPct": 29.4866,
+   "mom": "CCI DIV",
+   "momT": 1796774400000,
+   "flow": "sync UP",
+   "htf1D": null,
+   "vol24": 5186658,
    "sent": false
   },
   {
@@ -3055,6 +3220,24 @@
      "dn": -0.039075,
      "end": 0.111643
     }
+   },
+   {
+    "t": 1797220022670,
+    "sk": "2026-12-14 04:47",
+    "type": "RUN",
+    "coin": "O",
+    "px": 0.7435,
+    "sim": {
+     "v": "R1",
+     "res": "TP1",
+     "tp2hit": false,
+     "R": 1.62
+    },
+    "after4h": {
+     "up": 0.0550101,
+     "dn": -0.0949563,
+     "end": -0.0150639
+    }
    }
   ],
   "sync": [
@@ -3192,8 +3375,8 @@
     "SL": 3
    },
    "alarms": {
-    "n": 30,
-    "TP": 4,
+    "n": 31,
+    "TP": 5,
     "SL": 3
    }
   }
