@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-14T04:00:25.710Z",
- "generatedSk": "2026-12-14 05:00",
+ "generated": "2026-12-14T04:15:25.161Z",
+ "generatedSk": "2026-12-14 05:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,32 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "DMP": 5,
   "RUN": 3,
   "CT": 29,
   "PALI": 31,
   "IGN": 8,
   "GASI": 2,
-  "CLEAN15": 9,
-  "DMP": 4
+  "CLEAN15": 8
  },
  "events": [
+  {
+   "t": 1797220800000,
+   "sk": "2026-12-14 05:00",
+   "type": "DMP",
+   "coin": "AVAX",
+   "side": "S",
+   "tf": "4h",
+   "px": 5.726,
+   "inv": 5.982,
+   "riskPct": 4.47083,
+   "mom": "CCI DIV",
+   "momT": 1797120000000,
+   "flow": "CCI↓0",
+   "htf1D": 0,
+   "vol24": 39752294,
+   "sent": false
+  },
   {
    "t": 1797220022670,
    "sk": "2026-12-14 04:47",
@@ -2262,56 +2279,10 @@
    "ad": false,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797048900000,
-   "sk": "2026-12-12 05:15",
-   "type": "CLEAN15",
-   "coin": "TRUST",
-   "side": "L",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.07917",
-   "et": "LIMIT",
-   "sl": "0.07809",
-   "slAtr": 1.03909,
-   "tp1": "0.08179",
-   "rr": 2.40885,
-   "tp2": "0.08215",
-   "lev": 20,
-   "trend": "UP",
-   "votes": 2,
-   "loc": "AT-R",
-   "score": 12,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.15%)",
-    "сабота 00–06 UTC"
-   ],
-   "why": [
-    "лонг во отпор · LOC15 AT-R 0.07966 swingL"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797048900000,
-    "sk": "2026-12-12 05:15",
-    "coin": "TRUST",
-    "side": "L",
-    "gate": "B·мал flush",
-    "entry": 0.0791728,
-    "sl": 0.0780863,
-    "tp1": 0.08179,
-    "tp2": 0.08215,
-    "res": "TP1",
-    "tp2hit": true,
-    "R": 2.74
-   },
    {
     "t": 1797061500000,
     "sk": "2026-12-12 08:45",
@@ -2987,8 +2958,8 @@
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 8,
-    "TP": 4,
+    "n": 7,
+    "TP": 3,
     "SL": 3
    },
    "alarms": {
