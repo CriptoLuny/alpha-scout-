@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-14T05:15:25.751Z",
- "generatedSk": "2026-12-14 06:15",
+ "generated": "2026-12-14T05:45:25.645Z",
+ "generatedSk": "2026-12-14 06:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,47 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 33,
+  "CLEAN15": 9,
+  "PALI": 32,
   "CT": 30,
   "DMP": 5,
   "RUN": 3,
   "IGN": 8,
-  "GASI": 2,
-  "CLEAN15": 8
+  "GASI": 2
  },
  "events": [
+  {
+   "t": 1797227100000,
+   "sk": "2026-12-14 06:45",
+   "type": "CLEAN15",
+   "coin": "PAXG",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "3,689.45",
+   "et": "LIMIT",
+   "sl": "3,695.43",
+   "slAtr": 0.93788,
+   "tp1": "3,680.72",
+   "rr": 1.45823,
+   "tp2": "3,671.99",
+   "lev": 20,
+   "trend": "DOWN",
+   "votes": -3,
+   "loc": "AT-S",
+   "score": 11,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.13%)",
+    "TP1 1.5R без TP2≥2R"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 3,685.61 Fib.618"
+   ],
+   "sent": true
+  },
   {
    "t": 1797224432876,
    "sk": "2026-12-14 06:00",
@@ -2334,31 +2366,6 @@
     "12-12 07:00 IGNITE"
    ],
    "sent": true
-  },
-  {
-   "t": 1797053452367,
-   "sk": "2026-12-12 06:30",
-   "type": "PALI",
-   "side": "L",
-   "coin": "DOOD",
-   "px": 0.001111,
-   "score": 87,
-   "chg24": 7.033,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": -0.0313862,
-   "d15": 0.0659589,
-   "baseLo": 0.001016,
-   "baseHi": 0.00107,
-   "volX": 53.9387,
-   "barX": 318.51,
-   "brk": 0.071028,
-   "oiPct": 37.8913,
-   "taker": 0.451228,
-   "obv": true,
-   "ad": false,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2463,24 +2470,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797053452367,
-    "sk": "2026-12-12 06:30",
-    "type": "PALI",
-    "coin": "DOOD",
-    "px": 0.001111,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.129613,
-     "dn": -0.0531053,
-     "end": 0.109811
-    }
-   },
    {
     "t": 1797061642363,
     "sk": "2026-12-12 08:47",
@@ -3043,9 +3032,9 @@
     "SL": 3
    },
    "alarms": {
-    "n": 32,
+    "n": 31,
     "TP": 3,
-    "SL": 5
+    "SL": 4
    }
   }
  }
