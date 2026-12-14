@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-14T02:15:25.961Z",
- "generatedSk": "2026-12-14 03:15",
+ "generated": "2026-12-14T03:15:25.788Z",
+ "generatedSk": "2026-12-14 04:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CT": 30,
-  "PALI": 32,
+  "CT": 31,
+  "PALI": 31,
   "RUN": 3,
   "IGN": 10,
   "GASI": 2,
-  "CLEAN15": 11,
+  "CLEAN15": 10,
   "DMP": 4
  },
  "events": [
+  {
+   "t": 1797217200000,
+   "sk": "2026-12-14 04:00",
+   "type": "CT",
+   "coin": "STRK",
+   "phase": "IGNITE",
+   "from": "NEWBASE",
+   "px": 0.04112,
+   "brkLvl": 0.04101,
+   "brkVolX": 4.22338,
+   "oi24Pct": 5.20103,
+   "oi24UsdPct": 17.5668,
+   "oiPkPct": 17.8157,
+   "leg14d": 1.98486,
+   "l0": 0.02444,
+   "peak": 0.07295,
+   "retr": 0.656153,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-06 10:00 TREND",
+    "12-07 00:00 GASI",
+    "12-08 01:00 PULLBACK",
+    "12-08 04:00 PAUSE",
+    "12-08 12:00 PULLBACK",
+    "12-10 15:00 NEWBASE",
+    "12-14 04:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797213600000,
    "sk": "2026-12-14 03:00",
@@ -2391,84 +2421,10 @@
    ],
    "why": [],
    "sent": true
-  },
-  {
-   "t": 1797044400000,
-   "sk": "2026-12-12 04:00",
-   "type": "CLEAN15",
-   "coin": "FF",
-   "side": "S",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.04477",
-   "et": "LIMIT",
-   "sl": "0.04521",
-   "slAtr": 1.10442,
-   "tp1": "0.04416",
-   "rr": 1.40782,
-   "tp2": "0.04376",
-   "lev": 20,
-   "trend": "DOWN",
-   "votes": -3,
-   "loc": "AT-S",
-   "score": 12,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.05%)",
-    "TP1 1.4R делумно → TP2 2.3R",
-    "OI ≈ 30d max (99%)",
-    "4h фитил против",
-    "сабота 00–06 UTC"
-   ],
-   "why": [
-    "шорт во поддршка · LOC15 AT-S 0.04471 swingL"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797042122735,
-   "sk": "2026-12-12 03:22",
-   "type": "PALI",
-   "side": "L",
-   "coin": "CLO",
-   "px": 0.03495,
-   "score": 80,
-   "chg24": 18.716,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0218736,
-   "d15": 0.0137711,
-   "baseLo": 0.02876,
-   "baseHi": 0.0308,
-   "volX": 78.7186,
-   "barX": 191.407,
-   "brk": 0.110065,
-   "oiPct": 11.0315,
-   "taker": 0.459004,
-   "obv": true,
-   "ad": false,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797044400000,
-    "sk": "2026-12-12 04:00",
-    "coin": "FF",
-    "side": "S",
-    "gate": "B·мал flush",
-    "entry": 0.0447729,
-    "sl": 0.0452083,
-    "tp1": 0.04416,
-    "tp2": 0.04376,
-    "res": "TP1",
-    "tp2hit": true,
-    "R": 2.33
-   },
    {
     "t": 1797047100000,
     "sk": "2026-12-12 04:45",
@@ -2597,24 +2553,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797042122735,
-    "sk": "2026-12-12 03:22",
-    "type": "PALI",
-    "coin": "CLO",
-    "px": 0.03495,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": 2.89
-    },
-    "after4h": {
-     "up": 0.0406295,
-     "dn": -0.0949928,
-     "end": 0.00486409
-    }
-   },
    {
     "t": 1797047162252,
     "sk": "2026-12-12 04:46",
@@ -3185,13 +3123,31 @@
      "dn": -0.0803403,
      "end": -0.0538752
     }
+   },
+   {
+    "t": 1797184972407,
+    "sk": "2026-12-13 19:02",
+    "type": "PALI",
+    "coin": "SAGA",
+    "px": 0.01344,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": 1.24
+    },
+    "after4h": {
+     "up": 0.00372024,
+     "dn": -0.0453869,
+     "end": -0.03125
+    }
    }
   ],
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 10,
-    "TP": 5,
+    "n": 9,
+    "TP": 4,
     "SL": 4
    },
    "alarms": {
