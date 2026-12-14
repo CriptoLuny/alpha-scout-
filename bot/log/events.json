@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-14T10:15:24.471Z",
- "generatedSk": "2026-12-14 11:15",
+ "generated": "2026-12-14T11:00:26.362Z",
+ "generatedSk": "2026-12-14 12:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -22,12 +22,37 @@
   "PALI": 35,
   "GASI": 3,
   "CLEAN15": 9,
-  "CT": 29,
+  "CT": 28,
   "DMP": 5,
   "RUN": 2,
   "IGN": 8
  },
  "events": [
+  {
+   "t": 1797245213264,
+   "sk": "2026-12-14 11:46",
+   "type": "PALI",
+   "side": "L",
+   "coin": "SKYAI",
+   "px": 0.05413,
+   "score": 57,
+   "chg24": 37.63,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0213459,
+   "d15": 0.0582647,
+   "baseLo": 0.03531,
+   "baseHi": 0.05343,
+   "volX": 6.59715,
+   "barX": 9.77766,
+   "brk": 0.0155343,
+   "oiPct": 8.03625,
+   "taker": 0.508378,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +38%",
+   "shortPlan": null
+  },
   {
    "t": 1797242483028,
    "sk": "2026-12-14 11:01",
@@ -2353,61 +2378,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797073200000,
-   "sk": "2026-12-12 12:00",
-   "type": "CT",
-   "coin": "IOTX",
-   "phase": "NEWBASE",
-   "from": "PULLBACK",
-   "px": 0.003297,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": -5.29668,
-   "oi24UsdPct": -10.251,
-   "oiPkPct": 11.5616,
-   "leg14d": 1.82562,
-   "l0": 0.001663,
-   "peak": 0.004699,
-   "retr": 0.461792,
-   "baseLo": 0.003272,
-   "baseHi": 0.004135,
-   "story": [
-    "11-25 14:00 BASE",
-    "12-06 22:00 BASE",
-    "12-09 13:00 IGNITE",
-    "12-09 20:00 TREND",
-    "12-10 00:00 PAUSE",
-    "12-11 09:00 PULLBACK",
-    "12-12 12:00 NEWBASE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797070642829,
-   "sk": "2026-12-12 11:17",
-   "type": "PALI",
-   "side": "L",
-   "coin": "RIVER",
-   "px": 1.1883,
-   "score": 62,
-   "chg24": 69.781,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0209563,
-   "d15": 0.0476761,
-   "baseLo": 0.6963,
-   "baseHi": 1.1317,
-   "volX": 4.73643,
-   "barX": 6.54898,
-   "brk": 0.0580543,
-   "oiPct": 2.33655,
-   "taker": 0.508913,
-   "obv": true,
-   "ad": true,
-   "chase": "CHASE!! +70%",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2498,24 +2468,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797070642829,
-    "sk": "2026-12-12 11:17",
-    "type": "PALI",
-    "coin": "RIVER",
-    "px": 1.1883,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.08752,
-     "dn": -0.0483043,
-     "end": -0.0150635
-    }
-   },
    {
     "t": 1797083662842,
     "sk": "2026-12-12 14:54",
@@ -3182,7 +3134,7 @@
     "SL": 3
    },
    "alarms": {
-    "n": 31,
+    "n": 30,
     "TP": 4,
     "SL": 3
    }
