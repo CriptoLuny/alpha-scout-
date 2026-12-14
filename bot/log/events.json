@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-14T00:15:25.749Z",
- "generatedSk": "2026-12-14 01:15",
+ "generated": "2026-12-14T00:30:25.567Z",
+ "generatedSk": "2026-12-14 01:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,44 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "RUN": 3,
   "IGN": 10,
   "GASI": 2,
   "PALI": 33,
-  "CLEAN15": 12,
+  "CLEAN15": 11,
   "CT": 28,
-  "DMP": 4,
-  "RUN": 2
+  "DMP": 4
  },
  "events": [
+  {
+   "t": 1797207432470,
+   "sk": "2026-12-14 01:17",
+   "type": "RUN",
+   "side": "L",
+   "coin": "TAIKO",
+   "px": 0.07252,
+   "score": 96,
+   "chg24": 74.705,
+   "sent": true,
+   "phase": "RUN",
+   "d5": 0.0374984,
+   "d15": 0.717254,
+   "baseLo": 0.04117,
+   "baseHi": 0.04549,
+   "volX": 181.24,
+   "barX": 1082.97,
+   "brk": 0.61486,
+   "oiPct": 75.2237,
+   "taker": 0.510877,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE!! +75%",
+   "shortPlan": {
+    "sl": 0.0799186,
+    "tp1": 0.0605443,
+    "tp2": 0.056845
+   }
+  },
   {
    "t": 1797206400000,
    "sk": "2026-12-14 01:00",
@@ -2388,56 +2417,10 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797035400000,
-   "sk": "2026-12-12 01:30",
-   "type": "CLEAN15",
-   "coin": "XRP",
-   "side": "L",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.77730",
-   "et": "MKT",
-   "sl": "0.77297",
-   "slAtr": 1.39847,
-   "tp1": "0.78300",
-   "rr": 1.31683,
-   "tp2": "0.78470",
-   "lev": 20,
-   "trend": "RANGE",
-   "votes": 1,
-   "loc": "AT-R",
-   "score": 11,
-   "alpha": false,
-   "fav": false,
-   "flags": [
-    "TP1 1.3R без TP2≥2R",
-    "сабота 00–06 UTC"
-   ],
-   "why": [
-    "лонг во отпор · LOC15 AT-R 0.77800 swingL"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797035400000,
-    "sk": "2026-12-12 01:30",
-    "coin": "XRP",
-    "side": "L",
-    "gate": "B·TP1 1-2R",
-    "entry": 0.7773,
-    "sl": 0.772971,
-    "tp1": 0.783,
-    "tp2": 0.7847,
-    "res": "NONE",
-    "tp2hit": false,
-    "R": 0.51
-   },
    {
     "t": 1797044400000,
     "sk": "2026-12-12 04:00",
@@ -3191,7 +3174,7 @@
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 11,
+    "n": 10,
     "TP": 5,
     "SL": 4
    },
