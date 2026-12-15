@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-15T11:15:24.809Z",
- "generatedSk": "2026-12-15 12:15",
+ "generated": "2026-12-15T12:00:25.773Z",
+ "generatedSk": "2026-12-15 13:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,7 +20,7 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "PALI": 32,
-  "CT": 33,
+  "CT": 30,
   "CLEAN15": 11,
   "RUN": 5,
   "DMP": 9,
@@ -28,6 +28,31 @@
   "IGN": 5
  },
  "events": [
+  {
+   "t": 1797335223906,
+   "sk": "2026-12-15 12:47",
+   "type": "PALI",
+   "side": "L",
+   "coin": "IDOL",
+   "px": 0.031911,
+   "score": 73,
+   "chg24": 20.301,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0117869,
+   "d15": 0.0396705,
+   "baseLo": 0.025027,
+   "baseHi": 0.029766,
+   "volX": 8.80781,
+   "barX": 15.1617,
+   "brk": 0.0750521,
+   "oiPct": 3.17927,
+   "taker": 0.517765,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +20%",
+   "shortPlan": null
+  },
   {
    "t": 1797333124110,
    "sk": "2026-12-15 12:12",
@@ -2501,121 +2526,6 @@
    "ad": false,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797163200000,
-   "sk": "2026-12-13 13:00",
-   "type": "CT",
-   "coin": "EUL",
-   "phase": "NEWBASE",
-   "from": "PULLBACK",
-   "px": 0.7525,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": 36.149,
-   "oi24UsdPct": 55.2807,
-   "oiPkPct": -17.2516,
-   "leg14d": 1.29065,
-   "l0": 0.6482,
-   "peak": 1.4848,
-   "retr": 0.875329,
-   "baseLo": 0.6857,
-   "baseHi": 0.8425,
-   "story": [
-    "11-30 21:00 PAUSE",
-    "12-01 03:00 PULLBACK",
-    "12-01 09:00 PAUSE",
-    "12-01 17:00 PULLBACK",
-    "12-02 05:00 PAUSE",
-    "12-02 09:00 PULLBACK",
-    "12-13 13:00 NEWBASE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797163200000,
-   "sk": "2026-12-13 13:00",
-   "type": "CT",
-   "coin": "SOXL",
-   "phase": "NEWBASE",
-   "from": "IGNITE",
-   "px": 34.76,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": 3.59237,
-   "oi24UsdPct": 4.97525,
-   "oiPkPct": -11.4513,
-   "leg14d": 1.02393,
-   "l0": 24.66,
-   "peak": 49.91,
-   "retr": 0.6,
-   "baseLo": 30.57,
-   "baseHi": 35.63,
-   "story": [
-    "12-04 05:00 PAUSE",
-    "12-04 06:00 GASI",
-    "12-10 01:00 IGNITE",
-    "12-10 04:00 PULLBACK",
-    "12-12 18:00 NEWBASE",
-    "12-13 07:00 IGNITE",
-    "12-13 13:00 NEWBASE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797163200000,
-   "sk": "2026-12-13 13:00",
-   "type": "CT",
-   "coin": "INIT",
-   "phase": "IGNITE",
-   "from": "TREND",
-   "px": 0.16139,
-   "brkLvl": 0.16128,
-   "brkVolX": 3.50049,
-   "oi24Pct": -0.102398,
-   "oi24UsdPct": 5.47362,
-   "oiPkPct": -9.08418,
-   "leg14d": 1.05541,
-   "l0": 0.08356,
-   "peak": 0.17175,
-   "retr": 0.117474,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-10 00:00 PAUSE",
-    "12-10 14:00 PULLBACK",
-    "12-10 19:00 PAUSE",
-    "12-11 09:00 PULLBACK",
-    "12-11 20:00 PAUSE",
-    "12-13 05:00 TREND",
-    "12-13 13:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797160621425,
-   "sk": "2026-12-13 12:17",
-   "type": "PALI",
-   "side": "L",
-   "coin": "ICNT",
-   "px": 0.3303,
-   "score": 68,
-   "chg24": 38.259,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.00940941,
-   "d15": 0.0757815,
-   "baseLo": 0.2365,
-   "baseHi": 0.3294,
-   "volX": 29.3165,
-   "barX": 104.697,
-   "brk": 0.0176078,
-   "oiPct": 8.90116,
-   "taker": 0.525829,
-   "obv": true,
-   "ad": true,
-   "chase": "CHASE +38%",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2734,24 +2644,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797160621425,
-    "sk": "2026-12-13 12:17",
-    "type": "PALI",
-    "coin": "ICNT",
-    "px": 0.3303,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.071753,
-     "dn": -0.0178625,
-     "end": 0.0236149
-    }
-   },
    {
     "t": 1797163351421,
     "sk": "2026-12-13 13:02",
@@ -3457,7 +3349,7 @@
     "SL": 3
    },
    "alarms": {
-    "n": 36,
+    "n": 35,
     "TP": 6,
     "SL": 7
    }
