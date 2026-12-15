@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-15T04:15:24.235Z",
- "generatedSk": "2026-12-15 05:15",
+ "generated": "2026-12-15T04:45:24.318Z",
+ "generatedSk": "2026-12-15 05:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,48 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 11,
   "CT": 32,
   "DMP": 9,
-  "PALI": 35,
-  "CLEAN15": 10,
+  "PALI": 34,
   "RUN": 4,
   "GASI": 3,
   "IGN": 9
  },
  "events": [
+  {
+   "t": 1797309900000,
+   "sk": "2026-12-15 05:45",
+   "type": "CLEAN15",
+   "coin": "SAPIEN",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.04113",
+   "et": "MKT",
+   "sl": "0.04013",
+   "slAtr": 1.44097,
+   "tp1": "0.04394",
+   "rr": 2.81643,
+   "tp2": "0.04746",
+   "lev": 17,
+   "trend": "UP",
+   "votes": 3,
+   "loc": "AT-S",
+   "score": 10,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.16%)",
+    "OI ≈ 30d max (104%)",
+    "1D фитил против"
+   ],
+   "why": [
+    "EXT↑ MOMz +4.22 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1797307200000,
    "sk": "2026-12-15 05:00",
@@ -2644,31 +2677,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797135483912,
-   "sk": "2026-12-13 05:18",
-   "type": "PALI",
-   "side": "L",
-   "coin": "KAIA",
-   "px": 0.02701,
-   "score": 63,
-   "chg24": 16.623,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0892601,
-   "d15": 0.104527,
-   "baseLo": 0.02302,
-   "baseHi": 0.02418,
-   "volX": 13.5661,
-   "barX": 28.7911,
-   "brk": 0.0334988,
-   "oiPct": 3.63081,
-   "taker": 0.534972,
-   "obv": false,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2773,24 +2781,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797135483912,
-    "sk": "2026-12-13 05:18",
-    "type": "PALI",
-    "coin": "KAIA",
-    "px": 0.02701,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": 0.03
-    },
-    "after4h": {
-     "up": 0.0570159,
-     "dn": -0.0858941,
-     "end": -0.0736764
-    }
-   },
    {
     "t": 1797137163906,
     "sk": "2026-12-13 05:46",
@@ -3588,7 +3578,7 @@
     "SL": 3
    },
    "alarms": {
-    "n": 38,
+    "n": 37,
     "TP": 5,
     "SL": 7
    }
