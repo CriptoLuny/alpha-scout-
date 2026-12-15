@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-15T00:15:26.573Z",
- "generatedSk": "2026-12-15 01:15",
+ "generated": "2026-12-15T01:00:24.762Z",
+ "generatedSk": "2026-12-15 02:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,46 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 11,
   "RUN": 4,
   "DMP": 8,
-  "CLEAN15": 10,
   "CT": 29,
   "PALI": 36,
   "GASI": 3,
   "IGN": 10
  },
  "events": [
+  {
+   "t": 1797296400000,
+   "sk": "2026-12-15 02:00",
+   "type": "CLEAN15",
+   "coin": "PREDICT",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.72280",
+   "et": "MKT",
+   "sl": "0.71369",
+   "slAtr": 0.605894,
+   "tp1": "0.74940",
+   "rr": 2.91943,
+   "tp2": "0.75970",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 1,
+   "loc": "AT-S",
+   "score": 11,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.09%)"
+   ],
+   "why": [
+    "EXT↑ MOMz +4.62 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1797293703230,
    "sk": "2026-12-15 01:15",
@@ -3403,6 +3434,42 @@
      "dn": -0.0999361,
      "end": -0.0932312
     }
+   },
+   {
+    "t": 1797264103969,
+    "sk": "2026-12-14 17:01",
+    "type": "GASI",
+    "coin": "TAIKO",
+    "px": 0.05845,
+    "sim": {
+     "v": "A",
+     "res": "TP1",
+     "tp2hit": false,
+     "R": 0.2
+    },
+    "after4h": {
+     "up": 0.0208725,
+     "dn": -0.0352438,
+     "end": -0.0143713
+    }
+   },
+   {
+    "t": 1797265993989,
+    "sk": "2026-12-14 17:33",
+    "type": "PALI",
+    "coin": "AXL",
+    "px": 0.0257,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": -0.33
+    },
+    "after4h": {
+     "up": 0.0723735,
+     "dn": -0.0249027,
+     "end": -0.0233463
+    }
    }
   ],
   "sync": [
@@ -3554,8 +3621,8 @@
     "SL": 4
    },
    "alarms": {
-    "n": 39,
-    "TP": 4,
+    "n": 41,
+    "TP": 5,
     "SL": 8
    }
   }
