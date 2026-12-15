@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-15T18:00:25.950Z",
- "generatedSk": "2026-12-15 19:00",
+ "generated": "2026-12-15T18:15:24.339Z",
+ "generatedSk": "2026-12-15 19:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 34,
-  "CT": 31,
+  "CT": 32,
+  "PALI": 33,
   "DMP": 13,
   "IGN": 8,
   "CLEAN15": 12,
@@ -28,6 +28,36 @@
   "GASI": 3
  },
  "events": [
+  {
+   "t": 1797357600000,
+   "sk": "2026-12-15 19:00",
+   "type": "CT",
+   "coin": "BASED",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.04793,
+   "brkLvl": 0.0449,
+   "brkVolX": 20.0232,
+   "oi24Pct": 0.393225,
+   "oi24UsdPct": 3.41279,
+   "oiPkPct": null,
+   "leg14d": 0.539539,
+   "l0": 0.03212,
+   "peak": 0.04945,
+   "retr": 0.0877092,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-01 09:00 BASE",
+    "12-01 11:00 IGNITE",
+    "12-01 16:00 IGNITE",
+    "12-01 19:00 BASE",
+    "12-04 04:00 BASE",
+    "12-13 19:00 BASE",
+    "12-15 19:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797356824448,
    "sk": "2026-12-15 18:47",
@@ -2731,31 +2761,6 @@
    "htf1D": 0,
    "vol24": 26581613,
    "sent": false
-  },
-  {
-   "t": 1797184972407,
-   "sk": "2026-12-13 19:02",
-   "type": "PALI",
-   "side": "L",
-   "coin": "SAGA",
-   "px": 0.01344,
-   "score": 82,
-   "chg24": 4.429,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.00637899,
-   "d15": 0.0379961,
-   "baseLo": 0.01244,
-   "baseHi": 0.01305,
-   "volX": 14.6849,
-   "barX": 71.0351,
-   "brk": 0.0222222,
-   "oiPct": 12.9597,
-   "taker": 0.529922,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2902,24 +2907,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797184972407,
-    "sk": "2026-12-13 19:02",
-    "type": "PALI",
-    "coin": "SAGA",
-    "px": 0.01344,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": 1.24
-    },
-    "after4h": {
-     "up": 0.00372024,
-     "dn": -0.0453869,
-     "end": -0.03125
-    }
-   },
    {
     "t": 1797201132705,
     "sk": "2026-12-13 23:32",
@@ -3472,6 +3459,24 @@
      "dn": -0.112529,
      "end": -0.09926
     }
+   },
+   {
+    "t": 1797328083902,
+    "sk": "2026-12-15 10:48",
+    "type": "RUN",
+    "coin": "BANK",
+    "px": 0.01303,
+    "sim": {
+     "v": "R1",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.0943975,
+     "dn": -0.114351,
+     "end": -0.0506523
+    }
    }
   ],
   "sync": [
@@ -3597,7 +3602,7 @@
    "alarms": {
     "n": 32,
     "TP": 6,
-    "SL": 6
+    "SL": 7
    }
   }
  }
