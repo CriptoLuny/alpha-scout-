@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-15T02:45:25.480Z",
- "generatedSk": "2026-12-15 03:45",
+ "generated": "2026-12-15T03:15:23.806Z",
+ "generatedSk": "2026-12-15 04:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 36,
+  "CT": 31,
+  "PALI": 35,
   "CLEAN15": 11,
-  "CT": 30,
   "RUN": 4,
   "DMP": 8,
   "GASI": 3,
   "IGN": 10
  },
  "events": [
+  {
+   "t": 1797303600000,
+   "sk": "2026-12-15 04:00",
+   "type": "CT",
+   "coin": "BANK",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.01125,
+   "brkLvl": 0.01079,
+   "brkVolX": 64.2176,
+   "oi24Pct": 36.866,
+   "oi24UsdPct": 46.428,
+   "oiPkPct": 31.1209,
+   "leg14d": 0.105639,
+   "l0": 0.01401,
+   "peak": 0.01549,
+   "retr": 2.86486,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-21 01:00 BASE",
+    "11-22 09:00 BASE",
+    "11-23 16:00 IGNITE",
+    "11-23 19:00 BASE",
+    "11-30 07:00 BASE",
+    "12-14 06:00 BASE",
+    "12-15 04:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797301864058,
    "sk": "2026-12-15 03:31",
@@ -2639,31 +2669,6 @@
    "htf1D": 0,
    "vol24": 7448051,
    "sent": false
-  },
-  {
-   "t": 1797130873884,
-   "sk": "2026-12-13 04:01",
-   "type": "PALI",
-   "side": "L",
-   "coin": "POWER",
-   "px": 0.13126,
-   "score": 59,
-   "chg24": 41.612,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0616305,
-   "d15": 0.0751966,
-   "baseLo": 0.08622,
-   "baseHi": 0.12485,
-   "volX": 4.57843,
-   "barX": 7.23362,
-   "brk": 0.0406888,
-   "oiPct": 3.24511,
-   "taker": 0.503901,
-   "obv": true,
-   "ad": true,
-   "chase": "CHASE!! +42%",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2782,24 +2787,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797130873884,
-    "sk": "2026-12-13 04:01",
-    "type": "PALI",
-    "coin": "POWER",
-    "px": 0.13126,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.329803,
-     "dn": -0.0127228,
-     "end": 0.00952308
-    }
-   },
    {
     "t": 1797135483912,
     "sk": "2026-12-13 05:18",
@@ -3611,7 +3598,7 @@
     "SL": 4
    },
    "alarms": {
-    "n": 38,
+    "n": 37,
     "TP": 5,
     "SL": 7
    }
