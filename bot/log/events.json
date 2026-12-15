@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-15T10:15:25.712Z",
- "generatedSk": "2026-12-15 11:15",
+ "generated": "2026-12-15T10:30:25.479Z",
+ "generatedSk": "2026-12-15 11:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,48 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 11,
   "CT": 34,
   "RUN": 5,
   "PALI": 32,
-  "CLEAN15": 10,
   "DMP": 9,
   "GASI": 3,
   "IGN": 5
  },
  "events": [
+  {
+   "t": 1797330600000,
+   "sk": "2026-12-15 11:30",
+   "type": "CLEAN15",
+   "coin": "ETHFI",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.33729",
+   "et": "LIMIT",
+   "sl": "0.33389",
+   "slAtr": 1.00699,
+   "tp1": "0.34190",
+   "rr": 1.35344,
+   "tp2": "0.35210",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 0,
+   "loc": "AT-R",
+   "score": 11,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.29%)",
+    "TP1 1.4R делумно → TP2 4.3R",
+    "4h фитил против"
+   ],
+   "why": [
+    "лонг во отпор · LOC15 AT-R 0.33923 Fib.618"
+   ],
+   "sent": true
+  },
   {
    "t": 1797328800000,
    "sk": "2026-12-15 11:00",
@@ -2714,6 +2747,20 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1797314400000,
+    "sk": "2026-12-15 07:00",
+    "coin": "CFG",
+    "side": "L",
+    "gate": "B",
+    "entry": 0.0505234,
+    "sl": 0.0487588,
+    "tp1": 0.06497,
+    "tp2": 0.0794166,
+    "res": "NOFILL",
+    "tp2hit": false,
+    "R": 0
    }
   ],
   "alarms": [
@@ -3323,6 +3370,24 @@
      "dn": -0.18174,
      "end": -0.160671
     }
+   },
+   {
+    "t": 1797300183611,
+    "sk": "2026-12-15 03:03",
+    "type": "PALI",
+    "coin": "MEME",
+    "px": 0.0003621,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": 2.05
+    },
+    "after4h": {
+     "up": 0.128141,
+     "dn": -0.0325877,
+     "end": -0.0102182
+    }
    }
   ],
   "sync": [
@@ -3399,12 +3464,12 @@
   ],
   "summary": {
    "clean15": {
-    "n": 7,
+    "n": 8,
     "TP": 4,
     "SL": 3
    },
    "alarms": {
-    "n": 34,
+    "n": 35,
     "TP": 6,
     "SL": 6
    }
