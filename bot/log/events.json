@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-15T21:30:25.521Z",
- "generatedSk": "2026-12-15 22:30",
+ "generated": "2026-12-15T22:15:24.308Z",
+ "generatedSk": "2026-12-15 23:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,75 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 34,
   "CLEAN15": 13,
   "PALI": 35,
-  "CT": 32,
   "DMP": 13,
   "IGN": 7,
   "RUN": 5,
   "GASI": 3
  },
  "events": [
+  {
+   "t": 1797372000000,
+   "sk": "2026-12-15 23:00",
+   "type": "CT",
+   "coin": "RARE",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.00963,
+   "brkLvl": 0.00962,
+   "brkVolX": 80.7092,
+   "oi24Pct": 24.7679,
+   "oi24UsdPct": 35.2781,
+   "oiPkPct": -39.75,
+   "leg14d": 0.314741,
+   "l0": 0.01004,
+   "peak": 0.0132,
+   "retr": 1.12975,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-26 08:00 GASI",
+    "11-26 10:00 NEWBASE",
+    "11-26 14:00 GASI",
+    "11-26 18:00 NEWBASE",
+    "11-30 17:00 PULLBACK",
+    "12-15 01:00 BASE",
+    "12-15 23:00 IGNITE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797372000000,
+   "sk": "2026-12-15 23:00",
+   "type": "CT",
+   "coin": "EUL",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.7207,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -9.1474,
+   "oi24UsdPct": -8.00106,
+   "oiPkPct": -35.8793,
+   "leg14d": 1.00247,
+   "l0": 0.6482,
+   "peak": 1.298,
+   "retr": 0.888427,
+   "baseLo": 0.682,
+   "baseHi": 0.7917,
+   "story": [
+    "12-02 05:00 PAUSE",
+    "12-02 09:00 PULLBACK",
+    "12-13 13:00 NEWBASE",
+    "12-14 21:00 PULLBACK",
+    "12-15 05:00 NEWBASE",
+    "12-15 11:00 PULLBACK",
+    "12-15 23:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797370200000,
    "sk": "2026-12-15 22:30",
@@ -3607,6 +3667,24 @@
      "dn": -0.0585895,
      "end": -0.0170143
     }
+   },
+   {
+    "t": 1797340654237,
+    "sk": "2026-12-15 14:17",
+    "type": "PALI",
+    "coin": "LUMIA",
+    "px": 0.04586,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0294374,
+     "dn": -0.122111,
+     "end": -0.101396
+    }
    }
   ],
   "sync": [
@@ -3730,7 +3808,7 @@
     "SL": 6
    },
    "alarms": {
-    "n": 35,
+    "n": 36,
     "TP": 6,
     "SL": 9
    }
