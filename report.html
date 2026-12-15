@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>αSCOUT Резиме</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<!-- 2026-12-15-a  REPORT page: visual summary of the bot log (botlog branch, bot/log/events.json).
+     Reads the log live in the browser (raw.githubusercontent, fallback GitHub API), refreshes every 5 min.
+     Display only; no scan, gate, SCORE, ALARM or bot logic changed. -->
+<style>
+:root{
+  --bg:#07070f;--bg2:#0d0d1c;--card:#121220;--border:#1e1e35;
+  --accent:#00e5ff;--accent2:#a020f0;--green:#00ff88;--red:#ff2244;
+  --yellow:#ffd000;--orange:#ff6600;--alpha:#f0c000;--blue:#3d8bff;--violet:#c77dff;
+  --text:#f0f0ff;--text2:#b0b0cc;--muted:#5a5a78;
+  --mono:'Share Tech Mono',ui-monospace,Menlo,monospace;--ui:'Barlow',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--text);font-family:var(--ui);font-size:14px;max-width:980px;margin:0 auto;min-height:100vh}
+button{font:inherit;color:inherit}
+.hdr{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border)}
+.logo{font-family:var(--mono);font-size:15px;color:var(--accent);letter-spacing:2px}
+.logo b{color:var(--accent2)}
+.hdr a{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--text2);text-decoration:none;border:1px solid var(--border);padding:5px 10px;border-radius:6px}
+.wrap{padding:14px;display:flex;flex-direction:column;gap:14px}
+.status{font-size:12px;color:var(--text2);font-family:var(--mono)}
+.status.bad{color:var(--red)}
+.lede{font-size:15px;line-height:1.5}
+.lede b{font-family:var(--mono)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;min-width:0}
+.card h2{font-size:14px;font-weight:700;margin-bottom:2px}
+.card .win{font-size:11px;color:var(--text2);margin-bottom:10px}
+.big{font-family:var(--mono);font-size:26px;display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.big small{font-family:var(--ui);font-size:11px;color:var(--text2)}
+.ok{color:var(--green)}.bad{color:var(--red)}.mut{color:var(--text2)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+.chart{position:relative;min-height:120px}
+.chart svg{display:block;width:100%}
+.chart text{fill:var(--text2);font-size:11px;font-family:var(--mono)}
+.chart .lbl{fill:var(--text)}
+.tip{position:absolute;pointer-events:none;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:12px;white-space:nowrap;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px;list-style:none;font-size:11px;color:var(--text2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-family:var(--mono);font-size:12px;color:var(--text2);cursor:pointer}
+.seg button.on{color:var(--accent);border-color:var(--accent)}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px;font-family:var(--mono)}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{color:var(--text2);font-family:var(--ui);font-weight:600}
+td.num,th.num{text-align:right}
+details{font-size:12px;color:var(--text2)}
+details p{margin-top:6px;line-height:1.5}
+summary{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="logo">α<b>SCOUT</b> · РЕЗИМЕ</div>
+  <a href="./index.html">← СКЕНЕР</a>
+</div>
+
+<div class="wrap">
+  <div class="status" id="status">Се вчитува дневникот на ботот…</div>
+
+  <div class="seg" id="winSeg">
+    <button data-h="4">4h</button>
+    <button data-h="12" class="on">12h</button>
+    <button data-h="24">24h</button>
+    <button data-h="48">48h</button>
+  </div>
+
+  <p class="lede" id="lede"></p>
+
+  <div class="tiles">
+    <div class="card">
+      <h2>🟢 CLEAN15</h2>
+      <div class="win">Завршени сигнали, 48h</div>
+      <div class="big"><span class="ok">✅ <span id="cTp">—</span></span><span class="bad">❌ <span id="cSl">—</span></span><span><span id="cR">—</span><small> R нето</small></span></div>
+    </div>
+    <div class="card">
+      <h2>🔔 Аларми (симулација)</h2>
+      <div class="win">ПАЛИ / RUN, 48h</div>
+      <div class="big"><span class="ok">✅ <span id="aTp">—</span></span><span class="bad">❌ <span id="aSl">—</span></span><span class="mut">⏸ <span id="aNf">—</span><small> не се пополнија</small></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🗺 Тек по коин</h2>
+    <div class="win" id="tlWin">Секоја точка е еден сигнал; допри или насочи за детали</div>
+    <ul class="legend" id="legend"></ul>
+    <div class="chart" id="timeline"></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h2>🟢 Секој CLEAN15 трејд (R)</h2>
+      <div class="win">Зелено = TP, црвено = SL, сиво = без исход · 48h</div>
+      <div class="chart" id="c15"></div>
+    </div>
+    <div class="card">
+      <h2>⚠ Аларми: со CHASE наспроти без</h2>
+      <div class="win">CHASE = коинот веќе +20% за 24h при сигналот · 48h</div>
+      <ul class="legend" id="resLegend"></ul>
+      <div class="chart" id="chase"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⏳ Сигнали во прозорецот</h2>
+    <div class="win">Најновите прво</div>
+    <div class="tblw">
+      <table>
+        <thead><tr><th>Време</th><th>Коин</th><th>Сигнал</th><th>Насока</th><th class="num">Цена</th><th class="num">24h %</th><th>Детали</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <details>
+    <summary>Што значат ознаките</summary>
+    <p>CLEAN15 = сетап за влез на 15m (оценка A/B). ПАЛИ = пробив од база. RUN = силно движење. ГАСИ = гаснење по пик (short). IGN / DMP = пробив / пад на 4h или 1D. CT = промена на фаза. „Мал flush“ = OI паднал малку пред сигналот. CHASE = 24h ≥ +20%. Исходите на алармите се симулација на ботот, не вистински трејдови. Само приказ: не отвора и не менува позиции.</p>
+  </details>
+</div>
+
+<script>
+(function () {
+  var URLS = [
+    'https://raw.githubusercontent.com/CriptoLuny/alpha-scout-/botlog/bot/log/events.json',
+    'https://api.github.com/repos/CriptoLuny/alpha-scout-/contents/bot/log/events.json?ref=botlog'
+  ];
+  var TYPES = ['CLEAN15', 'PALI', 'RUN', 'EARLY', 'GASI', 'IGN', 'DMP', 'CT'];
+  var COL = {CLEAN15: '#00ff88', PALI: '#ff6600', RUN: '#ffd000', EARLY: '#f0c000', GASI: '#00e5ff', IGN: '#3d8bff', DMP: '#ff2244', CT: '#5a5a78'};
+  var EMO = {CLEAN15: '🟢', PALI: '🔥', RUN: '🚀', EARLY: '⚡', GASI: '🧊', IGN: '📈', DMP: '📉', CT: '🔄'};
+  var NAME = {CLEAN15: 'CLEAN15', PALI: 'ПАЛИ', RUN: 'RUN', EARLY: 'EARLY', GASI: 'ГАСИ', IGN: 'IGN', DMP: 'DMP', CT: 'CT'};
+  var RES = {TP: '#00ff88', SL: '#ff2244', NONE: '#5a5a78', NOFILL: '#2a2a45'};
+  var RESN = {TP: 'TP', SL: 'SL', NONE: 'без исход', NOFILL: 'не се пополни'};
+  var fmtT = d3.timeFormat('%d.%m %H:%M');
+  var LOG = null, winH = 12;
+  try { var s = localStorage.getItem('ascout_report_win'); if (s) winH = +s || 12; } catch (e) {}
+
+  function el(id) { return document.getElementById(id); }
+  function txt(id, v) { var e = el(id); if (e) e.textContent = v; }
+  function signed(v, d) { return (v > 0 ? '+' : '') + d3.format('.' + (d == null ? 2 : d) + 'f')(v); }
+  function num(v) { return typeof v === 'number' ? v : parseFloat(String(v || '').replace(/,/g, '')); }
+
+  /* legends */
+  TYPES.forEach(function (t) { var li = document.createElement('li'); var i = document.createElement('i'); i.style.background = COL[t]; li.appendChild(i); li.appendChild(document.createTextNode(EMO[t] + ' ' + NAME[t])); el('legend').appendChild(li); });
+  Object.keys(RES).forEach(function (k) { var li = document.createElement('li'); var i = document.createElement('i'); i.style.background = RES[k]; li.appendChild(i); li.appendChild(document.createTextNode(RESN[k])); el('resLegend').appendChild(li); });
+
+  /* window buttons */
+  document.querySelectorAll('#winSeg button').forEach(function (b) {
+    b.classList.toggle('on', +b.dataset.h === winH);
+    b.onclick = function () {
+      winH = +b.dataset.h;
+      try { localStorage.setItem('ascout_report_win', String(winH)); } catch (e) {}
+      document.querySelectorAll('#winSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      render();
+    };
+  });
+
+  function load() {
+    var i = 0;
+    function next() {
+      if (i >= URLS.length) { var st = el('status'); st.className = 'status bad'; st.textContent = 'Дневникот не е достапен. Провери /log во ботот.'; return; }
+      var u = URLS[i++];
+      var opt = u.indexOf('api.github.com') >= 0 ? {headers: {Accept: 'application/vnd.github.raw+json'}, cache: 'no-store'} : {cache: 'no-store'};
+      fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + '_=' + Date.now(), opt)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) { LOG = j; render(); })
+        .catch(next);
+    }
+    next();
+  }
+
+  function render() {
+    if (!LOG) return;
+    var gen = new Date(LOG.generated);
+    var ageMin = Math.round((Date.now() - gen.getTime()) / 60000);
+    var st = el('status');
+    st.className = 'status' + (ageMin > 120 ? ' bad' : '');
+    st.textContent = 'Дневник: ' + LOG.generatedSk + ' Skopje (пред ' + (ageMin < 90 ? ageMin + ' мин' : Math.round(ageMin / 60) + ' ч') + ')' + (ageMin > 120 ? ' · ⚠ ботот можеби не работи' : '') + ' · bot v' + (LOG.botVer || '?') + ' · освежување на 5 мин';
+
+    var ev = (LOG.events || []).filter(function (e) { return e.coin; });
+    var last = d3.max(ev, function (e) { return e.t; }) || Date.now();
+    var from = last - winH * 3600 * 1000;
+    var inWin = ev.filter(function (e) { return e.t >= from; });
+
+    /* outcomes */
+    var o = LOG.outcomes || {};
+    var c15 = (o.clean15 || []).slice().sort(function (a, b) { return a.t - b.t; });
+    var cTp = c15.filter(function (x) { return x.res === 'TP1'; }).length;
+    var cSl = c15.filter(function (x) { return x.res === 'SL'; }).length;
+    var cR = d3.sum(c15, function (x) { return +x.R || 0; });
+    txt('cTp', cTp); txt('cSl', cSl); txt('cR', signed(cR));
+    var chaseKey = {};
+    (LOG.events || []).forEach(function (e) { if (e.chase) chaseKey[e.coin + '|' + e.sk] = true; });
+    var al = (o.alarms || []).filter(function (x) { return x.sim; });
+    var aTp = al.filter(function (x) { return x.sim.res === 'TP1'; }).length;
+    var aSl = al.filter(function (x) { return x.sim.res === 'SL'; }).length;
+    var aNf = al.filter(function (x) { return x.sim.res === 'NOFILL'; }).length;
+    txt('aTp', aTp); txt('aSl', aSl); txt('aNf', aNf);
+
+    var fl = c15.filter(function (x) { return String(x.gate || '').indexOf('мал flush') >= 0; });
+    var flTp = fl.filter(function (x) { return x.res === 'TP1'; }).length, flSl = fl.filter(function (x) { return x.res === 'SL'; }).length;
+    var ch = al.filter(function (x) { return chaseKey[x.coin + '|' + x.sk]; });
+    var chTp = ch.filter(function (x) { return x.sim.res === 'TP1'; }).length, chSl = ch.filter(function (x) { return x.sim.res === 'SL'; }).length;
+    var nC15 = inWin.filter(function (e) { return e.type === 'CLEAN15'; }).length;
+    var nChase = inWin.filter(function (e) { return e.chase; }).length;
+    var lede = el('lede'); lede.replaceChildren();
+    function add(t, bold, cls) { var n = bold ? document.createElement('b') : document.createTextNode(t); if (bold) { n.textContent = t; if (cls) n.className = cls; } lede.appendChild(n); }
+    add('Последни ' + winH + 'h: '); add(String(inWin.length), 1); add(' сигнали, од нив '); add(String(nC15), 1, nC15 ? 'ok' : ''); add(' CLEAN15 и '); add(String(nChase), 1, nChase ? 'bad' : ''); add(' со ⚠CHASE. CLEAN15 за 48h: ');
+    add(cTp + ' TP / ' + cSl + ' SL, ' + signed(cR) + 'R', 1, cR >= 0 ? 'ok' : 'bad');
+    if (fl.length) { add(' (со „мал flush“: '); add(flTp + ' TP / ' + flSl + ' SL', 1, flSl > flTp ? 'bad' : 'ok'); add(')'); }
+    add('. Аларми со CHASE: '); add(chTp + ' TP / ' + chSl + ' SL', 1, chSl > chTp ? 'bad' : ''); add('.');
+
+    drawTimeline(inWin, from, last);
+    drawC15(c15);
+    drawChase(al, chaseKey);
+    drawTable(inWin);
+  }
+
+  function tipper(box) {
+    var tip = d3.select(box).append('div').attr('class', 'tip').style('display', 'none');
+    return {
+      show: function (ev, text) {
+        var b = box.getBoundingClientRect();
+        tip.style('display', null).text(text);
+        var tw = tip.node().offsetWidth, x = ev.clientX - b.left + 12;
+        if (x + tw > b.width) x = Math.max(0, ev.clientX - b.left - tw - 12);
+        tip.style('left', x + 'px').style('top', Math.max(0, ev.clientY - b.top - 34) + 'px');
+      },
+      hide: function () { tip.style('display', 'none'); }
+    };
+  }
+
+  function drawTimeline(rows, from, last) {
+    var box = el('timeline'); box.replaceChildren();
+    var byCoin = d3.group(rows, function (e) { return e.coin; });
+    var coins = Array.from(byCoin.keys());
+    if (winH >= 24) coins = coins.filter(function (c) { return byCoin.get(c).length >= 2; });
+    txt('tlWin', (winH >= 24 ? 'Коини со 2+ сигнали' : 'Сите коини') + ' во последните ' + winH + 'h · допри или насочи точка за детали');
+    if (!coins.length) { var p = document.createElement('p'); p.className = 'mut'; p.textContent = 'Нема сигнали во прозорецот.'; box.appendChild(p); return; }
+    coins.sort(function (a, b) { return d3.min(byCoin.get(a), function (e) { return e.t; }) - d3.min(byCoin.get(b), function (e) { return e.t; }); });
+    var pts = rows.filter(function (e) { return coins.indexOf(e.coin) >= 0; });
+    var W = box.clientWidth || 600, rowH = 24;
+    var svg = d3.select(box).append('svg').attr('role', 'img').attr('aria-label', 'Временска линија на сигналите по коин');
+    var lab = svg.append('g').selectAll('text').data(coins).join('text').attr('class', 'lbl').text(function (c) { return c + '.P'; });
+    var lw = 0; lab.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    var probe = svg.append('text').text('00.00 00:00'); var tw = probe.node().getComputedTextLength(); probe.remove();
+    var m = {l: Math.max(lw + 12, tw / 2 + 4), r: tw / 2 + 8, t: 8, b: 26};
+    var H = m.t + m.b + coins.length * rowH;
+    svg.attr('viewBox', '0 0 ' + W + ' ' + H).attr('height', H);
+    var x = d3.scaleTime().domain([new Date(from), new Date(last)]).range([m.l, W - m.r]);
+    var y = d3.scaleBand().domain(coins).range([m.t, H - m.b]).padding(0.3);
+    var cy = function (c) { return y(c) + y.bandwidth() / 2; };
+    lab.attr('x', m.l - 8).attr('y', cy).attr('dy', '0.32em').attr('text-anchor', 'end');
+    svg.append('g').selectAll('line').data(coins).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', cy).attr('y2', cy).attr('stroke', '#1e1e35');
+    var ax = svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / (tw + 24)))).tickFormat(fmtT));
+    ax.selectAll('line,path').attr('stroke', '#5a5a78');
+    var tp = tipper(box);
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', function (e) { return x(new Date(e.t)); }).attr('cy', function (e) { return cy(e.coin); })
+      .attr('r', 7).attr('fill', function (e) { return COL[e.type] || '#5a5a78'; }).attr('stroke', '#07070f').attr('stroke-width', 1.5)
+      .style('cursor', 'pointer')
+      .on('pointerenter pointermove', function (ev, e) { tp.show(ev, (EMO[e.type] || '') + ' ' + e.coin + '.P · ' + NAME[e.type] + (e.side ? ' ' + e.side : '') + ' · ' + e.sk.slice(5) + ' · ' + (e.px || e.entry) + (e.chg24 != null ? ' · 24h ' + signed(e.chg24, 1) + '%' : '') + (e.chase ? ' · ⚠' + e.chase : '')); })
+      .on('pointerleave', tp.hide);
+  }
+
+  function drawC15(r) {
+    var box = el('c15'); box.replaceChildren();
+    if (!r.length) { box.textContent = 'Нема завршени CLEAN15.'; return; }
+    var W = box.clientWidth || 400, rowH = 30;
+    var svg = d3.select(box).append('svg').attr('role', 'img').attr('aria-label', 'R по секој CLEAN15 трејд');
+    var lab = function (o) { return o.coin + ' ' + (o.side === 'L' ? '⬆' : '⬇') + (String(o.gate || '').indexOf('мал flush') >= 0 ? ' · мал flush' : ''); };
+    var tl = svg.append('g').selectAll('text').data(r).join('text').attr('class', 'lbl').text(lab);
+    var lw = 0; tl.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    var m = {l: lw + 12, r: 48, t: 4, b: 22};
+    var H = m.t + m.b + r.length * rowH;
+    svg.attr('viewBox', '0 0 ' + W + ' ' + H).attr('height', H);
+    var ext = d3.extent(r, function (o) { return +o.R; });
+    var x = d3.scaleLinear().domain([Math.min(-1, ext[0]), Math.max(1, ext[1])]).range([m.l, W - m.r]).nice();
+    var y = d3.scaleBand().domain(d3.range(r.length)).range([m.t, H - m.b]).padding(0.25);
+    var col = function (o) { return o.res === 'TP1' ? RES.TP : o.res === 'SL' ? RES.SL : RES.NONE; };
+    tl.attr('x', m.l - 8).attr('y', function (o, i) { return y(i) + y.bandwidth() / 2; }).attr('dy', '0.32em').attr('text-anchor', 'end');
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#5a5a78');
+    var tp = tipper(box);
+    svg.append('g').selectAll('rect').data(r).join('rect')
+      .attr('x', function (o) { return Math.min(x(0), x(+o.R)); }).attr('width', function (o) { return Math.max(2, Math.abs(x(+o.R) - x(0))); })
+      .attr('y', function (o, i) { return y(i); }).attr('height', y.bandwidth()).attr('rx', 3).attr('fill', col)
+      .on('pointerenter pointermove', function (ev, o) { tp.show(ev, o.coin + '.P ' + o.side + ' · ' + o.sk.slice(5) + ' · ' + o.gate + ' · entry ' + num(o.entry).toPrecision(5) + ' · ' + o.res + ' ' + signed(+o.R) + 'R'); })
+      .on('pointerleave', tp.hide);
+    svg.append('g').selectAll('text').data(r).join('text')
+      .attr('x', function (o) { return +o.R >= 0 ? x(+o.R) + 4 : x(0) + 4; })
+      .attr('y', function (o, i) { return y(i) + y.bandwidth() / 2; }).attr('dy', '0.32em')
+      .text(function (o) { return signed(+o.R) + 'R'; });
+    var ax = svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).ticks(5).tickFormat(function (v) { return v + 'R'; }));
+    ax.selectAll('line,path').attr('stroke', '#5a5a78');
+  }
+
+  function drawChase(al, chaseKey) {
+    var box = el('chase'); box.replaceChildren();
+    var keys = ['TP', 'SL', 'NONE', 'NOFILL'];
+    var map = {TP1: 'TP', SL: 'SL', NONE: 'NONE', NOFILL: 'NOFILL'};
+    var rows = [['Со CHASE', true], ['Без CHASE', false]].map(function (g) {
+      var r = {group: g[0]}; keys.forEach(function (k) { r[k] = 0; });
+      al.forEach(function (x) { if (!!chaseKey[x.coin + '|' + x.sk] === g[1]) { var k = map[x.sim.res]; if (k) r[k]++; } });
+      return r;
+    });
+    var W = box.clientWidth || 400, rowH = 42;
+    var svg = d3.select(box).append('svg').attr('role', 'img').attr('aria-label', 'Исходи на алармите со и без CHASE');
+    var tl = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lbl').text(function (r) { return r.group; });
+    var lw = 0; tl.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    var m = {l: lw + 12, r: 8, t: 4, b: 4};
+    var H = m.t + m.b + rows.length * rowH;
+    svg.attr('viewBox', '0 0 ' + W + ' ' + H).attr('height', H);
+    var tot = d3.max(rows, function (r) { return d3.sum(keys, function (k) { return r[k]; }); }) || 1;
+    var x = d3.scaleLinear().domain([0, tot]).range([m.l, W - m.r]);
+    var y = d3.scaleBand().domain(rows.map(function (r) { return r.group; })).range([m.t, H - m.b]).padding(0.25);
+    tl.attr('x', m.l - 8).attr('y', function (r) { return y(r.group) + y.bandwidth() / 2; }).attr('dy', '0.32em').attr('text-anchor', 'end');
+    rows.forEach(function (r) {
+      var acc = 0;
+      keys.forEach(function (k) {
+        var v = r[k]; if (!v) return;
+        var x0 = x(acc), x1 = x(acc + v); acc += v;
+        svg.append('rect').attr('x', x0).attr('width', Math.max(1, x1 - x0 - 1)).attr('y', y(r.group)).attr('height', y.bandwidth()).attr('fill', RES[k]);
+        if (x1 - x0 > 16) svg.append('text').attr('x', (x0 + x1) / 2).attr('y', y(r.group) + y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'middle')
+          .style('fill', k === 'TP' ? '#07070f' : '#f0f0ff').text(v);
+      });
+    });
+  }
+
+  function detail(e) {
+    if (e.type === 'CLEAN15') return (e.grade || '') + ' ' + (e.go || '') + ' · SL ' + e.sl + ' · TP1 ' + e.tp1 + ' (' + d3.format('.2f')(e.rr) + 'R) · TP2 ' + e.tp2;
+    if (e.type === 'GASI') return 'пик ' + e.peak + ' · f236 ' + d3.format('.5~g')(e.f236) + ' · f382 ' + d3.format('.5~g')(e.f382) + ' · f5 ' + d3.format('.5~g')(e.f5);
+    if (e.type === 'PALI' || e.type === 'RUN' || e.type === 'EARLY') return 'база ' + e.baseLo + '–' + e.baseHi + ' · OI ' + signed(e.oiPct, 1) + '%' + (e.chase ? ' · ⚠' + e.chase : '');
+    if (e.type === 'IGN' || e.type === 'DMP') return (e.tf || '') + (e.inv ? ' · inv ' + e.inv : '');
+    if (e.type === 'CT') return (e.phase || '') + (e.story && e.story.length ? ' · ' + e.story.slice(-3).join(' → ') : '');
+    return '';
+  }
+
+  function drawTable(rows) {
+    var tb = el('tbody'); tb.replaceChildren();
+    if (!rows.length) { var tr0 = tb.insertRow(); var c0 = tr0.insertCell(); c0.colSpan = 7; c0.textContent = 'Нема сигнали во прозорецот.'; return; }
+    rows.slice().sort(function (a, b) { return b.t - a.t; }).forEach(function (e) {
+      var tr = tb.insertRow();
+      var add = function (t, cls) { var c = tr.insertCell(); c.textContent = t; if (cls) c.className = cls; return c; };
+      add(e.sk.slice(5));
+      add(e.coin + '.P');
+      var c = add((EMO[e.type] || '') + ' ' + NAME[e.type]); c.style.color = COL[e.type] || '';
+      var s = add(e.side === 'L' ? '⬆ L' : e.side === 'S' ? '⬇ S' : ''); s.style.color = e.side === 'L' ? 'var(--green)' : e.side === 'S' ? 'var(--red)' : '';
+      add(String(e.px != null ? e.px : (e.entry || '')), 'num');
+      var g = add(e.chg24 == null ? '' : signed(e.chg24, 1), 'num'); if (e.chg24 >= 20) g.style.color = 'var(--red)';
+      add(detail(e));
+    });
+  }
+
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 150); });
+  load();
+  setInterval(load, 5 * 60 * 1000);
+})();
+</script>
+</body>
+</html>

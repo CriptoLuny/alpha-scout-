@@ -530,6 +530,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--ui);display:flex;f
   <button class="btn btn-clear" onclick="openLab()" title="PUMP LAB — што покажувале коините пред пумпа">🧪</button>
   <a class="btn btn-clear" href="./tools.html" title="TOOLS — калкулатор на ризик, пауза, шема по час" style="text-decoration:none;display:inline-block;color:var(--alpha);border-color:rgba(240,192,0,.35)">🧮</a>
   <button class="btn btn-clear" onclick="openCharts()" title="CHARTS — графикони само за коините во тековниот филтриран приказ" style="color:var(--alpha);border-color:rgba(240,192,0,.35)">📈</button>
+  <a class="btn btn-clear" href="./report.html" title="РЕЗИМЕ — визуелен преглед на сигналите и исходите од ботот" style="text-decoration:none;display:inline-block;color:var(--alpha);border-color:rgba(240,192,0,.35)">📊</a>
   <div class="tfi-tgl" id="tfiTgl" onclick="toggleTradFi()">🏛 TradFi OFF</div>
   <div class="tf-wrap">
     <div class="tf"        id="tf-1m"  onclick="setTF('1m',this)">1m</div>
@@ -1288,6 +1289,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--ui);display:flex;f
 //    Digest: OI@ gets "*" and the tags get "OI FIX n" when points were removed; OI24h
 //    cell gets "*"; CLEAN15 line gets "OIfix n". Trade-off: a REAL flush of >= 25% that
 //    fully rebuilds within 16 periods is hidden too -- the FIX tag says where to look.
+//  2026-12-15-a  📊 REPORT link in the control row (next to 📈) -> ./report.html, a separate page: visual summary
+//    of the bot log (botlog branch, bot/log/events.json, read live, refresh 5 min): CLEAN15 / alarm outcomes,
+//    timeline per coin, CHASE vs no CHASE, signal table 4h/12h/24h/48h. No scan, gate, SCORE, ALARM or bot logic changed.
 //  2026-12-10-a  🧭 Legend opens the coin directly: LEGEND_URL + ?symbol={COIN}USDT&exchange=Binance (tested by BigT
 //                on ALLO 10.12; ?symbol=Binance_X and /chart?symbol= did not work). His workspace layout stays, no more
 //                copy/paste. The symbol is still copied to the clipboard as a fallback. 📺 CG TV stays until CoinGlass
