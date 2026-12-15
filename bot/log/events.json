@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-15T01:00:24.762Z",
- "generatedSk": "2026-12-15 02:00",
+ "generated": "2026-12-15T01:15:25.019Z",
+ "generatedSk": "2026-12-15 02:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,9 +20,9 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "CLEAN15": 11,
+  "CT": 30,
   "RUN": 4,
   "DMP": 8,
-  "CT": 29,
   "PALI": 36,
   "GASI": 3,
   "IGN": 10
@@ -56,6 +56,36 @@
    ],
    "why": [
     "EXT↑ MOMz +4.62 · не брзај"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797296400000,
+   "sk": "2026-12-15 02:00",
+   "type": "CT",
+   "coin": "CFG",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.05624,
+   "brkLvl": 0.04816,
+   "brkVolX": 297.096,
+   "oi24Pct": 89.811,
+   "oi24UsdPct": 127.871,
+   "oiPkPct": null,
+   "leg14d": 0.805725,
+   "l0": 0.03598,
+   "peak": 0.06497,
+   "retr": 0.301138,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-27 11:00 IGNITE",
+    "11-30 08:00 BASE",
+    "12-01 11:00 BASE",
+    "12-03 11:00 PULLBACK",
+    "12-04 18:00 DEAD",
+    "12-14 03:00 BASE",
+    "12-15 02:00 IGNITE"
    ],
    "sent": true
   },
