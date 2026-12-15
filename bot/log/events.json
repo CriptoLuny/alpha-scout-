@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-15T12:15:25.494Z",
- "generatedSk": "2026-12-15 13:15",
+ "generated": "2026-12-15T12:45:24.260Z",
+ "generatedSk": "2026-12-15 13:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,47 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 12,
   "PALI": 32,
   "IGN": 7,
   "CT": 30,
-  "CLEAN15": 11,
   "RUN": 5,
   "DMP": 9,
   "GASI": 3
  },
  "events": [
+  {
+   "t": 1797338700000,
+   "sk": "2026-12-15 13:45",
+   "type": "CLEAN15",
+   "coin": "ERA",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.04775",
+   "et": "LIMIT",
+   "sl": "0.04688",
+   "slAtr": 1.23752,
+   "tp1": "0.04873",
+   "rr": 1.11278,
+   "tp2": "0.04971",
+   "lev": 20,
+   "trend": "UP",
+   "votes": 2,
+   "loc": "AT-R",
+   "score": 9,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "TP1 1.1R без TP2≥2R",
+    "1D фитил против"
+   ],
+   "why": [
+    "лонг во отпор · LOC15 AT-R 0.04791 Fib.5"
+   ],
+   "sent": true
+  },
   {
    "t": 1797336063895,
    "sk": "2026-12-15 13:01",
