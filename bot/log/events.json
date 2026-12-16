@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-16T05:30:24.681Z",
- "generatedSk": "2026-12-16 06:30",
+ "generated": "2026-12-16T06:15:24.854Z",
+ "generatedSk": "2026-12-16 07:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -23,11 +23,66 @@
   "CT": 34,
   "DMP": 15,
   "IGN": 6,
-  "CLEAN15": 13,
+  "CLEAN15": 12,
   "RUN": 3,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797400864875,
+   "sk": "2026-12-16 07:01",
+   "type": "PALI",
+   "side": "L",
+   "coin": "POWER",
+   "px": 0.15698,
+   "score": 72,
+   "chg24": 41.398,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0376079,
+   "d15": 0.0132732,
+   "baseLo": 0.10153,
+   "baseHi": 0.14641,
+   "volX": 5.17638,
+   "barX": 8.12469,
+   "brk": 0.0771122,
+   "oiPct": 7.55948,
+   "taker": 0.505298,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE!! +41%",
+   "shortPlan": null
+  },
+  {
+   "t": 1797400800000,
+   "sk": "2026-12-16 07:00",
+   "type": "CT",
+   "coin": "RIVER",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.8177,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -2.41342,
+   "oi24UsdPct": -9.26954,
+   "oiPkPct": -30.8082,
+   "leg14d": 2.05942,
+   "l0": 0.4224,
+   "peak": 1.2923,
+   "retr": 0.54558,
+   "baseLo": 0.7348,
+   "baseHi": 0.9392,
+   "story": [
+    "12-09 05:00 NEWBASE",
+    "12-11 23:00 PULLBACK",
+    "12-12 09:00 PAUSE",
+    "12-12 11:00 IGNITE",
+    "12-12 17:00 PAUSE",
+    "12-13 23:00 PULLBACK",
+    "12-16 07:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797398135089,
    "sk": "2026-12-16 06:15",
@@ -2829,91 +2884,6 @@
    "ad": true,
    "chase": "CHASE +39%",
    "shortPlan": null
-  },
-  {
-   "t": 1797228000000,
-   "sk": "2026-12-14 07:00",
-   "type": "CT",
-   "coin": "H",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 0.004849,
-   "brkLvl": 0.004762,
-   "brkVolX": 3.05009,
-   "oi24Pct": 1.35235,
-   "oi24UsdPct": 5.22063,
-   "oiPkPct": 63.3277,
-   "leg14d": 0.0808458,
-   "l0": 0.00804,
-   "peak": 0.00869,
-   "retr": 5.90923,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "11-17 12:00 BASE",
-    "11-26 10:00 BASE",
-    "12-02 16:00 IGNITE",
-    "12-12 18:00 BASE",
-    "12-14 07:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797227163143,
-   "sk": "2026-12-14 06:46",
-   "type": "PALI",
-   "side": "L",
-   "coin": "KOMA",
-   "px": 0.010248,
-   "score": 62,
-   "chg24": 13.816,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0405037,
-   "d15": 0.0287398,
-   "baseLo": 0.008708,
-   "baseHi": 0.009765,
-   "volX": 13.2009,
-   "barX": 41.0563,
-   "brk": 0.0413722,
-   "oiPct": 3.58979,
-   "taker": 0.492404,
-   "obv": true,
-   "ad": false,
-   "chase": "",
-   "shortPlan": null
-  },
-  {
-   "t": 1797227100000,
-   "sk": "2026-12-14 06:45",
-   "type": "CLEAN15",
-   "coin": "PAXG",
-   "side": "S",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "3,689.45",
-   "et": "LIMIT",
-   "sl": "3,695.43",
-   "slAtr": 0.93788,
-   "tp1": "3,680.72",
-   "rr": 1.45823,
-   "tp2": "3,671.99",
-   "lev": 20,
-   "trend": "DOWN",
-   "votes": -3,
-   "loc": "AT-S",
-   "score": 11,
-   "alpha": false,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.13%)",
-    "TP1 1.5R без TP2≥2R"
-   ],
-   "why": [
-    "шорт во поддршка · LOC15 AT-S 3,685.61 Fib.618"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -3088,24 +3058,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797227163143,
-    "sk": "2026-12-14 06:46",
-    "type": "PALI",
-    "coin": "KOMA",
-    "px": 0.010248,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": -0.3
-    },
-    "after4h": {
-     "up": 0.0648907,
-     "dn": -0.0925059,
-     "end": -0.0785519
-    }
-   },
    {
     "t": 1797231563028,
     "sk": "2026-12-14 07:59",
@@ -3734,6 +3686,24 @@
      "up": 0.313678,
      "dn": -0.0296831,
      "end": 0.199358
+    }
+   },
+   {
+    "t": 1797369394577,
+    "sk": "2026-12-15 22:16",
+    "type": "PALI",
+    "coin": "RARE",
+    "px": 0.00932,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": 0.27
+    },
+    "after4h": {
+     "up": 0.0890558,
+     "dn": -0.0171674,
+     "end": 0.0150215
     }
    }
   ],
