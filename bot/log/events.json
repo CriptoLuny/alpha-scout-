@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-16T01:15:25.732Z",
- "generatedSk": "2026-12-16 02:15",
+ "generated": "2026-12-16T02:30:26.569Z",
+ "generatedSk": "2026-12-16 03:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 39,
-  "CT": 34,
+  "PALI": 38,
+  "CT": 33,
   "DMP": 14,
   "CLEAN15": 13,
   "IGN": 4,
@@ -2837,61 +2837,6 @@
     "12-14 04:00 IGNITE"
    ],
    "sent": true
-  },
-  {
-   "t": 1797213600000,
-   "sk": "2026-12-14 03:00",
-   "type": "CT",
-   "coin": "SOXS",
-   "phase": "IGNITE",
-   "from": "PULLBACK",
-   "px": 49.37,
-   "brkLvl": 48.86,
-   "brkVolX": 25.7986,
-   "oi24Pct": -5.22559,
-   "oi24UsdPct": -2.68277,
-   "oiPkPct": -9.26611,
-   "leg14d": 0.598975,
-   "l0": 37.08,
-   "peak": 59.29,
-   "retr": 0.446646,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "11-25 18:00 PAUSE",
-    "11-25 20:00 PULLBACK",
-    "11-29 22:00 DEAD",
-    "11-30 00:00 PULLBACK",
-    "11-30 07:00 DEAD",
-    "12-11 19:00 PULLBACK",
-    "12-14 03:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797210992662,
-   "sk": "2026-12-14 02:16",
-   "type": "PALI",
-   "side": "L",
-   "coin": "SAPIEN",
-   "px": 0.03762,
-   "score": 91,
-   "chg24": 11.269,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0215209,
-   "d15": 0.0319055,
-   "baseLo": 0.03288,
-   "baseHi": 0.03582,
-   "volX": 15.406,
-   "barX": 32.5674,
-   "brk": 0.0446678,
-   "oiPct": 12.9513,
-   "taker": 0.522139,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3049,27 +2994,23 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1797370200000,
+    "sk": "2026-12-15 22:30",
+    "coin": "MARSCOIN",
+    "side": "L",
+    "gate": "B·мал flush",
+    "entry": 0.03395,
+    "sl": 0.0336894,
+    "tp1": 0.03451,
+    "tp2": 0.03476,
+    "res": "SL",
+    "tp2hit": false,
+    "R": -1
    }
   ],
   "alarms": [
-   {
-    "t": 1797210992662,
-    "sk": "2026-12-14 02:16",
-    "type": "PALI",
-    "coin": "SAPIEN",
-    "px": 0.03762,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.191653,
-     "dn": -0.039075,
-     "end": 0.111643
-    }
-   },
    {
     "t": 1797220022670,
     "sk": "2026-12-14 04:47",
@@ -3717,6 +3658,42 @@
      "dn": -0.0289668,
      "end": 0.0667897
     }
+   },
+   {
+    "t": 1797354095112,
+    "sk": "2026-12-15 18:01",
+    "type": "PALI",
+    "coin": "DODOX",
+    "px": 0.039151,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.111262,
+     "dn": -0.00704963,
+     "end": 0.0920028
+    }
+   },
+   {
+    "t": 1797356824448,
+    "sk": "2026-12-15 18:47",
+    "type": "PALI",
+    "coin": "BASED",
+    "px": 0.04895,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0786517,
+     "dn": -0.033095,
+     "end": 0.0539326
+    }
    }
   ],
   "sync": [
@@ -3835,12 +3812,12 @@
   ],
   "summary": {
    "clean15": {
-    "n": 11,
+    "n": 12,
     "TP": 4,
-    "SL": 6
+    "SL": 7
    },
    "alarms": {
-    "n": 37,
+    "n": 38,
     "TP": 5,
     "SL": 9
    }
