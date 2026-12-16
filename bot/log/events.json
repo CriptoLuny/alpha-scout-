@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-16T11:15:25.063Z",
- "generatedSk": "2026-12-16 12:15",
+ "generated": "2026-12-16T11:45:25.362Z",
+ "generatedSk": "2026-12-16 12:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 42,
   "CT": 36,
-  "PALI": 41,
   "DMP": 16,
   "IGN": 7,
-  "CLEAN15": 11,
+  "CLEAN15": 10,
   "RUN": 3,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1797420785344,
+   "sk": "2026-12-16 12:33",
+   "type": "PALI",
+   "side": "L",
+   "coin": "CFX",
+   "px": 0.03134,
+   "score": 58,
+   "chg24": 11.253,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0167713,
+   "d15": 0.036275,
+   "baseLo": 0.02774,
+   "baseHi": 0.03173,
+   "volX": 6.90879,
+   "barX": 28.4521,
+   "brk": 0.00630318,
+   "oiPct": 5.2859,
+   "taker": 0.527724,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1797418800000,
    "sk": "2026-12-16 12:00",
@@ -2945,54 +2970,10 @@
    "htf1D": 0,
    "vol24": 22625663,
    "sent": false
-  },
-  {
-   "t": 1797248700000,
-   "sk": "2026-12-14 12:45",
-   "type": "CLEAN15",
-   "coin": "TRUTH",
-   "side": "S",
-   "grade": "B",
-   "go": "GO",
-   "mode": "SWEEP",
-   "entry": "0.00612500",
-   "et": "LIMIT",
-   "sl": "0.00655731",
-   "slAtr": 1.18651,
-   "tp1": "0.00542000",
-   "rr": 1.63078,
-   "tp2": "0.00514700",
-   "lev": 7,
-   "trend": "DOWN",
-   "votes": -3,
-   "loc": "AT-R",
-   "score": 14,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "TP1 1.6R делумно → TP2 2.3R",
-    "OI ≈ 30d max (142%)"
-   ],
-   "why": [],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797248700000,
-    "sk": "2026-12-14 12:45",
-    "coin": "TRUTH",
-    "side": "S",
-    "gate": "B",
-    "entry": 0.006125,
-    "sl": 0.00655731,
-    "tp1": 0.00542,
-    "tp2": 0.005147,
-    "res": "TP1",
-    "tp2hit": false,
-    "R": 1.63
-   },
    {
     "t": 1797252300000,
     "sk": "2026-12-14 13:45",
@@ -3896,8 +3877,8 @@
   ],
   "summary": {
    "clean15": {
-    "n": 11,
-    "TP": 4,
+    "n": 10,
+    "TP": 3,
     "SL": 6
    },
    "alarms": {
