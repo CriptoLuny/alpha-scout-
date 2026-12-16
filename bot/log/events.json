@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-16T00:15:24.307Z",
- "generatedSk": "2026-12-16 01:15",
+ "generated": "2026-12-16T00:30:24.680Z",
+ "generatedSk": "2026-12-16 01:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,65 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 37,
   "DMP": 14,
   "CT": 34,
   "CLEAN15": 13,
-  "PALI": 35,
   "IGN": 4,
-  "RUN": 5,
+  "RUN": 4,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797380314580,
+   "sk": "2026-12-16 01:18",
+   "type": "PALI",
+   "side": "L",
+   "coin": "FRAX",
+   "px": 0.3036,
+   "score": 78,
+   "chg24": 84.559,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0245617,
+   "d15": 0.0450864,
+   "baseLo": 0.1613,
+   "baseHi": 0.2747,
+   "volX": 18.895,
+   "barX": 27.0917,
+   "brk": 0.0884601,
+   "oiPct": 7.54612,
+   "taker": 0.511325,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE!! +85%",
+   "shortPlan": null
+  },
+  {
+   "t": 1797380104583,
+   "sk": "2026-12-16 01:15",
+   "type": "PALI",
+   "side": "L",
+   "coin": "IMX",
+   "px": 0.0753,
+   "score": 87,
+   "chg24": 10.088,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.0244691,
+   "d15": 0.132295,
+   "baseLo": 0.0661,
+   "baseHi": 0.0692,
+   "volX": 104.639,
+   "barX": 624.374,
+   "brk": 0.0867052,
+   "oiPct": 49.5682,
+   "taker": 0.506095,
+   "obv": true,
+   "ad": false,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1797379200000,
    "sk": "2026-12-16 01:00",
@@ -2793,35 +2843,6 @@
     "12-14 02:00 IGNITE"
    ],
    "sent": true
-  },
-  {
-   "t": 1797207432470,
-   "sk": "2026-12-14 01:17",
-   "type": "RUN",
-   "side": "L",
-   "coin": "TAIKO",
-   "px": 0.07252,
-   "score": 96,
-   "chg24": 74.705,
-   "sent": true,
-   "phase": "RUN",
-   "d5": 0.0374984,
-   "d15": 0.717254,
-   "baseLo": 0.04117,
-   "baseHi": 0.04549,
-   "volX": 181.24,
-   "barX": 1082.97,
-   "brk": 0.61486,
-   "oiPct": 75.2237,
-   "taker": 0.510877,
-   "obv": true,
-   "ad": true,
-   "chase": "CHASE!! +75%",
-   "shortPlan": {
-    "sl": 0.0799186,
-    "tp1": 0.0605443,
-    "tp2": 0.056845
-   }
   }
  ],
  "outcomes": {
@@ -2982,24 +3003,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797207432470,
-    "sk": "2026-12-14 01:17",
-    "type": "RUN",
-    "coin": "TAIKO",
-    "px": 0.07252,
-    "sim": {
-     "v": "R1",
-     "res": "TP1",
-     "tp2hit": true,
-     "R": 2.12
-    },
-    "after4h": {
-     "up": 0.155543,
-     "dn": -0.268753,
-     "end": -0.0795643
-    }
-   },
    {
     "t": 1797210992662,
     "sk": "2026-12-14 02:16",
@@ -3788,8 +3791,8 @@
     "SL": 6
    },
    "alarms": {
-    "n": 38,
-    "TP": 6,
+    "n": 37,
+    "TP": 5,
     "SL": 9
    }
   }
