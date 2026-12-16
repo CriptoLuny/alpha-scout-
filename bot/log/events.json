@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-16T07:45:24.239Z",
- "generatedSk": "2026-12-16 08:45",
+ "generated": "2026-12-16T08:15:24.455Z",
+ "generatedSk": "2026-12-16 09:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,49 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "DMP": 16,
+  "IGN": 7,
   "PALI": 41,
   "CT": 33,
-  "DMP": 15,
-  "IGN": 6,
-  "CLEAN15": 12,
+  "CLEAN15": 11,
   "RUN": 3,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797408000000,
+   "sk": "2026-12-16 09:00",
+   "type": "DMP",
+   "coin": "SHELL",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.03008,
+   "inv": 0.04212,
+   "riskPct": 40.0266,
+   "mom": "CCI DIV",
+   "momT": 1797321600000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 16701369,
+   "sent": false
+  },
+  {
+   "t": 1797408000000,
+   "sk": "2026-12-16 09:00",
+   "type": "IGN",
+   "coin": "PROM",
+   "side": "L",
+   "tf": "4h",
+   "px": 4.547,
+   "inv": 4.192,
+   "riskPct": 7.80735,
+   "mom": "CCI DIV",
+   "momT": 1797379200000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 12522148,
+   "sent": false
+  },
   {
    "t": 1797406295820,
    "sk": "2026-12-16 08:31",
@@ -2876,54 +2910,10 @@
    "ad": false,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797235200000,
-   "sk": "2026-12-14 09:00",
-   "type": "CLEAN15",
-   "coin": "PONS",
-   "side": "S",
-   "grade": "B",
-   "go": "GO",
-   "mode": "SWEEP",
-   "entry": "0.14000",
-   "et": "MKT",
-   "sl": "0.14267",
-   "slAtr": 1.19468,
-   "tp1": "0.13530",
-   "rr": 1.75989,
-   "tp2": "0.13450",
-   "lev": 20,
-   "trend": "DOWN",
-   "votes": -3,
-   "loc": "MID",
-   "score": 10,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.09%)",
-    "TP1 1.8R делумно → TP2 2.1R"
-   ],
-   "why": [],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797235200000,
-    "sk": "2026-12-14 09:00",
-    "coin": "PONS",
-    "side": "S",
-    "gate": "B·мал flush",
-    "entry": 0.14,
-    "sl": 0.142671,
-    "tp1": 0.1353,
-    "tp2": 0.1345,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
    {
     "t": 1797248700000,
     "sk": "2026-12-14 12:45",
@@ -3841,9 +3831,9 @@
   ],
   "summary": {
    "clean15": {
-    "n": 12,
+    "n": 11,
     "TP": 4,
-    "SL": 7
+    "SL": 6
    },
    "alarms": {
     "n": 35,
