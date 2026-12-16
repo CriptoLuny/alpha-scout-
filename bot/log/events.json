@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-16T21:15:24.658Z",
- "generatedSk": "2026-12-16 22:15",
+ "generated": "2026-12-16T22:30:24.404Z",
+ "generatedSk": "2026-12-16 23:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -24,7 +24,7 @@
   "PALI": 40,
   "RUN": 3,
   "DMP": 16,
-  "CLEAN15": 9
+  "CLEAN15": 8
  },
  "events": [
   {
@@ -2743,56 +2743,10 @@
    "htf1D": 0,
    "vol24": 35285476,
    "sent": false
-  },
-  {
-   "t": 1797283800000,
-   "sk": "2026-12-14 22:30",
-   "type": "CLEAN15",
-   "coin": "SHELL",
-   "side": "S",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.03804",
-   "et": "MKT",
-   "sl": "0.03889",
-   "slAtr": 1.16047,
-   "tp1": "0.03714",
-   "rr": 1.05926,
-   "tp2": "0.03630",
-   "lev": 18,
-   "trend": "RANGE",
-   "votes": 0,
-   "loc": "AT-S",
-   "score": 9,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.06%)",
-    "TP1 1.1R делумно → TP2 2.0R"
-   ],
-   "why": [
-    "шорт во поддршка · LOC15 AT-S 0.03802 swingL"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797283800000,
-    "sk": "2026-12-14 22:30",
-    "coin": "SHELL",
-    "side": "S",
-    "gate": "B·мал flush",
-    "entry": 0.03804,
-    "sl": 0.0388896,
-    "tp1": 0.03714,
-    "tp2": 0.0363,
-    "res": "TP1",
-    "tp2hit": false,
-    "R": 1.06
-   },
    {
     "t": 1797296400000,
     "sk": "2026-12-15 02:00",
@@ -3572,6 +3526,24 @@
      "dn": -0.111709,
      "end": -0.108707
     }
+   },
+   {
+    "t": 1797428105862,
+    "sk": "2026-12-16 14:35",
+    "type": "PALI",
+    "coin": "JELLYJELLY",
+    "px": 0.06695,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0658701,
+     "dn": -0.0203137,
+     "end": 0.00612397
+    }
    }
   ],
   "sync": [
@@ -3746,12 +3718,12 @@
   ],
   "summary": {
    "clean15": {
-    "n": 9,
-    "TP": 3,
+    "n": 8,
+    "TP": 2,
     "SL": 5
    },
    "alarms": {
-    "n": 37,
+    "n": 38,
     "TP": 2,
     "SL": 8
    }
