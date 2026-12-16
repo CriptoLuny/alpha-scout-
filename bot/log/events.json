@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-16T17:15:25.486Z",
- "generatedSk": "2026-12-16 18:15",
+ "generated": "2026-12-16T18:15:24.558Z",
+ "generatedSk": "2026-12-16 19:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -27,6 +27,36 @@
   "CLEAN15": 9
  },
  "events": [
+  {
+   "t": 1797444000000,
+   "sk": "2026-12-16 19:00",
+   "type": "CT",
+   "coin": "INIT",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.16216,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -13.0696,
+   "oi24UsdPct": -7.31386,
+   "oiPkPct": -29.5646,
+   "leg14d": 1.40241,
+   "l0": 0.0997,
+   "peak": 0.23952,
+   "retr": 0.553283,
+   "baseLo": 0.14222,
+   "baseHi": 0.17588,
+   "story": [
+    "12-10 19:00 PAUSE",
+    "12-11 09:00 PULLBACK",
+    "12-11 20:00 PAUSE",
+    "12-13 05:00 TREND",
+    "12-13 13:00 IGNITE",
+    "12-13 20:00 PULLBACK",
+    "12-16 19:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797440400000,
    "sk": "2026-12-16 18:00",
@@ -2758,36 +2788,6 @@
     "12-14 20:00 NEWBASE"
    ],
    "sent": true
-  },
-  {
-   "t": 1797271200000,
-   "sk": "2026-12-14 19:00",
-   "type": "CT",
-   "coin": "MUU",
-   "phase": "NEWBASE",
-   "from": "IGNITE",
-   "px": 14.09,
-   "brkLvl": 14.59,
-   "brkVolX": 125.186,
-   "oi24Pct": -8.31797,
-   "oi24UsdPct": -9.09716,
-   "oiPkPct": 21.1188,
-   "leg14d": 1.07152,
-   "l0": 7.69,
-   "peak": 15.93,
-   "retr": 0.223301,
-   "baseLo": 13.36,
-   "baseHi": 15.48,
-   "story": [
-    "12-10 21:00 PULLBACK",
-    "12-11 18:00 PAUSE",
-    "12-12 19:00 TREND",
-    "12-12 22:00 PAUSE",
-    "12-13 12:00 NEWBASE",
-    "12-14 16:00 IGNITE",
-    "12-14 19:00 NEWBASE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -3477,6 +3477,24 @@
      "dn": -0.0135117,
      "end": 0.0117374
     }
+   },
+   {
+    "t": 1797412595366,
+    "sk": "2026-12-16 10:16",
+    "type": "PALI",
+    "coin": "RED",
+    "px": 0.08076,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": -0.09
+    },
+    "after4h": {
+     "up": 0.0697127,
+     "dn": -0.100297,
+     "end": -0.0791233
+    }
    }
   ],
   "sync": [
@@ -3600,7 +3618,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 31,
+    "n": 32,
     "TP": 2,
     "SL": 5
    }
