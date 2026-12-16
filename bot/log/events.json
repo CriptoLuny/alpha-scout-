@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-16T16:00:26.993Z",
- "generatedSk": "2026-12-16 17:00",
+ "generated": "2026-12-16T16:15:25.601Z",
+ "generatedSk": "2026-12-16 17:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,44 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 31,
   "PALI": 41,
   "RUN": 3,
   "IGN": 7,
   "DMP": 17,
-  "CT": 30,
-  "CLEAN15": 9,
-  "GASI": 1
+  "CLEAN15": 9
  },
  "events": [
+  {
+   "t": 1797436800000,
+   "sk": "2026-12-16 17:00",
+   "type": "CT",
+   "coin": "B2",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.4017,
+   "brkLvl": 0.383,
+   "brkVolX": 90.202,
+   "oi24Pct": 0.816457,
+   "oi24UsdPct": -2.5549,
+   "oiPkPct": 7.32714,
+   "leg14d": 0.418721,
+   "l0": 0.3002,
+   "peak": 0.4259,
+   "retr": 0.192522,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-23 08:00 BASE",
+    "11-26 08:00 IGNITE",
+    "11-26 16:00 BASE",
+    "12-07 00:00 BASE",
+    "12-07 07:00 IGNITE",
+    "12-09 08:00 BASE",
+    "12-16 17:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797436085653,
    "sk": "2026-12-16 16:48",
@@ -2724,33 +2753,6 @@
    "ad": false,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797264103969,
-   "sk": "2026-12-14 17:01",
-   "type": "GASI",
-   "side": "S",
-   "coin": "TAIKO",
-   "px": 0.05845,
-   "score": 75,
-   "chg24": 35.615,
-   "sent": true,
-   "peak": 0.06599,
-   "legLow": 0.04217,
-   "leg": 0.564857,
-   "dd": 0.116987,
-   "ddAtr": 4.31285,
-   "retr": 0.324097,
-   "barsNoHigh": 16,
-   "taker": 0.522615,
-   "obvDiv": true,
-   "adDiv": true,
-   "oiFromPeakPct": -9.22519,
-   "trapped": false,
-   "unwind": true,
-   "f236": 0.0603685,
-   "f382": 0.0568908,
-   "f5": 0.05408
   }
  ],
  "outcomes": {
@@ -2883,24 +2885,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797264103969,
-    "sk": "2026-12-14 17:01",
-    "type": "GASI",
-    "coin": "TAIKO",
-    "px": 0.05845,
-    "sim": {
-     "v": "A",
-     "res": "TP1",
-     "tp2hit": false,
-     "R": 0.2
-    },
-    "after4h": {
-     "up": 0.0208725,
-     "dn": -0.0352438,
-     "end": -0.0143713
-    }
-   },
    {
     "t": 1797265993989,
     "sk": "2026-12-14 17:33",
@@ -3581,8 +3565,8 @@
     "SL": 5
    },
    "alarms": {
-    "n": 32,
-    "TP": 3,
+    "n": 31,
+    "TP": 2,
     "SL": 5
    }
   }
