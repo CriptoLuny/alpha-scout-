@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-17T03:00:24.349Z",
- "generatedSk": "2026-12-17 04:00",
+ "generated": "2026-12-17T03:15:26.108Z",
+ "generatedSk": "2026-12-17 04:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,71 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 35,
   "PALI": 41,
   "RUN": 3,
   "CLEAN15": 10,
   "GASI": 1,
-  "CT": 33,
   "IGN": 11,
   "DMP": 13
  },
  "events": [
+  {
+   "t": 1797476400000,
+   "sk": "2026-12-17 04:00",
+   "type": "CT",
+   "coin": "NOT",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.0004134,
+   "brkLvl": 0.000228,
+   "brkVolX": 357.728,
+   "oi24Pct": 177.679,
+   "oi24UsdPct": 411.596,
+   "oiPkPct": null,
+   "leg14d": 1.02752,
+   "l0": 0.0002144,
+   "peak": 0.0004347,
+   "retr": 0.0966863,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-21 02:00 BASE",
+    "12-16 06:00 BASE",
+    "12-17 04:00 IGNITE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797476400000,
+   "sk": "2026-12-17 04:00",
+   "type": "CT",
+   "coin": "COOKIE",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.006248,
+   "brkLvl": 0.005517,
+   "brkVolX": 81.5287,
+   "oi24Pct": -8.03545,
+   "oi24UsdPct": -7.59067,
+   "oiPkPct": 4.38531,
+   "leg14d": 0.0791809,
+   "l0": 0.007325,
+   "peak": 0.007905,
+   "retr": 2.8569,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-22 00:00 IGNITE",
+    "11-23 15:00 BASE",
+    "11-25 17:00 BASE",
+    "11-27 18:00 IGNITE",
+    "11-28 00:00 PULLBACK",
+    "12-16 06:00 BASE",
+    "12-17 04:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797475506481,
    "sk": "2026-12-17 03:45",
