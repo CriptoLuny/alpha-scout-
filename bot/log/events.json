@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-17T11:45:24.816Z",
- "generatedSk": "2026-12-17 12:45",
+ "generated": "2026-12-17T12:15:24.130Z",
+ "generatedSk": "2026-12-17 13:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,108 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 42,
+  "IGN": 22,
+  "DMP": 12,
   "CLEAN15": 8,
   "CT": 31,
-  "PALI": 43,
-  "IGN": 21,
   "RUN": 2,
-  "GASI": 1,
-  "DMP": 11
+  "GASI": 1
  },
  "events": [
+  {
+   "t": 1797509076876,
+   "sk": "2026-12-17 13:04",
+   "type": "PALI",
+   "side": "L",
+   "coin": "ARX",
+   "px": 0.1728,
+   "score": 73,
+   "chg24": 21.178,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.00790077,
+   "d15": 0.0310269,
+   "baseLo": 0.1386,
+   "baseHi": 0.1606,
+   "volX": 43.7915,
+   "barX": 90.1691,
+   "brk": 0.0728518,
+   "oiPct": 3.5386,
+   "taker": 0.496702,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +21%",
+   "shortPlan": null
+  },
+  {
+   "t": 1797508800000,
+   "sk": "2026-12-17 13:00",
+   "type": "IGN",
+   "coin": "EUL",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.7076,
+   "inv": 0.662,
+   "riskPct": 6.44432,
+   "mom": "Mom DIV",
+   "momT": 1797422400000,
+   "flow": "CCI↑0",
+   "htf1D": 0,
+   "vol24": 6902403,
+   "sent": false
+  },
+  {
+   "t": 1797508800000,
+   "sk": "2026-12-17 13:00",
+   "type": "DMP",
+   "coin": "IDOL",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.024442,
+   "inv": 0.032253,
+   "riskPct": 31.9573,
+   "mom": "CCI DIV",
+   "momT": 1797393600000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 12901330,
+   "sent": false
+  },
+  {
+   "t": 1797508800000,
+   "sk": "2026-12-17 13:00",
+   "type": "IGN",
+   "coin": "KAS",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.02214,
+   "inv": 0.02091,
+   "riskPct": 5.55556,
+   "mom": "Mom DIV",
+   "momT": 1797422400000,
+   "flow": "CCI↑0",
+   "htf1D": 0,
+   "vol24": 6026246,
+   "sent": false
+  },
+  {
+   "t": 1797508800000,
+   "sk": "2026-12-17 13:00",
+   "type": "IGN",
+   "coin": "ETC",
+   "side": "L",
+   "tf": "4h",
+   "px": 4.645,
+   "inv": 4.371,
+   "riskPct": 5.89882,
+   "mom": "Mom DIV",
+   "momT": 1797436800000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 15603403,
+   "sent": false
+  },
   {
    "t": 1797507900000,
    "sk": "2026-12-17 12:45",
@@ -2824,90 +2917,6 @@
     "лонг во отпор · LOC15 AT-R 0.04791 Fib.5"
    ],
    "sent": true
-  },
-  {
-   "t": 1797336063895,
-   "sk": "2026-12-15 13:01",
-   "type": "PALI",
-   "side": "L",
-   "coin": "CHILLGUY",
-   "px": 0.007288,
-   "score": 72,
-   "chg24": 4.428,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0334636,
-   "d15": 0.0470512,
-   "baseLo": 0.006399,
-   "baseHi": 0.007047,
-   "volX": 23.5377,
-   "barX": 95.2504,
-   "brk": 0.0157514,
-   "oiPct": 8.06093,
-   "taker": 0.553002,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
-  },
-  {
-   "t": 1797336000000,
-   "sk": "2026-12-15 13:00",
-   "type": "IGN",
-   "coin": "FRAX",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.1943,
-   "inv": 0.1613,
-   "riskPct": 16.984,
-   "mom": "Mom DIV",
-   "momT": 1797321600000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 5575572,
-   "sent": false
-  },
-  {
-   "t": 1797336000000,
-   "sk": "2026-12-15 13:00",
-   "type": "IGN",
-   "coin": "ALGO",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.09701,
-   "inv": 0.08926,
-   "riskPct": 7.98887,
-   "mom": "Mom DIV",
-   "momT": 1797278400000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 40406657,
-   "sent": false
-  },
-  {
-   "t": 1797335223906,
-   "sk": "2026-12-15 12:47",
-   "type": "PALI",
-   "side": "L",
-   "coin": "IDOL",
-   "px": 0.031911,
-   "score": 73,
-   "chg24": 20.301,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0117869,
-   "d15": 0.0396705,
-   "baseLo": 0.025027,
-   "baseHi": 0.029766,
-   "volX": 8.80781,
-   "barX": 15.1617,
-   "brk": 0.0750521,
-   "oiPct": 3.17927,
-   "taker": 0.517765,
-   "obv": true,
-   "ad": true,
-   "chase": "CHASE +20%",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3012,42 +3021,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797335223906,
-    "sk": "2026-12-15 12:47",
-    "type": "PALI",
-    "coin": "IDOL",
-    "px": 0.031911,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.0106546,
-     "dn": -0.286892,
-     "end": -0.265488
-    }
-   },
-   {
-    "t": 1797336063895,
-    "sk": "2026-12-15 13:01",
-    "type": "PALI",
-    "coin": "CHILLGUY",
-    "px": 0.007288,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.0636663,
-     "dn": -0.0585895,
-     "end": -0.0170143
-    }
-   },
    {
     "t": 1797340654237,
     "sk": "2026-12-15 14:17",
@@ -3771,34 +3744,6 @@
   ],
   "sync": [
    {
-    "t": 1797336000000,
-    "sk": "2026-12-15 13:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "FRAX",
-    "px": 0.1943,
-    "d1": {
-     "fav": 0.948019,
-     "adv": 0.000514668,
-     "end": 0.695317
-    },
-    "sim": null
-   },
-   {
-    "t": 1797336000000,
-    "sk": "2026-12-15 13:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "ALGO",
-    "px": 0.09701,
-    "d1": {
-     "fav": 0.0499948,
-     "adv": 0.0413359,
-     "end": -0.0381404
-    },
-    "sim": null
-   },
-   {
     "t": 1797350400000,
     "sk": "2026-12-15 17:00",
     "type": "DMP",
@@ -3967,6 +3912,34 @@
     "sim": null
    },
    {
+    "t": 1797422400000,
+    "sk": "2026-12-16 13:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "MAGMA",
+    "px": 0.21006,
+    "d1": {
+     "fav": 0.0157574,
+     "adv": 0.04175,
+     "end": -0.0199467
+    },
+    "sim": null
+   },
+   {
+    "t": 1797422400000,
+    "sk": "2026-12-16 13:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "DOT",
+    "px": 0.5383,
+    "d1": {
+     "fav": 0.0367825,
+     "adv": 0.0551737,
+     "end": -0.050901
+    },
+    "sim": null
+   },
+   {
     "t": 1797379200000,
     "sk": "2026-12-16 01:00",
     "type": "DMP",
@@ -3979,6 +3952,20 @@
      "end": 0.0106684
     },
     "sim": null
+   },
+   {
+    "t": 1797422400000,
+    "sk": "2026-12-16 13:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "BEAMX",
+    "px": 0.003494,
+    "d1": {
+     "fav": 0.022324,
+     "adv": 0.0303377,
+     "end": 0.00801374
+    },
+    "sim": null
    }
   ],
   "summary": {
@@ -3988,9 +3975,9 @@
     "SL": 4
    },
    "alarms": {
-    "n": 42,
+    "n": 40,
     "TP": 2,
-    "SL": 9
+    "SL": 7
    }
   }
  }
