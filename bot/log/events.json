@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-17T05:30:25.053Z",
- "generatedSk": "2026-12-17 06:30",
+ "generated": "2026-12-17T06:15:24.779Z",
+ "generatedSk": "2026-12-17 07:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 35,
   "PALI": 43,
-  "CT": 34,
-  "CLEAN15": 10,
+  "CLEAN15": 9,
   "IGN": 17,
   "RUN": 3,
   "GASI": 1,
   "DMP": 11
  },
  "events": [
+  {
+   "t": 1797487200000,
+   "sk": "2026-12-17 07:00",
+   "type": "CT",
+   "coin": "JOE",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.02315,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -2.50704,
+   "oi24UsdPct": 0.105165,
+   "oiPkPct": -17.3964,
+   "leg14d": 1.09493,
+   "l0": 0.01401,
+   "peak": 0.02935,
+   "retr": 0.404172,
+   "baseLo": 0.02042,
+   "baseHi": 0.02459,
+   "story": [
+    "12-13 13:00 PAUSE",
+    "12-13 19:00 TREND",
+    "12-13 21:00 PAUSE",
+    "12-14 17:00 TREND",
+    "12-15 00:00 PAUSE",
+    "12-15 11:00 PULLBACK",
+    "12-17 07:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797484536956,
    "sk": "2026-12-17 06:15",
@@ -2991,53 +3021,10 @@
     "12-15 08:00 NEWBASE"
    ],
    "sent": true
-  },
-  {
-   "t": 1797314400000,
-   "sk": "2026-12-15 07:00",
-   "type": "CLEAN15",
-   "coin": "CFG",
-   "side": "L",
-   "grade": "B",
-   "go": "GO",
-   "mode": "SWEEP",
-   "entry": "0.05052",
-   "et": "LIMIT",
-   "sl": "0.04876",
-   "slAtr": 1.10007,
-   "tp1": "0.06497",
-   "rr": 8.18704,
-   "tp2": "0.07942",
-   "lev": 13,
-   "trend": "UP",
-   "votes": 3,
-   "loc": "MID",
-   "score": 10,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "4h фитил против"
-   ],
-   "why": [],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797314400000,
-    "sk": "2026-12-15 07:00",
-    "coin": "CFG",
-    "side": "L",
-    "gate": "B",
-    "entry": 0.0505234,
-    "sl": 0.0487588,
-    "tp1": 0.06497,
-    "tp2": 0.0794166,
-    "res": "NOFILL",
-    "tp2hit": false,
-    "R": 0
-   },
    {
     "t": 1797330600000,
     "sk": "2026-12-15 11:30",
@@ -4013,7 +4000,7 @@
   ],
   "summary": {
    "clean15": {
-    "n": 7,
+    "n": 6,
     "TP": 2,
     "SL": 4
    },
