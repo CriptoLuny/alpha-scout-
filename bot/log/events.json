@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-17T19:30:24.950Z",
- "generatedSk": "2026-12-17 20:30",
+ "generated": "2026-12-17T20:15:24.438Z",
+ "generatedSk": "2026-12-17 21:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,70 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 44,
+  "CT": 28,
   "CLEAN15": 9,
-  "CT": 27,
-  "PALI": 43,
   "DMP": 9,
   "IGN": 23,
   "GASI": 2,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1797538017483,
+   "sk": "2026-12-17 21:06",
+   "type": "PALI",
+   "side": "L",
+   "coin": "ZIL",
+   "px": 0.0008005,
+   "score": 59,
+   "chg24": 14.178,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.022402,
+   "d15": 0.00125078,
+   "baseLo": 0.0006859,
+   "baseHi": 0.0008032,
+   "volX": 12.2682,
+   "barX": 24.7042,
+   "brk": 0.0200448,
+   "oiPct": 6.19304,
+   "taker": 0.523324,
+   "obv": true,
+   "ad": false,
+   "chase": "",
+   "shortPlan": null
+  },
+  {
+   "t": 1797537600000,
+   "sk": "2026-12-17 21:00",
+   "type": "CT",
+   "coin": "SYN",
+   "phase": "IGNITE",
+   "from": "NONE",
+   "px": 0.0833,
+   "brkLvl": 0.0797,
+   "brkVolX": 5.89775,
+   "oi24Pct": 1.17721,
+   "oi24UsdPct": 10.8879,
+   "oiPkPct": -0.591854,
+   "leg14d": 0.0765483,
+   "l0": 0.09236,
+   "peak": 0.09943,
+   "retr": 2.28147,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-26 00:00 IGNITE",
+    "11-26 04:00 IGNITE",
+    "11-27 17:00 BASE",
+    "12-07 02:00 BASE",
+    "12-10 14:00 IGNITE",
+    "12-13 15:00 BASE",
+    "12-17 21:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797530400000,
    "sk": "2026-12-17 19:00",
@@ -3793,6 +3848,34 @@
      "fav": 0.022324,
      "adv": 0.0303377,
      "end": 0.00801374
+    },
+    "sim": null
+   },
+   {
+    "t": 1797451200000,
+    "sk": "2026-12-16 21:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "USELESS",
+    "px": 0.08247,
+    "d1": {
+     "fav": 0.203953,
+     "adv": 0.00121256,
+     "end": 0.184794
+    },
+    "sim": null
+   },
+   {
+    "t": 1797451200000,
+    "sk": "2026-12-16 21:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "币安人生",
+    "px": 0.4862,
+    "d1": {
+     "fav": 0.0405183,
+     "adv": 0.0682847,
+     "end": 0.00185109
     },
     "sim": null
    }
