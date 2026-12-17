@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-17T04:15:26.188Z",
- "generatedSk": "2026-12-17 05:15",
+ "generated": "2026-12-17T05:15:25.291Z",
+ "generatedSk": "2026-12-17 06:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 11,
+  "CT": 34,
+  "CLEAN15": 10,
   "IGN": 17,
   "PALI": 42,
-  "CT": 33,
   "RUN": 3,
   "GASI": 1,
   "DMP": 11
  },
  "events": [
+  {
+   "t": 1797483600000,
+   "sk": "2026-12-17 06:00",
+   "type": "CT",
+   "coin": "O",
+   "phase": "GASI",
+   "from": "PAUSE",
+   "px": 0.9811,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -13.0852,
+   "oi24UsdPct": -13.0232,
+   "oiPkPct": -9.5217,
+   "leg14d": 1.43266,
+   "l0": 0.5628,
+   "peak": 1.3691,
+   "retr": 0.48121,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-16 10:00 GASI",
+    "12-16 13:00 PAUSE",
+    "12-16 15:00 GASI",
+    "12-16 17:00 PAUSE",
+    "12-16 19:00 TREND",
+    "12-17 04:00 PAUSE",
+    "12-17 06:00 GASI"
+   ],
+   "sent": true
+  },
   {
    "t": 1797480000000,
    "sk": "2026-12-17 05:00",
@@ -2965,57 +2995,10 @@
    ],
    "why": [],
    "sent": true
-  },
-  {
-   "t": 1797309900000,
-   "sk": "2026-12-15 05:45",
-   "type": "CLEAN15",
-   "coin": "SAPIEN",
-   "side": "L",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.04113",
-   "et": "MKT",
-   "sl": "0.04013",
-   "slAtr": 1.44097,
-   "tp1": "0.04394",
-   "rr": 2.81643,
-   "tp2": "0.04746",
-   "lev": 17,
-   "trend": "UP",
-   "votes": 3,
-   "loc": "AT-S",
-   "score": 10,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.16%)",
-    "OI ≈ 30d max (104%)",
-    "1D фитил против"
-   ],
-   "why": [
-    "EXT↑ MOMz +4.22 · не брзај"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797309900000,
-    "sk": "2026-12-15 05:45",
-    "coin": "SAPIEN",
-    "side": "L",
-    "gate": "B·мал flush",
-    "entry": 0.04113,
-    "sl": 0.0401323,
-    "tp1": 0.04394,
-    "tp2": 0.0474617,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
    {
     "t": 1797314400000,
     "sk": "2026-12-15 07:00",
@@ -3099,6 +3082,20 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1797468300000,
+    "sk": "2026-12-17 01:45",
+    "coin": "RED",
+    "side": "L",
+    "gate": "B·TP1 1-2R",
+    "entry": 0.0754059,
+    "sl": 0.0743771,
+    "tp1": 0.07651,
+    "tp2": 0.07689,
+    "res": "TP1",
+    "tp2hit": true,
+    "R": 1.44
    }
   ],
   "alarms": [
@@ -3992,8 +3989,8 @@
   "summary": {
    "clean15": {
     "n": 7,
-    "TP": 1,
-    "SL": 5
+    "TP": 2,
+    "SL": 4
    },
    "alarms": {
     "n": 39,
