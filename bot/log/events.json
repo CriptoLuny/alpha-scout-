@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-17T18:15:26.248Z",
- "generatedSk": "2026-12-17 19:15",
+ "generated": "2026-12-17T19:30:24.950Z",
+ "generatedSk": "2026-12-17 20:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -2939,6 +2939,20 @@
     "res": "NONE",
     "tp2hit": false,
     "R": 1.91
+   },
+   {
+    "t": 1797518700000,
+    "sk": "2026-12-17 15:45",
+    "coin": "PONS",
+    "side": "S",
+    "gate": "B·мал flush",
+    "entry": 0.140001,
+    "sl": 0.141934,
+    "tp1": 0.138,
+    "tp2": 0.1347,
+    "res": "SL",
+    "tp2hit": false,
+    "R": -1
    }
   ],
   "alarms": [
@@ -3785,9 +3799,9 @@
   ],
   "summary": {
    "clean15": {
-    "n": 6,
+    "n": 7,
     "TP": 2,
-    "SL": 2
+    "SL": 3
    },
    "alarms": {
     "n": 38,
