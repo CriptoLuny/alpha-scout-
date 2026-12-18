@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-18T19:15:24.149Z",
- "generatedSk": "2026-12-18 20:15",
+ "generated": "2026-12-18T20:15:24.890Z",
+ "generatedSk": "2026-12-18 21:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,32 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "IGN": 32,
   "CLEAN15": 13,
   "CT": 25,
-  "PALI": 32,
-  "IGN": 33,
+  "PALI": 31,
   "DMP": 3,
   "RUN": 3,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797624000000,
+   "sk": "2026-12-18 21:00",
+   "type": "IGN",
+   "coin": "NIGHT",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.03456,
+   "inv": 0.03187,
+   "riskPct": 7.78356,
+   "mom": "CCI DIV",
+   "momT": 1797508800000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 7145096,
+   "sent": false
+  },
   {
    "t": 1797620400000,
    "sk": "2026-12-18 20:00",
@@ -2683,65 +2700,6 @@
     "12-16 22:00 NEWBASE"
    ],
    "sent": true
-  },
-  {
-   "t": 1797451200000,
-   "sk": "2026-12-16 21:00",
-   "type": "IGN",
-   "coin": "USELESS",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.08247,
-   "inv": 0.07122,
-   "riskPct": 13.6413,
-   "mom": "CCI DIV",
-   "momT": 1797350400000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 14786153,
-   "sent": false
-  },
-  {
-   "t": 1797451200000,
-   "sk": "2026-12-16 21:00",
-   "type": "IGN",
-   "coin": "币安人生",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.4862,
-   "inv": 0.4623,
-   "riskPct": 4.91567,
-   "mom": "CCI DIV",
-   "momT": 1797336000000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 12641944,
-   "sent": false
-  },
-  {
-   "t": 1797450336266,
-   "sk": "2026-12-16 20:45",
-   "type": "PALI",
-   "side": "L",
-   "coin": "BASED",
-   "px": 0.06196,
-   "score": 66,
-   "chg24": 21.897,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0314633,
-   "d15": -0.00111135,
-   "baseLo": 0.04528,
-   "baseHi": 0.0543,
-   "volX": 4.10639,
-   "barX": 7.87321,
-   "brk": 0.142726,
-   "oiPct": 6.22082,
-   "taker": 0.521046,
-   "obv": true,
-   "ad": true,
-   "chase": "CHASE +22%",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2902,24 +2860,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797450336266,
-    "sk": "2026-12-16 20:45",
-    "type": "PALI",
-    "coin": "BASED",
-    "px": 0.06196,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.00952227,
-     "dn": -0.125242,
-     "end": -0.0376049
-    }
-   },
    {
     "t": 1797461886062,
     "sk": "2026-12-16 23:58",
@@ -3441,37 +3381,27 @@
      "dn": -0.0316706,
      "end": 0.141627
     }
+   },
+   {
+    "t": 1797591738082,
+    "sk": "2026-12-18 12:02",
+    "type": "PALI",
+    "coin": "KAVA",
+    "px": 0.0257,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0439689,
+     "dn": -0.0365759,
+     "end": -0.0143969
+    }
    }
   ],
   "sync": [
-   {
-    "t": 1797451200000,
-    "sk": "2026-12-16 21:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "USELESS",
-    "px": 0.08247,
-    "d1": {
-     "fav": 0.203953,
-     "adv": 0.00121256,
-     "end": 0.184794
-    },
-    "sim": null
-   },
-   {
-    "t": 1797451200000,
-    "sk": "2026-12-16 21:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "币安人生",
-    "px": 0.4862,
-    "d1": {
-     "fav": 0.0405183,
-     "adv": 0.0682847,
-     "end": 0.00185109
-    },
-    "sim": null
-   },
    {
     "t": 1797465600000,
     "sk": "2026-12-17 01:00",
