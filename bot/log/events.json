@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-18T19:00:25.087Z",
- "generatedSk": "2026-12-18 20:00",
+ "generated": "2026-12-18T19:15:24.149Z",
+ "generatedSk": "2026-12-18 20:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,8 +20,8 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "CLEAN15": 13,
+  "CT": 25,
   "PALI": 32,
-  "CT": 24,
   "IGN": 33,
   "DMP": 3,
   "RUN": 3,
@@ -54,6 +54,36 @@
    "flags": [],
    "why": [
     "EXT↑ MOMz +3.13 · не брзај"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797620400000,
+   "sk": "2026-12-18 20:00",
+   "type": "CT",
+   "coin": "EVAA",
+   "phase": "NEWBASE",
+   "from": "DEAD",
+   "px": 0.5691,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": 0.459867,
+   "oi24UsdPct": 9.61004,
+   "oiPkPct": 18.9316,
+   "leg14d": 2.30744,
+   "l0": 0.403,
+   "peak": 1.3329,
+   "retr": 0.821379,
+   "baseLo": 0.4725,
+   "baseHi": 0.585,
+   "story": [
+    "12-04 04:00 PULLBACK",
+    "12-04 20:00 DEAD",
+    "12-11 07:00 TREND",
+    "12-11 09:00 DEAD",
+    "12-12 05:00 IGNITE",
+    "12-12 07:00 DEAD",
+    "12-18 20:00 NEWBASE"
    ],
    "sent": true
   },
