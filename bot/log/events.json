@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-18T01:15:23.961Z",
- "generatedSk": "2026-12-18 02:15",
+ "generated": "2026-12-18T01:30:25.432Z",
+ "generatedSk": "2026-12-18 02:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 10,
+  "CLEAN15": 11,
   "RUN": 4,
   "CT": 26,
   "PALI": 39,
@@ -28,6 +28,38 @@
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797557400000,
+   "sk": "2026-12-18 02:30",
+   "type": "CLEAN15",
+   "coin": "牛来",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.03273",
+   "et": "MKT",
+   "sl": "0.03296",
+   "slAtr": 0.879388,
+   "tp1": "0.03246",
+   "rr": 1.18594,
+   "tp2": "0.03238",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": -1,
+   "loc": "AT-S",
+   "score": 13,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.04%)",
+    "TP1 1.2R без TP2≥2R"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 0.03271 POC"
+   ],
+   "sent": true
+  },
   {
    "t": 1797556500000,
    "sk": "2026-12-18 02:15",
@@ -3586,6 +3618,42 @@
      "dn": -0.063302,
      "end": -0.0265184
     }
+   },
+   {
+    "t": 1797526917161,
+    "sk": "2026-12-17 18:01",
+    "type": "PALI",
+    "coin": "EIGEN",
+    "px": 0.07185,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0624913,
+     "dn": -0.0104384,
+     "end": 0.0229645
+    }
+   },
+   {
+    "t": 1797526917161,
+    "sk": "2026-12-17 18:01",
+    "type": "PALI",
+    "coin": "FIL",
+    "px": 0.4627,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.03177,
+     "dn": -0.0451697,
+     "end": -0.0367409
+    }
    }
   ],
   "sync": [
@@ -3779,7 +3847,7 @@
     "SL": 2
    },
    "alarms": {
-    "n": 38,
+    "n": 40,
     "TP": 2,
     "SL": 9
    }
