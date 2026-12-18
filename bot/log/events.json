@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-18T16:00:25.520Z",
- "generatedSk": "2026-12-18 17:00",
+ "generated": "2026-12-18T16:15:25.523Z",
+ "generatedSk": "2026-12-18 17:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,109 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 26,
+  "IGN": 33,
   "PALI": 31,
-  "CT": 24,
-  "IGN": 31,
   "DMP": 3,
   "CLEAN15": 11,
   "RUN": 3,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797609600000,
+   "sk": "2026-12-18 17:00",
+   "type": "CT",
+   "coin": "SKYAI",
+   "phase": "IGNITE",
+   "from": "NEWBASE",
+   "px": 0.0528,
+   "brkLvl": 0.05187,
+   "brkVolX": 12.1265,
+   "oi24Pct": -0.957883,
+   "oi24UsdPct": 6.7228,
+   "oiPkPct": -9.20262,
+   "leg14d": 2.49946,
+   "l0": 0.01852,
+   "peak": 0.06481,
+   "retr": 0.259451,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-13 17:00 PAUSE",
+    "12-14 13:00 IGNITE",
+    "12-14 16:00 PAUSE",
+    "12-14 19:00 TREND",
+    "12-15 03:00 PAUSE",
+    "12-17 17:00 NEWBASE",
+    "12-18 17:00 IGNITE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797609600000,
+   "sk": "2026-12-18 17:00",
+   "type": "CT",
+   "coin": "FIGHT",
+   "phase": "NEWBASE",
+   "from": "PAUSE",
+   "px": 0.038254,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -3.8373,
+   "oi24UsdPct": 3.23819,
+   "oiPkPct": -10.977,
+   "leg14d": 1.48929,
+   "l0": 0.01868,
+   "peak": 0.0465,
+   "retr": 0.296405,
+   "baseLo": 0.034661,
+   "baseHi": 0.042691,
+   "story": [
+    "12-15 07:00 TREND",
+    "12-15 12:00 PAUSE",
+    "12-15 21:00 TREND",
+    "12-16 06:00 PAUSE",
+    "12-17 16:00 PULLBACK",
+    "12-17 19:00 PAUSE",
+    "12-18 17:00 NEWBASE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797609600000,
+   "sk": "2026-12-18 17:00",
+   "type": "IGN",
+   "coin": "ZK",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.005976,
+   "inv": 0.005344,
+   "riskPct": 10.5756,
+   "mom": "CCI DIV",
+   "momT": 1797508800000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 4687910,
+   "sent": false
+  },
+  {
+   "t": 1797609600000,
+   "sk": "2026-12-18 17:00",
+   "type": "IGN",
+   "coin": "PYTH",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.04118,
+   "inv": 0.03784,
+   "riskPct": 8.11073,
+   "mom": "CCI DIV",
+   "momT": 1797494400000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 5533860,
+   "sent": false
+  },
   {
    "t": 1797608928369,
    "sk": "2026-12-18 16:48",
@@ -3258,6 +3352,42 @@
      "dn": -0.183432,
      "end": -0.181213
     }
+   },
+   {
+    "t": 1797579978068,
+    "sk": "2026-12-18 08:46",
+    "type": "PALI",
+    "coin": "1000FLOKI",
+    "px": 0.01623,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.205792,
+     "dn": -0.102896,
+     "end": -0.0332717
+    }
+   },
+   {
+    "t": 1797580398505,
+    "sk": "2026-12-18 08:53",
+    "type": "PALI",
+    "coin": "LISTA",
+    "px": 0.10104,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.162708,
+     "dn": -0.0316706,
+     "end": 0.141627
+    }
    }
   ],
   "sync": [
@@ -3512,6 +3642,48 @@
      "end": 0.00365985
     },
     "sim": null
+   },
+   {
+    "t": 1797523200000,
+    "sk": "2026-12-17 17:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "BEAMX",
+    "px": 0.003487,
+    "d1": {
+     "fav": 0.116432,
+     "adv": 0.0694006,
+     "end": -0.0673932
+    },
+    "sim": null
+   },
+   {
+    "t": 1797523200000,
+    "sk": "2026-12-17 17:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "WLD",
+    "px": 0.2369,
+    "d1": {
+     "fav": 0.0088645,
+     "adv": 0.0776699,
+     "end": -0.0650063
+    },
+    "sim": null
+   },
+   {
+    "t": 1797523200000,
+    "sk": "2026-12-17 17:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "ZIL",
+    "px": 0.0007507,
+    "d1": {
+     "fav": 0.206074,
+     "adv": 0.00479552,
+     "end": 0.148928
+    },
+    "sim": null
    }
   ],
   "summary": {
@@ -3521,9 +3693,9 @@
     "SL": 2
    },
    "alarms": {
-    "n": 28,
+    "n": 30,
     "TP": 2,
-    "SL": 6
+    "SL": 7
    }
   }
  }
