@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-19T04:15:25.156Z",
- "generatedSk": "2026-12-19 05:15",
+ "generated": "2026-12-19T05:15:25.087Z",
+ "generatedSk": "2026-12-19 06:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -28,6 +28,36 @@
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1797656400000,
+   "sk": "2026-12-19 06:00",
+   "type": "CT",
+   "coin": "POWER",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.11973,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -2.03403,
+   "oi24UsdPct": -8.112,
+   "oiPkPct": -12.0902,
+   "leg14d": 3.37255,
+   "l0": 0.051,
+   "peak": 0.223,
+   "retr": 0.600407,
+   "baseLo": 0.10836,
+   "baseHi": 0.15895,
+   "story": [
+    "12-07 05:00 PAUSE",
+    "12-08 03:00 PULLBACK",
+    "12-13 06:00 PAUSE",
+    "12-13 09:00 PULLBACK",
+    "12-15 08:00 NEWBASE",
+    "12-16 19:00 PULLBACK",
+    "12-19 06:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797652800000,
    "sk": "2026-12-19 05:00",
@@ -2451,36 +2481,6 @@
    "ad": true,
    "chase": "CHASE +24%",
    "shortPlan": null
-  },
-  {
-   "t": 1797483600000,
-   "sk": "2026-12-17 06:00",
-   "type": "CT",
-   "coin": "O",
-   "phase": "GASI",
-   "from": "PAUSE",
-   "px": 0.9811,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": -13.0852,
-   "oi24UsdPct": -13.0232,
-   "oiPkPct": -9.5217,
-   "leg14d": 1.43266,
-   "l0": 0.5628,
-   "peak": 1.3691,
-   "retr": 0.48121,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-16 10:00 GASI",
-    "12-16 13:00 PAUSE",
-    "12-16 15:00 GASI",
-    "12-16 17:00 PAUSE",
-    "12-16 19:00 TREND",
-    "12-17 04:00 PAUSE",
-    "12-17 06:00 GASI"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
