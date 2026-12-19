@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-19T00:15:25.747Z",
- "generatedSk": "2026-12-19 01:15",
+ "generated": "2026-12-19T01:15:25.209Z",
+ "generatedSk": "2026-12-19 02:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,42 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "GASI": 4,
   "IGN": 33,
-  "GASI": 3,
-  "CT": 24,
-  "CLEAN15": 13,
+  "CT": 23,
+  "CLEAN15": 12,
   "PALI": 30,
   "DMP": 3,
   "RUN": 3
  },
  "events": [
+  {
+   "t": 1797642049085,
+   "sk": "2026-12-19 02:00",
+   "type": "GASI",
+   "side": "S",
+   "coin": "EDEN",
+   "px": 0.0757,
+   "score": 77,
+   "chg24": 26.42,
+   "sent": true,
+   "peak": 0.08079,
+   "legLow": 0.06123,
+   "leg": 0.319451,
+   "dd": 0.0673351,
+   "ddAtr": 3.01863,
+   "retr": 0.278119,
+   "barsNoHigh": 17,
+   "taker": 0.470804,
+   "obvDiv": true,
+   "adDiv": true,
+   "oiFromPeakPct": 3.68103,
+   "trapped": true,
+   "unwind": false,
+   "f236": 0.0761738,
+   "f382": 0.0733181,
+   "f5": 0.07101
+  },
   {
    "t": 1797638400000,
    "sk": "2026-12-19 01:00",
@@ -2626,87 +2653,10 @@
    "ad": true,
    "chase": "CHASE +21%",
    "shortPlan": null
-  },
-  {
-   "t": 1797469200000,
-   "sk": "2026-12-17 02:00",
-   "type": "CT",
-   "coin": "BTW",
-   "phase": "NEWBASE",
-   "from": "PULLBACK",
-   "px": 3.6774,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": -11.0481,
-   "oi24UsdPct": 1.29224,
-   "oiPkPct": -22.862,
-   "leg14d": 1.98287,
-   "l0": 1.6578,
-   "peak": 4.945,
-   "retr": 0.385617,
-   "baseLo": 3.1275,
-   "baseHi": 4.09,
-   "story": [
-    "12-13 05:00 PAUSE",
-    "12-13 19:00 TREND",
-    "12-14 00:00 PAUSE",
-    "12-15 18:00 PULLBACK",
-    "12-16 09:00 PAUSE",
-    "12-16 16:00 PULLBACK",
-    "12-17 02:00 NEWBASE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797468300000,
-   "sk": "2026-12-17 01:45",
-   "type": "CLEAN15",
-   "coin": "RED",
-   "side": "L",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.07541",
-   "et": "LIMIT",
-   "sl": "0.07438",
-   "slAtr": 1.22048,
-   "tp1": "0.07651",
-   "rr": 1.07332,
-   "tp2": "0.07689",
-   "lev": 20,
-   "trend": "UP",
-   "votes": 2,
-   "loc": "AT-R",
-   "score": 16,
-   "alpha": false,
-   "fav": false,
-   "flags": [
-    "TP1 1.1R без TP2≥2R",
-    "OI ≈ 30d max (98%)",
-    "1D фитил против"
-   ],
-   "why": [
-    "лонг во отпор · LOC15 AT-R 0.07606 Fib.786"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797468300000,
-    "sk": "2026-12-17 01:45",
-    "coin": "RED",
-    "side": "L",
-    "gate": "B·TP1 1-2R",
-    "entry": 0.0754059,
-    "sl": 0.0743771,
-    "tp1": 0.07651,
-    "tp2": 0.07689,
-    "res": "TP1",
-    "tp2hit": true,
-    "R": 1.44
-   },
    {
     "t": 1797472800000,
     "sk": "2026-12-17 03:00",
@@ -3732,8 +3682,8 @@
   ],
   "summary": {
    "clean15": {
-    "n": 13,
-    "TP": 6,
+    "n": 12,
+    "TP": 5,
     "SL": 2
    },
    "alarms": {
