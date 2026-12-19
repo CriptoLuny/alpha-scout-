@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-19T08:00:24.766Z",
- "generatedSk": "2026-12-19 09:00",
+ "generated": "2026-12-19T08:15:24.997Z",
+ "generatedSk": "2026-12-19 09:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 22,
   "PALI": 30,
   "CLEAN15": 11,
-  "CT": 21,
   "IGN": 27,
   "DMP": 5,
   "GASI": 3,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1797667200000,
+   "sk": "2026-12-19 09:00",
+   "type": "CT",
+   "coin": "PREDICT",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.7927,
+   "brkLvl": 0.781,
+   "brkVolX": 3.35712,
+   "oi24Pct": 1.37765,
+   "oi24UsdPct": 0.457357,
+   "oiPkPct": 129.751,
+   "leg14d": 0.221578,
+   "l0": 0.862,
+   "peak": 1.053,
+   "retr": 1.36283,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-28 05:00 IGNITE",
+    "11-28 08:00 BASE",
+    "12-04 12:00 IGNITE",
+    "12-04 19:00 BASE",
+    "12-07 03:00 BASE",
+    "12-18 12:00 BASE",
+    "12-19 09:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797666589347,
    "sk": "2026-12-19 08:49",
@@ -3314,6 +3344,48 @@
      "fav": 0.118676,
      "adv": 0.0404936,
      "end": 0.00650589
+    },
+    "sim": null
+   },
+   {
+    "t": 1797580800000,
+    "sk": "2026-12-18 09:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "BTW",
+    "px": 3.5391,
+    "d1": {
+     "fav": 0.0458026,
+     "adv": 0.0714306,
+     "end": 0.0328615
+    },
+    "sim": null
+   },
+   {
+    "t": 1797580800000,
+    "sk": "2026-12-18 09:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "UNI",
+    "px": 4.01,
+    "d1": {
+     "fav": 0.121696,
+     "adv": 0.0139651,
+     "end": 0.105237
+    },
+    "sim": null
+   },
+   {
+    "t": 1797580800000,
+    "sk": "2026-12-18 09:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "ICP",
+    "px": 1.469,
+    "d1": {
+     "fav": 0.0503744,
+     "adv": 0.0258679,
+     "end": 0.0388019
     },
     "sim": null
    }
