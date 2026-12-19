@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-19T03:15:25.327Z",
- "generatedSk": "2026-12-19 04:15",
+ "generated": "2026-12-19T03:30:25.368Z",
+ "generatedSk": "2026-12-19 04:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,48 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 11,
   "CT": 21,
-  "PALI": 28,
+  "PALI": 27,
   "GASI": 3,
   "IGN": 33,
-  "CLEAN15": 10,
   "DMP": 3,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1797651000000,
+   "sk": "2026-12-19 04:30",
+   "type": "CLEAN15",
+   "coin": "XAUT",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "3,642.2",
+   "et": "MKT",
+   "sl": "3,640.72",
+   "slAtr": 0.72869,
+   "tp1": "3,644.09",
+   "rr": 1.27804,
+   "tp2": "3,647.79",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 0,
+   "loc": "AT-R",
+   "score": 11,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.01%)",
+    "TP1 1.3R делумно → TP2 3.8R",
+    "сабота 00–06 UTC"
+   ],
+   "why": [
+    "лонг во отпор · LOC15 AT-R 3,642.27 Fib.786"
+   ],
+   "sent": true
+  },
   {
    "t": 1797649200000,
    "sk": "2026-12-19 04:00",
@@ -2400,31 +2433,6 @@
    "htf1D": 0,
    "vol24": 75276339,
    "sent": false
-  },
-  {
-   "t": 1797477396700,
-   "sk": "2026-12-17 04:16",
-   "type": "PALI",
-   "side": "L",
-   "coin": "DOGS",
-   "px": 0.00002108,
-   "score": 96,
-   "chg24": 7.826,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.00388231,
-   "d15": 0.0308383,
-   "baseLo": 0.00001852,
-   "baseHi": 0.00001976,
-   "volX": 19.8821,
-   "barX": 67.1441,
-   "brk": 0.0895749,
-   "oiPct": 20.6706,
-   "taker": 0.528518,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2571,24 +2579,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797477396700,
-    "sk": "2026-12-17 04:16",
-    "type": "PALI",
-    "coin": "DOGS",
-    "px": 0.00002108,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.113852,
-     "dn": -0.0109108,
-     "end": 0.00189753
-    }
-   },
    {
     "t": 1797484536956,
     "sk": "2026-12-17 06:15",
@@ -3359,7 +3349,7 @@
     "SL": 1
    },
    "alarms": {
-    "n": 30,
+    "n": 29,
     "TP": 1,
     "SL": 6
    }
