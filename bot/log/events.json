@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-19T16:45:24.760Z",
- "generatedSk": "2026-12-19 17:45",
+ "generated": "2026-12-19T17:00:24.884Z",
+ "generatedSk": "2026-12-19 18:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 28,
+  "PALI": 29,
   "DMP": 4,
-  "CT": 27,
+  "CT": 26,
   "CLEAN15": 8,
   "IGN": 22,
   "GASI": 2,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1797698899691,
+   "sk": "2026-12-19 17:48",
+   "type": "PALI",
+   "side": "L",
+   "coin": "INIT",
+   "px": 0.34828,
+   "score": 67,
+   "chg24": 35.861,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.026607,
+   "d15": 0.0200926,
+   "baseLo": 0.24721,
+   "baseHi": 0.33212,
+   "volX": 3.30286,
+   "barX": 7.68408,
+   "brk": 0.0765988,
+   "oiPct": 7.41478,
+   "taker": 0.538787,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +36%",
+   "shortPlan": null
+  },
   {
    "t": 1797697849702,
    "sk": "2026-12-19 17:30",
@@ -2310,36 +2335,6 @@
    "ad": true,
    "chase": "CHASE +21%",
    "shortPlan": null
-  },
-  {
-   "t": 1797526800000,
-   "sk": "2026-12-17 18:00",
-   "type": "CT",
-   "coin": "SHELL",
-   "phase": "NEWBASE",
-   "from": "PULLBACK",
-   "px": 0.03161,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": -0.740076,
-   "oi24UsdPct": 3.14801,
-   "oiPkPct": -11.4827,
-   "leg14d": 1.1446,
-   "l0": 0.01964,
-   "peak": 0.04212,
-   "retr": 0.467527,
-   "baseLo": 0.02938,
-   "baseHi": 0.03208,
-   "story": [
-    "12-13 11:00 PAUSE",
-    "12-13 21:00 TREND",
-    "12-14 00:00 PAUSE",
-    "12-14 11:00 TREND",
-    "12-15 03:00 PAUSE",
-    "12-15 18:00 PULLBACK",
-    "12-17 18:00 NEWBASE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
