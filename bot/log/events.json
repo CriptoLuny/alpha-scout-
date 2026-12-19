@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-19T06:00:26.155Z",
- "generatedSk": "2026-12-19 07:00",
+ "generated": "2026-12-19T07:00:25.121Z",
+ "generatedSk": "2026-12-19 08:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,73 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 11,
   "PALI": 29,
   "CT": 21,
   "IGN": 31,
   "DMP": 5,
-  "CLEAN15": 10,
   "GASI": 3,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1797663600000,
+   "sk": "2026-12-19 08:00",
+   "type": "CLEAN15",
+   "coin": "TAKE",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.04980",
+   "et": "MKT",
+   "sl": "0.04784",
+   "slAtr": 1.34079,
+   "tp1": "0.05176",
+   "rr": 1.00096,
+   "tp2": "0.05279",
+   "lev": 12,
+   "trend": "RANGE",
+   "votes": 0,
+   "loc": "AT-R",
+   "score": 11,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.14%)",
+    "TP1 1.0R без TP2≥2R",
+    "1D фитил против"
+   ],
+   "why": [
+    "лонг во отпор · LOC15 AT-R 0.05029 swingL"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1797662839290,
+   "sk": "2026-12-19 07:47",
+   "type": "PALI",
+   "side": "L",
+   "coin": "SOON",
+   "px": 0.2302,
+   "score": 64,
+   "chg24": 4.257,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0153327,
+   "d15": 0.0637241,
+   "baseLo": 0.2093,
+   "baseHi": 0.2259,
+   "volX": 6.64692,
+   "barX": 32.6095,
+   "brk": 0.0318725,
+   "oiPct": 2.09263,
+   "taker": 0.406647,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1797659269069,
    "sk": "2026-12-19 06:47",
@@ -2426,31 +2484,6 @@
    "htf1D": 0,
    "vol24": 11130064,
    "sent": false
-  },
-  {
-   "t": 1797490806878,
-   "sk": "2026-12-17 08:00",
-   "type": "PALI",
-   "side": "L",
-   "coin": "SAPIEN",
-   "px": 0.04227,
-   "score": 76,
-   "chg24": 12.57,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0402789,
-   "d15": null,
-   "baseLo": 0.03617,
-   "baseHi": 0.04037,
-   "volX": 7.5404,
-   "barX": 19.5,
-   "brk": 0.0396334,
-   "oiPct": 9.95711,
-   "taker": 0.550648,
-   "obv": true,
-   "ad": false,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2583,24 +2616,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797490806878,
-    "sk": "2026-12-17 08:00",
-    "type": "PALI",
-    "coin": "SAPIEN",
-    "px": 0.04227,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0402176,
-     "dn": -0.0508635,
-     "end": -0.0170334
-    }
-   },
    {
     "t": 1797498156871,
     "sk": "2026-12-17 10:02",
@@ -3377,7 +3392,7 @@
     "SL": 1
    },
    "alarms": {
-    "n": 28,
+    "n": 27,
     "TP": 1,
     "SL": 6
    }
