@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-19T02:45:24.843Z",
- "generatedSk": "2026-12-19 03:45",
+ "generated": "2026-12-19T03:15:25.327Z",
+ "generatedSk": "2026-12-19 04:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 21,
   "PALI": 28,
   "GASI": 3,
   "IGN": 33,
-  "CT": 22,
   "CLEAN15": 10,
   "DMP": 3,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1797649200000,
+   "sk": "2026-12-19 04:00",
+   "type": "CT",
+   "coin": "BARD",
+   "phase": "IGNITE",
+   "from": "PULLBACK",
+   "px": 0.08027,
+   "brkLvl": 0.08011,
+   "brkVolX": 4.14771,
+   "oi24Pct": -0.302462,
+   "oi24UsdPct": 4.25665,
+   "oiPkPct": -40.1635,
+   "leg14d": 0.959839,
+   "l0": 0.0498,
+   "peak": 0.0976,
+   "retr": 0.362552,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-12 03:00 PULLBACK",
+    "12-12 09:00 IGNITE",
+    "12-12 12:00 PAUSE",
+    "12-12 15:00 PULLBACK",
+    "12-16 10:00 IGNITE",
+    "12-16 17:00 PULLBACK",
+    "12-19 04:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797647509074,
    "sk": "2026-12-19 03:31",
@@ -2395,62 +2425,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797476400000,
-   "sk": "2026-12-17 04:00",
-   "type": "CT",
-   "coin": "NOT",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 0.0004134,
-   "brkLvl": 0.000228,
-   "brkVolX": 357.728,
-   "oi24Pct": 177.679,
-   "oi24UsdPct": 411.596,
-   "oiPkPct": null,
-   "leg14d": 1.02752,
-   "l0": 0.0002144,
-   "peak": 0.0004347,
-   "retr": 0.0966863,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "11-21 02:00 BASE",
-    "12-16 06:00 BASE",
-    "12-17 04:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797476400000,
-   "sk": "2026-12-17 04:00",
-   "type": "CT",
-   "coin": "COOKIE",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 0.006248,
-   "brkLvl": 0.005517,
-   "brkVolX": 81.5287,
-   "oi24Pct": -8.03545,
-   "oi24UsdPct": -7.59067,
-   "oiPkPct": 4.38531,
-   "leg14d": 0.0791809,
-   "l0": 0.007325,
-   "peak": 0.007905,
-   "retr": 2.8569,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "11-22 00:00 IGNITE",
-    "11-23 15:00 BASE",
-    "11-25 17:00 BASE",
-    "11-27 18:00 IGNITE",
-    "11-28 00:00 PULLBACK",
-    "12-16 06:00 BASE",
-    "12-17 04:00 IGNITE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
