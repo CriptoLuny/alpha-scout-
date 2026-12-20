@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-20T03:00:26.037Z",
- "generatedSk": "2026-12-20 04:00",
+ "generated": "2026-12-20T03:15:25.249Z",
+ "generatedSk": "2026-12-20 04:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,44 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 27,
   "PALI": 29,
   "IGN": 24,
   "DMP": 6,
   "CLEAN15": 5,
-  "CT": 26,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797735600000,
+   "sk": "2026-12-20 04:00",
+   "type": "CT",
+   "coin": "PHAROS",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.5899,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -0.518088,
+   "oi24UsdPct": 8.89639,
+   "oiPkPct": -3.8768,
+   "leg14d": 1.12637,
+   "l0": 0.5112,
+   "peak": 1.087,
+   "retr": 0.863321,
+   "baseLo": 0.5218,
+   "baseHi": 0.6822,
+   "story": [
+    "12-03 13:00 PULLBACK",
+    "12-08 14:00 BASE",
+    "12-11 11:00 IGNITE",
+    "12-11 18:00 PULLBACK",
+    "12-13 17:00 NEWBASE",
+    "12-18 17:00 PULLBACK",
+    "12-20 04:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797730780617,
    "sk": "2026-12-20 02:39",
