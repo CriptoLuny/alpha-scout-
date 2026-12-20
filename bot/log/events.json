@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-20T04:15:24.842Z",
- "generatedSk": "2026-12-20 05:15",
+ "generated": "2026-12-20T05:00:24.880Z",
+ "generatedSk": "2026-12-20 06:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 31,
   "RUN": 1,
-  "CT": 30,
+  "CT": 29,
   "IGN": 17,
   "DMP": 7,
-  "PALI": 30,
   "CLEAN15": 5,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797742120583,
+   "sk": "2026-12-20 05:48",
+   "type": "PALI",
+   "side": "L",
+   "coin": "CYS",
+   "px": 0.04162,
+   "score": 95,
+   "chg24": 11.792,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0186898,
+   "d15": 0.0344162,
+   "baseLo": 0.03635,
+   "baseHi": 0.03837,
+   "volX": 38.6649,
+   "barX": 101.416,
+   "brk": 0.0758405,
+   "oiPct": 17.4899,
+   "taker": 0.467119,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1797739390369,
    "sk": "2026-12-20 05:03",
@@ -2290,35 +2315,6 @@
     "12-18 07:00 GASI"
    ],
    "sent": true
-  },
-  {
-   "t": 1797570000000,
-   "sk": "2026-12-18 06:00",
-   "type": "CT",
-   "coin": "AIA",
-   "phase": "NEWBASE",
-   "from": "PULLBACK",
-   "px": 0.03661,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": -1.67651,
-   "oi24UsdPct": -1.163,
-   "oiPkPct": -28.0948,
-   "leg14d": 1.19611,
-   "l0": 0.02213,
-   "peak": 0.0486,
-   "retr": 0.452966,
-   "baseLo": 0.03239,
-   "baseHi": 0.0399,
-   "story": [
-    "11-19 15:00 BASE",
-    "11-26 17:00 BASE",
-    "12-03 06:00 BASE",
-    "12-13 12:00 BASE",
-    "12-17 14:00 PULLBACK",
-    "12-18 06:00 NEWBASE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -2898,6 +2894,24 @@
      "dn": -0.0715914,
      "end": -0.0360237
     }
+   },
+   {
+    "t": 1797711470179,
+    "sk": "2026-12-19 21:17",
+    "type": "PALI",
+    "coin": "BARD",
+    "px": 0.08455,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0515671,
+     "dn": -0.00958013,
+     "end": 0.0315789
+    }
    }
   ],
   "sync": [
@@ -3077,7 +3091,7 @@
     "SL": 1
    },
    "alarms": {
-    "n": 28,
+    "n": 29,
     "TP": 2,
     "SL": 4
    }
