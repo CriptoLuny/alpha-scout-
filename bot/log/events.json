@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-20T20:00:25.139Z",
- "generatedSk": "2026-12-20 21:00",
+ "generated": "2026-12-20T20:15:25.984Z",
+ "generatedSk": "2026-12-20 21:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 28,
   "PALI": 32,
-  "CT": 27,
   "CLEAN15": 7,
   "DMP": 11,
   "RUN": 1,
@@ -28,6 +28,36 @@
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797796800000,
+   "sk": "2026-12-20 21:00",
+   "type": "CT",
+   "coin": "ICNT",
+   "phase": "NEWBASE",
+   "from": "PAUSE",
+   "px": 0.4924,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -8.86069,
+   "oi24UsdPct": -10.3715,
+   "oiPkPct": -15.9075,
+   "leg14d": 1.46308,
+   "l0": 0.2302,
+   "peak": 0.567,
+   "retr": 0.221496,
+   "baseLo": 0.4755,
+   "baseHi": 0.5612,
+   "story": [
+    "12-17 19:00 TREND",
+    "12-18 02:00 PAUSE",
+    "12-18 11:00 TREND",
+    "12-19 04:00 PAUSE",
+    "12-20 07:00 TREND",
+    "12-20 10:00 PAUSE",
+    "12-20 21:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797796441970,
    "sk": "2026-12-20 20:54",
