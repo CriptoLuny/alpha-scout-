@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-20T21:45:26.114Z",
- "generatedSk": "2026-12-20 22:45",
+ "generated": "2026-12-20T23:00:26.252Z",
+ "generatedSk": "2026-12-21 00:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,7 +20,7 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "PALI": 33,
-  "CT": 29,
+  "CT": 28,
   "CLEAN15": 7,
   "DMP": 11,
   "RUN": 1,
@@ -2366,36 +2366,6 @@
    "f236": 0.124608,
    "f382": 0.118921,
    "f5": 0.114325
-  },
-  {
-   "t": 1797634800000,
-   "sk": "2026-12-19 00:00",
-   "type": "CT",
-   "coin": "SKYAI",
-   "phase": "NEWBASE",
-   "from": "IGNITE",
-   "px": 0.05276,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": -2.7689,
-   "oi24UsdPct": 3.47794,
-   "oiPkPct": -10.6035,
-   "leg14d": 2.49946,
-   "l0": 0.01852,
-   "peak": 0.06481,
-   "retr": 0.260315,
-   "baseLo": 0.04812,
-   "baseHi": 0.05532,
-   "story": [
-    "12-14 13:00 IGNITE",
-    "12-14 16:00 PAUSE",
-    "12-14 19:00 TREND",
-    "12-15 03:00 PAUSE",
-    "12-17 17:00 NEWBASE",
-    "12-18 17:00 IGNITE",
-    "12-19 00:00 NEWBASE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -2483,6 +2453,20 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1797788700000,
+    "sk": "2026-12-20 18:45",
+    "coin": "CHIP",
+    "side": "S",
+    "gate": "B·мал flush",
+    "entry": 0.0178,
+    "sl": 0.0179459,
+    "tp1": 0.01756,
+    "tp2": 0.01732,
+    "res": "TP1",
+    "tp2hit": false,
+    "R": 1.64
    }
   ],
   "alarms": [
@@ -3025,6 +3009,24 @@
      "dn": -0.0335119,
      "end": 0.00428462
     }
+   },
+   {
+    "t": 1797774821648,
+    "sk": "2026-12-20 14:53",
+    "type": "PALI",
+    "coin": "BLUAI",
+    "px": 0.007151,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.0103482,
+     "dn": -0.1225,
+     "end": -0.119004
+    }
    }
   ],
   "sync": [
@@ -3171,14 +3173,14 @@
   ],
   "summary": {
    "clean15": {
-    "n": 6,
-    "TP": 0,
+    "n": 7,
+    "TP": 1,
     "SL": 3
    },
    "alarms": {
-    "n": 30,
+    "n": 31,
     "TP": 3,
-    "SL": 4
+    "SL": 5
    }
   }
  }
