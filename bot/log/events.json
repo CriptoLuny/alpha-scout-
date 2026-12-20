@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-20T16:15:24.508Z",
- "generatedSk": "2026-12-20 17:15",
+ "generated": "2026-12-20T16:30:24.829Z",
+ "generatedSk": "2026-12-20 17:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 30,
+  "PALI": 31,
   "CLEAN15": 8,
   "DMP": 11,
   "CT": 27,
@@ -28,6 +28,31 @@
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797783431218,
+   "sk": "2026-12-20 17:17",
+   "type": "PALI",
+   "side": "L",
+   "coin": "1000LUNC",
+   "px": 0.0386,
+   "score": 80,
+   "chg24": 1.153,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0119591,
+   "d15": 0.0315339,
+   "baseLo": 0.0368,
+   "baseHi": 0.03828,
+   "volX": 37.6395,
+   "barX": 183.259,
+   "brk": 0.0109718,
+   "oiPct": 19.0866,
+   "taker": 0.511336,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1797782591215,
    "sk": "2026-12-20 17:03",
