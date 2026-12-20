@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-20T00:15:23.788Z",
- "generatedSk": "2026-12-20 01:15",
+ "generated": "2026-12-20T01:00:25.574Z",
+ "generatedSk": "2026-12-20 02:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 28,
   "IGN": 24,
   "DMP": 6,
   "CLEAN15": 7,
-  "CT": 27,
-  "PALI": 27,
+  "CT": 26,
   "GASI": 2,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1797727640176,
+   "sk": "2026-12-20 01:47",
+   "type": "PALI",
+   "side": "L",
+   "coin": "BARD",
+   "px": 0.09256,
+   "score": 69,
+   "chg24": 20.458,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.019271,
+   "d15": 0.03593,
+   "baseLo": 0.07618,
+   "baseHi": 0.08891,
+   "volX": 7.53565,
+   "barX": 19.1058,
+   "brk": 0.04229,
+   "oiPct": 3.48778,
+   "taker": 0.482104,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +20%",
+   "shortPlan": null
+  },
   {
    "t": 1797724800000,
    "sk": "2026-12-20 01:00",
@@ -2290,36 +2315,6 @@
     "tp1": 0.0105679,
     "tp2": 0.0099485
    }
-  },
-  {
-   "t": 1797555600000,
-   "sk": "2026-12-18 02:00",
-   "type": "CT",
-   "coin": "BLESS",
-   "phase": "IGNITE",
-   "from": "DEAD",
-   "px": 0.012341,
-   "brkLvl": 0.010399,
-   "brkVolX": 12.3634,
-   "oi24Pct": 26.1787,
-   "oi24UsdPct": 28.3215,
-   "oiPkPct": 0.666828,
-   "leg14d": 1.57367,
-   "l0": 0.009699,
-   "peak": 0.024962,
-   "retr": 0.826902,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-08 08:00 PULLBACK",
-    "12-10 08:00 NEWBASE",
-    "12-12 07:00 PULLBACK",
-    "12-12 19:00 NEWBASE",
-    "12-15 19:00 PULLBACK",
-    "12-16 17:00 DEAD",
-    "12-18 02:00 IGNITE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -2859,6 +2854,24 @@
      "dn": -0.185264,
      "end": -0.148959
     }
+   },
+   {
+    "t": 1797697849702,
+    "sk": "2026-12-19 17:30",
+    "type": "PALI",
+    "coin": "BIRB",
+    "px": 0.09012,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0123169,
+     "dn": -0.0939858,
+     "end": -0.0298491
+    }
    }
   ],
   "sync": [
@@ -3122,7 +3135,7 @@
     "SL": 0
    },
    "alarms": {
-    "n": 25,
+    "n": 26,
     "TP": 3,
     "SL": 3
    }
