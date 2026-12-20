@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-20T19:00:26.612Z",
- "generatedSk": "2026-12-20 20:00",
+ "generated": "2026-12-20T19:15:25.471Z",
+ "generatedSk": "2026-12-20 20:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 27,
   "CLEAN15": 7,
   "PALI": 31,
-  "CT": 26,
   "DMP": 11,
   "RUN": 1,
   "IGN": 12,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797793200000,
+   "sk": "2026-12-20 20:00",
+   "type": "CT",
+   "coin": "BIRB",
+   "phase": "GASI",
+   "from": "PAUSE",
+   "px": 0.08429,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": 11.0084,
+   "oi24UsdPct": 14.6765,
+   "oiPkPct": -15.1121,
+   "leg14d": 0.653566,
+   "l0": 0.05623,
+   "peak": 0.09298,
+   "retr": 0.236463,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-19 07:00 IGNITE",
+    "12-19 14:00 TREND",
+    "12-20 02:00 PAUSE",
+    "12-20 08:00 IGNITE",
+    "12-20 10:00 TREND",
+    "12-20 16:00 PAUSE",
+    "12-20 20:00 GASI"
+   ],
+   "sent": true
+  },
   {
    "t": 1797788700000,
    "sk": "2026-12-20 18:45",
