@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-20T20:15:25.984Z",
- "generatedSk": "2026-12-20 21:15",
+ "generated": "2026-12-20T21:15:24.722Z",
+ "generatedSk": "2026-12-20 22:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CT": 28,
+  "CT": 29,
   "PALI": 32,
   "CLEAN15": 7,
   "DMP": 11,
@@ -28,6 +28,36 @@
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1797800400000,
+   "sk": "2026-12-20 22:00",
+   "type": "CT",
+   "coin": "ZIL",
+   "phase": "GASI",
+   "from": "PAUSE",
+   "px": 0.0008739,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": 4.04915,
+   "oi24UsdPct": -1.83468,
+   "oiPkPct": 1.38501,
+   "leg14d": 0.641166,
+   "l0": 0.0006209,
+   "peak": 0.001019,
+   "retr": 0.364481,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-18 23:00 PAUSE",
+    "12-19 19:00 TREND",
+    "12-20 04:00 PAUSE",
+    "12-20 10:00 GASI",
+    "12-20 14:00 TREND",
+    "12-20 16:00 PAUSE",
+    "12-20 22:00 GASI"
+   ],
+   "sent": true
+  },
   {
    "t": 1797796800000,
    "sk": "2026-12-20 21:00",
@@ -2414,6 +2444,20 @@
     "res": "NOFILL",
     "tp2hit": false,
     "R": 0
+   },
+   {
+    "t": 1797782400000,
+    "sk": "2026-12-20 17:00",
+    "coin": "PONS",
+    "side": "L",
+    "gate": "B",
+    "entry": 0.1623,
+    "sl": 0.158303,
+    "tp1": 0.1716,
+    "tp2": 0.1809,
+    "res": "SL",
+    "tp2hit": false,
+    "R": -1
    }
   ],
   "alarms": [
@@ -2938,6 +2982,24 @@
      "dn": -0.0654959,
      "end": -0.0484869
     }
+   },
+   {
+    "t": 1797770860717,
+    "sk": "2026-12-20 13:47",
+    "type": "PALI",
+    "coin": "USELESS",
+    "px": 0.1307,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0495792,
+     "dn": -0.0335119,
+     "end": 0.00428462
+    }
    }
   ],
   "sync": [
@@ -3084,12 +3146,12 @@
   ],
   "summary": {
    "clean15": {
-    "n": 5,
+    "n": 6,
     "TP": 0,
-    "SL": 2
+    "SL": 3
    },
    "alarms": {
-    "n": 29,
+    "n": 30,
     "TP": 3,
     "SL": 4
    }
