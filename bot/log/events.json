@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-20T23:00:26.252Z",
- "generatedSk": "2026-12-21 00:00",
+ "generated": "2026-12-21T00:15:25.163Z",
+ "generatedSk": "2026-12-21 01:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,83 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "IGN": 10,
+  "DMP": 13,
   "PALI": 33,
   "CT": 28,
   "CLEAN15": 7,
-  "DMP": 11,
   "RUN": 1,
-  "IGN": 11,
-  "GASI": 2
+  "GASI": 1
  },
  "events": [
+  {
+   "t": 1797811200000,
+   "sk": "2026-12-21 01:00",
+   "type": "IGN",
+   "coin": "APR",
+   "side": "L",
+   "tf": "1D",
+   "px": 0.02312,
+   "inv": 0.0162,
+   "riskPct": 29.9308,
+   "mom": "Mom DIV",
+   "momT": 1797552000000,
+   "flow": "CCI↑0",
+   "htf1D": null,
+   "vol24": 54839020,
+   "sent": false
+  },
+  {
+   "t": 1797811200000,
+   "sk": "2026-12-21 01:00",
+   "type": "DMP",
+   "coin": "BTW",
+   "side": "S",
+   "tf": "1D",
+   "px": 1.7699,
+   "inv": 4.945,
+   "riskPct": 179.394,
+   "mom": "CCI DIV",
+   "momT": 1797379200000,
+   "flow": "sync DOWN",
+   "htf1D": null,
+   "vol24": 739112329,
+   "sent": false
+  },
+  {
+   "t": 1797811200000,
+   "sk": "2026-12-21 01:00",
+   "type": "DMP",
+   "coin": "ZAMA",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.03343,
+   "inv": 0.03664,
+   "riskPct": 9.60215,
+   "mom": "Mom DIV",
+   "momT": 1797710400000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 3219901,
+   "sent": false
+  },
+  {
+   "t": 1797811200000,
+   "sk": "2026-12-21 01:00",
+   "type": "IGN",
+   "coin": "MON",
+   "side": "L",
+   "tf": "1D",
+   "px": 0.008016,
+   "inv": 0.00599,
+   "riskPct": 25.2745,
+   "mom": "CCI DIV",
+   "momT": 1797379200000,
+   "flow": "sync UP",
+   "htf1D": null,
+   "vol24": 11410856,
+   "sent": false
+  },
   {
    "t": 1797802741519,
    "sk": "2026-12-20 22:39",
@@ -2288,84 +2356,6 @@
    "f236": 0.0761738,
    "f382": 0.0733181,
    "f5": 0.07101
-  },
-  {
-   "t": 1797638400000,
-   "sk": "2026-12-19 01:00",
-   "type": "IGN",
-   "coin": "LINK",
-   "side": "L",
-   "tf": "1D",
-   "px": 7.837,
-   "inv": 6.708,
-   "riskPct": 14.406,
-   "mom": "Mom DIV",
-   "momT": 1797379200000,
-   "flow": "sync UP",
-   "htf1D": null,
-   "vol24": 120591432,
-   "sent": false
-  },
-  {
-   "t": 1797638400000,
-   "sk": "2026-12-19 01:00",
-   "type": "IGN",
-   "coin": "ETHFI",
-   "side": "L",
-   "tf": "1D",
-   "px": 0.3835,
-   "inv": 0.3238,
-   "riskPct": 15.5671,
-   "mom": "Mom DIV",
-   "momT": 1797292800000,
-   "flow": "sync UP",
-   "htf1D": null,
-   "vol24": 9938846,
-   "sent": false
-  },
-  {
-   "t": 1797638400000,
-   "sk": "2026-12-19 01:00",
-   "type": "IGN",
-   "coin": "EIGEN",
-   "side": "L",
-   "tf": "1D",
-   "px": 0.07666,
-   "inv": 0.06044,
-   "riskPct": 21.1584,
-   "mom": "Mom DIV",
-   "momT": 1797206400000,
-   "flow": "CCI↑0",
-   "htf1D": null,
-   "vol24": 23276076,
-   "sent": false
-  },
-  {
-   "t": 1797634938674,
-   "sk": "2026-12-19 00:02",
-   "type": "GASI",
-   "side": "S",
-   "coin": "LISTA",
-   "px": 0.11722,
-   "score": 60,
-   "chg24": 26.478,
-   "sent": true,
-   "peak": 0.1338,
-   "legLow": 0.09485,
-   "leg": 0.410648,
-   "dd": 0.128849,
-   "ddAtr": 4.64154,
-   "retr": 0.442619,
-   "barsNoHigh": 23,
-   "taker": 0.513723,
-   "obvDiv": true,
-   "adDiv": true,
-   "oiFromPeakPct": -12.9395,
-   "trapped": false,
-   "unwind": true,
-   "f236": 0.124608,
-   "f382": 0.118921,
-   "f5": 0.114325
   }
  ],
  "outcomes": {
@@ -2470,24 +2460,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797634938674,
-    "sk": "2026-12-19 00:02",
-    "type": "GASI",
-    "coin": "LISTA",
-    "px": 0.11722,
-    "sim": {
-     "v": "A",
-     "res": "TP1",
-     "tp2hit": false,
-     "R": 0.17
-    },
-    "after4h": {
-     "up": 0.0044361,
-     "dn": -0.204231,
-     "end": -0.172837
-    }
-   },
    {
     "t": 1797642049085,
     "sk": "2026-12-19 02:00",
@@ -3031,48 +3003,6 @@
   ],
   "sync": [
    {
-    "t": 1797638400000,
-    "sk": "2026-12-19 01:00",
-    "type": "IGN",
-    "tf": "1D",
-    "coin": "LINK",
-    "px": 7.837,
-    "d1": {
-     "fav": 0.0315172,
-     "adv": 0.0014036,
-     "end": 0.00829399
-    },
-    "sim": null
-   },
-   {
-    "t": 1797638400000,
-    "sk": "2026-12-19 01:00",
-    "type": "IGN",
-    "tf": "1D",
-    "coin": "ETHFI",
-    "px": 0.3835,
-    "d1": {
-     "fav": 0.0279009,
-     "adv": 0.0104302,
-     "end": 0.0138201
-    },
-    "sim": null
-   },
-   {
-    "t": 1797638400000,
-    "sk": "2026-12-19 01:00",
-    "type": "IGN",
-    "tf": "1D",
-    "coin": "EIGEN",
-    "px": 0.07666,
-    "d1": {
-     "fav": 0.134881,
-     "adv": 0.00978346,
-     "end": 0.0945734
-    },
-    "sim": null
-   },
-   {
     "t": 1797652800000,
     "sk": "2026-12-19 05:00",
     "type": "IGN",
@@ -3169,6 +3099,34 @@
      "end": -0.298687
     },
     "sim": null
+   },
+   {
+    "t": 1797724800000,
+    "sk": "2026-12-20 01:00",
+    "type": "IGN",
+    "tf": "1D",
+    "coin": "WIF",
+    "px": 0.1193,
+    "d1": {
+     "fav": 0.00670578,
+     "adv": 0.0662196,
+     "end": -0.0419111
+    },
+    "sim": null
+   },
+   {
+    "t": 1797724800000,
+    "sk": "2026-12-20 01:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "POL",
+    "px": 0.06021,
+    "d1": {
+     "fav": 0.0044843,
+     "adv": 0.0426839,
+     "end": -0.027238
+    },
+    "sim": null
    }
   ],
   "summary": {
@@ -3178,8 +3136,8 @@
     "SL": 3
    },
    "alarms": {
-    "n": 31,
-    "TP": 3,
+    "n": 30,
+    "TP": 2,
     "SL": 5
    }
   }
