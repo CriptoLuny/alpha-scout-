@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-21T03:15:25.001Z",
- "generatedSk": "2026-12-21 04:15",
+ "generated": "2026-12-21T03:30:25.211Z",
+ "generatedSk": "2026-12-21 04:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -27,6 +27,35 @@
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1797823800000,
+   "sk": "2026-12-21 04:30",
+   "type": "CLEAN15",
+   "coin": "CLO",
+   "side": "L",
+   "grade": "A",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.04321",
+   "et": "LIMIT",
+   "sl": "0.04119",
+   "slAtr": 1.16608,
+   "tp1": "0.04744",
+   "rr": 2.09464,
+   "tp2": "0.05050",
+   "lev": 11,
+   "trend": "RANGE",
+   "votes": -1,
+   "loc": "AT-R",
+   "score": 11,
+   "alpha": true,
+   "fav": false,
+   "flags": [],
+   "why": [
+    "лонг во отпор · LOC15 AT-R 0.04396 MA200+swingL"
+   ],
+   "sent": true
+  },
   {
    "t": 1797822900000,
    "sk": "2026-12-21 04:15",
@@ -2416,57 +2445,10 @@
    "ad": false,
    "chase": "CHASE +23%",
    "shortPlan": null
-  },
-  {
-   "t": 1797651000000,
-   "sk": "2026-12-19 04:30",
-   "type": "CLEAN15",
-   "coin": "XAUT",
-   "side": "L",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "3,642.2",
-   "et": "MKT",
-   "sl": "3,640.72",
-   "slAtr": 0.72869,
-   "tp1": "3,644.09",
-   "rr": 1.27804,
-   "tp2": "3,647.79",
-   "lev": 20,
-   "trend": "RANGE",
-   "votes": 0,
-   "loc": "AT-R",
-   "score": 11,
-   "alpha": false,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.01%)",
-    "TP1 1.3R делумно → TP2 3.8R",
-    "сабота 00–06 UTC"
-   ],
-   "why": [
-    "лонг во отпор · LOC15 AT-R 3,642.27 Fib.786"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797651000000,
-    "sk": "2026-12-19 04:30",
-    "coin": "XAUT",
-    "side": "L",
-    "gate": "B·мал flush",
-    "entry": 3642.2,
-    "sl": 3640.72,
-    "tp1": 3644.09,
-    "tp2": 3647.79,
-    "res": "NONE",
-    "tp2hit": false,
-    "R": -0.96
-   },
    {
     "t": 1797663600000,
     "sk": "2026-12-19 08:00",
@@ -3242,7 +3224,7 @@
   ],
   "summary": {
    "clean15": {
-    "n": 7,
+    "n": 6,
     "TP": 1,
     "SL": 3
    },
