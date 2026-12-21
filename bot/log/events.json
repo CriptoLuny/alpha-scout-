@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-a"
  },
- "generated": "2026-12-21T10:00:26.015Z",
- "generatedSk": "2026-12-21 11:00",
+ "generated": "2026-12-21T10:15:25.558Z",
+ "generatedSk": "2026-12-21 11:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,73 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "RUN": 2,
+  "CT": 36,
   "PALI": 36,
   "IGN": 7,
   "DMP": 29,
-  "CT": 35,
-  "CLEAN15": 8,
-  "RUN": 1
+  "CLEAN15": 8
  },
  "events": [
+  {
+   "t": 1797847292634,
+   "sk": "2026-12-21 11:01",
+   "type": "RUN",
+   "side": "L",
+   "coin": "HOME",
+   "px": 0.004522,
+   "score": 97,
+   "chg24": 44.704,
+   "sent": true,
+   "phase": "RUN",
+   "d5": 0.0594803,
+   "d15": null,
+   "baseLo": 0.003009,
+   "baseHi": 0.003158,
+   "volX": 222.446,
+   "barX": 1328.51,
+   "brk": 0.39297,
+   "oiPct": 34.5681,
+   "taker": 0.535095,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE!! +45%",
+   "shortPlan": {
+    "sl": 0.00487907,
+    "tp1": 0.00394403,
+    "tp2": 0.0037655
+   }
+  },
+  {
+   "t": 1797847200000,
+   "sk": "2026-12-21 11:00",
+   "type": "CT",
+   "coin": "HOME",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.004399,
+   "brkLvl": 0.003229,
+   "brkVolX": 244.265,
+   "oi24Pct": 0.178783,
+   "oi24UsdPct": -3.76882,
+   "oiPkPct": null,
+   "leg14d": 0.634232,
+   "l0": 0.002857,
+   "peak": 0.004669,
+   "retr": 0.149007,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-24 08:00 IGNITE",
+    "11-24 10:00 BASE",
+    "11-30 12:00 IGNITE",
+    "11-30 18:00 BASE",
+    "12-07 02:00 BASE",
+    "12-11 20:00 BASE",
+    "12-21 11:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797846402279,
    "sk": "2026-12-21 10:46",
