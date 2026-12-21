@@ -1059,6 +1059,73 @@ async function igsLoop() {
   }
 }
 
+// ---------- 🪜 ТАБЛА (2026-12-21) ----------
+// The weekly long/short list (board.json on main, written after the weekly analysis; the same file board.html shows).
+// Every 15 min (bar close + 75 s): last prices from Binance -> state per coin. A message only on a change INTO
+// ВО ЗОНА / ПОНИШТЕН (SL) / ЦЕЛ 1, once per coin+state per week. A new week starts silent (states seeded, no alerts).
+const BOARD_URL = 'https://raw.githubusercontent.com/CriptoLuny/alpha-scout-/main/board.json';
+const BOARD_PAGE = () => CFG.pageUrl.replace(/\/?$/, '/') + 'board.html';
+const BD_LAB = { SL: '❌ ПОНИШТЕН', T1: '🎯 ЦЕЛ 1', ZONE: '✅ ВО ЗОНА', NEAR: 'блиску', BRK: 'чека пробив', WAIT: 'чека', NA: 'нема цена' };
+const BD_HINT = {
+  ZONE: '➡ Во зона. Влез само со ✅ CLEAN15 A/B (пушти пребарување на коинот).',
+  SL: '➡ Сетапот е поништен, тргни го од план.',
+  T1: '➡ Цел 1: затвори дел, SL на влез.',
+};
+const bdMid = x => (x.z[0] + x.z[1]) / 2;
+const bdRR = x => x.s === 'L' ? (x.t[0] - bdMid(x)) / (bdMid(x) - x.sl) : (bdMid(x) - x.t[0]) / (x.sl - bdMid(x));
+function bdState(x, p) {
+  if (!(p > 0)) return 'NA';
+  if (x.s === 'L' ? p <= x.sl : p >= x.sl) return 'SL';
+  if (x.s === 'L' ? p >= x.t[0] : p <= x.t[0]) return 'T1';
+  if (p >= x.z[0] && p <= x.z[1]) return 'ZONE';
+  if (x.b && p < x.z[0]) return 'BRK';
+  const e = p > x.z[1] ? x.z[1] : x.z[0];
+  return Math.abs(e / p - 1) <= 0.05 ? 'NEAR' : 'WAIT';
+}
+function bdLine(x, p, st) {
+  return `<b>${esc(x.c)}</b> ${x.s === 'L' ? 'лонг' : 'шорт'} · ${BD_LAB[st]} · ${p > 0 ? fp(p) : '—'} · зона ${fp(x.z[0])}–${fp(x.z[1])} · SL ${fp(x.sl)} · ${bdRR(x).toFixed(1)}R`;
+}
+let bdBusy = false;
+async function boardCycle(force = false) {
+  if (bdBusy) return; bdBusy = true;
+  try {
+    const b = await bget(BOARD_URL + '?_=' + Date.now());
+    if (!b || !Array.isArray(b.items)) return;
+    const tk = await bget(`${FAPI}/ticker/price`);
+    if (!Array.isArray(tk)) return;
+    const px = {}; for (const t of tk) if (t.symbol?.endsWith('USDT')) px[t.symbol.slice(0, -4)] = +t.price;
+    const bd = state.board && state.board.week === b.week ? state.board : (state.board = { week: b.week, st: {}, sent: {}, seeded: false });
+    bd.items = b.items; bd.regime = b.regime || ''; bd.px = {};
+    const out = [];
+    for (const x of b.items) {
+      const p = px[x.c], st = bdState(x, p), prev = bd.st[x.c]; bd.px[x.c] = p;
+      bd.st[x.c] = st;
+      if (!bd.seeded || prev === st || !BD_HINT[st]) continue;
+      const k = x.c + ':' + st; if (bd.sent[k]) continue; bd.sent[k] = Date.now();
+      out.push({ x, p, st });
+    }
+    bd.seeded = true; bd.last = Date.now(); save();
+    log('board', b.week, b.items.length, 'coins,', out.length, 'alerts');
+    if (out.length && state.boardOn !== false && !inQuiet() && Date.now() >= state.muteUntil)
+      await send(out.map(o => `🪜 ${bdLine(o.x, o.p, o.st)}\n${esc(o.x.w || '')}\n${BD_HINT[o.st]}\n${binLinks(o.x.c)}`).join('\n\n') + `\n\n<a href="${BOARD_PAGE()}">🪜 Табла</a>`);
+  } catch (e) { log('board', e.message); }
+  finally { bdBusy = false; }
+}
+function boardText() {
+  const bd = state.board; if (!bd || !bd.items) return '🪜 Табла: уште не е вчитана (board.json).';
+  const ord = { SL: 0, T1: 1, ZONE: 2, NEAR: 3, BRK: 4, WAIT: 5, NA: 6 };
+  const rows = bd.items.slice().sort((a, b) => ord[bd.st[a.c]] - ord[bd.st[b.c]]).map(x => bdLine(x, bd.px?.[x.c], bd.st[x.c]));
+  return `<b>🪜 ТАБЛА · недела ${esc(bd.week)}</b> · ${esc(bd.regime)} · цени ${bd.last ? hhmm(bd.last) : '—'}\n\n${rows.join('\n')}\n\n<a href="${BOARD_PAGE()}">отвори таблата</a> · /board off|on`;
+}
+async function boardLoop() {
+  await sleep(30e3);
+  for (;;) {
+    if (state.chatId) await boardCycle();
+    const nxt = Math.floor(Date.now() / BAR) * BAR + BAR + 75e3;
+    await sleep(nxt - Date.now());
+  }
+}
+
 // ---------- TELEGRAM ----------
 const TG = `https://api.telegram.org/bot${CFG.token}`;
 async function tg(method, body, ms = 15000) {
@@ -1097,6 +1164,7 @@ const HELP = [
   '/sync — 🟢 IGN / 🔴 DMP SYNC пораки on/off · /sync ign — само IGN · /sync all · /sync now · /sync XYZ',
   '/syncstats 14 — што следи по IGN / DMP SYNC (1/3/7 дена + трејд)',
   '/igstats 72 — што се случило после 🔥 ⚡ 🧯 (1h/4h)',
+  '/board — 🪜 неделна табла (зона/SL/цел) · /board off|on — пораки',
   '/ct — 🧭 сите следени коини по фаза · /ct off|on — пораки за фаза',
   '/story XYZ — историја и фаза на коин',
   '/ctstats 14 — што следи по секоја фаза (72h)',
@@ -1184,6 +1252,11 @@ async function handle(text) {
     case '/nearstats': { const h = Math.min(168, Math.max(1, parseInt(argRaw) || 72)); await resolveTracks(); return send(nearStats(h)); }
     case '/why': { const h = Math.min(72, Math.max(1, parseInt(argRaw) || 24)); return send(whyReport(h)); }
     case '/near': state.near = !state.near; save(); return send(`👀 9/10 известувања: ${state.near ? 'ON' : 'OFF'}\n(само за следење, влез е само ✅A/B)`);
+    case '/board': {
+      if (/^off$/i.test(argRaw || '')) { state.boardOn = false; save(); return send('🪜 Пораки од таблата: OFF (следењето продолжува)'); }
+      if (/^on$/i.test(argRaw || '')) { state.boardOn = true; save(); return send('🪜 Пораки од таблата: ON'); }
+      await boardCycle(); return send(boardText());
+    }
     case '/ct': {
       if (/^off$/i.test(argRaw || '')) { state.ctOn = false; save(); return send('🧭 Пораки за фаза: OFF (следењето продолжува)'); }
       if (/^on$/i.test(argRaw || '')) { state.ctOn = true; save(); return send('🧭 Пораки за фаза: ON'); }
@@ -1218,6 +1291,7 @@ async function handle(text) {
         `🌙 Тишина ${state.quiet ? esc(state.quiet) + (inQuiet() ? ' (сега)' : '') : 'OFF'}`,
         `📊 Следење: ${state.track.filter(x => !x.res).length} отворени · ${state.track.filter(x => x.res).length} завршени`,
         await alarmStatus(),
+        `🪜 Табла: ${state.board?.items ? state.board.items.length + ' коини · недела ' + state.board.week + ' · цени ' + (state.board.last ? hhmm(state.board.last) : '—') : '—'} · пораки ${state.boardOn !== false ? 'ON' : 'OFF'}`,
         `🧭 Континуитет: ${Object.keys(state.ct).length} коини · ${state.ctLast ? 'проверка ' + hhmm(state.ctLast) : '—'} · пораки ${state.ctOn !== false ? 'ON' : 'OFF'}`,
         logStatus(),
         !IGS ? `⚠️ IGN SYNC: исклучен — фали igsync.js (види /sync)` : `🟢 IGN SYNC: ${state.igsOn !== false ? 'ON' : 'OFF'} (${state.igsMode === 'ign' ? 'IGN' : 'IGN+DMP'}) · ${state.igsLast ? `проверка ${hhmm(state.igsLast.ts)} · ${state.igsLast.ok}/${state.igsLast.n} коини · нови 4h ${state.igsLast.h4} / 1D ${state.igsLast.d1}` : 'прва проверка по следното 4h затворање'} · следење ${state.igsTrack.length}`,
@@ -1299,4 +1373,5 @@ job(fullScan).then(() => send(`🟢 αSCOUT бот v${BOT_VER} стартува�
 schedLoop();
 setInterval(() => { alarmPoll().catch(() => {}); }, 20000);
 ctLoop();
+boardLoop();   // 🪜 2026-12-21
 igsLoop();

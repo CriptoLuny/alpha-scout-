@@ -531,6 +531,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--ui);display:flex;f
   <a class="btn btn-clear" href="./tools.html" title="TOOLS — калкулатор на ризик, пауза, шема по час" style="text-decoration:none;display:inline-block;color:var(--alpha);border-color:rgba(240,192,0,.35)">🧮</a>
   <button class="btn btn-clear" onclick="openCharts()" title="CHARTS — графикони само за коините во тековниот филтриран приказ" style="color:var(--alpha);border-color:rgba(240,192,0,.35)">📈</button>
   <a class="btn btn-clear" href="./report.html" title="РЕЗИМЕ — визуелен преглед на сигналите и исходите од ботот" style="text-decoration:none;display:inline-block;color:var(--alpha);border-color:rgba(240,192,0,.35)">📊</a>
+  <a class="btn btn-clear" href="./board.html" title="ТАБЛА — неделна листа лонг/шорт со зони, SL и цели, цени на 15 мин" style="text-decoration:none;display:inline-block;color:var(--alpha);border-color:rgba(240,192,0,.35)">🪜</a>
   <div class="tfi-tgl" id="tfiTgl" onclick="toggleTradFi()">🏛 TradFi OFF</div>
   <div class="tf-wrap">
     <div class="tf"        id="tf-1m"  onclick="setTF('1m',this)">1m</div>
@@ -1289,6 +1290,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--ui);display:flex;f
 //    Digest: OI@ gets "*" and the tags get "OI FIX n" when points were removed; OI24h
 //    cell gets "*"; CLEAN15 line gets "OIfix n". Trade-off: a REAL flush of >= 25% that
 //    fully rebuilds within 16 periods is hidden too -- the FIX tag says where to look.
+//  2026-12-21-b  🪜 BOARD link in the control row (next to 📊) -> ./board.html: the weekly long/short list as price
+//    ladders (SL · zone · price · targets) with live prices every 15 min. The list is ./board.json on main, written after
+//    the weekly analysis; the bot reads it too and sends 🪜 on zone entry / SL / target 1. Display only.
 //  2026-12-21-a  Stablecoins out of the scan universe (LAB_STABLE: USDC FDUSD TUSD USDE USD1 BUSD DAI USDP PYUSD
 //    XUSD RLUSD), same as the LAB/REGIME/RP universes already did. USDC kept landing in the 1w top 12 with SCORE
 //    8-11 (a peg with OI noise, never a trade). A search by name still scans it. Digest header says so.
@@ -1450,7 +1454,7 @@ const APP_VER='2.7';
 const APP_CODENAME='STRUCT';
 // Build stamp: PWA-то кешира, па верзијата сама по себе не кажува кој билд е вчитан.
 // Секоја испорака добива нов стринг тука — без исклучок, дури и за две линии измена.
-const APP_BUILD='2026-12-21-a';
+const APP_BUILD='2026-12-21-b';
 // 🧭 BigT's CoinGlass Legend workspace (his layout, heatmaps, indicators). Change here if he makes a new one.
 const LEGEND_URL='https://legend.coinglass.com/chart/uHuDlgcx';
 const legendUrl=coin=>LEGEND_URL+'?symbol='+encodeURIComponent(coin+'USDT')+'&exchange=Binance';
