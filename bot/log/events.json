@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-21T12:45:25.044Z",
- "generatedSk": "2026-12-21 13:45",
+ "generated": "2026-12-21T13:00:26.136Z",
+ "generatedSk": "2026-12-21 14:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,43 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 9,
   "PALI": 39,
-  "CT": 37,
+  "CT": 36,
   "DMP": 34,
   "RUN": 2,
-  "IGN": 7,
-  "CLEAN15": 8
+  "IGN": 7
  },
  "events": [
+  {
+   "t": 1797858000000,
+   "sk": "2026-12-21 14:00",
+   "type": "CLEAN15",
+   "coin": "KAT",
+   "side": "L",
+   "grade": "A",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.00226100",
+   "et": "MKT",
+   "sl": "0.00221759",
+   "slAtr": 0.903836,
+   "tp1": "0.00240500",
+   "rr": 3.31737,
+   "tp2": "0.00254900",
+   "lev": 20,
+   "trend": "UP",
+   "votes": 3,
+   "loc": "AT-S",
+   "score": 10,
+   "alpha": true,
+   "fav": false,
+   "flags": [],
+   "why": [
+    "EXT↑ MOMz +3.50 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1797856829822,
    "sk": "2026-12-21 13:40",
@@ -3073,36 +3102,6 @@
     "12-17 04:00 IGNITE",
     "12-17 11:00 PULLBACK",
     "12-19 15:00 NEWBASE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797685200000,
-   "sk": "2026-12-19 14:00",
-   "type": "CT",
-   "coin": "RIVER",
-   "phase": "GASI",
-   "from": "PAUSE",
-   "px": 1.1455,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": 4.78684,
-   "oi24UsdPct": 15.0801,
-   "oiPkPct": -8.62369,
-   "leg14d": 1.45137,
-   "l0": 0.5933,
-   "peak": 1.4544,
-   "retr": 0.358727,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-16 07:00 NEWBASE",
-    "12-18 06:00 PAUSE",
-    "12-18 18:00 TREND",
-    "12-19 02:00 PAUSE",
-    "12-19 04:00 TREND",
-    "12-19 09:00 PAUSE",
-    "12-19 14:00 GASI"
    ],
    "sent": true
   }
