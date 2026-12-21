@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-21T16:00:25.558Z",
- "generatedSk": "2026-12-21 17:00",
+ "generated": "2026-12-21T16:15:25.470Z",
+ "generatedSk": "2026-12-21 17:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,32 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "DMP": 34,
   "GASI": 1,
   "PALI": 47,
   "CLEAN15": 10,
   "CT": 37,
-  "DMP": 33,
   "RUN": 2,
   "IGN": 7
  },
  "events": [
+  {
+   "t": 1797868800000,
+   "sk": "2026-12-21 17:00",
+   "type": "DMP",
+   "coin": "POL",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.05619,
+   "inv": 0.06133,
+   "riskPct": 9.14754,
+   "mom": "CCI DIV",
+   "momT": 1797724800000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 5825508,
+   "sent": false
+  },
   {
    "t": 1797868799854,
    "sk": "2026-12-21 16:59",
@@ -4064,6 +4081,34 @@
      "fav": 0.0677026,
      "adv": 0.155383,
      "end": -0.128746
+    },
+    "sim": null
+   },
+   {
+    "t": 1797739200000,
+    "sk": "2026-12-20 05:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "PREDICT",
+    "px": 0.7355,
+    "d1": {
+     "fav": 0.0140041,
+     "adv": 0.0354861,
+     "end": -0.00761387
+    },
+    "sim": null
+   },
+   {
+    "t": 1797782400000,
+    "sk": "2026-12-20 17:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "GIGGLE",
+    "px": 18.03,
+    "d1": {
+     "fav": 0.063228,
+     "adv": 0.0110926,
+     "end": 0.0576816
     },
     "sim": null
    }
