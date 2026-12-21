@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-10-a"
  },
- "generated": "2026-12-21T08:15:24.519Z",
- "generatedSk": "2026-12-21 09:15",
+ "generated": "2026-12-21T08:30:25.585Z",
+ "generatedSk": "2026-12-21 09:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 32,
+  "PALI": 33,
   "IGN": 7,
   "DMP": 29,
   "CT": 35,
@@ -27,6 +27,56 @@
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1797841362264,
+   "sk": "2026-12-21 09:22",
+   "type": "PALI",
+   "side": "L",
+   "coin": "FRAX",
+   "px": 0.432,
+   "score": 91,
+   "chg24": 48.966,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0230443,
+   "d15": 0.0280744,
+   "baseLo": 0.2822,
+   "baseHi": 0.3977,
+   "volX": 25.0489,
+   "barX": 43.5386,
+   "brk": 0.0633643,
+   "oiPct": 14.6891,
+   "taker": 0.520849,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE!! +49%",
+   "shortPlan": null
+  },
+  {
+   "t": 1797840942514,
+   "sk": "2026-12-21 09:15",
+   "type": "PALI",
+   "side": "L",
+   "coin": "GRIFFAIN",
+   "px": 0.009779,
+   "score": 78,
+   "chg24": 19.343,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.026492,
+   "d15": 0.0502738,
+   "baseLo": 0.00811,
+   "baseHi": 0.009648,
+   "volX": 19.7999,
+   "barX": 61.481,
+   "brk": 0.0114013,
+   "oiPct": 19.5421,
+   "taker": 0.523291,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1797840102041,
    "sk": "2026-12-21 09:01",
@@ -2733,31 +2783,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797668479358,
-   "sk": "2026-12-19 09:21",
-   "type": "PALI",
-   "side": "L",
-   "coin": "HANA",
-   "px": 0.01595,
-   "score": 80,
-   "chg24": 14.583,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": -0.00250156,
-   "d15": 0.0718387,
-   "baseLo": 0.01349,
-   "baseHi": 0.01488,
-   "volX": 12.0936,
-   "barX": 36.739,
-   "brk": 0.0793011,
-   "oiPct": 3.96667,
-   "taker": 0.560131,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2862,24 +2887,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797668479358,
-    "sk": "2026-12-19 09:21",
-    "type": "PALI",
-    "coin": "HANA",
-    "px": 0.01595,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": 0.26
-    },
-    "after4h": {
-     "up": 0.188088,
-     "dn": -0.0288401,
-     "end": 0.159875
-    }
-   },
    {
     "t": 1797675619360,
     "sk": "2026-12-19 11:20",
@@ -3474,7 +3481,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 28,
+    "n": 27,
     "TP": 2,
     "SL": 6
    }
