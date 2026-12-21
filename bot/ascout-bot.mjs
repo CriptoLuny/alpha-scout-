@@ -5,7 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import * as CTM from './continuity.mjs';   // 🧭 КОНТИНУИТЕТ (2026-11-30)
+import * as CTM from './continuity.mjs';
+import * as DOS from './dossier.mjs';   // 🔎 ДОСИЕ (2026-12-21)   // 🧭 КОНТИНУИТЕТ (2026-11-30)
 // 🟢 IGN SYNC engine (2026-12-01), shared with index.html -> globalThis.IGS. Optional (v2.0.1): if igsync.js
 // is missing/broken the bot keeps running (CLEAN15, ALARM, 🧭) and only IGN SYNC is off with a ⚠️ message.
 let IGS = null, IGS_ERR = '';
@@ -254,6 +255,7 @@ async function fullScan() {
   if (!r.n) throw new Error('scan returned 0 signals (Binance API?)');
   state.lastFull = { ts: Date.now(), dur: Date.now() - t0, ...r, ...pageInfo };
   try { state.ctFavs = await page.evaluate(() => (typeof S === 'object' && S.favorites) ? [...S.favorites] : []); } catch {}
+  try { state.lastTop = await page.evaluate(() => (typeof S === 'object' && Array.isArray(S.signals)) ? S.signals.slice().sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 30).map(x => x.coin) : []); } catch {}   // 🔎 2026-12-21
   try { const rg = await page.evaluate(() => (typeof REG === 'object' && REG.breadth != null) ? { b: REG.breadth, ts: REG.ts || Date.now() } : null); if (rg) state.ctReg = { ...rg, at: Date.now() }; } catch {}   // 2026-12-07 for /ctstats OFF/ON
   try { state.igsSkip = await page.evaluate(() => Object.keys(_tMap).filter(c => (typeof isTradFi === 'function' && isTradFi(c)) || (typeof blockReason === 'function' && blockReason(c)))); } catch {}
   save();
@@ -1095,7 +1097,7 @@ async function boardCycle(force = false) {
     if (!Array.isArray(tk)) return;
     const px = {}; for (const t of tk) if (t.symbol?.endsWith('USDT')) px[t.symbol.slice(0, -4)] = +t.price;
     const bd = state.board && state.board.week === b.week ? state.board : (state.board = { week: b.week, st: {}, sent: {}, seeded: false });
-    bd.items = b.items; bd.regime = b.regime || ''; bd.px = {};
+    bd.items = b.items; bd.avoid = b.avoid || []; bd.regime = b.regime || ''; bd.px = {};
     const out = [];
     for (const x of b.items) {
       const p = px[x.c], st = bdState(x, p), prev = bd.st[x.c]; bd.px[x.c] = p;
@@ -1120,10 +1122,83 @@ function boardText() {
 async function boardLoop() {
   await sleep(30e3);
   for (;;) {
-    if (state.chatId) await boardCycle();
+    if (state.chatId) { await boardCycle(); await checkCycle(); }
     const nxt = Math.floor(Date.now() / BAR) * BAR + BAR + 75e3;
     await sleep(nxt - Date.now());
   }
+}
+
+// ---------- 🔎 ДОСИЕ (2026-12-21) ----------
+// The 5 checks (dossier.mjs) for: board coins + board "avoid" + top 30 of the last full scan + /check requests (7 days),
+// max CHECK_MAX, every 15 min after the board. Published as bot/log/check.json on GH_BRANCH (botlog), where Claude
+// reads it before any long / short / avoid call. /check XYZ shows the same in Telegram.
+const CHECK_FILE = 'bot/log/check.json', CHECK_MAX = 60;
+if (!state.checkReq) state.checkReq = {};
+const ghShas = {};
+async function ghPutJson(file, doc, msg) {
+  if (!GH.token) return false;
+  const content = Buffer.from(JSON.stringify(doc, null, 1)).toString('base64');
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (ghShas[file] == null) {
+      const g = await ghApi('GET', `/contents/${file}?ref=${encodeURIComponent(GH.branch)}`);
+      if (g.status === 200) ghShas[file] = g.j.sha;
+      else if (g.status === 404) { await ghEnsureBranch(); ghShas[file] = ''; }
+      else throw new Error(`GitHub ${g.status}: ${g.j?.message || ''}`);
+    }
+    const p = await ghApi('PUT', `/contents/${file}`, { message: msg, content, branch: GH.branch, ...(ghShas[file] ? { sha: ghShas[file] } : {}) });
+    if (p.status === 200 || p.status === 201) { ghShas[file] = p.j.content.sha; return true; }
+    if (p.status === 409 || p.status === 422) { ghShas[file] = null; continue; }
+    throw new Error(`GitHub ${p.status}: ${p.j?.message || ''}`);
+  }
+  throw new Error('GitHub: sha конфликт');
+}
+async function chkMarket() {
+  const [pi, fi, tk] = await Promise.all([bget(`${FAPI}/premiumIndex`), bget(`${FAPI}/fundingInfo`), bget(`${FAPI}/ticker/price`)]);
+  const fr = {}, frH = {}, px = {};
+  if (Array.isArray(pi)) for (const x of pi) if (x.symbol?.endsWith('USDT')) fr[x.symbol.slice(0, -4)] = +x.lastFundingRate;
+  if (Array.isArray(fi)) for (const x of fi) if (x.symbol?.endsWith('USDT')) frH[x.symbol.slice(0, -4)] = +x.fundingIntervalHours || 8;
+  if (Array.isArray(tk)) for (const x of tk) if (x.symbol?.endsWith('USDT')) px[x.symbol.slice(0, -4)] = +x.price;
+  return { fr, frH, px };
+}
+async function chkCoin(c, mk) {
+  const [k1d, k4h, oi, lsr] = await Promise.all([
+    bget(`${FAPI}/klines?symbol=${c}USDT&interval=1d&limit=60`),
+    bget(`${FAPI}/klines?symbol=${c}USDT&interval=4h&limit=120`),
+    bget(`${FDATA}/openInterestHist?symbol=${c}USDT&period=4h&limit=84`),
+    bget(`${FDATA}/globalLongShortAccountRatio?symbol=${c}USDT&period=4h&limit=1`)]);
+  if (!Array.isArray(k1d) || !Array.isArray(k4h) || !k4h.length) return { err: 'нема податоци' };
+  const now = Date.now();
+  return DOS.dossier({ k1d: k1d.filter(k => +k[6] < now), k4h: k4h.filter(k => +k[6] < now), oi4h: Array.isArray(oi) ? oi : [],
+    fr: mk.fr[c] ?? null, frH: mk.frH[c] || 8, ls: Array.isArray(lsr) && lsr.length ? +lsr[lsr.length - 1].longShortRatio : null, px: mk.px[c] });
+}
+function chkList() {
+  const out = new Map(), bd = state.board, now = Date.now();
+  (bd?.items || []).forEach(x => out.set(x.c, 'board'));
+  (bd?.avoid || []).forEach(a => { if (!out.has(a[0])) out.set(a[0], 'avoid'); });
+  for (const c in state.checkReq) { if (now - state.checkReq[c] > 7 * 86400e3) delete state.checkReq[c]; else if (!out.has(c)) out.set(c, 'request'); }
+  (state.lastTop || []).forEach(c => { if (!out.has(c)) out.set(c, 'top'); });
+  return [...out.entries()].slice(0, CHECK_MAX);
+}
+let chkBusy = false, chkDoc = null;
+async function checkCycle() {
+  if (chkBusy) return; chkBusy = true;
+  try {
+    const mk = await chkMarket(), coins = {}, list = chkList();
+    for (const [c, why] of list) {
+      try { coins[c] = { why, ...(await chkCoin(c, mk)) }; } catch (e) { coins[c] = { why, err: String(e.message).slice(0, 80) }; }
+      await sleep(100);
+    }
+    const now = Date.now();
+    chkDoc = { generated: new Date(now).toISOString(), generatedSk: skIso(now), tz: 'Europe/Skopje', board: state.board?.week || null,
+      note: '5 checks per coin: trend1d/trend4h + range7d/14d (structure) · peak30d (peak, leg start, deepest pullback since the peak, retr now, fib) · flow14d/flow3d (OBV, Chaikin A/D, taker CVD as % of the volume of the window) · oi (coins + USD, 3d/14d) · funding + ls. why = board | avoid | request | top. Binance USDT-M, closed bars.',
+      coins };
+    state.chkLast = now; save();
+    log('check', list.length, 'coins');
+    try { await ghPutJson(CHECK_FILE, chkDoc, `check ${skIso(now)} (${list.length} coins)`); state.chkPub = now; delete state.chkErr; }
+    catch (e) { state.chkErr = String(e.message).slice(0, 120); log('check gh', e.message); }
+    save();
+  } catch (e) { log('check', e.message); }
+  finally { chkBusy = false; }
 }
 
 // ---------- TELEGRAM ----------
@@ -1164,6 +1239,7 @@ const HELP = [
   '/sync — 🟢 IGN / 🔴 DMP SYNC пораки on/off · /sync ign — само IGN · /sync all · /sync now · /sync XYZ',
   '/syncstats 14 — што следи по IGN / DMP SYNC (1/3/7 дена + трејд)',
   '/igstats 72 — што се случило после 🔥 ⚡ 🧯 (1h/4h)',
+  '/check XYZ — 🔎 досие на коин (структура, поврат, тек, OI, FR/L/S)',
   '/board — 🪜 неделна табла (зона/SL/цел) · /board off|on — пораки',
   '/ct — 🧭 сите следени коини по фаза · /ct off|on — пораки за фаза',
   '/story XYZ — историја и фаза на коин',
@@ -1252,6 +1328,14 @@ async function handle(text) {
     case '/nearstats': { const h = Math.min(168, Math.max(1, parseInt(argRaw) || 72)); await resolveTracks(); return send(nearStats(h)); }
     case '/why': { const h = Math.min(72, Math.max(1, parseInt(argRaw) || 24)); return send(whyReport(h)); }
     case '/near': state.near = !state.near; save(); return send(`👀 9/10 известувања: ${state.near ? 'ON' : 'OFF'}\n(само за следење, влез е само ✅A/B)`);
+    case '/check': {
+      if (!coinArg) return send('Пример: /check TRUST');
+      state.checkReq[coinArg] = Date.now(); save();
+      const mk = await chkMarket(), d = await chkCoin(coinArg, mk);
+      if (chkDoc) chkDoc.coins[coinArg] = { why: 'request', ...d };
+      if (d.err) return send(`❌ ${esc(coinArg)}USDT — ${esc(d.err)}`);
+      return send(`🔎 <b>${esc(coinArg)}.P</b> · ${fp(d.px)}\n${esc(d.summary)}\n${binLinks(coinArg)}`);
+    }
     case '/board': {
       if (/^off$/i.test(argRaw || '')) { state.boardOn = false; save(); return send('🪜 Пораки од таблата: OFF (следењето продолжува)'); }
       if (/^on$/i.test(argRaw || '')) { state.boardOn = true; save(); return send('🪜 Пораки од таблата: ON'); }
@@ -1291,6 +1375,7 @@ async function handle(text) {
         `🌙 Тишина ${state.quiet ? esc(state.quiet) + (inQuiet() ? ' (сега)' : '') : 'OFF'}`,
         `📊 Следење: ${state.track.filter(x => !x.res).length} отворени · ${state.track.filter(x => x.res).length} завршени`,
         await alarmStatus(),
+        `🔎 Досие: ${state.chkLast ? 'пресметано ' + hhmm(state.chkLast) : '—'}${state.chkPub ? ' · на GitHub ' + hhmm(state.chkPub) : ''}${state.chkErr ? ' · ⚠️ ' + esc(state.chkErr) : ''}`,
         `🪜 Табла: ${state.board?.items ? state.board.items.length + ' коини · недела ' + state.board.week + ' · цени ' + (state.board.last ? hhmm(state.board.last) : '—') : '—'} · пораки ${state.boardOn !== false ? 'ON' : 'OFF'}`,
         `🧭 Континуитет: ${Object.keys(state.ct).length} коини · ${state.ctLast ? 'проверка ' + hhmm(state.ctLast) : '—'} · пораки ${state.ctOn !== false ? 'ON' : 'OFF'}`,
         logStatus(),
