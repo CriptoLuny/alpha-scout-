@@ -1,0 +1,1134 @@
+{
+ "generated": "2026-12-21T11:20:16.310Z",
+ "generatedSk": "2026-12-21 12:20",
+ "tz": "Europe/Skopje",
+ "board": "2026-12-21",
+ "note": "5 checks per coin: trend1d/trend4h + range7d/14d (structure) · peak30d (peak, leg start, deepest pullback since the peak, retr now, fib) · flow14d/flow3d (OBV, Chaikin A/D, taker CVD as % of the volume of the window) · oi (coins + USD, 3d/14d) · funding + ls. why = board | avoid | request | top. Binance USDT-M, closed bars.",
+ "coins": {
+  "CLO": {
+   "why": "board",
+   "px": 0.04228,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 0.0393718,
+    "ema50": 0.0387808
+   },
+   "trend4h": {
+    "lab": "RANGE",
+    "votes": 1,
+    "st": "HH/HL",
+    "ema20": 0.0447671,
+    "ema50": 0.0426208
+   },
+   "range14d": {
+    "hi": 0.07212,
+    "lo": 0.02665,
+    "widthPct": 171,
+    "posPct": 34.4
+   },
+   "range7d": {
+    "hi": 0.07212,
+    "lo": 0.03053,
+    "widthPct": 136,
+    "posPct": 28.3
+   },
+   "peak30d": {
+    "hi": 0.07212,
+    "t": 1797379200000,
+    "start": 0.02088,
+    "startT": 1796342400000,
+    "legPct": 245,
+    "pullbackLow": 0.03053,
+    "pullbackLowT": 1797379200000,
+    "pullbackDeepPct": 81.2,
+    "retrNowPct": 58.2,
+    "daysSincePeak": 5.47,
+    "fib": {
+     "f382": 0.0525463,
+     "f5": 0.0465,
+     "f618": 0.0404537,
+     "f786": 0.0318454
+    }
+   },
+   "flow14d": {
+    "obv": -1.5,
+    "ad": 3.72,
+    "cvd": 0.74
+   },
+   "flow3d": {
+    "obv": -2.43,
+    "ad": -5.94,
+    "cvd": -2.78
+   },
+   "oi": {
+    "coins": 137809000,
+    "usd": 5733340,
+    "coins14dPct": 44.4,
+    "usd14dPct": 116,
+    "coins3dPct": -9.57,
+    "usd3dPct": -24,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": 0.03737,
+    "intervalH": 4,
+    "perHourPct": 0.009343
+   },
+   "ls": 1.64,
+   "summary": "1d UP HH/HL · 4h RANGE HH/HL · опсег 7д 0.03053–0.07212 (поз. 28%)\nврв 30д 0.07212 · старт 0.02088 (+245.0%) · најдлабок поврат 0.03053 (81%) · сега 58%\nтек 14д OBV → -1.5% · A/D → +3.7% · CVD → +0.7% (3д CVD → -2.8%)\nOI ◆ 14д +44.4% / 3д -9.6% · $ 14д +116.0% / 3д -24.0%\nFR +0.0374%/4h · L/S 1.64"
+  },
+  "EGLD": {
+   "why": "board",
+   "px": 2.5,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "RANGE",
+    "votes": 1,
+    "st": "HH/HL",
+    "ema20": 2.16236,
+    "ema50": 2.39906
+   },
+   "trend4h": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 2.53488,
+    "ema50": 2.28824
+   },
+   "range14d": {
+    "hi": 3.151,
+    "lo": 1.741,
+    "widthPct": 81,
+    "posPct": 53.8
+   },
+   "range7d": {
+    "hi": 3.151,
+    "lo": 1.741,
+    "widthPct": 81,
+    "posPct": 53.8
+   },
+   "peak30d": {
+    "hi": 3.151,
+    "t": 1797724800000,
+    "start": 1.581,
+    "startT": 1796342400000,
+    "legPct": 99.3,
+    "pullbackLow": 2.489,
+    "pullbackLowT": 1797724800000,
+    "pullbackDeepPct": 42.2,
+    "retrNowPct": 41.5,
+    "daysSincePeak": 1.47,
+    "fib": {
+     "f382": 2.55126,
+     "f5": 2.366,
+     "f618": 2.18074,
+     "f786": 1.91698
+    }
+   },
+   "flow14d": {
+    "obv": 36.5,
+    "ad": 2.41,
+    "cvd": -1.99
+   },
+   "flow3d": {
+    "obv": -2.47,
+    "ad": 9.07,
+    "cvd": -2.57
+   },
+   "oi": {
+    "coins": 2280960,
+    "usd": 5878040,
+    "coins14dPct": 260,
+    "usd14dPct": 395,
+    "coins3dPct": -27.2,
+    "usd3dPct": -23.7,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": -0.1086,
+    "intervalH": 8,
+    "perHourPct": -0.01358
+   },
+   "ls": 1.22,
+   "summary": "1d RANGE HH/HL · 4h UP HH/HL · опсег 7д 1.741–3.151 (поз. 54%)\nврв 30д 3.151 · старт 1.581 (+99.3%) · најдлабок поврат 2.489 (42%) · сега 42%\nтек 14д OBV ↑ +36.5% · A/D → +2.4% · CVD → -2.0% (3д CVD → -2.6%)\nOI ◆ 14д +260.0% / 3д -27.2% · $ 14д +395.0% / 3д -23.7%\nFR -0.1086%/8h · L/S 1.22"
+  },
+  "BIRB": {
+   "why": "board",
+   "px": 0.0868,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 0.0677245,
+    "ema50": 0.0669086
+   },
+   "trend4h": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 0.0826451,
+    "ema50": 0.0753417
+   },
+   "range14d": {
+    "hi": 0.09298,
+    "lo": 0.05454,
+    "widthPct": 70.5,
+    "posPct": 83.9
+   },
+   "range7d": {
+    "hi": 0.09298,
+    "lo": 0.06322,
+    "widthPct": 47.1,
+    "posPct": 79.2
+   },
+   "peak30d": {
+    "hi": 0.09298,
+    "t": 1797724800000,
+    "start": 0.04111,
+    "startT": 1796342400000,
+    "legPct": 126,
+    "pullbackLow": 0.08307,
+    "pullbackLowT": 1797782400000,
+    "pullbackDeepPct": 19.1,
+    "retrNowPct": 11.9,
+    "daysSincePeak": 1.47,
+    "fib": {
+     "f382": 0.0731657,
+     "f5": 0.067045,
+     "f618": 0.0609243,
+     "f786": 0.0522102
+    }
+   },
+   "flow14d": {
+    "obv": 32.7,
+    "ad": -0.202,
+    "cvd": -2.66
+   },
+   "flow3d": {
+    "obv": 44.4,
+    "ad": -1.47,
+    "cvd": -1.5
+   },
+   "oi": {
+    "coins": 38329300,
+    "usd": 3332280,
+    "coins14dPct": 21.4,
+    "usd14dPct": 85.4,
+    "coins3dPct": 25.8,
+    "usd3dPct": 45.4,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": 0.005,
+    "intervalH": 4,
+    "perHourPct": 0.00125
+   },
+   "ls": 1.59,
+   "summary": "1d UP HH/HL · 4h UP HH/HL · опсег 7д 0.06322–0.09298 (поз. 79%)\nврв 30д 0.09298 · старт 0.04111 (+126.0%) · најдлабок поврат 0.08307 (19%) · сега 12%\nтек 14д OBV ↑ +32.7% · A/D → -0.2% · CVD → -2.7% (3д CVD → -1.5%)\nOI ◆ 14д +21.4% / 3д +25.8% · $ 14д +85.4% / 3д +45.4%\nFR +0.0050%/4h · L/S 1.59"
+  },
+  "GRIFFAIN": {
+   "why": "board",
+   "px": 0.0096,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "DOWN",
+    "votes": -2,
+    "st": "HH/LL",
+    "ema20": 0.00855205,
+    "ema50": 0.00956767
+   },
+   "trend4h": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 0.00853315,
+    "ema50": 0.00838744
+   },
+   "range14d": {
+    "hi": 0.009648,
+    "lo": 0.007345,
+    "widthPct": 31.4,
+    "posPct": 97.9
+   },
+   "range7d": {
+    "hi": 0.009648,
+    "lo": 0.007345,
+    "widthPct": 31.4,
+    "posPct": 97.9
+   },
+   "peak30d": {
+    "hi": 0.010651,
+    "t": 1796083200000,
+    "start": 0.008315,
+    "startT": 1795219200000,
+    "legPct": 28.1,
+    "pullbackLow": 0.006368,
+    "pullbackLowT": 1796414400000,
+    "pullbackDeepPct": 183,
+    "retrNowPct": 45,
+    "daysSincePeak": 20.5,
+    "fib": {
+     "f382": 0.00975865,
+     "f5": 0.009483,
+     "f618": 0.00920735,
+     "f786": 0.0088149
+    }
+   },
+   "flow14d": {
+    "obv": 30.7,
+    "ad": 15.7,
+    "cvd": 1.14
+   },
+   "flow3d": {
+    "obv": 31.2,
+    "ad": 12.9,
+    "cvd": 0.509
+   },
+   "oi": {
+    "coins": 344705000,
+    "usd": 3226790,
+    "coins14dPct": 21.8,
+    "usd14dPct": 41.3,
+    "coins3dPct": 16.9,
+    "usd3dPct": 29.2,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": 0.08898,
+    "intervalH": 4,
+    "perHourPct": 0.02225
+   },
+   "ls": 2.32,
+   "summary": "1d DOWN HH/LL · 4h UP HH/HL · опсег 7д 0.007345–0.009648 (поз. 98%)\nврв 30д 0.01065 · старт 0.008315 (+28.1%) · најдлабок поврат 0.006368 (183%) · сега 45%\nтек 14д OBV ↑ +30.7% · A/D ↑ +15.7% · CVD → +1.1% (3д CVD → +0.5%)\nOI ◆ 14д +21.8% / 3д +16.9% · $ 14д +41.3% / 3д +29.2%\nFR +0.0890%/4h · L/S 2.32"
+  },
+  "PHA": {
+   "why": "board",
+   "px": 0.02672,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "RANGE",
+    "votes": 0,
+    "st": "LH/HL",
+    "ema20": 0.0253996,
+    "ema50": 0.030379
+   },
+   "trend4h": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 0.0249432,
+    "ema50": 0.0244126
+   },
+   "range14d": {
+    "hi": 0.02889,
+    "lo": 0.02142,
+    "widthPct": 34.9,
+    "posPct": 71
+   },
+   "range7d": {
+    "hi": 0.02889,
+    "lo": 0.02142,
+    "widthPct": 34.9,
+    "posPct": 71
+   },
+   "peak30d": {
+    "hi": 0.0316,
+    "t": 1795478400000,
+    "start": 0.02619,
+    "startT": 1795219200000,
+    "legPct": 20.7,
+    "pullbackLow": 0.0199,
+    "pullbackLowT": 1796414400000,
+    "pullbackDeepPct": 216,
+    "retrNowPct": 90.2,
+    "daysSincePeak": 27.5,
+    "fib": {
+     "f382": 0.0295334,
+     "f5": 0.028895,
+     "f618": 0.0282566,
+     "f786": 0.0273477
+    }
+   },
+   "flow14d": {
+    "obv": -42,
+    "ad": -23.4,
+    "cvd": -2.39
+   },
+   "flow3d": {
+    "obv": -54.6,
+    "ad": -29.7,
+    "cvd": -1.39
+   },
+   "oi": {
+    "coins": 106562000,
+    "usd": 2711990,
+    "coins14dPct": 71.2,
+    "usd14dPct": 72.6,
+    "coins3dPct": 60.7,
+    "usd3dPct": 77.9,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": -0.1391,
+    "intervalH": 4,
+    "perHourPct": -0.03477
+   },
+   "ls": 1.49,
+   "summary": "1d RANGE LH/HL · 4h UP HH/HL · опсег 7д 0.02142–0.02889 (поз. 71%)\nврв 30д 0.03160 · старт 0.02619 (+20.7%) · најдлабок поврат 0.01990 (216%) · сега 90%\nтек 14д OBV ↓ -42.0% · A/D ↓ -23.4% · CVD → -2.4% (3д CVD → -1.4%)\nOI ◆ 14д +71.2% / 3д +60.7% · $ 14д +72.6% / 3д +77.9%\nFR -0.1391%/4h · L/S 1.49"
+  },
+  "FRAX": {
+   "why": "board",
+   "px": 0.3899,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 0.231923,
+    "ema50": 0.220324
+   },
+   "trend4h": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 0.312088,
+    "ema50": 0.27546
+   },
+   "range14d": {
+    "hi": 0.4368,
+    "lo": 0.1613,
+    "widthPct": 171,
+    "posPct": 83
+   },
+   "range7d": {
+    "hi": 0.4368,
+    "lo": 0.1613,
+    "widthPct": 171,
+    "posPct": 83
+   },
+   "peak30d": {
+    "hi": 0.3835,
+    "t": 1797465600000,
+    "start": 0.1444,
+    "startT": 1796428800000,
+    "legPct": 166,
+    "pullbackLow": 0.2571,
+    "pullbackLowT": 1797465600000,
+    "pullbackDeepPct": 52.9,
+    "retrNowPct": -2.68,
+    "daysSincePeak": 4.47,
+    "fib": {
+     "f382": 0.292164,
+     "f5": 0.26395,
+     "f618": 0.235736,
+     "f786": 0.195567
+    }
+   },
+   "flow14d": {
+    "obv": 29.9,
+    "ad": -4.1,
+    "cvd": 1.74
+   },
+   "flow3d": {
+    "obv": 15.9,
+    "ad": 2.75,
+    "cvd": 1.58
+   },
+   "oi": {
+    "coins": 34986600,
+    "usd": 14703000,
+    "coins14dPct": 524,
+    "usd14dPct": 1490,
+    "coins3dPct": 20.4,
+    "usd3dPct": 52.9,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": -0.01826,
+    "intervalH": 4,
+    "perHourPct": -0.004566
+   },
+   "ls": 0.613,
+   "summary": "1d UP HH/HL · 4h UP HH/HL · опсег 7д 0.1613–0.4368 (поз. 83%)\nврв 30д 0.3835 · старт 0.1444 (+166.0%) · најдлабок поврат 0.2571 (53%) · сега -3%\nтек 14д OBV ↑ +29.9% · A/D → -4.1% · CVD → +1.7% (3д CVD → +1.6%)\nOI ◆ 14д +524.0% / 3д +20.4% · $ 14д +1490.0% / 3д +52.9%\nFR -0.0183%/4h · L/S 0.613"
+  },
+  "RIVER": {
+   "why": "board",
+   "px": 1.0909,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 0.895267,
+    "ema50": 0.830458
+   },
+   "trend4h": {
+    "lab": "RANGE",
+    "votes": 0,
+    "st": "LH/HL",
+    "ema20": 1.13963,
+    "ema50": 1.0341
+   },
+   "range14d": {
+    "hi": 1.4544,
+    "lo": 0.4914,
+    "widthPct": 196,
+    "posPct": 62.3
+   },
+   "range7d": {
+    "hi": 1.4544,
+    "lo": 0.7348,
+    "widthPct": 97.9,
+    "posPct": 49.5
+   },
+   "peak30d": {
+    "hi": 1.4544,
+    "t": 1797638400000,
+    "start": 0.4224,
+    "startT": 1796515200000,
+    "legPct": 244,
+    "pullbackLow": 1.0861,
+    "pullbackLowT": 1797825600000,
+    "pullbackDeepPct": 35.7,
+    "retrNowPct": 35.2,
+    "daysSincePeak": 2.47,
+    "fib": {
+     "f382": 1.06018,
+     "f5": 0.9384,
+     "f618": 0.816624,
+     "f786": 0.643248
+    }
+   },
+   "flow14d": {
+    "obv": 11.4,
+    "ad": 4.63,
+    "cvd": -1.86
+   },
+   "flow3d": {
+    "obv": 5.6,
+    "ad": -7.95,
+    "cvd": -1.74
+   },
+   "oi": {
+    "coins": 8474990,
+    "usd": 9471940,
+    "coins14dPct": -25.4,
+    "usd14dPct": 54,
+    "coins3dPct": -16.5,
+    "usd3dPct": -10.7,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": 0.008401,
+    "intervalH": 4,
+    "perHourPct": 0.0021
+   },
+   "ls": 1.87,
+   "summary": "1d UP HH/HL · 4h RANGE LH/HL · опсег 7д 0.7348–1.454 (поз. 50%)\nврв 30д 1.454 · старт 0.4224 (+244.0%) · најдлабок поврат 1.086 (36%) · сега 35%\nтек 14д OBV ↑ +11.4% · A/D → +4.6% · CVD → -1.9% (3д CVD → -1.7%)\nOI ◆ 14д -25.4% / 3д -16.5% · $ 14д +54.0% / 3д -10.7%\nFR +0.0084%/4h · L/S 1.87"
+  },
+  "HANA": {
+   "why": "board",
+   "px": 0.01447,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "RANGE",
+    "votes": 1,
+    "st": "LH/LL",
+    "ema20": 0.0145478,
+    "ema50": 0.0140837
+   },
+   "trend4h": {
+    "lab": "UP",
+    "votes": 2,
+    "st": "HH/LL",
+    "ema20": 0.0149133,
+    "ema50": 0.014878
+   },
+   "range14d": {
+    "hi": 0.01925,
+    "lo": 0.01317,
+    "widthPct": 46.2,
+    "posPct": 21.4
+   },
+   "range7d": {
+    "hi": 0.01925,
+    "lo": 0.01317,
+    "widthPct": 46.2,
+    "posPct": 21.4
+   },
+   "peak30d": {
+    "hi": 0.02405,
+    "t": 1796083200000,
+    "start": 0.011,
+    "startT": 1795564800000,
+    "legPct": 119,
+    "pullbackLow": 0.00881,
+    "pullbackLowT": 1796414400000,
+    "pullbackDeepPct": 117,
+    "retrNowPct": 73.4,
+    "daysSincePeak": 20.5,
+    "fib": {
+     "f382": 0.0190649,
+     "f5": 0.017525,
+     "f618": 0.0159851,
+     "f786": 0.0137927
+    }
+   },
+   "flow14d": {
+    "obv": -6.8,
+    "ad": -16.9,
+    "cvd": -2.07
+   },
+   "flow3d": {
+    "obv": -12,
+    "ad": -7.07,
+    "cvd": -0.0311
+   },
+   "oi": {
+    "coins": 475596000,
+    "usd": 7234420,
+    "coins14dPct": 11.9,
+    "usd14dPct": 12.8,
+    "coins3dPct": 13.3,
+    "usd3dPct": 27.3,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": 0.02136,
+    "intervalH": 4,
+    "perHourPct": 0.005341
+   },
+   "ls": 2.16,
+   "summary": "1d RANGE LH/LL · 4h UP HH/LL · опсег 7д 0.01317–0.01925 (поз. 21%)\nврв 30д 0.02405 · старт 0.01100 (+119.0%) · најдлабок поврат 0.008810 (117%) · сега 73%\nтек 14д OBV ↓ -6.8% · A/D ↓ -16.9% · CVD → -2.1% (3д CVD → -0.0%)\nOI ◆ 14д +11.9% / 3д +13.3% · $ 14д +12.8% / 3д +27.3%\nFR +0.0214%/4h · L/S 2.16"
+  },
+  "SIREN": {
+   "why": "board",
+   "px": 0.01081,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "DOWN",
+    "votes": -3,
+    "st": "LH/LL",
+    "ema20": 0.018032,
+    "ema50": 0.0211015
+   },
+   "trend4h": {
+    "lab": "DOWN",
+    "votes": -3,
+    "st": "LH/LL",
+    "ema20": 0.0113472,
+    "ema50": 0.0143769
+   },
+   "range14d": {
+    "hi": 0.02298,
+    "lo": 0.00925,
+    "widthPct": 148,
+    "posPct": 11.4
+   },
+   "range7d": {
+    "hi": 0.02176,
+    "lo": 0.00925,
+    "widthPct": 135,
+    "posPct": 12.5
+   },
+   "peak30d": {
+    "hi": 0.02846,
+    "t": 1795219200000,
+    "start": 0.02331,
+    "startT": 1795132800000,
+    "legPct": 22.1,
+    "pullbackLow": 0.00925,
+    "pullbackLowT": 1797523200000,
+    "pullbackDeepPct": 373,
+    "retrNowPct": 343,
+    "daysSincePeak": 30.5,
+    "fib": {
+     "f382": 0.0264927,
+     "f5": 0.025885,
+     "f618": 0.0252773,
+     "f786": 0.0244121
+    }
+   },
+   "flow14d": {
+    "obv": -24,
+    "ad": -29,
+    "cvd": -5.89
+   },
+   "flow3d": {
+    "obv": -16.4,
+    "ad": -8.96,
+    "cvd": -8.24
+   },
+   "oi": {
+    "coins": 467919000,
+    "usd": 5119040,
+    "coins14dPct": 96.2,
+    "usd14dPct": -4.34,
+    "coins3dPct": 4.52,
+    "usd3dPct": -3.13,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": 0.06469,
+    "intervalH": 4,
+    "perHourPct": 0.01617
+   },
+   "ls": 2.51,
+   "summary": "1d DOWN LH/LL · 4h DOWN LH/LL · опсег 7д 0.009250–0.02176 (поз. 13%)\nврв 30д 0.02846 · старт 0.02331 (+22.1%) · најдлабок поврат 0.009250 (373%) · сега 343%\nтек 14д OBV ↓ -24.0% · A/D ↓ -29.0% · CVD ↓ -5.9% (3д CVD ↓ -8.2%)\nOI ◆ 14д +96.2% / 3д +4.5% · $ 14д -4.3% / 3д -3.1%\nFR +0.0647%/4h · L/S 2.51"
+  },
+  "CYS": {
+   "why": "board",
+   "px": 0.04262,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "RANGE",
+    "votes": 1,
+    "st": "HH/HL",
+    "ema20": 0.0405121,
+    "ema50": 0.0554938
+   },
+   "trend4h": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 0.0408487,
+    "ema50": 0.0388546
+   },
+   "range14d": {
+    "hi": 0.0589,
+    "lo": 0.03411,
+    "widthPct": 72.7,
+    "posPct": 34.3
+   },
+   "range7d": {
+    "hi": 0.0589,
+    "lo": 0.03446,
+    "widthPct": 70.9,
+    "posPct": 33.4
+   },
+   "peak30d": {
+    "hi": 0.06272,
+    "t": 1795478400000,
+    "start": 0.03957,
+    "startT": 1795392000000,
+    "legPct": 58.5,
+    "pullbackLow": 0.02675,
+    "pullbackLowT": 1796414400000,
+    "pullbackDeepPct": 155,
+    "retrNowPct": 86.8,
+    "daysSincePeak": 27.5,
+    "fib": {
+     "f382": 0.0538767,
+     "f5": 0.051145,
+     "f618": 0.0484133,
+     "f786": 0.0445241
+    }
+   },
+   "flow14d": {
+    "obv": -32.9,
+    "ad": -24.8,
+    "cvd": -1.64
+   },
+   "flow3d": {
+    "obv": -37.9,
+    "ad": -25.5,
+    "cvd": -1.45
+   },
+   "oi": {
+    "coins": 95873700,
+    "usd": 4055610,
+    "coins14dPct": 80.6,
+    "usd14dPct": 106,
+    "coins3dPct": 106,
+    "usd3dPct": 141,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": 0.005,
+    "intervalH": 4,
+    "perHourPct": 0.00125
+   },
+   "ls": 2.53,
+   "summary": "1d RANGE HH/HL · 4h UP HH/HL · опсег 7д 0.03446–0.05890 (поз. 33%)\nврв 30д 0.06272 · старт 0.03957 (+58.5%) · најдлабок поврат 0.02675 (155%) · сега 87%\nтек 14д OBV ↓ -32.9% · A/D ↓ -24.8% · CVD → -1.6% (3д CVD → -1.4%)\nOI ◆ 14д +80.6% / 3д +106.0% · $ 14д +106.0% / 3д +141.0%\nFR +0.0050%/4h · L/S 2.53"
+  },
+  "BTW": {
+   "why": "avoid",
+   "px": 1.2776,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "RANGE",
+    "votes": 1,
+    "st": "HH/HL",
+    "ema20": 2.82178,
+    "ema50": 2.19814
+   },
+   "trend4h": {
+    "lab": "DOWN",
+    "votes": -2,
+    "st": "HH/LL",
+    "ema20": 2.64187,
+    "ema50": 3.0799
+   },
+   "range14d": {
+    "hi": 4.945,
+    "lo": 1.3351,
+    "widthPct": 270,
+    "posPct": -1.59
+   },
+   "range7d": {
+    "hi": 4.3572,
+    "lo": 1.3351,
+    "widthPct": 226,
+    "posPct": -1.9
+   },
+   "peak30d": {
+    "hi": 4.945,
+    "t": 1797033600000,
+    "start": 0.6238,
+    "startT": 1795392000000,
+    "legPct": 693,
+    "pullbackLow": 1.3351,
+    "pullbackLowT": 1797782400000,
+    "pullbackDeepPct": 83.5,
+    "retrNowPct": 84.9,
+    "daysSincePeak": 9.47,
+    "fib": {
+     "f382": 3.2943,
+     "f5": 2.7844,
+     "f618": 2.2745,
+     "f786": 1.54854
+    }
+   },
+   "flow14d": {
+    "obv": -4.62,
+    "ad": -4.04,
+    "cvd": 1.68
+   },
+   "flow3d": {
+    "obv": -34.6,
+    "ad": -30.9,
+    "cvd": -0.674
+   },
+   "oi": {
+    "coins": 13162700,
+    "usd": 21961900,
+    "coins14dPct": -16.1,
+    "usd14dPct": -30.8,
+    "coins3dPct": 26.2,
+    "usd3dPct": -40.5,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": -2,
+    "intervalH": 1,
+    "perHourPct": -2
+   },
+   "ls": 0.885,
+   "summary": "1d RANGE HH/HL · 4h DOWN HH/LL · опсег 7д 1.335–4.357 (поз. -2%)\nврв 30д 4.945 · старт 0.6238 (+693.0%) · најдлабок поврат 1.335 (84%) · сега 85%\nтек 14д OBV → -4.6% · A/D → -4.0% · CVD → +1.7% (3д CVD → -0.7%)\nOI ◆ 14д -16.1% / 3д +26.2% · $ 14д -30.8% / 3д -40.5%\nFR -2.0000%/1h · L/S 0.885"
+  },
+  "O": {
+   "why": "avoid",
+   "px": 0.3685,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "RANGE",
+    "votes": 1,
+    "st": "HH/HL",
+    "ema20": 0.755479,
+    "ema50": 0.661847
+   },
+   "trend4h": {
+    "lab": "DOWN",
+    "votes": -3,
+    "st": "LH/LL",
+    "ema20": 0.581999,
+    "ema50": 0.708716
+   },
+   "range14d": {
+    "hi": 1.3691,
+    "lo": 0.3777,
+    "widthPct": 262,
+    "posPct": -0.928
+   },
+   "range7d": {
+    "hi": 1.3691,
+    "lo": 0.3777,
+    "widthPct": 262,
+    "posPct": -0.928
+   },
+   "peak30d": {
+    "hi": 1.3691,
+    "t": 1797465600000,
+    "start": 0.4834,
+    "startT": 1796256000000,
+    "legPct": 183,
+    "pullbackLow": 0.3777,
+    "pullbackLowT": 1797825600000,
+    "pullbackDeepPct": 112,
+    "retrNowPct": 113,
+    "daysSincePeak": 4.47,
+    "fib": {
+     "f382": 1.03076,
+     "f5": 0.92625,
+     "f618": 0.821737,
+     "f786": 0.67294
+    }
+   },
+   "flow14d": {
+    "obv": -14.4,
+    "ad": -13.3,
+    "cvd": -1.01
+   },
+   "flow3d": {
+    "obv": -35,
+    "ad": -16.9,
+    "cvd": -5.53
+   },
+   "oi": {
+    "coins": 19538100,
+    "usd": 7565170,
+    "coins14dPct": 22.7,
+    "usd14dPct": -43.7,
+    "coins3dPct": 33.9,
+    "usd3dPct": -36.4,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": -0.1627,
+    "intervalH": 1,
+    "perHourPct": -0.1627
+   },
+   "ls": 1.6,
+   "summary": "1d RANGE HH/HL · 4h DOWN LH/LL · опсег 7д 0.3777–1.369 (поз. -1%)\nврв 30д 1.369 · старт 0.4834 (+183.0%) · најдлабок поврат 0.3777 (112%) · сега 113%\nтек 14д OBV ↓ -14.4% · A/D ↓ -13.3% · CVD → -1.0% (3д CVD ↓ -5.5%)\nOI ◆ 14д +22.7% / 3д +33.9% · $ 14д -43.7% / 3д -36.4%\nFR -0.1627%/1h · L/S 1.6"
+  },
+  "JELLYJELLY": {
+   "why": "avoid",
+   "px": 0.02569,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "RANGE",
+    "votes": 1,
+    "st": "HH/HL",
+    "ema20": 0.0470287,
+    "ema50": 0.0451278
+   },
+   "trend4h": {
+    "lab": "RANGE",
+    "votes": -1,
+    "st": "HH/HL",
+    "ema20": 0.0414599,
+    "ema50": 0.0493029
+   },
+   "range14d": {
+    "hi": 0.07957,
+    "lo": 0.01871,
+    "widthPct": 325,
+    "posPct": 11.5
+   },
+   "range7d": {
+    "hi": 0.07957,
+    "lo": 0.01871,
+    "widthPct": 325,
+    "posPct": 11.5
+   },
+   "peak30d": {
+    "hi": 0.07957,
+    "t": 1797638400000,
+    "start": 0.01871,
+    "startT": 1797638400000,
+    "legPct": 325,
+    "pullbackLow": 0.01871,
+    "pullbackLowT": 1797710400000,
+    "pullbackDeepPct": 100,
+    "retrNowPct": 88.5,
+    "daysSincePeak": 2.47,
+    "fib": {
+     "f382": 0.0563215,
+     "f5": 0.04914,
+     "f618": 0.0419585,
+     "f786": 0.031734
+    }
+   },
+   "flow14d": {
+    "obv": -7.81,
+    "ad": 1.39,
+    "cvd": -0.99
+   },
+   "flow3d": {
+    "obv": -21.4,
+    "ad": -1.96,
+    "cvd": -2.18
+   },
+   "oi": {
+    "coins": 272471000,
+    "usd": 7624000,
+    "coins14dPct": 104,
+    "usd14dPct": 41.6,
+    "coins3dPct": 42.3,
+    "usd3dPct": -39.8,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": -0.4654,
+    "intervalH": 4,
+    "perHourPct": -0.1164
+   },
+   "ls": 1.62,
+   "summary": "1d RANGE HH/HL · 4h RANGE HH/HL · опсег 7д 0.01871–0.07957 (поз. 12%)\nврв 30д 0.07957 · старт 0.01871 (+325.0%) · најдлабок поврат 0.01871 (100%) · сега 89%\nтек 14д OBV ↓ -7.8% · A/D → +1.4% · CVD → -1.0% (3д CVD → -2.2%)\nOI ◆ 14д +104.0% / 3д +42.3% · $ 14д +41.6% / 3д -39.8%\nFR -0.4654%/4h · L/S 1.62"
+  },
+  "RESOLV": {
+   "why": "avoid",
+   "px": 0.00976,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "RANGE",
+    "votes": 0,
+    "st": "LH/HL",
+    "ema20": 0.0106061,
+    "ema50": 0.0122808
+   },
+   "trend4h": {
+    "lab": "RANGE",
+    "votes": 0,
+    "st": "HH/LL",
+    "ema20": 0.0104835,
+    "ema50": 0.0102229
+   },
+   "range14d": {
+    "hi": 0.01404,
+    "lo": 0.00869,
+    "widthPct": 61.6,
+    "posPct": 20
+   },
+   "range7d": {
+    "hi": 0.01404,
+    "lo": 0.00869,
+    "widthPct": 61.6,
+    "posPct": 20
+   },
+   "peak30d": {
+    "hi": 0.01677,
+    "t": 1796083200000,
+    "start": 0.0114,
+    "startT": 1794614400000,
+    "legPct": 47.1,
+    "pullbackLow": 0.00846,
+    "pullbackLowT": 1796414400000,
+    "pullbackDeepPct": 155,
+    "retrNowPct": 131,
+    "daysSincePeak": 20.5,
+    "fib": {
+     "f382": 0.0147187,
+     "f5": 0.014085,
+     "f618": 0.0134513,
+     "f786": 0.0125492
+    }
+   },
+   "flow14d": {
+    "obv": 11,
+    "ad": -1.5,
+    "cvd": -0.215
+   },
+   "flow3d": {
+    "obv": 10.6,
+    "ad": -1.49,
+    "cvd": -0.221
+   },
+   "oi": {
+    "coins": 377834000,
+    "usd": 3736780,
+    "coins14dPct": 125,
+    "usd14dPct": 135,
+    "coins3dPct": 129,
+    "usd3dPct": 137,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": 0.004837,
+    "intervalH": 4,
+    "perHourPct": 0.001209
+   },
+   "ls": 0.77,
+   "summary": "1d RANGE LH/HL · 4h RANGE HH/LL · опсег 7д 0.008690–0.01404 (поз. 20%)\nврв 30д 0.01677 · старт 0.01140 (+47.1%) · најдлабок поврат 0.008460 (155%) · сега 131%\nтек 14д OBV ↑ +11.0% · A/D → -1.5% · CVD → -0.2% (3д CVD → -0.2%)\nOI ◆ 14д +125.0% / 3д +129.0% · $ 14д +135.0% / 3д +137.0%\nFR +0.0048%/4h · L/S 0.77"
+  },
+  "TRUST": {
+   "why": "avoid",
+   "px": 0.08656,
+   "t": 1797840000000,
+   "trend1d": {
+    "lab": "UP",
+    "votes": 2,
+    "st": "LH/HL",
+    "ema20": 0.0677618,
+    "ema50": 0.060247
+   },
+   "trend4h": {
+    "lab": "UP",
+    "votes": 3,
+    "st": "HH/HL",
+    "ema20": 0.0775282,
+    "ema50": 0.0747344
+   },
+   "range14d": {
+    "hi": 0.0918,
+    "lo": 0.04212,
+    "widthPct": 118,
+    "posPct": 89.5
+   },
+   "range7d": {
+    "hi": 0.0868,
+    "lo": 0.06521,
+    "widthPct": 33.1,
+    "posPct": 98.9
+   },
+   "peak30d": {
+    "hi": 0.0918,
+    "t": 1796947200000,
+    "start": 0.03611,
+    "startT": 1796428800000,
+    "legPct": 154,
+    "pullbackLow": 0.06521,
+    "pullbackLowT": 1797422400000,
+    "pullbackDeepPct": 47.7,
+    "retrNowPct": 9.41,
+    "daysSincePeak": 10.5,
+    "fib": {
+     "f382": 0.0705264,
+     "f5": 0.063955,
+     "f618": 0.0573836,
+     "f786": 0.0480277
+    }
+   },
+   "flow14d": {
+    "obv": 13.9,
+    "ad": 16.1,
+    "cvd": 0.369
+   },
+   "flow3d": {
+    "obv": 30.2,
+    "ad": 16.4,
+    "cvd": 0.572
+   },
+   "oi": {
+    "coins": 79040100,
+    "usd": 6640950,
+    "coins14dPct": 114,
+    "usd14dPct": 316,
+    "coins3dPct": 7.04,
+    "usd3dPct": 32.2,
+    "days": 13.8
+   },
+   "funding": {
+    "ratePct": 0.07569,
+    "intervalH": 4,
+    "perHourPct": 0.01892
+   },
+   "ls": 1.16,
+   "summary": "1d UP LH/HL · 4h UP HH/HL · опсег 7д 0.06521–0.08680 (поз. 99%)\nврв 30д 0.09180 · старт 0.03611 (+154.0%) · најдлабок поврат 0.06521 (48%) · сега 9%\nтек 14д OBV ↑ +13.9% · A/D ↑ +16.1% · CVD → +0.4% (3д CVD → +0.6%)\nOI ◆ 14д +114.0% / 3д +7.0% · $ 14д +316.0% / 3д +32.2%\nFR +0.0757%/4h · L/S 1.16"
+  }
+ }
+}
