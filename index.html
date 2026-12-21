@@ -1289,6 +1289,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--ui);display:flex;f
 //    Digest: OI@ gets "*" and the tags get "OI FIX n" when points were removed; OI24h
 //    cell gets "*"; CLEAN15 line gets "OIfix n". Trade-off: a REAL flush of >= 25% that
 //    fully rebuilds within 16 periods is hidden too -- the FIX tag says where to look.
+//  2026-12-21-a  Stablecoins out of the scan universe (LAB_STABLE: USDC FDUSD TUSD USDE USD1 BUSD DAI USDP PYUSD
+//    XUSD RLUSD), same as the LAB/REGIME/RP universes already did. USDC kept landing in the 1w top 12 with SCORE
+//    8-11 (a peg with OI noise, never a trade). A search by name still scans it. Digest header says so.
 //  2026-12-15-a  📊 REPORT link in the control row (next to 📈) -> ./report.html, a separate page: visual summary
 //    of the bot log (botlog branch, bot/log/events.json, read live, refresh 5 min): CLEAN15 / alarm outcomes,
 //    timeline per coin, CHASE vs no CHASE, signal table 4h/12h/24h/48h. No scan, gate, SCORE, ALARM or bot logic changed.
@@ -1447,7 +1450,7 @@ const APP_VER='2.7';
 const APP_CODENAME='STRUCT';
 // Build stamp: PWA-то кешира, па верзијата сама по себе не кажува кој билд е вчитан.
 // Секоја испорака добива нов стринг тука — без исклучок, дури и за две линии измена.
-const APP_BUILD='2026-12-10-a';
+const APP_BUILD='2026-12-21-a';
 // 🧭 BigT's CoinGlass Legend workspace (his layout, heatmaps, indicators). Change here if he makes a new one.
 const LEGEND_URL='https://legend.coinglass.com/chart/uHuDlgcx';
 const legendUrl=coin=>LEGEND_URL+'?symbol='+encodeURIComponent(coin+'USDT')+'&exchange=Binance';
@@ -2232,6 +2235,13 @@ async function doScanPass(){
     coins=coins.filter(c=>!isTradFi(c));
     const cut=before-coins.length;
     if(cut>0)setP(`TradFi исклучени: ${cut} · скенирам ${coins.length}`,4);
+  }
+  // 2026-12-21-a: stablecoins out (LAB_STABLE lives in a later <script>; typeof is safe before it runs)
+  if(!S.srch&&typeof LAB_STABLE!=='undefined'){
+    const before=coins.length;
+    coins=coins.filter(c=>!LAB_STABLE.has(c));
+    const cut=before-coins.length;
+    if(cut>0)setP(`Стејблкоини исклучени: ${cut} · скенирам ${coins.length}`,4);
   }
 
   S._partial={};let done=0;
@@ -4145,7 +4155,7 @@ function buildDigest(){
   if(numInput('minVol'))thr.push('minVol$M='+numInput('minVol'));
 
   let o='aSCOUT v'+APP_VER+' '+APP_CODENAME+' ('+APP_BUILD+') | DIGEST | '+stamp+' | TF='+S.tf+' | universe='+uni
-       +(S.excludeTradFi?' (TradFi excluded)':' (TradFi included)')+'\n';
+       +(S.excludeTradFi?' (TradFi excluded)':' (TradFi included)')+', stablecoins excluded'+'\n';
   o+='VIEW: '+(S.srch?'search='+S.srch:(S.filters.size?'filters='+[...S.filters].join(','):'no filters'))
     +(thr.length?' | '+thr.join(' '):'')+' | sort='+S.sort
     +'  ->  '+view.length+' of '+S.signals.length+' signals, showing '+rows.length+'\n';
