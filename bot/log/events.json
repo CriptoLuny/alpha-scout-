@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-21T18:45:25.338Z",
- "generatedSk": "2026-12-21 19:45",
+ "generated": "2026-12-21T19:15:24.588Z",
+ "generatedSk": "2026-12-21 20:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 11,
   "CT": 39,
+  "CLEAN15": 11,
   "PALI": 44,
   "DMP": 34,
   "GASI": 1,
@@ -28,6 +28,32 @@
   "IGN": 7
  },
  "events": [
+  {
+   "t": 1797879600000,
+   "sk": "2026-12-21 20:00",
+   "type": "CT",
+   "coin": "IN",
+   "phase": "IGNITE",
+   "from": "NONE",
+   "px": 0.0161,
+   "brkLvl": 0.01605,
+   "brkVolX": 52.4756,
+   "oi24Pct": 8.94384,
+   "oi24UsdPct": 13.1422,
+   "oiPkPct": 0.37255,
+   "leg14d": 0.373167,
+   "l0": 0.01364,
+   "peak": 0.01873,
+   "retr": 0.516699,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-07 19:00 BASE",
+    "12-21 15:00 IGNITE",
+    "12-21 20:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797874200000,
    "sk": "2026-12-21 18:30",
@@ -3377,36 +3403,6 @@
     "12-19 21:00 GASI"
    ],
    "sent": true
-  },
-  {
-   "t": 1797706800000,
-   "sk": "2026-12-19 20:00",
-   "type": "CT",
-   "coin": "SNXX",
-   "phase": "NEWBASE",
-   "from": "TREND",
-   "px": 16.65,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": -1.65215,
-   "oi24UsdPct": 3.05171,
-   "oiPkPct": -15.8426,
-   "leg14d": 8.48628,
-   "l0": 2.005,
-   "peak": 19.02,
-   "retr": 0.139289,
-   "baseLo": 14.26,
-   "baseHi": 18.65,
-   "story": [
-    "12-18 04:00 PAUSE",
-    "12-18 11:00 TREND",
-    "12-18 14:00 PAUSE",
-    "12-18 16:00 GASI",
-    "12-18 20:00 PAUSE",
-    "12-19 11:00 TREND",
-    "12-19 20:00 NEWBASE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -4082,6 +4078,24 @@
      "dn": -0.0647943,
      "end": 0.633348
     }
+   },
+   {
+    "t": 1797850022390,
+    "sk": "2026-12-21 11:47",
+    "type": "PALI",
+    "coin": "JCT",
+    "px": 0.000845,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.0508876,
+     "dn": -0.214201,
+     "end": -0.178698
+    }
    }
   ],
   "sync": [
@@ -4205,9 +4219,9 @@
     "SL": 5
    },
    "alarms": {
-    "n": 31,
+    "n": 32,
     "TP": 3,
-    "SL": 9
+    "SL": 10
    }
   }
  }
