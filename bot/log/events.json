@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-22T11:33:28.603Z",
- "generatedSk": "2026-12-22 12:33",
+ "generated": "2026-12-22T12:15:23.924Z",
+ "generatedSk": "2026-12-22 13:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,74 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 46,
+  "IGN": 5,
+  "DMP": 44,
   "CLEAN15": 10,
-  "PALI": 45,
   "CT": 40,
-  "DMP": 43,
-  "IGN": 4,
   "GASI": 2,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1797940822361,
+   "sk": "2026-12-22 13:00",
+   "type": "PALI",
+   "side": "L",
+   "coin": "MIRA",
+   "px": 0.02474,
+   "score": 84,
+   "chg24": 7.378,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0239387,
+   "d15": 0.0435406,
+   "baseLo": 0.02281,
+   "baseHi": 0.02367,
+   "volX": 9.19395,
+   "barX": 50.9784,
+   "brk": 0.0595691,
+   "oiPct": 6.18904,
+   "taker": 0.570433,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
+  {
+   "t": 1797940800000,
+   "sk": "2026-12-22 13:00",
+   "type": "IGN",
+   "coin": "GTC",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.10739,
+   "inv": 0.08454,
+   "riskPct": 21.2776,
+   "mom": "CCI DIV",
+   "momT": 1797912000000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 39297019,
+   "sent": false
+  },
+  {
+   "t": 1797940800000,
+   "sk": "2026-12-22 13:00",
+   "type": "DMP",
+   "coin": "BASED",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.05636,
+   "inv": 0.06336,
+   "riskPct": 12.4202,
+   "mom": "CCI DIV",
+   "momT": 1797840000000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 3436980,
+   "sent": false
+  },
   {
    "t": 1797938100000,
    "sk": "2026-12-22 12:15",
@@ -4332,6 +4391,24 @@
      "dn": -0.0228945,
      "end": 0.0408831
     }
+   },
+   {
+    "t": 1797910360648,
+    "sk": "2026-12-22 04:32",
+    "type": "PALI",
+    "coin": "龙虾",
+    "px": 0.01064,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0169173,
+     "dn": -0.110902,
+     "end": -0.0836466
+    }
    }
   ],
   "sync": [
@@ -4455,7 +4532,7 @@
     "SL": 6
    },
    "alarms": {
-    "n": 38,
+    "n": 39,
     "TP": 6,
     "SL": 9
    }
