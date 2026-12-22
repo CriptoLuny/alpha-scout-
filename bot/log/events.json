@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-22T07:15:24.291Z",
- "generatedSk": "2026-12-22 08:15",
+ "generated": "2026-12-22T08:15:25.667Z",
+ "generatedSk": "2026-12-22 09:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,100 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "DMP": 43,
   "PALI": 45,
   "CT": 40,
   "CLEAN15": 10,
-  "DMP": 38,
   "IGN": 4,
   "GASI": 2,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1797926400000,
+   "sk": "2026-12-22 09:00",
+   "type": "DMP",
+   "coin": "EIGEN",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.07051,
+   "inv": 0.09039,
+   "riskPct": 28.1946,
+   "mom": "CCI DIV",
+   "momT": 1797811200000,
+   "flow": "CCI↓0",
+   "htf1D": 0,
+   "vol24": 15389827,
+   "sent": false
+  },
+  {
+   "t": 1797926400000,
+   "sk": "2026-12-22 09:00",
+   "type": "DMP",
+   "coin": "EGLD",
+   "side": "S",
+   "tf": "4h",
+   "px": 2.318,
+   "inv": 3.151,
+   "riskPct": 35.9362,
+   "mom": "CCI DIV",
+   "momT": 1797811200000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 16978611,
+   "sent": false
+  },
+  {
+   "t": 1797926400000,
+   "sk": "2026-12-22 09:00",
+   "type": "DMP",
+   "coin": "Q",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.02264,
+   "inv": 0.02474,
+   "riskPct": 9.27562,
+   "mom": "CCI DIV",
+   "momT": 1797854400000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 3383330,
+   "sent": false
+  },
+  {
+   "t": 1797926400000,
+   "sk": "2026-12-22 09:00",
+   "type": "DMP",
+   "coin": "ZIL",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.0008633,
+   "inv": 0.001019,
+   "riskPct": 18.0354,
+   "mom": "CCI DIV",
+   "momT": 1797782400000,
+   "flow": "CCI↓0",
+   "htf1D": 0,
+   "vol24": 4795255,
+   "sent": false
+  },
+  {
+   "t": 1797926400000,
+   "sk": "2026-12-22 09:00",
+   "type": "DMP",
+   "coin": "BCH",
+   "side": "S",
+   "tf": "4h",
+   "px": 175.84,
+   "inv": 188.62,
+   "riskPct": 7.26797,
+   "mom": "CCI DIV",
+   "momT": 1797840000000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 64203726,
+   "sent": false
+  },
   {
    "t": 1797923371439,
    "sk": "2026-12-22 08:09",
@@ -4264,6 +4349,42 @@
      "dn": -0.05081,
      "end": -0.0382916
     }
+   },
+   {
+    "t": 1797895040333,
+    "sk": "2026-12-22 00:17",
+    "type": "PALI",
+    "coin": "龙虾",
+    "px": 0.00998,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0490982,
+     "dn": -0.117234,
+     "end": 0.0180361
+    }
+   },
+   {
+    "t": 1797897130898,
+    "sk": "2026-12-22 00:52",
+    "type": "PALI",
+    "coin": "EDGE",
+    "px": 0.2433,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0337032,
+     "dn": -0.081381,
+     "end": 0.0135635
+    }
    }
   ],
   "sync": [
@@ -4308,6 +4429,76 @@
      "end": 0.0255038
     },
     "sim": null
+   },
+   {
+    "t": 1797782400000,
+    "sk": "2026-12-20 17:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "JUP",
+    "px": 0.1967,
+    "d1": {
+     "fav": 0.052364,
+     "adv": 0.0106762,
+     "end": 0.0503305
+    },
+    "sim": null
+   },
+   {
+    "t": 1797782400000,
+    "sk": "2026-12-20 17:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "FF",
+    "px": 0.04849,
+    "d1": {
+     "fav": 0.0744483,
+     "adv": 0.00928026,
+     "end": 0.0707362
+    },
+    "sim": null
+   },
+   {
+    "t": 1797811200000,
+    "sk": "2026-12-21 01:00",
+    "type": "IGN",
+    "tf": "1D",
+    "coin": "APR",
+    "px": 0.02312,
+    "d1": {
+     "fav": 0.0955882,
+     "adv": 0.0739619,
+     "end": -0.0428201
+    },
+    "sim": null
+   },
+   {
+    "t": 1797811200000,
+    "sk": "2026-12-21 01:00",
+    "type": "DMP",
+    "tf": "1D",
+    "coin": "BTW",
+    "px": 1.7699,
+    "d1": {
+     "fav": 0.345104,
+     "adv": 0.11673,
+     "end": 0.10413
+    },
+    "sim": null
+   },
+   {
+    "t": 1797811200000,
+    "sk": "2026-12-21 01:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "ZAMA",
+    "px": 0.03343,
+    "d1": {
+     "fav": 0.0780736,
+     "adv": 0.00388872,
+     "end": 0.0753814
+    },
+    "sim": null
    }
   ],
   "summary": {
@@ -4317,7 +4508,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 39,
+    "n": 41,
     "TP": 5,
     "SL": 11
    }
