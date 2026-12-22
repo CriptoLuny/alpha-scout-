@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-22T13:15:24.646Z",
- "generatedSk": "2026-12-22 14:15",
+ "generated": "2026-12-22T13:45:24.994Z",
+ "generatedSk": "2026-12-22 14:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 11,
+  "CLEAN15": 12,
   "PALI": 48,
   "CT": 39,
   "IGN": 5,
@@ -28,6 +28,35 @@
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1797947100000,
+   "sk": "2026-12-22 14:45",
+   "type": "CLEAN15",
+   "coin": "TAG",
+   "side": "S",
+   "grade": "B",
+   "go": "GO",
+   "mode": "SWEEP",
+   "entry": "0.00071000",
+   "et": "MKT",
+   "sl": "0.00071622",
+   "slAtr": 1.08271,
+   "tp1": "0.00069580",
+   "rr": 2.2812,
+   "tp2": "0.00069340",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 1,
+   "loc": "AT-R",
+   "score": 11,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.02%)"
+   ],
+   "why": [],
+   "sent": true
+  },
   {
    "t": 1797945300000,
    "sk": "2026-12-22 14:15",
