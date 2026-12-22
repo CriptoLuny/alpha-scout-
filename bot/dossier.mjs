@@ -3,7 +3,7 @@
 // OBV/A-D rising and flat OI, and the pullback had missed the zone by ~2%. Claude cannot reach Binance (HTTP 451),
 // so the bot computes the facts and publishes them (bot/log/check.json on botlog) for Claude and for /check.
 // Pure functions: no fetch, no state. Input = Binance klines (1d, 4h), openInterestHist 4h, funding, L/S.
-//   1 structure 1d + 4h  2 peak / pullback / fib  3 flow 14d (OBV, A/D, CVD)  4 OI coins + USD  5 funding + L/S
+//   1 structure 1d + 4h  2 latest 30d leg (up or down) / pullback or bounce / fib  3 flow 14d (OBV, A/D, CVD)  4 OI coins + USD  5 funding + L/S
 
 const ema = (a, n) => { const k = 2 / (n + 1); let e = a[0]; const o = [e]; for (let i = 1; i < a.length; i++) { e = a[i] * k + e * (1 - k); o.push(e); } return o; };
 const r = (v, d = 6) => (v == null || !isFinite(v)) ? null : +(+v).toPrecision(d);
@@ -58,17 +58,22 @@ export function dossier({ k1d, k4h, oi4h, fr, frH, ls, px }) {
   const w7 = Math.min(42, H.n), h7 = Math.max(...H.H.slice(-w7)), l7 = Math.min(...H.L.slice(-w7));
   out.range14d = { hi: r(h14), lo: r(l14), widthPct: r(pct(l14, h14), 3), posPct: h14 > l14 ? r((c - l14) / (h14 - l14) * 100, 3) : null };
   out.range7d = { hi: r(h7), lo: r(l7), widthPct: r(pct(l7, h7), 3), posPct: h7 > l7 ? r((c - l7) / (h7 - l7) * 100, 3) : null };
-  // 2 peak of 30 days, leg start, deepest pullback since the peak (4h precision), fib
-  const d0 = Math.max(0, D.n - 30); let pk = d0; for (let j = d0; j < D.n; j++) if (D.H[j] > D.H[pk]) pk = j;
-  const pkH = D.H[pk]; let l0 = Infinity, l0j = pk; for (let j = Math.max(0, pk - 20); j <= pk; j++) if (D.L[j] < l0) { l0 = D.L[j]; l0j = j; }
-  const tPk = D.T[pk]; let low = Infinity, lowT = null;
-  for (let i = 0; i < H.n; i++) if (H.T[i] >= tPk && H.L[i] < low) { low = H.L[i]; lowT = H.T[i]; }
-  if (!isFinite(low)) { low = c; lowT = null; }
-  const leg = pkH - l0, f = x => r(pkH - leg * x);
-  out.peak30d = { hi: r(pkH), t: tPk, start: r(l0), startT: D.T[l0j], legPct: r(pct(l0, pkH), 3),
-    pullbackLow: r(low), pullbackLowT: lowT, pullbackDeepPct: leg > 0 ? r((pkH - low) / leg * 100, 3) : null,
-    retrNowPct: leg > 0 ? r((pkH - c) / leg * 100, 3) : null, daysSincePeak: r((Date.now() - tPk) / 86400e3, 3),
-    fib: { f382: f(0.382), f5: f(0.5), f618: f(0.618), f786: f(0.786) } };
+  // 2 latest 30-day leg (like the scanner's LEG1D): the more recent of the 30d high / 30d low is the leg's end,
+  //   its start = the opposite extreme in the 20 days before it. UP leg -> deepest pullback since the high;
+  //   DOWN leg -> highest bounce since the low (2026-12-22: the old "peak only" view gave "pullback 373%" on falling coins)
+  const d0 = Math.max(0, D.n - 30); let hj = d0, lj = d0;
+  for (let j = d0; j < D.n; j++) { if (D.H[j] > D.H[hj]) hj = j; if (D.L[j] < D.L[lj]) lj = j; }
+  const up = hj >= lj, ej = up ? hj : lj, ext = up ? D.H[ej] : D.L[ej], tE = D.T[ej];
+  let sj = ej, st = up ? Infinity : -Infinity;
+  for (let j = Math.max(0, ej - 20); j <= ej; j++) { if (up ? D.L[j] < st : D.H[j] > st) { st = up ? D.L[j] : D.H[j]; sj = j; } }
+  let cx = up ? Infinity : -Infinity, cxT = null;
+  for (let i = 0; i < H.n; i++) if (H.T[i] >= tE && (up ? H.L[i] < cx : H.H[i] > cx)) { cx = up ? H.L[i] : H.H[i]; cxT = H.T[i]; }
+  if (!isFinite(cx)) { cx = c; cxT = null; }
+  const span = Math.abs(ext - st), toward = x => r(up ? ext - span * x : ext + span * x);
+  out.leg30d = { dir: up ? 'UP' : 'DOWN', end: r(ext), endT: tE, start: r(st), startT: D.T[sj], legPct: r(pct(st, ext), 3),
+    counter: r(cx), counterT: cxT, counterPct: span > 0 ? r(Math.abs(ext - cx) / span * 100, 3) : null,
+    retrNowPct: span > 0 ? r((up ? ext - c : c - ext) / span * 100, 3) : null, daysSinceEnd: r((Date.now() - tE) / 86400e3, 3),
+    fib: { f382: toward(0.382), f5: toward(0.5), f618: toward(0.618), f786: toward(0.786) } };
   // 3 flow, 14d and 3d on 4h bars
   out.flow14d = flow(H, 84); out.flow3d = flow(H, 18);
   // 4 OI coins + USD (4h hist)
@@ -89,10 +94,10 @@ const fx = v => v == null ? '?' : (+v).toPrecision(4);
 const sg = v => v == null ? '?' : (v >= 0 ? '+' : '') + (+v).toFixed(1) + '%';
 export function summaryLine(o) {
   if (o.err) return o.err;
-  const p = o.peak30d, fl = o.flow14d;
+  const g = o.leg30d, fl = o.flow14d, upL = g.dir === 'UP';
   return [
     `1d ${o.trend1d.lab}${o.trend1d.st ? ' ' + o.trend1d.st : ''} · 4h ${o.trend4h.lab}${o.trend4h.st ? ' ' + o.trend4h.st : ''} · опсег 7д ${fx(o.range7d.lo)}–${fx(o.range7d.hi)} (поз. ${o.range7d.posPct == null ? '?' : Math.round(o.range7d.posPct)}%)`,
-    `врв 30д ${fx(p.hi)} · старт ${fx(p.start)} (${sg(p.legPct)}) · најдлабок поврат ${fx(p.pullbackLow)} (${Math.round(p.pullbackDeepPct)}%) · сега ${Math.round(p.retrNowPct)}%`,
+    `нозе 30д ${upL ? '↑' : '↓'} ${fx(g.start)} → ${fx(g.end)} (${sg(g.legPct)}) · ${upL ? 'најдлабок поврат' : 'највисок отскок'} ${fx(g.counter)} (${Math.round(g.counterPct)}%) · сега ${Math.round(g.retrNowPct)}%`,
     `тек 14д OBV ${arrow(fl.obv)} ${sg(fl.obv)} · A/D ${arrow(fl.ad)} ${sg(fl.ad)} · CVD ${arrow(fl.cvd)} ${sg(fl.cvd)} (3д CVD ${arrow(o.flow3d.cvd)} ${sg(o.flow3d.cvd)})`,
     o.oi ? `OI ◆ 14д ${sg(o.oi.coins14dPct)} / 3д ${sg(o.oi.coins3dPct)} · $ 14д ${sg(o.oi.usd14dPct)} / 3д ${sg(o.oi.usd3dPct)}` : 'OI n/a',
     `FR ${o.funding ? (o.funding.ratePct >= 0 ? '+' : '') + o.funding.ratePct.toFixed(4) + '%/' + o.funding.intervalH + 'h' : 'n/a'} · L/S ${o.ls ?? 'n/a'}`,

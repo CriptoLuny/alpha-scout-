@@ -1190,7 +1190,7 @@ async function checkCycle() {
     }
     const now = Date.now();
     chkDoc = { generated: new Date(now).toISOString(), generatedSk: skIso(now), tz: 'Europe/Skopje', board: state.board?.week || null,
-      note: '5 checks per coin: trend1d/trend4h + range7d/14d (structure) · peak30d (peak, leg start, deepest pullback since the peak, retr now, fib) · flow14d/flow3d (OBV, Chaikin A/D, taker CVD as % of the volume of the window) · oi (coins + USD, 3d/14d) · funding + ls. why = board | avoid | request | top. Binance USDT-M, closed bars.',
+      note: '5 checks per coin: trend1d/trend4h + range7d/14d (structure) · leg30d (latest 30d leg up or down, start, deepest pullback or highest bounce, retr now, fib) · flow14d/flow3d (OBV, Chaikin A/D, taker CVD as % of the volume of the window) · oi (coins + USD, 3d/14d) · funding + ls. why = board | avoid | request | top. Binance USDT-M, closed bars.',
       coins };
     state.chkLast = now; save();
     log('check', list.length, 'coins');
