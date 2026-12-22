@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-22T13:45:24.994Z",
- "generatedSk": "2026-12-22 14:45",
+ "generated": "2026-12-22T14:15:24.909Z",
+ "generatedSk": "2026-12-22 15:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 12,
-  "PALI": 48,
   "CT": 39,
+  "CLEAN15": 12,
+  "PALI": 47,
   "IGN": 5,
   "DMP": 44,
   "GASI": 2,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1797948000000,
+   "sk": "2026-12-22 15:00",
+   "type": "CT",
+   "coin": "MAGMA",
+   "phase": "IGNITE",
+   "from": "NONE",
+   "px": 0.22455,
+   "brkLvl": 0.22236,
+   "brkVolX": 4.46425,
+   "oi24Pct": -3.34397,
+   "oi24UsdPct": 4.72271,
+   "oiPkPct": 3.78266,
+   "leg14d": 0.162129,
+   "l0": 0.202,
+   "peak": 0.23475,
+   "retr": 0.31145,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-28 13:00 BASE",
+    "11-29 18:00 IGNITE",
+    "11-30 01:00 BASE",
+    "12-03 08:00 IGNITE",
+    "12-20 12:00 BASE",
+    "12-21 09:00 IGNITE",
+    "12-22 15:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1797947100000,
    "sk": "2026-12-22 14:45",
@@ -3618,59 +3648,6 @@
    "htf1D": 0,
    "vol24": 11873639,
    "sent": false
-  },
-  {
-   "t": 1797775200000,
-   "sk": "2026-12-20 15:00",
-   "type": "CT",
-   "coin": "DOGS",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 0.00002237,
-   "brkLvl": 0.00002232,
-   "brkVolX": 3.50739,
-   "oi24Pct": 1.34555,
-   "oi24UsdPct": 3.05,
-   "oiPkPct": -29.2104,
-   "leg14d": 0.267819,
-   "l0": 0.00001852,
-   "peak": 0.00002348,
-   "retr": 0.22379,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "11-18 19:00 BASE",
-    "11-21 17:00 BASE",
-    "12-16 07:00 BASE",
-    "12-19 04:00 BASE",
-    "12-20 15:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797774821648,
-   "sk": "2026-12-20 14:53",
-   "type": "PALI",
-   "side": "L",
-   "coin": "BLUAI",
-   "px": 0.007151,
-   "score": 62,
-   "chg24": 17.809,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0220709,
-   "d15": 0.0359229,
-   "baseLo": 0.005984,
-   "baseHi": 0.00659,
-   "volX": 7.11306,
-   "barX": 12.2831,
-   "brk": 0.0540212,
-   "oiPct": 2.70403,
-   "taker": 0.465616,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3789,24 +3766,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797774821648,
-    "sk": "2026-12-20 14:53",
-    "type": "PALI",
-    "coin": "BLUAI",
-    "px": 0.007151,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.0103482,
-     "dn": -0.1225,
-     "end": -0.119004
-    }
-   },
    {
     "t": 1797782591215,
     "sk": "2026-12-20 17:03",
@@ -4649,9 +4608,9 @@
     "SL": 6
    },
    "alarms": {
-    "n": 41,
+    "n": 40,
     "TP": 6,
-    "SL": 10
+    "SL": 9
    }
   }
  }
