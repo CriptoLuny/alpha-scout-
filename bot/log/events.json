@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-23T22:30:25.278Z",
- "generatedSk": "2026-12-23 23:30",
+ "generated": "2026-12-23T23:45:24.331Z",
+ "generatedSk": "2026-12-24 00:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,48 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 11,
+  "CLEAN15": 12,
   "CT": 31,
   "IGN": 26,
-  "PALI": 35,
+  "PALI": 34,
   "RUN": 3,
   "DMP": 14,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1798069500000,
+   "sk": "2026-12-24 00:45",
+   "type": "CLEAN15",
+   "coin": "SENT",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.02680",
+   "et": "MKT",
+   "sl": "0.02662",
+   "slAtr": 0.917716,
+   "tp1": "0.02699",
+   "rr": 1.06574,
+   "tp2": "0.02709",
+   "lev": 20,
+   "trend": "UP",
+   "votes": 3,
+   "loc": "AT-S",
+   "score": 10,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.09%)",
+    "TP1 1.1R без TP2≥2R",
+    "4h фитил против"
+   ],
+   "why": [
+    "EXT↑ MOMz +5.46 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1798060500000,
    "sk": "2026-12-23 22:15",
@@ -2974,31 +3007,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797895040333,
-   "sk": "2026-12-22 00:17",
-   "type": "PALI",
-   "side": "L",
-   "coin": "龙虾",
-   "px": 0.00998,
-   "score": 83,
-   "chg24": 23.668,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.00177047,
-   "d15": 0.10431,
-   "baseLo": 0.00764,
-   "baseHi": 0.00847,
-   "volX": 39.5404,
-   "barX": 201.802,
-   "brk": 0.194805,
-   "oiPct": 7.62115,
-   "taker": 0.492894,
-   "obv": true,
-   "ad": true,
-   "chase": "CHASE +24%",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3117,24 +3125,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797895040333,
-    "sk": "2026-12-22 00:17",
-    "type": "PALI",
-    "coin": "龙虾",
-    "px": 0.00998,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0490982,
-     "dn": -0.117234,
-     "end": 0.0180361
-    }
-   },
    {
     "t": 1797897130898,
     "sk": "2026-12-22 00:52",
@@ -3774,7 +3764,7 @@
     "SL": 6
    },
    "alarms": {
-    "n": 36,
+    "n": 35,
     "TP": 3,
     "SL": 11
    }
