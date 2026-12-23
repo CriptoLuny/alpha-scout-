@@ -67,7 +67,12 @@ export function dossier({ k1d, k4h, oi4h, fr, frH, ls, px }) {
   let sj = ej, st = up ? Infinity : -Infinity;
   for (let j = Math.max(0, ej - 20); j <= ej; j++) { if (up ? D.L[j] < st : D.H[j] > st) { st = up ? D.L[j] : D.H[j]; sj = j; } }
   let cx = up ? Infinity : -Infinity, cxT = null;
-  for (let i = 0; i < H.n; i++) if (H.T[i] >= tE && (up ? H.L[i] < cx : H.H[i] > cx)) { cx = up ? H.L[i] : H.H[i]; cxT = H.T[i]; }
+  // 2026-12-23: start AFTER the 4h bar that made the extreme, not at the day open (CLO: the 1d peak bar also held
+  //   the pre-pump low 0.0305, shown as an "81% pullback"; the real pullback low was 0.0355)
+  let pk = -1;
+  for (let i = 0; i < H.n; i++) if (H.T[i] >= tE && H.T[i] < tE + 86400e3 && (pk < 0 || (up ? H.H[i] > H.H[pk] : H.L[i] < H.L[pk]))) pk = i;
+  const from = pk >= 0 ? pk + 1 : H.n;
+  for (let i = from; i < H.n; i++) if (up ? H.L[i] < cx : H.H[i] > cx) { cx = up ? H.L[i] : H.H[i]; cxT = H.T[i]; }
   if (!isFinite(cx)) { cx = c; cxT = null; }
   const span = Math.abs(ext - st), toward = x => r(up ? ext - span * x : ext + span * x);
   out.leg30d = { dir: up ? 'UP' : 'DOWN', end: r(ext), endT: tE, start: r(st), startT: D.T[sj], legPct: r(pct(st, ext), 3),
