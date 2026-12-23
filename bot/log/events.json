@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-23T05:00:24.786Z",
- "generatedSk": "2026-12-23 06:00",
+ "generated": "2026-12-23T06:15:24.024Z",
+ "generatedSk": "2026-12-23 07:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -21,7 +21,7 @@
  "counts": {
   "CLEAN15": 10,
   "PALI": 48,
-  "CT": 38,
+  "CT": 37,
   "GASI": 3,
   "IGN": 10,
   "RUN": 2,
@@ -3354,36 +3354,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797832800000,
-   "sk": "2026-12-21 07:00",
-   "type": "CT",
-   "coin": "TRUST",
-   "phase": "NEWBASE",
-   "from": "PAUSE",
-   "px": 0.0815,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": -0.358008,
-   "oi24UsdPct": 6.03651,
-   "oiPkPct": -8.6976,
-   "leg14d": 1.54223,
-   "l0": 0.03611,
-   "peak": 0.0918,
-   "retr": 0.184952,
-   "baseLo": 0.07532,
-   "baseHi": 0.0867,
-   "story": [
-    "12-12 13:00 PAUSE",
-    "12-14 13:00 NEWBASE",
-    "12-19 05:00 IGNITE",
-    "12-19 12:00 NEWBASE",
-    "12-20 18:00 TREND",
-    "12-20 20:00 PAUSE",
-    "12-21 07:00 NEWBASE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -4365,6 +4335,42 @@
      "dn": -0.028118,
      "end": 0.114023
     }
+   },
+   {
+    "t": 1797974182482,
+    "sk": "2026-12-22 22:16",
+    "type": "PALI",
+    "coin": "KAS",
+    "px": 0.02203,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0463005,
+     "dn": -0.0104403,
+     "end": -0.00590104
+    }
+   },
+   {
+    "t": 1797976072477,
+    "sk": "2026-12-22 22:47",
+    "type": "RUN",
+    "coin": "TOWNS",
+    "px": 0.000726,
+    "sim": {
+     "v": "R1",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.135537,
+     "dn": -0.162948,
+     "end": -0.150413
+    }
    }
   ],
   "sync": [],
@@ -4375,9 +4381,9 @@
     "SL": 6
    },
    "alarms": {
-    "n": 48,
+    "n": 50,
     "TP": 5,
-    "SL": 14
+    "SL": 15
    }
   }
  }
