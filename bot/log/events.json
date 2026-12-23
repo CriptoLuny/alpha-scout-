@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-23T20:15:25.028Z",
- "generatedSk": "2026-12-23 21:15",
+ "generated": "2026-12-23T20:45:23.431Z",
+ "generatedSk": "2026-12-23 21:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,49 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 10,
   "IGN": 26,
   "PALI": 35,
   "CT": 30,
   "RUN": 3,
   "DMP": 14,
-  "CLEAN15": 9,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1798058700000,
+   "sk": "2026-12-23 21:45",
+   "type": "CLEAN15",
+   "coin": "币安人生",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.53720",
+   "et": "MKT",
+   "sl": "0.53302",
+   "slAtr": 1.15736,
+   "tp1": "0.54277",
+   "rr": 1.33043,
+   "tp2": "0.54400",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 1,
+   "loc": "AT-R",
+   "score": 10,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.00%)",
+    "TP1 1.3R без TP2≥2R",
+    "OI ≈ 30d max (97%)",
+    "1D фитил против"
+   ],
+   "why": [
+    "лонг во отпор · LOC15 AT-R 0.53770 Fib.5"
+   ],
+   "sent": true
+  },
   {
    "t": 1798056000000,
    "sk": "2026-12-23 21:00",
