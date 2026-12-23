@@ -1067,20 +1067,36 @@ async function igsLoop() {
 // ВО ЗОНА / ПОНИШТЕН (SL) / ЦЕЛ 1, once per coin+state per week. A new week starts silent (states seeded, no alerts).
 const BOARD_URL = 'https://raw.githubusercontent.com/CriptoLuny/alpha-scout-/main/board.json';
 const BOARD_PAGE = () => CFG.pageUrl.replace(/\/?$/, '/') + 'board.html';
-const BD_LAB = { SL: '❌ ПОНИШТЕН', T1: '🎯 ЦЕЛ 1', ZONE: '✅ ВО ЗОНА', NEAR: 'блиску', BRK: 'чека пробив', WAIT: 'чека', NA: 'нема цена' };
+const BD_LAB = { OVER: '⚠ ПОМИНА ЗОНА', MISS: 'отиде без влез', SL: '❌ ПОНИШТЕН', T1: '🎯 ЦЕЛ 1', ZONE: '✅ ВО ЗОНА', NEAR: 'блиску', BRK: 'чека пробив', WAIT: 'чека', NA: 'нема цена' };
 const BD_HINT = {
   ZONE: '➡ Во зона. Влез само со ✅ CLEAN15 A/B (пушти пребарување на коинот).',
-  SL: '➡ Сетапот е поништен, тргни го од план.',
+  SL: '➡ Сетапот е поништен (SL допрен, и со фитил), тргни го од план.',
+  OVER: '➡ Цената ја помина зоната кон SL. Не влегувај; ако си внатре, SL е близу.',
   T1: '➡ Цел 1: затвори дел, SL на влез.',
 };
 const bdMid = x => (x.z[0] + x.z[1]) / 2;
 const bdRR = x => x.s === 'L' ? (x.t[0] - bdMid(x)) / (bdMid(x) - x.sl) : (bdMid(x) - x.t[0]) / (x.sl - bdMid(x));
-function bdState(x, p) {
+// 2026-12-23: status from the 1h path since the week start (wicks count), like board.html:
+//   SL touched = SL · T1 after the zone was touched = T1 · T1 without the zone = MISS · past the zone on the SL side = OVER
+function bdPath(x, k) {
+  if (!Array.isArray(k) || !k.length) return null;
+  const L = x.s === 'L'; let inz = false;
+  for (const b of k) {
+    const t = b[0], h = +b[2], l = +b[3];
+    if (h >= x.z[0] && l <= x.z[1]) inz = true;
+    if (L ? l <= x.sl : h >= x.sl) return { ev: 'SL', t, v: L ? l : h, inz };
+    if (L ? h >= x.t[0] : l <= x.t[0]) return { ev: inz ? 'T1' : 'MISS', t, v: L ? h : l, inz };
+  }
+  return { ev: null, inz };
+}
+function bdState(x, p, q) {
+  if (q && q.ev) return q.ev;
   if (!(p > 0)) return 'NA';
   if (x.s === 'L' ? p <= x.sl : p >= x.sl) return 'SL';
-  if (x.s === 'L' ? p >= x.t[0] : p <= x.t[0]) return 'T1';
+  if (x.s === 'L' ? p >= x.t[0] : p <= x.t[0]) return q && !q.inz ? 'MISS' : 'T1';
   if (p >= x.z[0] && p <= x.z[1]) return 'ZONE';
-  if (x.b && p < x.z[0]) return 'BRK';
+  if (x.b && (x.s === 'L' ? p < x.z[0] : p > x.z[1])) return 'BRK';
+  if (x.s === 'L' ? p < x.z[0] : p > x.z[1]) return 'OVER';
   const e = p > x.z[1] ? x.z[1] : x.z[0];
   return Math.abs(e / p - 1) <= 0.05 ? 'NEAR' : 'WAIT';
 }
@@ -1100,7 +1116,9 @@ async function boardCycle(force = false) {
     bd.items = b.items; bd.avoid = b.avoid || []; bd.regime = b.regime || ''; bd.px = {};
     const out = [];
     for (const x of b.items) {
-      const p = px[x.c], st = bdState(x, p), prev = bd.st[x.c]; bd.px[x.c] = p;
+      const since = b.since ? Date.parse(b.since) : Date.parse(b.week + 'T00:00:00Z');
+      const kl = isFinite(since) ? await bget(`${FAPI}/klines?symbol=${x.c}USDT&interval=1h&limit=1000&startTime=${since}`).catch(() => null) : null;
+      const p = px[x.c], st = bdState(x, p, bdPath(x, kl)), prev = bd.st[x.c]; bd.px[x.c] = p;
       bd.st[x.c] = st;
       if (!bd.seeded || prev === st || !BD_HINT[st]) continue;
       const k = x.c + ':' + st; if (bd.sent[k]) continue; bd.sent[k] = Date.now();
@@ -1115,7 +1133,7 @@ async function boardCycle(force = false) {
 }
 function boardText() {
   const bd = state.board; if (!bd || !bd.items) return '🪜 Табла: уште не е вчитана (board.json).';
-  const ord = { SL: 0, T1: 1, ZONE: 2, NEAR: 3, BRK: 4, WAIT: 5, NA: 6 };
+  const ord = { SL: 0, T1: 1, OVER: 2, ZONE: 3, NEAR: 4, BRK: 5, WAIT: 6, MISS: 7, NA: 8 };
   const rows = bd.items.slice().sort((a, b) => ord[bd.st[a.c]] - ord[bd.st[b.c]]).map(x => bdLine(x, bd.px?.[x.c], bd.st[x.c]));
   return `<b>🪜 ТАБЛА · недела ${esc(bd.week)}</b> · ${esc(bd.regime)} · цени ${bd.last ? hhmm(bd.last) : '—'}\n\n${rows.join('\n')}\n\n<a href="${BOARD_PAGE()}">отвори таблата</a> · /board off|on`;
 }

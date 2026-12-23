@@ -7,7 +7,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>αSCOUT Табла</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- 2026-12-22  copy: tap a number (SL, zone, targets) to copy it; 📋 копира цел план (raw values from board.json).
+<!-- 2026-12-23  status from the 1h path since the week start (wick to SL = поништен, T1 without the zone = отиде без влез),
+     price past the zone on the SL side = „помина зона ⚠" (was wrongly „блиску").
+     2026-12-22  copy: tap a number (SL, zone, targets) to copy it; 📋 копира цел план (raw values from board.json).
      2026-12-21-b  🪜 BOARD: the weekly long/short list as price ladders (SL · zone · price · targets), live prices
      every 15 min (on the bar, +20 s) from Binance ticker/price. The list lives in ./board.json on main (written after the
      weekly analysis); the bot reads the same file and sends 🪜 on zone entry / SL / target 1. Display only: no scan,
@@ -93,8 +95,8 @@ button{font:inherit;color:inherit}
 (function () {
   var SRC = ['https://raw.githubusercontent.com/CriptoLuny/alpha-scout-/main/board.json', './board.json'];
   var FAPI = 'https://fapi.binance.com/fapi/v1';
-  var B = null, PX = {}, upd = 0, K = 'd', SS = 'all', OPEN = {};
-  var ORD = { SL: 0, T1: 1, ZONE: 2, NEAR: 3, BRK: 4, WAIT: 5, NA: 6 };
+  var B = null, PX = {}, KL = {}, upd = 0, K = 'd', SS = 'all', OPEN = {};
+  var ORD = { SL: 0, T1: 1, OVER: 2, ZONE: 3, NEAR: 4, BRK: 5, WAIT: 6, MISS: 7, NA: 8 };
   function f(v) { if (v == null || !isFinite(v)) return '—'; return v >= 100 ? v.toFixed(1) : v >= 1 ? v.toFixed(3) : v >= 0.01 ? v.toFixed(4) : v >= 0.0001 ? v.toFixed(6) : v.toPrecision(4); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // 2026-12-22: tap a number to copy it; 📋 copies the whole plan (raw values from board.json, no rounding)
@@ -114,15 +116,34 @@ button{font:inherit;color:inherit}
   function mid(x) { return (x.z[0] + x.z[1]) / 2; }
   function rr(x) { var m = mid(x); return x.s === 'L' ? (x.t[0] - m) / (m - x.sl) : (m - x.t[0]) / (x.sl - m); }
   function dist(x, p) { var e = p > x.z[1] ? x.z[1] : p < x.z[0] ? x.z[0] : p; return (e / p - 1) * 100; }
+  // 2026-12-23: status from the PATH since the list (1h bars: wicks count), not only from the last price.
+  //   SL touched by any wick = поништен · T1 after the zone was touched = цел 1 · T1 without touching the zone = отиде без влез
+  //   price past the zone on the SL side (short above the zone, long under it) = OVER, not "блиску".
+  function since() { return B && B.since ? Date.parse(B.since) : Date.parse((B && B.week || '1970-01-01') + 'T00:00:00Z'); }
+  function path(x) {
+    var k = KL[x.c]; if (!k || !k.length) return null;
+    var L = x.s === 'L', inz = false, hi = -Infinity, lo = Infinity;
+    for (var i = 0; i < k.length; i++) {
+      var t = k[i][0], h = +k[i][2], l = +k[i][3];
+      hi = Math.max(hi, h); lo = Math.min(lo, l);
+      if (h >= x.z[0] && l <= x.z[1]) inz = true;
+      if (L ? l <= x.sl : h >= x.sl) return { ev: 'SL', t: t, v: L ? l : h, inz: inz, hi: hi, lo: lo };
+      if (L ? h >= x.t[0] : l <= x.t[0]) return { ev: inz ? 'T1' : 'MISS', t: t, v: L ? h : l, inz: inz, hi: hi, lo: lo };
+    }
+    return { ev: null, inz: inz, hi: hi, lo: lo };
+  }
   function state(x, p) {
+    var q = path(x); x._q = q;
+    if (q && q.ev) return q.ev;
     if (p == null) return 'NA';
     if (x.s === 'L' ? p <= x.sl : p >= x.sl) return 'SL';
-    if (x.s === 'L' ? p >= x.t[0] : p <= x.t[0]) return 'T1';
+    if (x.s === 'L' ? p >= x.t[0] : p <= x.t[0]) return q && !q.inz ? 'MISS' : 'T1';
     if (p >= x.z[0] && p <= x.z[1]) return 'ZONE';
-    if (x.b && p < x.z[0]) return 'BRK';
+    if (x.b && (x.s === 'L' ? p < x.z[0] : p > x.z[1])) return 'BRK';
+    if (x.s === 'L' ? p < x.z[0] : p > x.z[1]) return 'OVER';
     return Math.abs(dist(x, p)) <= 5 ? 'NEAR' : 'WAIT';
   }
-  var LAB = { SL: ['поништен', 'var(--red)'], T1: ['цел 1 ✓', 'var(--green)'], ZONE: ['во зона', 'var(--green)'], NEAR: ['блиску', 'var(--yellow)'], BRK: ['чека пробив', 'var(--blue)'], WAIT: ['чека', 'var(--text2)'], NA: ['нема цена', 'var(--muted)'] };
+  var LAB = { OVER: ['помина зона ⚠', 'var(--orange)'], MISS: ['отиде без влез', 'var(--muted)'], SL: ['поништен', 'var(--red)'], T1: ['цел 1 ✓', 'var(--green)'], ZONE: ['во зона', 'var(--green)'], NEAR: ['блиску', 'var(--yellow)'], BRK: ['чека пробив', 'var(--blue)'], WAIT: ['чека', 'var(--text2)'], NA: ['нема цена', 'var(--muted)'] };
   function hhmm(t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function setStatus(t, bad) { var el = document.getElementById('status'); el.innerHTML = t; el.className = 'status' + (bad ? ' bad' : ''); }
 
@@ -141,9 +162,16 @@ button{font:inherit;color:inherit}
     return fetch(FAPI + '/ticker/price', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('Binance ' + r.status); return r.json(); })
       .then(function (a) { var m = {}; a.forEach(function (x) { if (/USDT$/.test(x.symbol)) m[x.symbol.slice(0, -4)] = +x.price; }); PX = m; upd = Date.now(); });
   }
+  function loadBars() {
+    var st = since(); if (!isFinite(st)) return Promise.resolve();
+    return Promise.all((B.items || []).map(function (x) {
+      return fetch(FAPI + '/klines?symbol=' + encodeURIComponent(x.c + 'USDT') + '&interval=1h&limit=1000&startTime=' + st, { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (k) { if (Array.isArray(k)) KL[x.c] = k; }).catch(function () {});
+    }));
+  }
   function refresh() {
     setStatus('освежувам…');
-    return loadBoard().then(function (b) { B = b; return loadPrices(); })
+    return loadBoard().then(function (b) { B = b; KL = {}; return Promise.all([loadPrices(), loadBars()]); })
       .then(function () { draw(); tick(); })
       .catch(function (e) { setStatus('⚠ ' + esc(e.message), true); if (B) draw(); });
   }
@@ -173,7 +201,17 @@ button{font:inherit;color:inherit}
     a.forEach(function (i) { el.appendChild(row(i)); });
     if (!a.length) el.innerHTML = '<div style="padding:14px;color:var(--text2)">Нема коини.</div>';
     document.getElementById('avoid').innerHTML = (B.avoid || []).map(function (v) { return '<span>' + esc(v[0]) + ' · ' + esc(v[1]) + '</span>'; }).join('') || '<span>—</span>';
-    document.getElementById('foot').innerHTML = esc(B.note || '') + '<br>Листа: ' + esc(B.made || B.week) + ' · R:R од средината на зоната до цел 1 · „блиску" = до 5% од зоната · цените се last price од Binance на секои 15 мин. Не е влез: влез само со ✅ CLEAN15 A/B.';
+    document.getElementById('foot').innerHTML = esc(B.note || '') + '<br>Листа: ' + esc(B.made || B.week) + ' · R:R од средината на зоната до цел 1 · „блиску" = до 5% од зоната · статус од 1h свеќите од почетокот на неделата (фитил до SL = поништен) · цените се last price од Binance на секои 15 мин. Не е влез: влез само со ✅ CLEAN15 A/B.';
+  }
+  function dt(t) { var d = new Date(t); return d.getDate() + '.' + (d.getMonth() + 1) + ' ' + hhmm(t); }
+  function info(x, st, cur, d) {
+    var q = x._q;
+    if (q && q.ev === 'SL') return 'SL допрен ' + dt(q.t) + ' (' + (x.s === 'L' ? 'дно ' : 'врв ') + f(q.v) + ')';
+    if (q && q.ev === 'T1') return 'цел 1 допрена ' + dt(q.t);
+    if (q && q.ev === 'MISS') return 'цел 1 ' + dt(q.t) + ' без допир на зона';
+    if (st === 'ZONE') return 'во зона';
+    if (st === 'OVER') return (x.s === 'L' ? 'под зона ' : 'над зона ') + Math.abs(d).toFixed(1) + '% · до SL ' + Math.abs((x.sl / cur - 1) * 100).toFixed(1) + '%';
+    return 'до зона ' + (d > 0 ? '+' : '') + d.toFixed(1) + '%';
   }
   function kpi(l, v) { return '<div class="kpi"><div class="l">' + l + '</div><div class="v">' + v + '</div></div>'; }
   function row(i) {
@@ -188,7 +226,7 @@ button{font:inherit;color:inherit}
       '<div class="top"><span><span class="sym">' + esc(x.c) + '</span> · <span class="' + x.s + '">' + (x.s === 'L' ? 'лонг' : 'шорт') + '</span> · <span class="num" style="color:var(--text)">' + f(cur) + '</span>' +
       (chg != null ? ' <span class="num" style="font-size:11px">(' + (chg >= 0 ? '+' : '') + chg.toFixed(1) + '% од анализа)</span>' : '') +
       '<span class="st" style="color:' + lab[1] + ';border-color:' + lab[1] + '">' + lab[0] + '</span><button class="cpall" data-all="1" aria-label="Копирај го планот за ' + esc(x.c) + '">📋 план</button></span>' +
-      '<span class="num">' + (inz ? 'во зона' : 'до зона ' + (d > 0 ? '+' : '') + d.toFixed(1) + '%') + ' · <span style="color:' + (r >= 2 ? 'var(--green)' : 'var(--yellow)') + '">' + r.toFixed(1) + 'R</span></span></div>' +
+      '<span class="num">' + info(x, i.st, cur, d) + ' · <span style="color:' + (r >= 2 ? 'var(--green)' : 'var(--yellow)') + '">' + r.toFixed(1) + 'R</span></span></div>' +
       '<div class="trk" role="img" aria-label="' + esc(x.c) + ': SL ' + f(x.sl) + ', зона ' + f(x.z[0]) + ' до ' + f(x.z[1]) + ', цена ' + f(cur) + ', цел ' + x.t.map(f).join(' и ') + '">' +
       '<div class="base"></div><div class="zone" style="left:' + P(x.z[0]) + ';width:calc(' + P(x.z[1]) + ' - ' + P(x.z[0]) + ')"></div>' +
       '<div class="mk" style="left:' + P(x.sl) + ';background:var(--red)"></div><div class="mk" style="left:' + P(x.t[0]) + ';background:var(--green)"></div>' +
