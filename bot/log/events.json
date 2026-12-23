@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-23T11:15:24.548Z",
- "generatedSk": "2026-12-23 12:15",
+ "generated": "2026-12-23T11:45:25.382Z",
+ "generatedSk": "2026-12-23 12:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,46 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 12,
   "CT": 39,
-  "PALI": 43,
+  "PALI": 41,
   "RUN": 2,
-  "CLEAN15": 11,
   "GASI": 3,
   "IGN": 9,
   "DMP": 20
  },
  "events": [
+  {
+   "t": 1798026300000,
+   "sk": "2026-12-23 12:45",
+   "type": "CLEAN15",
+   "coin": "CLO",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.04228",
+   "et": "MKT",
+   "sl": "0.04277",
+   "slAtr": 0.634005,
+   "tp1": "0.04120",
+   "rr": 2.18832,
+   "tp2": "0.04058",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 0,
+   "loc": "AT-S",
+   "score": 12,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.07%)"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 0.04220 swingL"
+   ],
+   "sent": true
+  },
   {
    "t": 1798023600000,
    "sk": "2026-12-23 12:00",
@@ -3183,56 +3214,6 @@
    "htf1D": 0,
    "vol24": 104812945,
    "sent": false
-  },
-  {
-   "t": 1797852630068,
-   "sk": "2026-12-21 12:30",
-   "type": "PALI",
-   "side": "L",
-   "coin": "HUMA",
-   "px": 0.005309,
-   "score": 94,
-   "chg24": 9.014,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0311109,
-   "d15": null,
-   "baseLo": 0.004754,
-   "baseHi": 0.00497,
-   "volX": 20.0162,
-   "barX": 85.2329,
-   "brk": 0.0798793,
-   "oiPct": 13.9832,
-   "taker": 0.519403,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
-  },
-  {
-   "t": 1797852419827,
-   "sk": "2026-12-21 12:26",
-   "type": "PALI",
-   "side": "L",
-   "coin": "ENSO",
-   "px": 0.3381,
-   "score": 74,
-   "chg24": 7.028,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0256288,
-   "d15": null,
-   "baseLo": 0.3034,
-   "baseHi": 0.3226,
-   "volX": 24.0352,
-   "barX": 78.1561,
-   "brk": 0.0179789,
-   "oiPct": 8.27709,
-   "taker": 0.561536,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3379,42 +3360,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797852419827,
-    "sk": "2026-12-21 12:26",
-    "type": "PALI",
-    "coin": "ENSO",
-    "px": 0.3381,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0461402,
-     "dn": -0.065661,
-     "end": -0.0405206
-    }
-   },
-   {
-    "t": 1797852630068,
-    "sk": "2026-12-21 12:30",
-    "type": "PALI",
-    "coin": "HUMA",
-    "px": 0.005309,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.0966284,
-     "dn": -0.0433227,
-     "end": 0.0126201
-    }
-   },
    {
     "t": 1797854729840,
     "sk": "2026-12-21 13:05",
@@ -4108,9 +4053,9 @@
     "SL": 8
    },
    "alarms": {
-    "n": 40,
+    "n": 38,
     "TP": 5,
-    "SL": 10
+    "SL": 9
    }
   }
  }
