@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-23T19:00:24.724Z",
- "generatedSk": "2026-12-23 20:00",
+ "generated": "2026-12-23T19:15:23.705Z",
+ "generatedSk": "2026-12-23 20:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 30,
   "PALI": 34,
   "IGN": 16,
   "RUN": 3,
-  "CT": 29,
   "DMP": 15,
   "CLEAN15": 9,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1798052400000,
+   "sk": "2026-12-23 20:00",
+   "type": "CT",
+   "coin": "FIGHT",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.024677,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -3.45065,
+   "oi24UsdPct": -12.9145,
+   "oiPkPct": -19.7165,
+   "leg14d": 1.48929,
+   "l0": 0.01868,
+   "peak": 0.0465,
+   "retr": 0.784436,
+   "baseLo": 0.024186,
+   "baseHi": 0.03224,
+   "story": [
+    "12-15 21:00 TREND",
+    "12-16 06:00 PAUSE",
+    "12-17 16:00 PULLBACK",
+    "12-17 19:00 PAUSE",
+    "12-18 17:00 NEWBASE",
+    "12-21 23:00 PULLBACK",
+    "12-23 20:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798051692907,
    "sk": "2026-12-23 19:48",
