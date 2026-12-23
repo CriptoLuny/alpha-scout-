@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-23T17:15:24.609Z",
- "generatedSk": "2026-12-23 18:15",
+ "generated": "2026-12-23T18:30:24.037Z",
+ "generatedSk": "2026-12-23 19:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -24,7 +24,7 @@
   "RUN": 3,
   "CT": 30,
   "DMP": 15,
-  "CLEAN15": 10,
+  "CLEAN15": 9,
   "GASI": 2
  },
  "events": [
@@ -2695,56 +2695,10 @@
     "12-21 20:00 IGNITE"
    ],
    "sent": true
-  },
-  {
-   "t": 1797874200000,
-   "sk": "2026-12-21 18:30",
-   "type": "CLEAN15",
-   "coin": "FF",
-   "side": "S",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.04614",
-   "et": "LIMIT",
-   "sl": "0.04684",
-   "slAtr": 0.951812,
-   "tp1": "0.04517",
-   "rr": 1.38011,
-   "tp2": "0.04488",
-   "lev": 20,
-   "trend": "DOWN",
-   "votes": -3,
-   "loc": "AT-R",
-   "score": 9,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.05%)",
-    "TP1 1.4R без TP2≥2R"
-   ],
-   "why": [
-    "EXT↓ MOMz -3.05 · не брзај"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1797874200000,
-    "sk": "2026-12-21 18:30",
-    "coin": "FF",
-    "side": "S",
-    "gate": "B·мал flush",
-    "entry": 0.0461391,
-    "sl": 0.0468413,
-    "tp1": 0.04517,
-    "tp2": 0.04488,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
    {
     "t": 1797913800000,
     "sk": "2026-12-22 05:30",
@@ -3434,17 +3388,35 @@
      "dn": -0.0246792,
      "end": 0.029615
     }
+   },
+   {
+    "t": 1798018433271,
+    "sk": "2026-12-23 10:33",
+    "type": "PALI",
+    "coin": "BR",
+    "px": 0.3381,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0165631,
+     "dn": -0.0488021,
+     "end": -0.0458444
+    }
    }
   ],
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 9,
+    "n": 8,
     "TP": 2,
-    "SL": 7
+    "SL": 6
    },
    "alarms": {
-    "n": 32,
+    "n": 33,
     "TP": 2,
     "SL": 11
    }
