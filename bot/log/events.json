@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-23T20:45:23.431Z",
- "generatedSk": "2026-12-23 21:45",
+ "generated": "2026-12-23T21:15:24.675Z",
+ "generatedSk": "2026-12-23 22:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,78 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 10,
+  "CLEAN15": 11,
+  "CT": 31,
   "IGN": 26,
   "PALI": 35,
-  "CT": 30,
   "RUN": 3,
   "DMP": 14,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1798060500000,
+   "sk": "2026-12-23 22:15",
+   "type": "CLEAN15",
+   "coin": "JCT",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.00074210",
+   "et": "MKT",
+   "sl": "0.00073698",
+   "slAtr": 1.08415,
+   "tp1": "0.00075000",
+   "rr": 1.54431,
+   "tp2": "0.00075404",
+   "lev": 20,
+   "trend": "UP",
+   "votes": 3,
+   "loc": "AT-S",
+   "score": 12,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.06%)",
+    "TP1 1.5R делумно → TP2 2.3R",
+    "1D фитил против"
+   ],
+   "why": [
+    "EXT↑ MOMz +3.41 · не брзај"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1798059600000,
+   "sk": "2026-12-23 22:00",
+   "type": "CT",
+   "coin": "PHAROS",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.5699,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -3.75778,
+   "oi24UsdPct": -10.2112,
+   "oiPkPct": -27.4678,
+   "leg14d": 1.12637,
+   "l0": 0.5112,
+   "peak": 1.087,
+   "retr": 0.898055,
+   "baseLo": 0.5274,
+   "baseHi": 0.6935,
+   "story": [
+    "12-13 17:00 NEWBASE",
+    "12-18 17:00 PULLBACK",
+    "12-20 04:00 NEWBASE",
+    "12-20 19:00 PULLBACK",
+    "12-21 04:00 NEWBASE",
+    "12-23 18:00 PULLBACK",
+    "12-23 22:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798058700000,
    "sk": "2026-12-23 21:45",
