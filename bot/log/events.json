@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-23T01:30:25.134Z",
- "generatedSk": "2026-12-23 02:30",
+ "generated": "2026-12-23T02:15:24.405Z",
+ "generatedSk": "2026-12-23 03:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,42 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "GASI": 3,
   "IGN": 10,
-  "CT": 46,
+  "CT": 45,
   "RUN": 2,
-  "PALI": 48,
+  "PALI": 47,
   "CLEAN15": 11,
-  "DMP": 38,
-  "GASI": 2
+  "DMP": 38
  },
  "events": [
+  {
+   "t": 1797991372781,
+   "sk": "2026-12-23 03:02",
+   "type": "GASI",
+   "side": "S",
+   "coin": "MIRA",
+   "px": 0.02618,
+   "score": 85,
+   "chg24": 12.554,
+   "sent": true,
+   "peak": 0.02854,
+   "legLow": 0.0231,
+   "leg": 0.235498,
+   "dd": 0.0795375,
+   "ddAtr": 4.53352,
+   "retr": 0.417279,
+   "barsNoHigh": 21,
+   "taker": 0.46073,
+   "obvDiv": true,
+   "adDiv": true,
+   "oiFromPeakPct": -10.3788,
+   "trapped": false,
+   "unwind": true,
+   "f236": 0.0272562,
+   "f382": 0.0264619,
+   "f5": 0.02582
+  },
   {
    "t": 1797984000000,
    "sk": "2026-12-23 01:00",
@@ -3807,59 +3834,6 @@
     "12-21 04:00 IGNITE"
    ],
    "sent": true
-  },
-  {
-   "t": 1797818481760,
-   "sk": "2026-12-21 03:01",
-   "type": "PALI",
-   "side": "L",
-   "coin": "RARE",
-   "px": 0.01016,
-   "score": 61,
-   "chg24": 11.038,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": -0.00415848,
-   "d15": 0.0352117,
-   "baseLo": 0.009,
-   "baseHi": 0.00999,
-   "volX": 36.8913,
-   "barX": 81.7678,
-   "brk": 0.017017,
-   "oiPct": 6.57956,
-   "taker": 0.525084,
-   "obv": true,
-   "ad": false,
-   "chase": "",
-   "shortPlan": null
-  },
-  {
-   "t": 1797818400000,
-   "sk": "2026-12-21 03:00",
-   "type": "CT",
-   "coin": "BOT",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 23.93,
-   "brkLvl": 23.87,
-   "brkVolX": 9.0984,
-   "oi24Pct": -4.04198,
-   "oi24UsdPct": -3.08496,
-   "oiPkPct": -17.7129,
-   "leg14d": 0.456841,
-   "l0": 17.03,
-   "peak": 24.81,
-   "retr": 0.113111,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-03 19:00 BASE",
-    "12-06 05:00 BASE",
-    "12-17 18:00 TREND",
-    "12-19 15:00 BASE",
-    "12-21 03:00 IGNITE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -4006,24 +3980,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797818481760,
-    "sk": "2026-12-21 03:01",
-    "type": "PALI",
-    "coin": "RARE",
-    "px": 0.01016,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.00885827,
-     "dn": -0.0866142,
-     "end": -0.0748031
-    }
-   },
    {
     "t": 1797826672651,
     "sk": "2026-12-21 05:17",
@@ -4964,9 +4920,9 @@
     "SL": 8
    },
    "alarms": {
-    "n": 48,
+    "n": 47,
     "TP": 5,
-    "SL": 15
+    "SL": 14
    }
   }
  }
