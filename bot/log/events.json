@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T20:15:24.298Z",
- "generatedSk": "2026-12-24 21:15",
+ "generated": "2026-12-24T20:30:23.808Z",
+ "generatedSk": "2026-12-24 21:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 12,
+  "CLEAN15": 13,
   "CT": 25,
-  "PALI": 32,
+  "PALI": 31,
   "DMP": 5,
   "IGN": 34,
   "RUN": 3,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798144200000,
+   "sk": "2026-12-24 21:30",
+   "type": "CLEAN15",
+   "coin": "PROVE",
+   "side": "L",
+   "grade": "B",
+   "go": "GO",
+   "mode": "SWEEP",
+   "entry": "0.10510",
+   "et": "MKT",
+   "sl": "0.10425",
+   "slAtr": 1.0218,
+   "tp1": "0.10624",
+   "rr": 1.34412,
+   "tp2": "0.10710",
+   "lev": 20,
+   "trend": "UP",
+   "votes": 2,
+   "loc": "AT-S",
+   "score": 13,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.26%)",
+    "TP1 1.3R делумно → TP2 2.4R"
+   ],
+   "why": [],
+   "sent": true
+  },
   {
    "t": 1798142400000,
    "sk": "2026-12-24 21:00",
@@ -2708,31 +2738,6 @@
     "12-22 22:00 IGNITE"
    ],
    "sent": true
-  },
-  {
-   "t": 1797970612475,
-   "sk": "2026-12-22 21:16",
-   "type": "PALI",
-   "side": "L",
-   "coin": "ZEC",
-   "px": 689.95,
-   "score": 77,
-   "chg24": 11.412,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": -0.00117662,
-   "d15": 0.0544377,
-   "baseLo": 588,
-   "baseHi": 632.86,
-   "volX": 7.63203,
-   "barX": 22.1935,
-   "brk": 0.107654,
-   "oiPct": 3.33591,
-   "taker": 0.533601,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2851,24 +2856,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797970612475,
-    "sk": "2026-12-22 21:16",
-    "type": "PALI",
-    "coin": "ZEC",
-    "px": 689.95,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.224915,
-     "dn": -0.028118,
-     "end": 0.114023
-    }
-   },
    {
     "t": 1797974182482,
     "sk": "2026-12-22 22:16",
@@ -3425,6 +3412,24 @@
      "up": 0.099354,
      "dn": -0.0888871,
      "end": -0.0677079
+    }
+   },
+   {
+    "t": 1798114033838,
+    "sk": "2026-12-24 13:07",
+    "type": "PALI",
+    "coin": "CATI",
+    "px": 0.04152,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0479287,
+     "dn": -0.0228805,
+     "end": 0.0322736
     }
    }
   ],
