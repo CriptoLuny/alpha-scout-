@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T02:30:25.080Z",
- "generatedSk": "2026-12-24 03:30",
+ "generated": "2026-12-24T02:45:23.374Z",
+ "generatedSk": "2026-12-24 03:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -28,6 +28,31 @@
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798079613164,
+   "sk": "2026-12-24 03:33",
+   "type": "PALI",
+   "side": "L",
+   "coin": "TOSHI",
+   "px": 0.0000781,
+   "score": 96,
+   "chg24": 23.968,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0815443,
+   "d15": 0.186314,
+   "baseLo": 0.0000622,
+   "baseHi": 0.0000646,
+   "volX": 123.48,
+   "barX": 652.704,
+   "brk": 0.125387,
+   "oiPct": 46.2117,
+   "taker": 0.524627,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +24%",
+   "shortPlan": null
+  },
   {
    "t": 1798078773131,
    "sk": "2026-12-24 03:19",
@@ -3022,31 +3047,6 @@
     "12-22 04:00 GASI"
    ],
    "sent": true
-  },
-  {
-   "t": 1797906790650,
-   "sk": "2026-12-22 03:33",
-   "type": "PALI",
-   "side": "L",
-   "coin": "BANK",
-   "px": 0.01223,
-   "score": 77,
-   "chg24": 4.085,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": -0.0133055,
-   "d15": 0.033199,
-   "baseLo": 0.01086,
-   "baseHi": 0.01192,
-   "volX": 12.2579,
-   "barX": 24.8891,
-   "brk": 0.0536913,
-   "oiPct": 3.62973,
-   "taker": 0.527002,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3193,24 +3193,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797906790650,
-    "sk": "2026-12-22 03:33",
-    "type": "PALI",
-    "coin": "BANK",
-    "px": 0.01223,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.104661,
-     "dn": -0.0228945,
-     "end": 0.0408831
-    }
-   },
    {
     "t": 1797910360648,
     "sk": "2026-12-22 04:32",
@@ -3832,7 +3814,7 @@
     "SL": 8
    },
    "alarms": {
-    "n": 35,
+    "n": 34,
     "TP": 3,
     "SL": 11
    }
