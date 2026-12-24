@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T10:45:23.475Z",
- "generatedSk": "2026-12-24 11:45",
+ "generated": "2026-12-24T11:00:25.080Z",
+ "generatedSk": "2026-12-24 12:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 36,
-  "CT": 31,
+  "PALI": 37,
+  "CT": 30,
   "IGN": 32,
   "DMP": 5,
   "CLEAN15": 12,
@@ -28,6 +28,31 @@
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798109833847,
+   "sk": "2026-12-24 11:57",
+   "type": "PALI",
+   "side": "L",
+   "coin": "ZIL",
+   "px": 0.0012229,
+   "score": 66,
+   "chg24": 33.214,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0228092,
+   "d15": 0.0233536,
+   "baseLo": 0.0009072,
+   "baseHi": 0.0011716,
+   "volX": 13.0409,
+   "barX": 22.9267,
+   "brk": 0.0272277,
+   "oiPct": 5.83697,
+   "taker": 0.504376,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +33%",
+   "shortPlan": null
+  },
   {
    "t": 1798108784272,
    "sk": "2026-12-24 11:39",
@@ -2943,36 +2968,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797937200000,
-   "sk": "2026-12-22 12:00",
-   "type": "CT",
-   "coin": "WLD",
-   "phase": "IGNITE",
-   "from": "PAUSE",
-   "px": 0.2658,
-   "brkLvl": 0.2599,
-   "brkVolX": 5.18319,
-   "oi24Pct": 9.93584,
-   "oi24UsdPct": 18.9051,
-   "oiPkPct": 2.46472,
-   "leg14d": 0.502474,
-   "l0": 0.1819,
-   "peak": 0.2733,
-   "retr": 0.0820569,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-19 10:00 TREND",
-    "12-19 23:00 PAUSE",
-    "12-20 05:00 TREND",
-    "12-20 08:00 PAUSE",
-    "12-21 13:00 PULLBACK",
-    "12-22 07:00 PAUSE",
-    "12-22 12:00 IGNITE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -3654,6 +3649,24 @@
      "dn": -0.0502339,
      "end": 0.0494855
     }
+   },
+   {
+    "t": 1798079613164,
+    "sk": "2026-12-24 03:33",
+    "type": "PALI",
+    "coin": "TOSHI",
+    "px": 0.0000781,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": -0.62
+    },
+    "after4h": {
+     "up": 0.119078,
+     "dn": -0.0896287,
+     "end": -0.0729834
+    }
    }
   ],
   "sync": [],
@@ -3664,7 +3677,7 @@
     "SL": 8
    },
    "alarms": {
-    "n": 29,
+    "n": 30,
     "TP": 3,
     "SL": 8
    }
