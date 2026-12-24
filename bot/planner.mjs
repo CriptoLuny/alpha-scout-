@@ -43,7 +43,8 @@ export function build({ side, entry, lv, k15, tick = 0, R = 0, board = null, px 
   const min = Math.max(1.5 * a, entry * 0.008);
   const under = lv.filter(z => z.w >= 2 && (entry - near(z)) * d + 0.3 * a >= min && (entry - far(z)) * d > -0.2 * a && (!px || (px - near(z)) * d > 0.4 * a)).sort((x, y) => (near(y) - near(x)) * d);
   let sl = 0, src = '';
-  if (board && (entry - board.sl) * d > 0 && (!px || (px - board.sl) * d > 0)) { sl = board.sl; src = 'табла'; }
+  // the weekly board stop only when it is a usable distance away; a far one (EGLD: 1.92 for an entry at 2.42) must not hide the near structure
+  if (board && (entry - board.sl) * d > 0 && (entry - board.sl) * d / entry <= 0.08 && (!px || (px - board.sl) * d > 0)) { sl = board.sl; src = 'табла'; }
   else if (under[0]) { sl = near(under[0]) - d * 0.3 * a; src = (L ? 'под ' : 'над ') + under[0].tags.join(' + '); }
   else return null;
   sl = roundTick(sl, tick); const risk = Math.abs(entry - sl); if (!(risk > 0) || risk / entry > 0.12) return null;

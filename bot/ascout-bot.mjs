@@ -1522,7 +1522,7 @@ async function planGet(c, side, entry, mark, open = false) {
   if (!k15?.length) return null;
   const bd = state.board, live = x => !['SL', 'T1', 'MISS'].includes(bd.st?.[c]), it = (bd?.items || []).find(x => x.c === c && live(x));
   const opp = grdSignals().some(z => z.c === c && z.side !== side && (z.board || z.t >= Date.now() - 6 * 3600e3)), px = mark || +pi?.markPrice || +k15.at(-1)[4];
-  const inZone = it && it.s === side && Math.abs((entry || px) / bdMid(it) - 1) < 0.08;      // the board stop only fits an entry near the board zone
+  const inZone = it && it.s === side && (entry || px) >= it.z[0] * 0.98 && (entry || px) <= it.z[1] * 1.02;      // the board stop only fits an entry near the board zone
   const r = PLN.smartPlan({ side, px, ask: entry || 0, fixed: open, k15, k1h, k4h, k1d, btc1h: c === 'BTC' ? null : btcK.k, oi: Array.isArray(oiR) ? oiR.map(x => +x.sumOpenInterest) : null,
     fr: pi?.lastFundingRate != null ? +pi.lastFundingRate : null, frH: frMap[c + 'USDT'] || 8, opp, tick, R: GRD.oneR(state.risk), board: inZone ? it : null });
   return r && { px, ...r };
