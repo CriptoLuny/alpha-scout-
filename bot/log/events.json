@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T13:51:30.797Z",
- "generatedSk": "2026-12-24 14:51",
+ "generated": "2026-12-24T14:00:24.283Z",
+ "generatedSk": "2026-12-24 15:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,47 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 10,
+  "CLEAN15": 11,
   "PALI": 33,
   "DMP": 5,
   "IGN": 34,
-  "CT": 28,
+  "CT": 27,
   "RUN": 3,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798120800000,
+   "sk": "2026-12-24 15:00",
+   "type": "CLEAN15",
+   "coin": "ESPORTS",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.00704283",
+   "et": "LIMIT",
+   "sl": "0.00692333",
+   "slAtr": 1.13215,
+   "tp1": "0.00747700",
+   "rr": 3.63323,
+   "tp2": "0.00791117",
+   "lev": 20,
+   "trend": "UP",
+   "votes": 3,
+   "loc": "MID",
+   "score": 9,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.27%)",
+    "4h фитил против"
+   ],
+   "why": [
+    "EXT↑ MOMz +3.88 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1798114500000,
    "sk": "2026-12-24 13:15",
@@ -2751,36 +2783,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797948000000,
-   "sk": "2026-12-22 15:00",
-   "type": "CT",
-   "coin": "MAGMA",
-   "phase": "IGNITE",
-   "from": "NONE",
-   "px": 0.22455,
-   "brkLvl": 0.22236,
-   "brkVolX": 4.46425,
-   "oi24Pct": -3.34397,
-   "oi24UsdPct": 4.72271,
-   "oiPkPct": 3.78266,
-   "leg14d": 0.162129,
-   "l0": 0.202,
-   "peak": 0.23475,
-   "retr": 0.31145,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "11-28 13:00 BASE",
-    "11-29 18:00 IGNITE",
-    "11-30 01:00 BASE",
-    "12-03 08:00 IGNITE",
-    "12-20 12:00 BASE",
-    "12-21 09:00 IGNITE",
-    "12-22 15:00 IGNITE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
