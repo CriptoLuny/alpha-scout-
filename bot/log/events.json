@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T17:00:33.527Z",
- "generatedSk": "2026-12-24 18:00",
+ "generated": "2026-12-24T18:00:24.966Z",
+ "generatedSk": "2026-12-24 19:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,48 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 12,
   "PALI": 32,
   "CT": 26,
   "DMP": 5,
-  "CLEAN15": 11,
   "IGN": 34,
   "RUN": 3,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798135200000,
+   "sk": "2026-12-24 19:00",
+   "type": "CLEAN15",
+   "coin": "4",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.01009",
+   "et": "MKT",
+   "sl": "0.00960563",
+   "slAtr": 1.43278,
+   "tp1": "0.01104",
+   "rr": 2,
+   "tp2": "0.01152",
+   "lev": 10,
+   "trend": "UP",
+   "votes": 3,
+   "loc": "AT-S",
+   "score": 9,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.04%)",
+    "TP1=2R (нема структура)",
+    "OI ≈ 30d max (136%)"
+   ],
+   "why": [
+    "EXT↑ MOMz +3.97 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1798131337663,
    "sk": "2026-12-24 17:55",
@@ -3313,6 +3346,42 @@
      "dn": -0.0543542,
      "end": -0.0239626
     }
+   },
+   {
+    "t": 1798102283680,
+    "sk": "2026-12-24 09:51",
+    "type": "PALI",
+    "coin": "MAV",
+    "px": 0.005838,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": 1.14
+    },
+    "after4h": {
+     "up": 0.0455635,
+     "dn": -0.0395683,
+     "end": -0.00753683
+    }
+   },
+   {
+    "t": 1798104803879,
+    "sk": "2026-12-24 10:33",
+    "type": "PALI",
+    "coin": "IN",
+    "px": 0.01615,
+    "sim": {
+     "v": "P",
+     "res": "TP1",
+     "tp2hit": false,
+     "R": 3.68
+    },
+    "after4h": {
+     "up": 0.0198142,
+     "dn": -0.025387,
+     "end": 0.00123839
+    }
    }
   ],
   "sync": [],
@@ -3323,8 +3392,8 @@
     "SL": 6
    },
    "alarms": {
-    "n": 26,
-    "TP": 3,
+    "n": 28,
+    "TP": 4,
     "SL": 5
    }
   }
