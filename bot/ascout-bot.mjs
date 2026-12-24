@@ -1622,8 +1622,9 @@ function tradeButtons(c, side, r) {
   if (!trdOn() || state.tradeOn !== true) return null;
   const now = Date.now(); for (const k in state.tickets) if (now - state.tickets[k].t > 30 * 60e3) delete state.tickets[k];
   const mk = (p, name) => { const n = TRD.nonce(); state.tickets[n] = { t: now, k: 'plan', c, side, plan: { entry: p.entry, sl: p.sl, tp1: p.tp1, tp2: p.tp2 } }; return [{ text: `📝 ${name} ${p.entry}`, callback_data: 'tk:' + n }]; };
-  const kb = []; if (r.better) kb.push(mk(r.better, 'Подготви 🎯')); if (r.now && (r.grade === 'GO' || r.grade === 'OK')) kb.push(mk(r.now, 'Подготви'));
-  save(); return kb.length ? kb : null;                                     // 🔴 plans get no button
+  const kb = []; if (r.better) kb.push(mk(r.better, 'Подготви 🎯')); const good = r.grade === 'GO' || r.grade === 'OK';
+  if (r.now && (good || !TK.live)) kb.push(mk(r.now, good ? 'Подготви' : '🧪 Само проба'));
+  save(); return kb.length ? kb : null;                                     // live: 🔴 plans get no button. Test mode: they do, nothing is sent
 }
 // OFF until the owner activates it (/trade -> 🟢). OFF stops new orders only: open ones stay watched. Live / test is set on the server.
 const tradePanel = () => !trdOn() ? null : [[state.tradeOn === true ? { text: '⏹ Исклучи нарачки', callback_data: 'tr:off' } : { text: '🟢 Активирај нарачки', callback_data: 'tr:on' }, { text: '🔄 Освежи', callback_data: 'tr:show' }]];
