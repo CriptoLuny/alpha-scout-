@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T18:00:24.966Z",
- "generatedSk": "2026-12-24 19:00",
+ "generated": "2026-12-24T18:15:24.872Z",
+ "generatedSk": "2026-12-24 19:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 33,
   "CLEAN15": 12,
-  "PALI": 32,
-  "CT": 26,
+  "CT": 27,
   "DMP": 5,
   "IGN": 34,
   "RUN": 3,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798135747699,
+   "sk": "2026-12-24 19:09",
+   "type": "PALI",
+   "side": "L",
+   "coin": "GALA",
+   "px": 0.000914,
+   "score": 70,
+   "chg24": 12.7,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0205148,
+   "d15": -0.0082894,
+   "baseLo": 0.000799,
+   "baseHi": 0.000888,
+   "volX": 14.8301,
+   "barX": 28.8822,
+   "brk": 0.0202703,
+   "oiPct": 11.8425,
+   "taker": 0.491059,
+   "obv": true,
+   "ad": false,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798135200000,
    "sk": "2026-12-24 19:00",
@@ -58,6 +83,36 @@
    ],
    "why": [
     "EXT↑ MOMz +3.97 · не брзај"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1798135200000,
+   "sk": "2026-12-24 19:00",
+   "type": "CT",
+   "coin": "INIT",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.16543,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -5.77014,
+   "oi24UsdPct": -15.4185,
+   "oiPkPct": -47.8606,
+   "leg14d": 2.33987,
+   "l0": 0.1091,
+   "peak": 0.36438,
+   "retr": 0.77934,
+   "baseLo": 0.137,
+   "baseHi": 0.19387,
+   "story": [
+    "12-19 17:00 PAUSE",
+    "12-19 21:00 GASI",
+    "12-20 12:00 PAUSE",
+    "12-20 14:00 TREND",
+    "12-21 09:00 PAUSE",
+    "12-21 14:00 PULLBACK",
+    "12-24 19:00 NEWBASE"
    ],
    "sent": true
   },
@@ -3382,6 +3437,24 @@
      "dn": -0.025387,
      "end": 0.00123839
     }
+   },
+   {
+    "t": 1798105643662,
+    "sk": "2026-12-24 10:47",
+    "type": "PALI",
+    "coin": "ON",
+    "px": 0.07286,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0554488,
+     "dn": -0.062723,
+     "end": -0.057233
+    }
    }
   ],
   "sync": [],
@@ -3392,7 +3465,7 @@
     "SL": 6
    },
    "alarms": {
-    "n": 28,
+    "n": 29,
     "TP": 4,
     "SL": 5
    }
