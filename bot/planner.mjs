@@ -35,7 +35,8 @@ export function levels({ k15, k1h, k4h, k1d }) {
 export const STRONG = 3;
 
 // ---------- one plan for one entry ----------
-// px is given only for an OPEN position: its stop must still be behind the current price and its targets in front of it.
+// px = current price, for an OPEN position and for a limit behind the price (a pullback): the stop is behind it and the targets in front of it.
+// A pullback target under the current price made no sense: the order is cancelled when the price reaches TP1 unfilled, so at once (EGLD 24.12).
 export function build({ side, entry, lv, k15, tick = 0, R = 0, board = null, px = 0 }) {
   const L = side === 'L', d = L ? 1 : -1, a = atr(k15); if (!(entry > 0) || !(a > 0)) return null;
   const near = z => L ? z.lo : z.hi, far = z => L ? z.hi : z.lo;       // near = the edge met first when price moves in the trade direction
@@ -84,14 +85,13 @@ export function smartPlan(x) {
   const { side, px, ask = 0, fixed = false, k15, tick = 0, R = 0, board = null } = x;
   if (!(k15?.length >= 40) || !(px > 0)) return null;
   const L = side === 'L', d = L ? 1 : -1, lv = levels(x), a = atr(k15), ctx = context(x), sum = ctx.reduce((s, c) => s + c.v, 0);
-  const mk = e => build({ side, entry: e, lv, k15, tick, R, board, px: fixed ? px : 0 }), now = mk(ask || px);
-  let better = null;
-  if (!fixed) {                                                        // the front edge of a strong zone behind the price, at most 4 ATR1h away
+  const mk = e => build({ side, entry: e, lv, k15, tick, R, board, px: fixed || (px - e) * d > 0 ? px : 0 }), now = mk(ask || px);
+  const against = ctx.filter(c => c.v < 0).length; let better = null;
+  if (!fixed && sum >= 0 && against <= 1) {                             // not against the context; the front edge of a strong zone behind the price, at most 4 ATR1h away
     const reach = 4 * atr(x.k1h?.length > 15 ? x.k1h : k15), ref = ask || px;
     for (const z of lv.filter(z => z.w >= STRONG && (ref - (L ? z.hi : z.lo)) * d > 0.4 * a && (ref - (L ? z.hi : z.lo)) * d <= reach).sort((p, q) => ((L ? q.hi : q.lo) - (L ? p.hi : p.lo)) * d).slice(0, 3)) {
-      const b = mk(roundTick((L ? z.hi : z.lo) + d * 0.1 * a, tick)); if (b && b.r1 >= MIN_R1 && (!now || b.r1 >= now.r1 + 0.4)) { better = { ...b, zone: z.tags.join(' + ') }; break; } }
+      const b = mk(roundTick((L ? z.hi : z.lo) + d * 0.1 * a, tick)); if (b && b.r1 >= 2 && (!now || b.r1 >= now.r1 + 0.4)) { better = { ...b, zone: z.tags.join(' + ') }; break; } }
   }
-  const against = ctx.filter(c => c.v < 0).length;
   const grade = !now ? 'NO' : now.r1 >= MIN_R1 && sum >= 2 && against <= 1 ? 'GO' : now.r1 >= MIN_R1 && sum >= 0 ? 'OK' : 'WAIT';
   return { now, better, ctx, sum, grade, against };
 }
