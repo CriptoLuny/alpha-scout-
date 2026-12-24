@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T14:13:29.271Z",
- "generatedSk": "2026-12-24 15:13",
+ "generated": "2026-12-24T14:32:08.482Z",
+ "generatedSk": "2026-12-24 15:32",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 34,
+  "PALI": 33,
   "CLEAN15": 11,
   "DMP": 5,
   "IGN": 34,
@@ -2783,31 +2783,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797949012131,
-   "sk": "2026-12-22 15:16",
-   "type": "PALI",
-   "side": "L",
-   "coin": "LAYER",
-   "px": 0.03668,
-   "score": 92,
-   "chg24": 8.907,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0688623,
-   "d15": 0.0666191,
-   "baseLo": 0.03263,
-   "baseHi": 0.03505,
-   "volX": 76.2464,
-   "barX": 304.262,
-   "brk": 0.0365193,
-   "oiPct": 25.2224,
-   "taker": 0.544429,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2926,24 +2901,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797949012131,
-    "sk": "2026-12-22 15:16",
-    "type": "PALI",
-    "coin": "LAYER",
-    "px": 0.03668,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.172301,
-     "dn": -0.0790622,
-     "end": -0.0741549
-    }
-   },
    {
     "t": 1797950062126,
     "sk": "2026-12-22 15:34",
@@ -3411,6 +3368,24 @@
      "dn": -0.0493203,
      "end": -0.0398356
     }
+   },
+   {
+    "t": 1798092203888,
+    "sk": "2026-12-24 07:03",
+    "type": "PALI",
+    "coin": "BR",
+    "px": 0.3466,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0432776,
+     "dn": -0.016157,
+     "end": 0.0103866
+    }
    }
   ],
   "sync": [],
@@ -3423,7 +3398,7 @@
    "alarms": {
     "n": 27,
     "TP": 3,
-    "SL": 7
+    "SL": 6
    }
   }
  }
