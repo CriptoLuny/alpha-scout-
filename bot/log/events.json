@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T16:19:06.180Z",
- "generatedSk": "2026-12-24 17:19",
+ "generated": "2026-12-24T16:26:28.743Z",
+ "generatedSk": "2026-12-24 17:26",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,9 +20,9 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "CT": 27,
+  "DMP": 5,
   "PALI": 31,
   "CLEAN15": 11,
-  "DMP": 4,
   "IGN": 34,
   "RUN": 3,
   "GASI": 1
@@ -57,6 +57,23 @@
     "12-24 17:00 IGNITE"
    ],
    "sent": true
+  },
+  {
+   "t": 1798128000000,
+   "sk": "2026-12-24 17:00",
+   "type": "DMP",
+   "coin": "POWER",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.14124,
+   "inv": 0.17934,
+   "riskPct": 26.9754,
+   "mom": "CCI DIV",
+   "momT": 1798027200000,
+   "flow": "CCI↓0",
+   "htf1D": 0,
+   "vol24": 22684393,
+   "sent": false
   },
   {
    "t": 1798120851207,
