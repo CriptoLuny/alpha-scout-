@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T15:45:24.412Z",
- "generatedSk": "2026-12-24 16:45",
+ "generated": "2026-12-24T16:03:29.054Z",
+ "generatedSk": "2026-12-24 17:03",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -21,7 +21,7 @@
  "counts": {
   "PALI": 31,
   "CLEAN15": 11,
-  "DMP": 5,
+  "DMP": 4,
   "IGN": 34,
   "CT": 26,
   "RUN": 3,
@@ -2686,23 +2686,6 @@
     "12-22 18:00 IGNITE"
    ],
    "sent": true
-  },
-  {
-   "t": 1797955200000,
-   "sk": "2026-12-22 17:00",
-   "type": "DMP",
-   "coin": "BLUR",
-   "side": "S",
-   "tf": "4h",
-   "px": 0.002783,
-   "inv": 0.00318,
-   "riskPct": 14.2652,
-   "mom": "CCI DIV",
-   "momT": 1797897600000,
-   "flow": "sync DOWN",
-   "htf1D": -1,
-   "vol24": 3297430,
-   "sent": false
   }
  ],
  "outcomes": {
@@ -3270,6 +3253,24 @@
      "dn": -0.016157,
      "end": 0.0103866
     }
+   },
+   {
+    "t": 1798097453671,
+    "sk": "2026-12-24 08:30",
+    "type": "PALI",
+    "coin": "BMT",
+    "px": 0.01711,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": 0.26
+    },
+    "after4h": {
+     "up": 0.0970193,
+     "dn": -0.0543542,
+     "end": -0.0239626
+    }
    }
   ],
   "sync": [],
@@ -3280,7 +3281,7 @@
     "SL": 6
    },
    "alarms": {
-    "n": 25,
+    "n": 26,
     "TP": 3,
     "SL": 5
    }
