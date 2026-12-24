@@ -47,17 +47,51 @@ export function riskOf(pos, stops) {
   return { covered: 1 - left / pos.qty, loss, trail: stops.some(s => s.trail), near: fixed[0]?.px || 0, far: fixed.at(-1)?.px || 0 };
 }
 
+// ---------- 📐 plan: SL / TP / size (2026-12-24). A proposal only: the user enters it by hand. ----------
+export const roundTick = (v, tick) => { if (!(tick > 0)) return +v.toPrecision(5); const d = Math.max(0, Math.ceil(-Math.log10(tick) - 1e-9)); return +(Math.round(v / tick) * tick).toFixed(d); };
+// kl = 15m klines, oldest first, CLOSED bars only. board = { sl, t[] } of the same coin and side, or null.
+// SL: the board plan, else 0.3 ATR beyond the nearest confirmed swing (3 bars on each side) that is 1.5 ATR .. 8% from the entry,
+//     else beyond the 24h extreme. TP1 50%: the next swing in the way if it sits at 1.5R..3R, else 2R. TP2: board цел 2, else TP1 + 1.5R.
+export function planFor({ side, entry, mark, kl, board = null, R = 0, tick = 0 }) {
+  if (!(entry > 0) || !Array.isArray(kl) || kl.length < 40) return null;
+  const L = side === 'L', dir = L ? 1 : -1, H = kl.map(k => +k[2]), W = kl.map(k => +k[3]), C = kl.map(k => +k[4]), n = kl.length;
+  let atr = 0; for (let i = n - 14; i < n; i++) atr += Math.max(H[i] - W[i], Math.abs(H[i] - C[i - 1]), Math.abs(W[i] - C[i - 1])) / 14;
+  if (!(atr > 0)) return null;
+  const px = mark > 0 ? mark : C[n - 1], from = Math.max(3, n - 96);
+  const piv = (a, better) => { const o = []; for (let i = from; i < n - 3; i++) { let ok = true; for (let j = i - 3; j <= i + 3; j++) if (j !== i && better(a[j], a[i])) { ok = false; break; } if (ok) o.push(a[i]); } return o; };
+  const lows = piv(W, (x, y) => x < y), highs = piv(H, (x, y) => x > y);
+  let sl = 0, src = '';
+  if (board && (entry - board.sl) * dir > 0 && (px - board.sl) * dir > 0) { sl = board.sl; src = 'табла'; }
+  else {
+    const near = (L ? lows : highs).filter(v => (entry - v) * dir >= 1.5 * atr && (px - v) * dir > 0.5 * atr && Math.abs(entry - v) / entry <= 0.08).sort((a, b) => (b - a) * dir)[0];
+    const ext = L ? Math.min(...W.slice(from)) : Math.max(...H.slice(from));
+    if (near) { sl = near - dir * 0.3 * atr; src = (L ? 'под дното ' : 'над врвот ') + '15m'; }
+    else if ((entry - ext) * dir > 0) { sl = ext - dir * 0.3 * atr; src = L ? 'под дното 24ч' : 'над врвот 24ч'; }
+    else return { none: true };                                       // price is already past the whole 24h structure
+  }
+  sl = roundTick(sl, tick);
+  const d = Math.abs(entry - sl); if (!(d > 0) || (px - sl) * dir <= 0) return { none: true };
+  const bt = (board?.t || []).filter(t => (t - entry) * dir >= d), wall = (L ? highs : lows).map(v => v - dir * 0.1 * atr).filter(v => (v - entry) * dir >= 1.5 * d && (v - entry) * dir <= 3 * d).sort((a, b) => (a - b) * dir)[0];
+  const tp1 = roundTick(src === 'табла' && bt[0] ? bt[0] : wall || entry + dir * 2 * d, tick);
+  const tp2 = roundTick(src === 'табла' && bt[1] ? bt[1] : tp1 + dir * 1.5 * d, tick);
+  const rr = t => (t - entry) * dir / d, z = R > 0 ? sizeFor(entry, sl, R) : null;
+  return { sl, src, pct: d / entry * 100, tp1, tp2: tp2 > 0 ? tp2 : 0, r1: rr(tp1), r2: rr(tp2), size: z, wide: d / entry > 0.08 };
+}
+
 // ---------- rules ----------
 // mem = state.guard (persisted): pos[key] = { t0, peak, bare, sent{} }. signals = [{ c, side, t, name, id }], board plans carry board:true.
 // Returns alerts; mark(alert) is called only after it was really sent, so quiet hours / mute delay an alert and never eat it.
 export function evaluate({ positions, algo, signals = [], R = 0, mem, now = Date.now() }) {
   mem.pos ||= {};
-  const out = [], live = new Set();
+  const out = [], live = new Set(), seeded = mem.seeded; mem.seeded = true;
   for (const p of positions) {
     const key = p.c + ':' + p.side; live.add(key);
-    const m = mem.pos[key] ||= { t0: now, peak: p.qty, bare: 0, sent: {} };
+    const m = mem.pos[key] ||= { t0: now, peak: p.qty, bare: 0, sent: {}, fresh: !!seeded };
     m.peak = Math.max(m.peak, p.qty);
     const r = riskOf(p, stopsFor(p, algo)), base = { key, p, r };
+
+    // 0) a new position: the SL / TP proposal, once, within 30 min. Not for those already open when the guard first ran.
+    if (m.fresh && !m.sent.PLAN && now - m.t0 < 30 * 60e3) out.push({ ...base, kind: 'PLAN', id: 'PLAN' });
 
     // 1) no stop, or a stop on only a part. Two reads in a row, so a stop that is being moved is not an alarm.
     if (r.covered < 0.98 && !r.trail) {
