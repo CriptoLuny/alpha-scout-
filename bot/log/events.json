@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T19:15:24.041Z",
- "generatedSk": "2026-12-24 20:15",
+ "generated": "2026-12-24T20:00:32.826Z",
+ "generatedSk": "2026-12-24 21:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,47 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CT": 26,
+  "CLEAN15": 12,
+  "CT": 24,
   "PALI": 32,
-  "CLEAN15": 11,
   "DMP": 5,
   "IGN": 34,
   "RUN": 3,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798142400000,
+   "sk": "2026-12-24 21:00",
+   "type": "CLEAN15",
+   "coin": "GALA",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.00094800",
+   "et": "MKT",
+   "sl": "0.00092727",
+   "slAtr": 1.08542,
+   "tp1": "0.00097500",
+   "rr": 1.3025,
+   "tp2": "0.00100200",
+   "lev": 18,
+   "trend": "UP",
+   "votes": 3,
+   "loc": "AT-S",
+   "score": 9,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "TP1 1.3R без TP2≥2R",
+    "OI ≈ 30d max (118%)"
+   ],
+   "why": [
+    "EXT↑ MOMz +3.72 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1798138800000,
    "sk": "2026-12-24 20:00",
@@ -2671,66 +2703,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1797969600000,
-   "sk": "2026-12-22 21:00",
-   "type": "CT",
-   "coin": "MIRA",
-   "phase": "NEWBASE",
-   "from": "IGNITE",
-   "px": 0.02779,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": 78.792,
-   "oi24UsdPct": 115.821,
-   "oiPkPct": -19.0711,
-   "leg14d": 1.55677,
-   "l0": 0.02105,
-   "peak": 0.05382,
-   "retr": 0.794324,
-   "baseLo": 0.02281,
-   "baseHi": 0.03166,
-   "story": [
-    "12-14 13:00 PULLBACK",
-    "12-14 16:00 PAUSE",
-    "12-14 19:00 PULLBACK",
-    "12-17 01:00 NEWBASE",
-    "12-21 16:00 PULLBACK",
-    "12-22 14:00 IGNITE",
-    "12-22 21:00 NEWBASE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797969600000,
-   "sk": "2026-12-22 21:00",
-   "type": "CT",
-   "coin": "RIVER",
-   "phase": "NEWBASE",
-   "from": "PULLBACK",
-   "px": 1.0239,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": 2.75671,
-   "oi24UsdPct": -1.5136,
-   "oiPkPct": -31.8782,
-   "leg14d": 1.45137,
-   "l0": 0.5933,
-   "peak": 1.4544,
-   "retr": 0.499942,
-   "baseLo": 0.9863,
-   "baseHi": 1.2176,
-   "story": [
-    "12-20 08:00 TREND",
-    "12-20 12:00 PAUSE",
-    "12-20 16:00 TREND",
-    "12-20 18:00 PAUSE",
-    "12-21 06:00 NEWBASE",
-    "12-21 13:00 PULLBACK",
-    "12-22 21:00 NEWBASE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
