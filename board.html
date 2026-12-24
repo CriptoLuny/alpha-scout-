@@ -68,6 +68,8 @@ button{font:inherit;color:inherit}
 .more a{color:var(--accent);text-decoration:none;margin-right:12px}
 .av{display:flex;gap:6px;flex-wrap:wrap}
 .av span{font-size:12px;padding:3px 9px;border-radius:6px;background:var(--bg2);border:1px solid var(--border);color:var(--text2)}
+#oneR{width:84px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:16px;padding:4px 8px}
+.sz{font-size:12px;font-family:var(--mono);color:var(--text2);margin-top:6px}.sz b{color:var(--text)}
 .foot{font-size:11px;color:var(--muted);line-height:1.6}
 </style>
 </head>
@@ -78,6 +80,7 @@ button{font:inherit;color:inherit}
   <div class="kpis" id="kpis"></div>
   <div class="seg" id="sort"><span>Подреди:</span><button data-k="d" class="on">најблиску до зона</button><button data-k="r">најдобар R:R</button><button data-k="st">статус</button></div>
   <div class="seg" id="side"><span>Прикажи:</span><button data-s="all" class="on">сите</button><button data-s="L">лонг</button><button data-s="S">шорт</button></div>
+  <div class="seg" id="risk"><span>1R (USDT):</span><input id="oneR" type="text" inputmode="decimal" placeholder="пр. 1,28" aria-label="Ризик по трејд во USDT" autocomplete="off"><span id="riskHint"></span></div>
   <div class="legend">
     <span><i style="background:var(--red)"></i>SL</span>
     <span><i style="background:rgba(61,139,255,.6)"></i>зона</span>
@@ -111,9 +114,13 @@ button{font:inherit;color:inherit}
   function cp(v, lab) { return '<button class="cp" data-v="' + esc(raw(v)) + '" data-l="' + esc(lab) + '">' + f(v) + '</button>'; }
   function planText(x) {
     return x.c + 'USDT · ' + (x.s === 'L' ? 'LONG' : 'SHORT') + (x.b ? ' (пробив)' : '') + '\nЗона: ' + raw(x.z[0]) + ' – ' + raw(x.z[1]) + '\nSL: ' + raw(x.sl) +
-      x.t.map(function (t, i) { return '\nTP' + (i + 1) + ': ' + raw(t); }).join('');
+      x.t.map(function (t, i) { return '\nTP' + (i + 1) + ': ' + raw(t); }).join('') + (R1 > 0 ? '\nГолемина: ' + size(x).toFixed(1) + ' USDT (1R = $' + R1.toFixed(2) + ')' : '');
   }
   function mid(x) { return (x.z[0] + x.z[1]) / 2; }
+  // 📏 2026-12-24: size = 1R / distance to the stop, from the middle of the zone. 1R stays in this browser only.
+  var R1 = 0; try { R1 = +localStorage.getItem('as_1r') || 0; } catch (e) {}
+  function size(x) { var m = mid(x); return R1 / Math.abs(m - x.sl) * m; }
+  function sizeRow(x) { if (!(R1 > 0)) return ''; var u = size(x); return '<div class="sz">📏 отвори <b>' + u.toFixed(1) + ' USDT</b> од средина на зона' + (u < 5 ? ' · ⚠ под минимум (~5)' : '') + '</div>'; }
   function rr(x) { var m = mid(x); return x.s === 'L' ? (x.t[0] - m) / (m - x.sl) : (m - x.t[0]) / (x.sl - m); }
   function dist(x, p) { var e = p > x.z[1] ? x.z[1] : p < x.z[0] ? x.z[0] : p; return (e / p - 1) * 100; }
   // 2026-12-23: status from the PATH since the list (1h bars: wicks count), not only from the last price.
@@ -234,6 +241,7 @@ button{font:inherit;color:inherit}
       (x.px0 && p != null ? '<div class="px0" style="left:calc(' + P(x.px0) + ' - 3.5px)"></div>' : '') +
       '<div class="px" style="left:calc(' + P(cur) + ' - 6.5px)"></div></div>' +
       '<div class="bot"><span>' + (x.s === 'L' ? 'SL ' + cp(x.sl, 'SL') : 'цел ' + x.t.map(function (t, k) { return cp(t, 'TP' + (k + 1)); }).reverse().join(' · ')) + '</span><span>зона ' + cp(x.z[0], 'зона од') + '–' + cp(x.z[1], 'зона до') + (x.b ? ' (пробив)' : '') + '</span><span>' + (x.s === 'L' ? 'цел ' + x.t.map(function (t, k) { return cp(t, 'TP' + (k + 1)); }).join(' · ') : 'SL ' + cp(x.sl, 'SL')) + '</span></div>' +
+      sizeRow(x) +
       '<div class="more">' + esc(x.w || '') + '<br>цена на анализа ' + f(x.px0) + ' · R:R до цел 2 ' + (x.t[1] != null ? ((x.s === 'L' ? (x.t[1] - mid(x)) / (mid(x) - x.sl) : (mid(x) - x.t[1]) / (x.sl - mid(x))).toFixed(1) + 'R') : '—') + '<br>' +
       '<a href="./charts.html?tf=15m&s=' + encodeURIComponent(x.c + 'USDT') + '">📈 графикон</a><a href="https://www.binance.com/en/futures/' + encodeURIComponent(x.c + 'USDT') + '" target="_blank" rel="noopener">Binance</a></div>';
     var tog = function () { OPEN[x.c] = !OPEN[x.c]; div.classList.toggle('open'); };
@@ -253,6 +261,12 @@ button{font:inherit;color:inherit}
   }
   wire('sort', 'k', function (v) { K = v; });
   wire('side', 's', function (v) { SS = v; });
+  (function () {
+    var el = document.getElementById('oneR'), h = document.getElementById('riskHint');
+    var hint = function () { h.textContent = R1 > 0 ? 'загуба ако удри SL' : 'внеси за да ја видиш големината'; };
+    if (R1 > 0) el.value = String(R1).replace('.', ','); hint();
+    el.oninput = function () { var v = +el.value.replace(',', '.'); R1 = v > 0 && isFinite(v) ? v : 0; try { if (R1) localStorage.setItem('as_1r', R1); else localStorage.removeItem('as_1r'); } catch (e) {} hint(); draw(); };
+  })();
   refresh();
   setInterval(function () { if (Date.now() >= nextAt() - 15 * 60e3 && Date.now() - upd > 14 * 60e3) refresh(); else tick(); }, 1000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - upd > 15 * 60e3) refresh(); });

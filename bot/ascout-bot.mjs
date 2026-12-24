@@ -14,6 +14,10 @@ try { await import('./igsync.js'); IGS = globalThis.IGS || null; if (!IGS) IGS_E
 catch (e) { IGS_ERR = String(e && e.message || e).slice(0, 160); console.error('IGN SYNC off:', IGS_ERR); }
 const IGS_WARN = () => `⚠️ IGN SYNC е исклучен: фали или е расипан <code>igsync.js</code> (${esc(IGS_ERR)}).\nПоправка на серверот:\n<code>curl -fsSL -o setup.sh https://raw.githubusercontent.com/CriptoLuny/alpha-scout-/main/bot/setup.sh &amp;&amp; bash setup.sh</code>`;
 
+// 🛡 ЧУВАР + 📏 1R (2026-12-24). Optional like igsync: without guard.mjs the bot keeps running.
+let GRD = null, GRD_ERR = '';
+try { GRD = await import('./guard.mjs'); } catch (e) { GRD_ERR = String(e && e.message || e).slice(0, 160); console.error('guard off:', GRD_ERR); }
+
 // ---------- ENV ----------
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 (function loadEnv(file) {
@@ -277,7 +281,7 @@ async function cleanCycle() {
     const L = r.best === 'L', sd = L ? r.L : r.S, g = suGate(r, L ? 'bull' : 'bear');
     const sig = S.signals.find(s => s.coin === r.coin);
     rows.push({ coin: r.coin, grade: r.grade, side: r.best, mode: sd.mode, entry: f(sd.entry), et: sd.entryType, sl: f(sd.sl), slAtr: sd.slAtr,
-      tp1: f(sd.tp1), rr: sd.rr, tp2: f(sd.tp2), lev: sd.maxLev, flags: sd.flags || [], go: g.status, why: g.why || [],
+      tp1: f(sd.tp1), rr: sd.rr, tp2: f(sd.tp2), entryN: sd.entry, slN: sd.sl, lev: sd.maxLev, flags: sd.flags || [], go: g.status, why: g.why || [],
       trend: r.st?.trend || '', votes: r.st?.votes ?? '', loc: r.st?.loc || '', closeT: r.barT + 15 * 60e3,
       score: sig?.score ?? null, alpha: isAlpha(r.coin), fav: isFav(r.coin) });
   }
@@ -441,6 +445,13 @@ function nearStats(hours) {
 }
 
 // ---------- FORMAT ----------
+// 📏 "1R = $1.28 → отвори 11.3 USDT" (needs /risk)
+const usd = v => (v < 0 ? '−$' : '$') + Math.abs(v).toFixed(2);
+function sizeTxt(entry, sl, from = '') {
+  const R = GRD ? GRD.oneR(state.risk) : 0, z = R ? GRD.sizeFor(entry, sl, R) : null;
+  if (!z) return '';
+  return `📏 1R = ${usd(R)} → отвори <b>${z.usdt.toFixed(1)} USDT</b>${from}${z.small ? ' ⚠ под минимумот на Binance (~5 USDT)' : ''}`;
+}
 function card(x) {
   const L = x.side === 'L';
   const tags = [x.alpha ? '🅐' : '', x.fav ? '⭐' : ''].filter(Boolean).join('');
@@ -448,6 +459,7 @@ function card(x) {
     `${esc(x.mode)} · E <b>${esc(x.entry)}</b> ${esc(x.et)}\n` +
     `SL ${esc(x.sl)} (${(+x.slAtr).toFixed(1)}ATR) · TP1 ${esc(x.tp1)} (${(+x.rr).toFixed(1)}R) · TP2 ${esc(x.tp2)} · ≤${x.lev}x\n` +
     `📐 ${esc(x.trend)} ${x.votes > 0 ? '+' : ''}${esc(x.votes)} · ${esc(x.loc)}${x.score != null ? ' · S' + x.score : ''} ${tags}`;
+  const sz = sizeTxt(x.entryN, x.slN); if (sz) t += '\n' + sz;
   if (x.flags.length) t += `\n🚩 ${esc(x.flags.join(' · '))}`;
   if (x.go !== 'GO' && x.why.length) t += `\n⛔ ${esc(x.why.join(' · '))}`;
   t += '\n' + binLinks(x.coin, { label: 'C15' + x.grade, side: L ? 'L' : 'S', t: x.closeT || x.t0 || Date.now() });
@@ -1127,7 +1139,7 @@ async function boardCycle(force = false) {
     bd.seeded = true; bd.last = Date.now(); save();
     log('board', b.week, b.items.length, 'coins,', out.length, 'alerts');
     if (out.length && state.boardOn !== false && !inQuiet() && Date.now() >= state.muteUntil)
-      await send(out.map(o => `🪜 ${bdLine(o.x, o.p, o.st)}\n${esc(o.x.w || '')}\n${BD_HINT[o.st]}\n${binLinks(o.x.c)}`).join('\n\n') + `\n\n<a href="${BOARD_PAGE()}">🪜 Табла</a>`);
+      await send(out.map(o => `🪜 ${bdLine(o.x, o.p, o.st)}\n${esc(o.x.w || '')}\n${BD_HINT[o.st]}${o.st === 'ZONE' && sizeTxt(o.p, o.x.sl) ? '\n' + sizeTxt(o.p, o.x.sl) : ''}\n${binLinks(o.x.c)}`).join('\n\n') + `\n\n<a href="${BOARD_PAGE()}">🪜 Табла</a>`);
   } catch (e) { log('board', e.message); }
   finally { bdBusy = false; }
 }
@@ -1259,6 +1271,7 @@ const HELP = [
   '/igstats 72 — што се случило после 🔥 ⚡ 🧯 (1h/4h)',
   '/check XYZ — 🔎 досие на коин (структура, поврат, тек, OI, FR/L/S)',
   '/board — 🪜 неделна табла (зона/SL/цел) · /board off|on — пораки',
+  '/risk 64 2 — 📏 сметка и % ризик (големина во секој план) · /guard — 🛡 позиции и стопови · /guard off|on',
   '/ct — 🧭 сите следени коини по фаза · /ct off|on — пораки за фаза',
   '/story XYZ — историја и фаза на коин',
   '/ctstats 14 — што следи по секоја фаза (72h)',
@@ -1354,6 +1367,17 @@ async function handle(text) {
       if (d.err) return send(`❌ ${esc(coinArg)}USDT — ${esc(d.err)}`);
       return send(`🔎 <b>${esc(coinArg)}.P</b> · ${fp(d.px)}\n${esc(d.summary)}\n${binLinks(coinArg)}`);
     }
+    case '/risk': {
+      if (!GRD) return send(guardText());
+      const args = text.split(/\s+/).slice(1);
+      if (args.length) { const r = GRD.parseRisk(args); if (r.err) return send('⚠️ ' + r.err); state.risk = r; for (const m of Object.values(state.guard.pos)) delete m.riskR; save(); }
+      const R = GRD.oneR(state.risk);
+      return send(R ? `📏 Сметка ${state.risk.bal} USDT · ризик ${state.risk.pct}% → <b>1R = ${usd(R)}</b>\nНе ја менувај до крајот на 30-те трејда.` : '📏 1R не е поставен. Пример: /risk 64 2');
+    }
+    case '/guard': {
+      if (/^(off|on)$/i.test(argRaw || '')) { state.guard.on = /^on$/i.test(argRaw); save(); return send('🛡 Чувар: ' + (state.guard.on ? 'ON' : 'OFF')); }
+      await guardCycle(); return send(guardText());
+    }
     case '/board': {
       if (/^off$/i.test(argRaw || '')) { state.boardOn = false; save(); return send('🪜 Пораки од таблата: OFF (следењето продолжува)'); }
       if (/^on$/i.test(argRaw || '')) { state.boardOn = true; save(); return send('🪜 Пораки од таблата: ON'); }
@@ -1422,6 +1446,62 @@ async function pollLoop() {
   }
 }
 
+// ---------- 🛡 ЧУВАР (2026-12-24) ----------
+// Every 5 min: open positions + stops (read-only key in .env) against 4 rules, guard.mjs. Private: only Telegram and
+// state.json, never evlog / GitHub.
+const GK = { key: process.env.BINANCE_KEY || '', secret: process.env.BINANCE_SECRET || '' };
+const grdOn = () => !!(GRD && GK.key && GK.secret);
+if (!state.guard) state.guard = { pos: {}, on: true };
+let grdApi = null, grdOk = false, grdBusy = false, grdLast = null;
+function grdSignals() {
+  const cut = Date.now() - 24 * 3600e3, bd = state.board;
+  const live = state.evLog.filter(x => x.t >= cut && ['CLEAN15', 'IGN', 'DMP'].includes(x.type)).map(x => ({ c: x.coin, side: x.side, t: x.t,
+    name: `${x.type}${x.grade ? ' ' + x.grade : ''}${x.tf ? ' ' + x.tf : ''} ${hhmm(x.t)}`, id: `${x.type}:${x.tf || ''}:${x.t}` }));
+  // a plan that is already over (SL / цел 1 / отиде без влез) is no signal
+  const plan = (bd?.items || []).filter(x => !['SL', 'T1', 'MISS'].includes(bd.st?.[x.c])).map(x => ({ c: x.c, side: x.s, board: true, t: 0,
+    name: `🪜 табла · зона ${fp(x.z[0])}–${fp(x.z[1])} · SL ${fp(x.sl)} · цел ${fp(x.t[0])}`, id: `board:${bd.week}:${x.s}` }));
+  return plan.concat(live);
+}
+const sideTxt = s => s === 'L' ? 'лонг' : 'шорт';
+function grdText(a) {
+  const { p, r } = a, h = `<b>${esc(p.c)}</b> ${sideTxt(p.side)} · влез ${fp(p.entry)} · сега ${fp(p.mark)} · PnL ${usd(p.pnl)}`;
+  if (a.kind === 'NOSL') return `🛡 ${r.covered > 0 ? `СТОП САМО НА ${(r.covered * 100).toFixed(0)}% ОД ПОЗИЦИЈАТА` : 'НЕМА СТОП'}\n${h}\n➡ Постави стоп за целата позиција.`;
+  if (a.kind === 'RISK') {
+    const keep = GRD.LIMIT_R / a.lossR;
+    return `🛡 РИЗИК ${a.lossR.toFixed(1)}R (лимит ${GRD.LIMIT_R}R)\n${h}\nНа стопот губиш ${usd(a.r.loss)}, а 1R = ${usd(a.R)}\n➡ Намали ја позицијата на ~${(p.qty * p.mark * keep).toFixed(1)} USDT. Стопот не го оддалечувај.`;
+  }
+  if (a.kind === 'OPP') return `🛡 СПРОТИВЕН СИГНАЛ (${sideTxt(p.side === 'L' ? 'S' : 'L')})\n${h}\n${a.opp.slice(-4).map(s => '• ' + esc(s.name)).join('\n')}\n➡ Денес одлучи: затвори, преполови или запиши зошто остануваш.`;
+  return `🛡 +${a.gainR.toFixed(1)}R БЕЗ ЗЕМЕН ПРОФИТ\n${h}\n➡ Земи дел (пр. 50%), а стопот за остатокот на влез.`;
+}
+async function guardCycle() {
+  if (!grdOn() || grdBusy) return; grdBusy = true;
+  try {
+    grdApi ||= GRD.client(GK.key, GK.secret);
+    if (!grdOk) { const why = await grdApi.refuse(); if (why) throw new Error(why); grdOk = true; }
+    const snap = await grdApi.snapshot(); grdLast = { t: Date.now(), ...snap };
+    if (state.guard.err) { state.guard.err = ''; state.guard.errSent = false; }
+    const al = GRD.evaluate({ ...snap, signals: grdSignals(), R: GRD.oneR(state.risk), mem: state.guard });
+    if (al.length && state.chatId && state.guard.on !== false && !inQuiet() && Date.now() >= state.muteUntil) {
+      for (const a of al) GRD.mark(state.guard, a);
+      await send(al.map(a => grdText(a) + '\n' + binLinks(a.p.c)).join('\n\n'));
+    }
+  } catch (e) {
+    state.guard.err = e.message; log('guard', e.message);
+    if (!state.guard.errSent && state.chatId && !inQuiet()) { state.guard.errSent = true; await send('🛡 Чуварот не работи: ' + esc(e.message)); }
+  } finally { grdBusy = false; save(); }
+}
+async function guardLoop() { await sleep(90e3); for (;;) { await guardCycle(); await sleep(5 * 60e3); } }
+function guardText() {
+  if (!GRD) return '🛡 Чувар: исклучен, фали guard.mjs (' + esc(GRD_ERR) + ')';
+  const R = GRD.oneR(state.risk), top = `🛡 <b>ЧУВАР</b> ${state.guard.on !== false ? 'ON' : 'OFF'} · ${R ? `1R = ${usd(R)} (${state.risk.bal} USDT × ${state.risk.pct}%)` : '1R не е поставен: /risk 64 2'}`;
+  if (!grdOn()) return top + '\nБез Binance клуч: работи само 📏 големината. Клучот (само читање) се внесува на серверот со setup.sh.';
+  if (state.guard.err) return top + '\n⚠️ ' + esc(state.guard.err);
+  if (!grdLast) return top + '\nПрва проверка за ~1 мин.';
+  const rows = grdLast.positions.map(p => { const r = GRD.riskOf(p, GRD.stopsFor(p, grdLast.algo));
+    return `<b>${esc(p.c)}</b> ${sideTxt(p.side)} · PnL ${usd(p.pnl)}${R ? ` (${(p.pnl / R).toFixed(1)}R)` : ''} · ${r.covered >= 0.98 ? `стоп ${fp(r.near)}${r.far !== r.near ? '/' + fp(r.far) : ''} → ${r.loss > 0 ? 'губиш ' + usd(r.loss) : 'заклучено ' + usd(-r.loss)}${R ? ` (${(r.loss > 0 ? r.loss / R : -r.loss / R).toFixed(1)}R)` : ''}` : r.trail ? 'trailing стоп' : r.covered > 0 ? `⚠ стоп само на ${(r.covered * 100).toFixed(0)}%` : '⚠ нема стоп'}`; });
+  return `${top} · ${hhmm(grdLast.t)}\n\n${rows.join('\n') || 'Нема отворени позиции.'}`;
+}
+
 // ---------- SCHEDULER ----------
 function nextEvent() {
   const now = Date.now(), base = Math.floor(now / BAR) * BAR, ev = [];
@@ -1477,4 +1557,5 @@ schedLoop();
 setInterval(() => { alarmPoll().catch(() => {}); }, 20000);
 ctLoop();
 boardLoop();   // 🪜 2026-12-21
+guardLoop();   // 🛡 2026-12-24
 igsLoop();

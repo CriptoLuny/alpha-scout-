@@ -19,6 +19,7 @@ mkdir -p $APP && cd $APP
 curl -fsSL "$RAW/ascout-bot.mjs" -o ascout-bot.mjs
 curl -fsSL "$RAW/continuity.mjs" -o continuity.mjs   # 🧭 КОНТИНУИТЕТ (bot v1.9)
 curl -fsSL "$RAW/dossier.mjs" -o dossier.mjs   # 🔎 ДОСИЕ (2026-12-21)
+curl -fsSL "$RAW/guard.mjs" -o guard.mjs   # 🛡 ЧУВАР + 📏 1R (2026-12-24)
 curl -fsSL "$RAW/igsync.js"      -o igsync.js        # 🟢 IGN SYNC engine (bot v2.0)
 curl -fsSL "$RAW/package.json"   -o package.json
 
@@ -33,6 +34,11 @@ if ! grep -q '^GH_TOKEN=' .env; then   # 📒 bot v2.1: signal log -> GitHub (br
   echo "GitHub token за дневникот (fine-grained, само repo alpha-scout-, Contents: Read and write). Enter = прескокни."
   read -rp "GH_TOKEN: " GHT
   if [ -n "$GHT" ]; then printf 'GH_TOKEN=%s\nGH_REPO=CriptoLuny/alpha-scout-\nGH_BRANCH=botlog\n' "$GHT" >> .env; fi
+fi
+if ! grep -q '^BINANCE_KEY=' .env; then   # 🛡 guard: READ-ONLY key, locked to this server's IP
+  echo "Binance API клуч за чуварот: САМО Enable Reading, заклучен на IP $(curl -s -m 5 https://api.ipify.org || echo 'на овој сервер'). Enter = прескокни."
+  read -rp "BINANCE_KEY: " BK
+  if [ -n "$BK" ]; then read -rsp "BINANCE_SECRET (не се гледа додека пишуваш): " BS; echo; printf 'BINANCE_KEY=%s\nBINANCE_SECRET=%s\n' "$BK" "$BS" >> .env; fi
 fi
 chmod 600 .env
 chown -R ascout:ascout $APP
