@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T02:45:23.374Z",
- "generatedSk": "2026-12-24 03:45",
+ "generated": "2026-12-24T03:15:25.088Z",
+ "generatedSk": "2026-12-24 04:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 31,
   "PALI": 35,
-  "CT": 32,
   "CLEAN15": 13,
   "IGN": 26,
   "RUN": 3,
@@ -28,6 +28,36 @@
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798081200000,
+   "sk": "2026-12-24 04:00",
+   "type": "CT",
+   "coin": "BIRB",
+   "phase": "IGNITE",
+   "from": "TREND",
+   "px": 0.08932,
+   "brkLvl": 0.0891,
+   "brkVolX": 5.36721,
+   "oi24Pct": -0.405344,
+   "oi24UsdPct": 7.83649,
+   "oiPkPct": -21.7488,
+   "leg14d": 0.653566,
+   "l0": 0.05623,
+   "peak": 0.09298,
+   "retr": 0.0995918,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-20 22:00 PAUSE",
+    "12-21 08:00 TREND",
+    "12-21 14:00 PAUSE",
+    "12-22 12:00 PULLBACK",
+    "12-22 20:00 PAUSE",
+    "12-24 00:00 TREND",
+    "12-24 04:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798079613164,
    "sk": "2026-12-24 03:33",
@@ -2987,66 +3017,6 @@
    "ad": true,
    "chase": "CHASE +32%",
    "shortPlan": null
-  },
-  {
-   "t": 1797908400000,
-   "sk": "2026-12-22 04:00",
-   "type": "CT",
-   "coin": "BANK",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 0.0124,
-   "brkLvl": 0.01232,
-   "brkVolX": 15.9805,
-   "oi24Pct": -2.92447,
-   "oi24UsdPct": 0.0229417,
-   "oiPkPct": -27.2388,
-   "leg14d": 0.480789,
-   "l0": 0.00963,
-   "peak": 0.01426,
-   "retr": 0.401728,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "11-23 16:00 IGNITE",
-    "11-23 19:00 BASE",
-    "11-30 07:00 BASE",
-    "12-14 06:00 BASE",
-    "12-15 04:00 IGNITE",
-    "12-19 13:00 BASE",
-    "12-22 04:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1797908400000,
-   "sk": "2026-12-22 04:00",
-   "type": "CT",
-   "coin": "TRUST",
-   "phase": "GASI",
-   "from": "TREND",
-   "px": 0.09022,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": 20.3129,
-   "oi24UsdPct": 33.2804,
-   "oiPkPct": 1.96429,
-   "leg14d": 0.508818,
-   "l0": 0.06521,
-   "peak": 0.09839,
-   "retr": 0.246233,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-19 05:00 IGNITE",
-    "12-19 12:00 NEWBASE",
-    "12-20 18:00 TREND",
-    "12-20 20:00 PAUSE",
-    "12-21 07:00 NEWBASE",
-    "12-22 01:00 TREND",
-    "12-22 04:00 GASI"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -3804,6 +3774,24 @@
      "dn": -0.0976779,
      "end": -0.0323069
     }
+   },
+   {
+    "t": 1798051692907,
+    "sk": "2026-12-23 19:48",
+    "type": "PALI",
+    "coin": "CYBER",
+    "px": 0.1655,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0126888,
+     "dn": -0.060423,
+     "end": -0.0465257
+    }
    }
   ],
   "sync": [],
@@ -3814,7 +3802,7 @@
     "SL": 8
    },
    "alarms": {
-    "n": 34,
+    "n": 35,
     "TP": 3,
     "SL": 11
    }
