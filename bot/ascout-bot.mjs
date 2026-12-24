@@ -217,6 +217,7 @@ function job(fn) {
 
 // ---------- BROWSER ----------
 let ctx = null, page = null, apage = null, pageInfo = null, ctxAlive = false;
+let pageOk = false;   // 2026-12-24: the scanner is really loaded in `page`. A failed load leaves a blank tab, and scans on it gave "S is not defined".
 function hookPage(p, tag) {
   p.on('dialog', d => d.dismiss().catch(() => {}));
   p.on('pageerror', e => log(tag + ' pageerror', e.message));
@@ -237,6 +238,7 @@ async function ensureBrowser() {
   if (!page || page.isClosed()) { page = await ctx.newPage(); hookPage(page, 'main'); }
 }
 async function loadPage() {
+  pageOk = false;
   await ensureBrowser();
   await page.goto(CFG.pageUrl + (CFG.pageUrl.includes('?') ? '&' : '?') + 'bot=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForFunction(() => typeof doScan === 'function' && typeof evalClean15 === 'function' && typeof suGate === 'function', null, { timeout: 60000 });
@@ -246,8 +248,10 @@ async function loadPage() {
     if (typeof IGA === 'object') IGA.on = false;   // ALARM runs only in its own tab (not reloaded every bar)
     return { ver: APP_VER, code: APP_CODENAME, build: APP_BUILD };
   });
+  pageOk = true;
 }
 async function inPage(fn, arg) {
+  if (!page || !pageOk) await loadPage();
   try { return await page.evaluate(fn, arg); }
   catch (e) { if (/closed|crash|Target|detached/i.test(e.message)) { page = null; await loadPage(); return page.evaluate(fn, arg); } throw e; }
 }
@@ -271,7 +275,7 @@ async function fullScan() {
 
 async function cleanCycle() {
   const t0 = Date.now();
-  if (!state.lastFull || !page) await fullScan();
+  if (!state.lastFull || !page || !pageOk) await fullScan();
   const r = await withTimeout(inPage(async () => {
     S.abort = false;
     await buildClean();
