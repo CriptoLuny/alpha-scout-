@@ -21,6 +21,7 @@ curl -fsSL "$RAW/continuity.mjs" -o continuity.mjs   # 🧭 КОНТИНУИТЕ
 curl -fsSL "$RAW/dossier.mjs" -o dossier.mjs   # 🔎 ДОСИЕ (2026-12-21)
 curl -fsSL "$RAW/guard.mjs" -o guard.mjs   # 🛡 ЧУВАР + 📏 1R (2026-12-24)
 curl -fsSL "$RAW/planner.mjs" -o planner.mjs   # 📐 ПЛАНЕР (2026-12-24)
+curl -fsSL "$RAW/trader.mjs" -o trader.mjs   # 📝 НАРАЧКИ СО ПОТВРДА (2026-12-24)
 curl -fsSL "$RAW/igsync.js"      -o igsync.js        # 🟢 IGN SYNC engine (bot v2.0)
 curl -fsSL "$RAW/package.json"   -o package.json
 
@@ -40,6 +41,11 @@ if ! grep -q '^BINANCE_KEY=' .env; then   # 🛡 guard: READ-ONLY key, locked to
   echo "Binance API клуч за чуварот: САМО Enable Reading, заклучен на IP $(curl -s -m 5 https://api.ipify.org || echo 'на овој сервер'). Enter = прескокни."
   read -rp "BINANCE_KEY: " BK
   if [ -n "$BK" ]; then read -rsp "BINANCE_SECRET (не се гледа додека пишуваш): " BS; echo; printf 'BINANCE_KEY=%s\nBINANCE_SECRET=%s\n' "$BK" "$BS" >> .env; fi
+fi
+if ! grep -q '^TRADE_KEY=' .env; then   # 📝 orders with confirmation: a SECOND key, Reading + Futures, locked to this IP. Starts in test mode.
+  echo "Втор Binance клуч за нарачки: Enable Reading + Enable Futures, без повлекување, заклучен на истата IP. Enter = прескокни."
+  read -rp "TRADE_KEY: " TKK
+  if [ -n "$TKK" ]; then read -rsp "TRADE_SECRET (не се гледа додека пишуваш): " TKS; echo; printf 'TRADE_KEY=%s\nTRADE_SECRET=%s\nTRADE_MODE=test\n' "$TKK" "$TKS" >> .env; fi
 fi
 chmod 600 .env
 chown -R ascout:ascout $APP
