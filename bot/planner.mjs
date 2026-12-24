@@ -1,0 +1,119 @@
+// 📐 ПЛАНЕР (2026-12-24): SL / TP / entry from 15m + 1h + 4h + 1d levels, context checks, and forward tracking of its own
+// proposals (/planstats). Pure functions, no I/O. Klines = Binance arrays, oldest first, CLOSED bars only.
+// The weights and thresholds are hand-set, not fitted: only /planstats can tell whether the grades mean anything.
+import { roundTick, sizeFor } from './guard.mjs';
+
+export const MIN_R1 = 1.5;
+const H = k => +k[2], Lo = k => +k[3], C = k => +k[4];
+export function atr(k, n = 14) { let s = 0, m = 0; for (let i = Math.max(1, k.length - n); i < k.length; i++) { s += Math.max(H(k[i]) - Lo(k[i]), Math.abs(H(k[i]) - C(k[i - 1])), Math.abs(Lo(k[i]) - C(k[i - 1]))); m++; } return m ? s / m : 0; }
+export function sma(k, n, back = 0) { const e = k.length - back; if (e < n) return null; let s = 0; for (let i = e - n; i < e; i++) s += C(k[i]); return s / n; }
+function pivots(k, w, last) {
+  const o = []; for (let i = Math.max(w, k.length - last); i < k.length - w; i++) {
+    let hi = true, lo = true; for (let j = i - w; j <= i + w; j++) if (j !== i) { if (H(k[j]) > H(k[i])) hi = false; if (Lo(k[j]) < Lo(k[i])) lo = false; }
+    if (hi) o.push({ p: H(k[i]), top: true }); if (lo) o.push({ p: Lo(k[i]), top: false }); }
+  return o;
+}
+// ---------- levels: swings of every TF + Fibonacci of the last big 4h leg + MA200, merged into zones ----------
+export function levels({ k15, k1h, k4h, k1d }) {
+  const raw = [], add = (p, w, tag) => { if (p > 0) raw.push({ p, w, tag }); };
+  const sw = (k, w, last, wt, tf) => { if (k?.length > 2 * w + 5) for (const x of pivots(k, w, last)) add(x.p, wt, tf + (x.top ? ' врв' : ' дно')); };
+  sw(k15, 3, 96, 1, '15m'); sw(k1h, 3, 168, 2, '1h'); sw(k4h, 3, 180, 3, '4h'); sw(k1d, 2, 90, 4, '1d');
+  if (k4h?.length >= 30) {                                             // the leg between the highest and the lowest point of 7 days
+    const z = k4h.slice(-42); let hi = 0, lo = 0; z.forEach((b, i) => { if (H(b) > H(z[hi])) hi = i; if (Lo(b) < Lo(z[lo])) lo = i; });
+    const a = H(z[hi]), b = Lo(z[lo]), up = lo < hi;
+    if (a / b > 1.05) for (const f of [0.236, 0.382, 0.5, 0.618, 0.786]) add(up ? a - (a - b) * f : b + (a - b) * f, f === 0.236 || f === 0.786 ? 1 : 1.5, 'Fib ' + String(f).slice(1));
+  }
+  add(sma(k1h || [], 200), 1.5, '1h MA200'); add(sma(k4h || [], 200), 2, '4h MA200');
+  const A = atr(k1h?.length > 15 ? k1h : k15), tol = A * 0.35; raw.sort((x, y) => x.p - y.p);
+  const out = []; for (const x of raw) { const z = out.at(-1);
+    if (z && x.p - z.hi <= tol && x.p - z.lo <= A * 1.2) { z.hi = x.p; z.items.push(x); } else out.push({ lo: x.p, hi: x.p, items: [x] }); }
+  // repeated touches of one TF add half, a zone with several TFs is stronger than many small swings
+  return out.map(z => { const by = {}; for (const i of z.items) { const t = i.tag.split(' ')[0] + (i.tag.includes('MA') ? 'm' : ''); (by[t] ||= []).push(i.w); }
+    const w = Object.values(by).reduce((s, a) => s + a[0] + Math.min(a.length - 1, 3) * a[0] * 0.5, 0);
+    const tags = [...new Set(z.items.sort((x, y) => y.w - x.w).map(i => i.tag))].slice(0, 2); return { lo: z.lo, hi: z.hi, w, tags }; });
+}
+export const STRONG = 3;
+
+// ---------- one plan for one entry ----------
+// px is given only for an OPEN position: its stop must still be behind the current price and its targets in front of it.
+export function build({ side, entry, lv, k15, tick = 0, R = 0, board = null, px = 0 }) {
+  const L = side === 'L', d = L ? 1 : -1, a = atr(k15); if (!(entry > 0) || !(a > 0)) return null;
+  const near = z => L ? z.lo : z.hi, far = z => L ? z.hi : z.lo;       // near = the edge met first when price moves in the trade direction
+  // SL behind the nearest zone of weight >= 2 that leaves room for noise; a stop tighter than 1.5 ATR15 is a coin flip
+  const min = Math.max(1.5 * a, entry * 0.008);
+  const under = lv.filter(z => z.w >= 2 && (entry - near(z)) * d + 0.3 * a >= min && (entry - far(z)) * d > -0.2 * a && (!px || (px - near(z)) * d > 0.4 * a)).sort((x, y) => (near(y) - near(x)) * d);
+  let sl = 0, src = '';
+  if (board && (entry - board.sl) * d > 0 && (!px || (px - board.sl) * d > 0)) { sl = board.sl; src = 'табла'; }
+  else if (under[0]) { sl = near(under[0]) - d * 0.3 * a; src = (L ? 'под ' : 'над ') + under[0].tags.join(' + '); }
+  else return null;
+  sl = roundTick(sl, tick); const risk = Math.abs(entry - sl); if (!(risk > 0) || risk / entry > 0.12) return null;
+  const rr = p => (p - entry) * d / risk, from = px || entry, ahd = p => (p - from) * d / risk;      // rr = from the entry, ahd = still to go
+  // TP1 just in front of the first strong zone, whatever the R is: that is where the price has to prove itself.
+  // Nothing strong within 3R: the first lighter zone from 1.5R on, else 2.5R. TP2 = the next zone, at most 6R away.
+  const ahead = lv.filter(z => (near(z) - from) * d > 0.5 * a).sort((x, y) => (near(x) - near(y)) * d), front = z => near(z) - d * 0.15 * a, bt = (board?.t || []).filter(t => ahd(t) > 0.5);
+  let w1 = ahead.find(z => z.w >= STRONG); if (w1 && ahd(front(w1)) > 3) w1 = null;
+  w1 ||= ahead.find(z => z.w >= 1.5 && ahd(front(z)) >= 1.5 && ahd(front(z)) <= 3);
+  let tp1 = w1 ? front(w1) : bt[0] || from + d * 2.5 * risk;
+  const w2 = ahead.find(z => z.w >= 1.5 && ahd(front(z)) >= ahd(tp1) + 0.8 && ahd(front(z)) <= Math.max(6, ahd(tp1) + 1.5));
+  let tp2 = w2 ? front(w2) : bt.find(t => ahd(t) > ahd(tp1) + 0.8) || from + d * (ahd(tp1) + 2) * risk;
+  tp1 = roundTick(tp1, tick); tp2 = roundTick(tp2, tick);
+  return { entry, sl, src, pct: risk / entry * 100, tp1, tp2: tp2 > 0 ? tp2 : 0, r1: rr(tp1), r2: rr(tp2), wall1: w1 ? w1.tags.join(' + ') : '', wall2: w2 ? w2.tags.join(' + ') : '', size: R > 0 ? sizeFor(entry, sl, R) : null };
+}
+
+// ---------- context: + for, - against, 0 neutral. No data = no check, never a silent plus. ----------
+export function context({ side, k15, k1h, k4h, btc1h, oi, fr, frH = 8, opp }) {
+  const d = side === 'L' ? 1 : -1, out = [], put = (v, t) => out.push({ v, t });
+  const trend = (k, n) => { const m = sma(k, n), p = sma(k, n, 5); if (m == null || p == null) return null; const x = C(k.at(-1)); return x > m && m >= p ? 1 : x < m && m <= p ? -1 : 0; };
+  const T = (k, n, name) => { const t = k ? trend(k, n) : null; if (t != null) put(t * d, `${name} ${t > 0 ? '↑' : t < 0 ? '↓' : '→'}`); };
+  T(k1h, 25, '1h'); T(k4h, 25, '4h'); if (btc1h) T(btc1h, 25, 'BTC 1h');
+  if (oi?.length >= 25) {                                              // 15m points, coins: 6h change read together with the price
+    const o = (oi.at(-1) / oi.at(-25) - 1) * 100, p = (C(k15.at(-1)) / C(k15.at(-25)) - 1) * 100 * d;
+    put(o >= 2 && p > 0 ? 1 : o >= 2 && p < 0 ? -1 : o <= -3 && p > 0 ? -1 : 0, `OI 6h ${o >= 0 ? '+' : ''}${o.toFixed(1)}%`); }
+  const z = k15.slice(-8), v = z.reduce((s, b) => s + +b[5], 0), tb = z.reduce((s, b) => s + +b[9], 0);
+  if (v > 0 && z.every(b => b[9] != null)) { const q = tb / v * 100, x = (q - 50) * d; put(x >= 2 ? 1 : x <= -2 ? -1 : 0, `taker купува ${q.toFixed(0)}%`); }
+  if (fr != null) { const h = fr * 100 / frH * d; put(h >= 0.01 ? -1 : h <= -0.01 ? 1 : 0, `FR ${(fr * 100).toFixed(3)}%/${frH}h`); }
+  const m = sma(k15, 25), a = atr(k15); if (m && a > 0) { const x = (C(k15.at(-1)) - m) * d / a; if (x >= 3) put(-1, `прегреано (${x.toFixed(1)} ATR)`); }
+  if (opp) put(-2, 'спротивен сигнал');
+  return out;
+}
+
+// ---------- the answer ----------
+// ask = entry typed by the user or of an open position (fixed: true). Without it: the current price, plus a better limit if there is one.
+export function smartPlan(x) {
+  const { side, px, ask = 0, fixed = false, k15, tick = 0, R = 0, board = null } = x;
+  if (!(k15?.length >= 40) || !(px > 0)) return null;
+  const L = side === 'L', d = L ? 1 : -1, lv = levels(x), a = atr(k15), ctx = context(x), sum = ctx.reduce((s, c) => s + c.v, 0);
+  const mk = e => build({ side, entry: e, lv, k15, tick, R, board, px: fixed ? px : 0 }), now = mk(ask || px);
+  let better = null;
+  if (!fixed) {                                                        // the front edge of a strong zone behind the price, at most 4 ATR1h away
+    const reach = 4 * atr(x.k1h?.length > 15 ? x.k1h : k15), ref = ask || px;
+    for (const z of lv.filter(z => z.w >= STRONG && (ref - (L ? z.hi : z.lo)) * d > 0.4 * a && (ref - (L ? z.hi : z.lo)) * d <= reach).sort((p, q) => ((L ? q.hi : q.lo) - (L ? p.hi : p.lo)) * d).slice(0, 3)) {
+      const b = mk(roundTick((L ? z.hi : z.lo) + d * 0.1 * a, tick)); if (b && b.r1 >= MIN_R1 && (!now || b.r1 >= now.r1 + 0.4)) { better = { ...b, zone: z.tags.join(' + ') }; break; } }
+  }
+  const against = ctx.filter(c => c.v < 0).length;
+  const grade = !now ? 'NO' : now.r1 >= MIN_R1 && sum >= 2 && against <= 1 ? 'GO' : now.r1 >= MIN_R1 && sum >= 0 ? 'OK' : 'WAIT';
+  return { now, better, ctx, sum, grade, against };
+}
+
+// ---------- forward test of the proposals ----------
+// 50% at TP1, then the stop goes to the entry and the rest runs to TP2. One bar touching both sides counts as the worse one.
+export const FILL_H = 12, HOLD_H = 72;
+export function resolve(t, k15, now) {
+  const d = t.side === 'L' ? 1 : -1, risk = Math.abs(t.e - t.sl), rr = p => (p - t.e) * d / risk; let filled = t.mkt ? t.t : 0, half = false;
+  for (const b of k15) {
+    if (+b[0] < t.t) continue; const adv = d > 0 ? Lo(b) : H(b), fav = d > 0 ? H(b) : Lo(b);
+    let first = false;
+    if (!filled) { if (+b[0] > t.t + FILL_H * 3600e3) return { res: 'NOFILL', R: 0 }; if ((adv - t.e) * d <= 0) { filled = +b[0]; first = true; } else continue; }
+    if (!half) {
+      if ((adv - t.sl) * d <= 0) return { res: 'SL', R: -1 };
+      if (!first && (fav - t.tp1) * d >= 0) { half = true; if (!(t.tp2 > 0)) return { res: 'TP1', R: rr(t.tp1) }; if ((fav - t.tp2) * d >= 0) return { res: 'TP2', R: (rr(t.tp1) + rr(t.tp2)) / 2 }; continue; }
+    } else { if ((adv - t.e) * d <= 0) return { res: 'TP1', R: rr(t.tp1) / 2 }; if ((fav - t.tp2) * d >= 0) return { res: 'TP2', R: (rr(t.tp1) + rr(t.tp2)) / 2 }; }
+    if (+b[0] - filled >= HOLD_H * 3600e3) { const e = rr(C(b)); return { res: 'TIME', R: half ? (rr(t.tp1) + e) / 2 : e }; }
+  }
+  return !filled && now > t.t + (FILL_H + 1) * 3600e3 ? { res: 'NOFILL', R: 0 } : null;
+}
+export function stats(list) {
+  const g = {}; for (const t of list) if (t.res && t.res.res !== 'NOFILL') (g[t.g] ||= []).push(t.res);
+  const row = a => ({ n: a.length, win: a.filter(x => x.R > 0).length, avg: a.reduce((s, x) => s + x.R, 0) / a.length });
+  return { open: list.filter(t => !t.res).length, nofill: list.filter(t => t.res?.res === 'NOFILL').length, all: Object.values(g).flat().length ? row(Object.values(g).flat()) : null, by: Object.fromEntries(Object.entries(g).map(([k, a]) => [k, row(a)])) };
+}

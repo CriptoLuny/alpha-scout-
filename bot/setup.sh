@@ -20,6 +20,7 @@ curl -fsSL "$RAW/ascout-bot.mjs" -o ascout-bot.mjs
 curl -fsSL "$RAW/continuity.mjs" -o continuity.mjs   # 🧭 КОНТИНУИТЕТ (bot v1.9)
 curl -fsSL "$RAW/dossier.mjs" -o dossier.mjs   # 🔎 ДОСИЕ (2026-12-21)
 curl -fsSL "$RAW/guard.mjs" -o guard.mjs   # 🛡 ЧУВАР + 📏 1R (2026-12-24)
+curl -fsSL "$RAW/planner.mjs" -o planner.mjs   # 📐 ПЛАНЕР (2026-12-24)
 curl -fsSL "$RAW/igsync.js"      -o igsync.js        # 🟢 IGN SYNC engine (bot v2.0)
 curl -fsSL "$RAW/package.json"   -o package.json
 
