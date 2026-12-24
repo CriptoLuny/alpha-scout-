@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-24T06:15:26.093Z",
- "generatedSk": "2026-12-24 07:15",
+ "generated": "2026-12-24T07:15:25.796Z",
+ "generatedSk": "2026-12-24 08:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 34,
-  "CT": 27,
+  "CT": 28,
+  "PALI": 33,
   "DMP": 10,
   "IGN": 27,
   "CLEAN15": 12,
@@ -28,6 +28,36 @@
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798095600000,
+   "sk": "2026-12-24 08:00",
+   "type": "CT",
+   "coin": "AGT",
+   "phase": "IGNITE",
+   "from": "PAUSE",
+   "px": 0.03941,
+   "brkLvl": 0.03883,
+   "brkVolX": 3.30644,
+   "oi24Pct": 2.89304,
+   "oi24UsdPct": 16.3858,
+   "oiPkPct": 0.0455085,
+   "leg14d": 0.698254,
+   "l0": 0.02406,
+   "peak": 0.04086,
+   "retr": 0.0863095,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-12 21:00 NEWBASE",
+    "12-13 11:00 IGNITE",
+    "12-13 18:00 NEWBASE",
+    "12-21 22:00 PAUSE",
+    "12-22 12:00 PULLBACK",
+    "12-23 09:00 PAUSE",
+    "12-24 08:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798092203888,
    "sk": "2026-12-24 07:03",
@@ -2780,31 +2810,6 @@
    "htf1D": 0,
    "vol24": 64203726,
    "sent": false
-  },
-  {
-   "t": 1797923371439,
-   "sk": "2026-12-22 08:09",
-   "type": "PALI",
-   "side": "L",
-   "coin": "ZEST",
-   "px": 0.114,
-   "score": 72,
-   "chg24": 19.975,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0387633,
-   "d15": 0.0535228,
-   "baseLo": 0.08743,
-   "baseHi": 0.1014,
-   "volX": 31.4454,
-   "barX": 55.0824,
-   "brk": 0.0768245,
-   "oiPct": 2.53611,
-   "taker": 0.516414,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2965,24 +2970,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797923371439,
-    "sk": "2026-12-22 08:09",
-    "type": "PALI",
-    "coin": "ZEST",
-    "px": 0.114,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0426316,
-     "dn": -0.109386,
-     "end": -0.0350877
-    }
-   },
    {
     "t": 1797927360978,
     "sk": "2026-12-22 09:16",
@@ -3550,7 +3537,7 @@
     "SL": 8
    },
    "alarms": {
-    "n": 32,
+    "n": 31,
     "TP": 3,
     "SL": 11
    }
