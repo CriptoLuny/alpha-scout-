@@ -281,7 +281,7 @@ async function cleanCycle() {
     const L = r.best === 'L', sd = L ? r.L : r.S, g = suGate(r, L ? 'bull' : 'bear');
     const sig = S.signals.find(s => s.coin === r.coin);
     rows.push({ coin: r.coin, grade: r.grade, side: r.best, mode: sd.mode, entry: f(sd.entry), et: sd.entryType, sl: f(sd.sl), slAtr: sd.slAtr,
-      tp1: f(sd.tp1), rr: sd.rr, tp2: f(sd.tp2), entryN: sd.entry, slN: sd.sl, lev: sd.maxLev, flags: sd.flags || [], go: g.status, why: g.why || [],
+      tp1: f(sd.tp1), rr: sd.rr, tp2: f(sd.tp2), entryN: sd.entry, slN: sd.sl, tpN: [sd.tp1, sd.tp2], lev: sd.maxLev, flags: sd.flags || [], go: g.status, why: g.why || [],
       trend: r.st?.trend || '', votes: r.st?.votes ?? '', loc: r.st?.loc || '', closeT: r.barT + 15 * 60e3,
       score: sig?.score ?? null, alpha: isAlpha(r.coin), fav: isFav(r.coin) });
   }
@@ -462,7 +462,7 @@ function card(x) {
   const sz = sizeTxt(x.entryN, x.slN); if (sz) t += '\n' + sz;
   if (x.flags.length) t += `\n🚩 ${esc(x.flags.join(' · '))}`;
   if (x.go !== 'GO' && x.why.length) t += `\n⛔ ${esc(x.why.join(' · '))}`;
-  t += '\n' + binLinks(x.coin, { label: 'C15' + x.grade, side: L ? 'L' : 'S', t: x.closeT || x.t0 || Date.now() });
+  t += '\n' + binLinks(x.coin, { label: 'C15' + x.grade, side: L ? 'L' : 'S', t: x.closeT || x.t0 || Date.now() }, x.slN > 0 ? { side: x.side, e: x.entryN, sl: x.slN, tp: x.tpN } : null);
   return t;
 }
 const head = r => `<b>αSCOUT ${esc(state.lastFull?.ver || '')} ${esc(state.lastFull?.code || '')}</b> · 15m ${hhmm(r.rows[0]?.closeT || Date.now())} · A${r.k.A} B${r.k.B} / ${r.k.n}`;
@@ -529,9 +529,11 @@ const fp = p => !(p > 0) ? '—' : p >= 1000 ? p.toFixed(1) : p >= 1 ? p.toFixed
 // 2026-11-27-b: 📈 link opens charts.html on 15m with this alarm drawn as a marker on its bar (label~L|S~ms)
 const chartUrl = (c, label, side, ms) => CFG.pageUrl.replace(/\/?$/, '/') + 'charts.html?tf=15m&s=' + encodeURIComponent(c + 'USDT') +
   (ms > 0 ? '&mk=' + encodeURIComponent(label + '~' + side + '~' + Math.round(ms)) : '');
+// 📐 2026-12-24: #pl= draws entry / SL / TP on charts.html. After the #, so the web server never gets the numbers. T = open position, P = plan.
+const plHash = z => z && z.e > 0 ? '#pl=' + encodeURIComponent([z.open ? 'T' : 'P', z.side, +(+z.e).toPrecision(7), z.sl > 0 ? +(+z.sl).toPrecision(7) : '', (z.tp || []).filter(v => v > 0).map(v => +(+v).toPrecision(7)).join(','), Math.round(z.t || Date.now())].join('~')) : '';
 // href is HTML-escaped (&amp;) and the label is a plain ASCII code (charts.html turns it back into the emoji label):
 // a raw '&' and emoji in the href made the link unclickable in Telegram Desktop/Web
-const binLinks = (c, mk) => `<a href="${esc(chartUrl(c, mk?.label || '', mk?.side || 'L', mk?.t || 0))}">📈 Графикон</a> · <a href="https://www.binance.com/en/futures/${c}USDT">Binance</a> · <a href="https://app.binance.com/en/futures/${c}USDT">📱 App</a> · <a href="${esc(LEGEND_URL + '?symbol=' + c + 'USDT&exchange=Binance')}">🧭 Legend</a>`;
+const binLinks = (c, mk, pl) => `<a href="${esc(chartUrl(c, mk?.label || '', mk?.side || 'L', mk?.t || 0) + plHash(pl))}">📈 Графикон${pl ? ' 📐' : ''}</a> · <a href="https://www.binance.com/en/futures/${c}USDT">Binance</a> · <a href="https://app.binance.com/en/futures/${c}USDT">📱 App</a> · <a href="${esc(LEGEND_URL + '?symbol=' + c + 'USDT&exchange=Binance')}">🧭 Legend</a>`;
 // 2026-12-10: CoinGlass link -> BigT's Legend workspace on the coin (coinglass.com/tv retires 31.12.2026)
 const LEGEND_URL = process.env.LEGEND_URL || 'https://legend.coinglass.com/chart/uHuDlgcx';
 // 2026-11-28: '📱 App' = Binance universal link (app.binance.com): opens the Binance app on a phone that has it, the web on a PC
@@ -1139,7 +1141,7 @@ async function boardCycle(force = false) {
     bd.seeded = true; bd.last = Date.now(); save();
     log('board', b.week, b.items.length, 'coins,', out.length, 'alerts');
     if (out.length && state.boardOn !== false && !inQuiet() && Date.now() >= state.muteUntil)
-      await send(out.map(o => `🪜 ${bdLine(o.x, o.p, o.st)}\n${esc(o.x.w || '')}\n${BD_HINT[o.st]}${o.st === 'ZONE' && sizeTxt(o.p, o.x.sl) ? '\n' + sizeTxt(o.p, o.x.sl) : ''}\n${binLinks(o.x.c)}`).join('\n\n') + `\n\n<a href="${BOARD_PAGE()}">🪜 Табла</a>`);
+      await send(out.map(o => `🪜 ${bdLine(o.x, o.p, o.st)}\n${esc(o.x.w || '')}\n${BD_HINT[o.st]}${o.st === 'ZONE' && sizeTxt(o.p, o.x.sl) ? '\n' + sizeTxt(o.p, o.x.sl) : ''}\n${binLinks(o.x.c, null, { side: o.x.s, e: o.st === 'ZONE' ? o.p : bdMid(o.x), sl: o.x.sl, tp: o.x.t })}`).join('\n\n') + `\n\n<a href="${BOARD_PAGE()}">🪜 Табла</a>`);
   } catch (e) { log('board', e.message); }
   finally { bdBusy = false; }
 }
@@ -1385,7 +1387,7 @@ async function handle(text) {
       const e = mine ? mine.entry : +String(pr || '').replace(',', '.') || 0;
       const pl = await planGet(coinArg, s, e, mine?.mark);
       if (!pl) return send(`❌ ${esc(coinArg)}USDT: нема податоци`);
-      return send(`<b>${esc(coinArg)}</b> ${sideTxt(s)} · влез ${fp(e || pl.px)}${mine ? ' (отворена)' : ''}\n${planText(pl, e || pl.px, mine ? mine.qty * mine.entry : 0)}\n${binLinks(coinArg)}`);
+      return send(`<b>${esc(coinArg)}</b> ${sideTxt(s)} · влез ${fp(e || pl.px)}${mine ? ' (отворена)' : ''}\n${planText(pl, e || pl.px, mine ? mine.qty * mine.entry : 0)}\n${binLinks(coinArg, null, pl.sl ? { side: s, e: e || pl.px, sl: pl.sl, tp: [pl.tp1, pl.tp2] } : null)}`);
     }
     case '/guard': {
       if (/^(off|on)$/i.test(argRaw || '')) { state.guard.on = /^on$/i.test(argRaw); save(); return send('🛡 Чувар: ' + (state.guard.on ? 'ON' : 'OFF')); }
@@ -1475,6 +1477,7 @@ function grdSignals() {
     name: `🪜 табла · зона ${fp(x.z[0])}–${fp(x.z[1])} · SL ${fp(x.sl)} · цел ${fp(x.t[0])}`, id: `board:${bd.week}:${x.s}` }));
   return plan.concat(live);
 }
+const posPl = (p, algo) => ({ open: true, side: p.side, e: p.entry, sl: GRD.riskOf(p, GRD.stopsFor(p, algo)).near, tp: GRD.tpsFor(p, algo), t: state.guard.pos[p.c + ':' + p.side]?.t0 });
 const sideTxt = s => s === 'L' ? 'лонг' : 'шорт';
 // 📐 SL / TP / size proposal: closed 15m bars + the board plan of the same side
 let tickMap = null, tickAt = 0;
@@ -1525,7 +1528,7 @@ async function guardCycle() {
     if (al.length && state.chatId && state.guard.on !== false && !inQuiet() && Date.now() >= state.muteUntil) {
       for (const a of al) if (a.kind === 'PLAN' || (a.kind === 'NOSL' && !al.some(z => z.kind === 'PLAN' && z.key === a.key))) a.plan = await planGet(a.p.c, a.p.side, a.p.entry, a.p.mark).catch(() => null);
       for (const a of al) GRD.mark(state.guard, a);
-      await send(al.map(a => grdText(a) + '\n' + binLinks(a.p.c)).join('\n\n'));
+      await send(al.map(a => grdText(a) + '\n' + binLinks(a.p.c, null, a.plan?.sl ? { side: a.p.side, e: a.p.entry, sl: a.plan.sl, tp: [a.plan.tp1, a.plan.tp2] } : posPl(a.p, snap.algo))).join('\n\n'));
     }
   } catch (e) {
     state.guard.err = e.message; log('guard', e.message);
@@ -1540,7 +1543,7 @@ function guardText() {
   if (state.guard.err) return top + '\n⚠️ ' + esc(state.guard.err);
   if (!grdLast) return top + '\nПрва проверка за ~1 мин.';
   const rows = grdLast.positions.map(p => { const r = GRD.riskOf(p, GRD.stopsFor(p, grdLast.algo));
-    return `<b>${esc(p.c)}</b> ${sideTxt(p.side)} · PnL ${usd(p.pnl)}${R ? ` (${(p.pnl / R).toFixed(1)}R)` : ''} · ${r.covered >= 0.98 ? `стоп ${fp(r.near)}${r.far !== r.near ? '/' + fp(r.far) : ''} → ${r.loss > 0 ? 'губиш ' + usd(r.loss) : 'заклучено ' + usd(-r.loss)}${R ? ` (${(r.loss > 0 ? r.loss / R : -r.loss / R).toFixed(1)}R)` : ''}` : r.trail ? 'trailing стоп' : r.covered > 0 ? `⚠ стоп само на ${(r.covered * 100).toFixed(0)}%` : '⚠ нема стоп'}`; });
+    return `<a href="${esc(chartUrl(p.c, '', p.side, 0) + plHash(posPl(p, grdLast.algo)))}"><b>${esc(p.c)}</b> 📐</a> ${sideTxt(p.side)} · PnL ${usd(p.pnl)}${R ? ` (${(p.pnl / R).toFixed(1)}R)` : ''} · ${r.covered >= 0.98 ? `стоп ${fp(r.near)}${r.far !== r.near ? '/' + fp(r.far) : ''} → ${r.loss > 0 ? 'губиш ' + usd(r.loss) : 'заклучено ' + usd(-r.loss)}${R ? ` (${(r.loss > 0 ? r.loss / R : -r.loss / R).toFixed(1)}R)` : ''}` : r.trail ? 'trailing стоп' : r.covered > 0 ? `⚠ стоп само на ${(r.covered * 100).toFixed(0)}%` : '⚠ нема стоп'}`; });
   return `${top} · ${hhmm(grdLast.t)}\n\n${rows.join('\n') || 'Нема отворени позиции.'}`;
 }
 

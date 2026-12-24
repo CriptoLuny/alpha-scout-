@@ -38,6 +38,12 @@ export function stopsFor(pos, algo) {
     .map(o => ({ px: o.orderType === 'TRAILING_STOP_MARKET' ? 0 : num(o.triggerPrice), trail: o.orderType === 'TRAILING_STOP_MARKET',
       qty: String(o.closePosition) === 'true' ? pos.qty : num(o.quantity) }));
 }
+// take-profit triggers of the position, nearest first (only for drawing it on the chart)
+export function tpsFor(pos, algo) {
+  const close = pos.side === 'L' ? 'SELL' : 'BUY', dir = pos.side === 'L' ? 1 : -1;
+  return [...new Set((algo || []).filter(o => o.symbol === pos.sym && o.side === close && (o.positionSide || 'BOTH') === pos.ps && /^TAKE_PROFIT/.test(o.orderType)).map(o => num(o.triggerPrice)))]
+    .filter(v => (v - pos.entry) * dir > 0).sort((a, b) => (a - b) * dir).slice(0, 4);
+}
 // covered = share of the position with a fixed stop; loss = loss from entry if every fixed stop fills at its trigger
 export function riskOf(pos, stops) {
   const dir = pos.side === 'L' ? 1 : -1;
