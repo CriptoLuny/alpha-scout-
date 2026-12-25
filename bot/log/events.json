@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T19:00:26.240Z",
- "generatedSk": "2026-12-25 20:00",
+ "generated": "2026-12-25T19:15:24.152Z",
+ "generatedSk": "2026-12-25 20:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,7 +20,7 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "PALI": 39,
-  "CT": 20,
+  "CT": 21,
   "CLEAN15": 15,
   "IGN": 26,
   "DMP": 5,
@@ -51,6 +51,36 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
+  },
+  {
+   "t": 1798225200000,
+   "sk": "2026-12-25 20:00",
+   "type": "CT",
+   "coin": "USELESS",
+   "phase": "IGNITE",
+   "from": "PAUSE",
+   "px": 0.12428,
+   "brkLvl": 0.12285,
+   "brkVolX": 4.08907,
+   "oi24Pct": 0.973337,
+   "oi24UsdPct": 9.6314,
+   "oiPkPct": -14.8718,
+   "leg14d": 0.926144,
+   "l0": 0.07122,
+   "peak": 0.13718,
+   "retr": 0.195573,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-19 23:00 TREND",
+    "12-21 01:00 PAUSE",
+    "12-22 09:00 PULLBACK",
+    "12-22 23:00 PAUSE",
+    "12-23 04:00 PULLBACK",
+    "12-23 22:00 PAUSE",
+    "12-25 20:00 IGNITE"
+   ],
+   "sent": true
   },
   {
    "t": 1798221660926,
