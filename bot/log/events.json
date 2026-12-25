@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T16:30:23.966Z",
- "generatedSk": "2026-12-25 17:30",
+ "generated": "2026-12-25T17:45:23.526Z",
+ "generatedSk": "2026-12-25 18:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 39,
+  "PALI": 38,
   "CT": 21,
   "CLEAN15": 15,
   "IGN": 26,
@@ -2638,31 +2638,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798045812897,
-   "sk": "2026-12-23 18:10",
-   "type": "PALI",
-   "side": "L",
-   "coin": "TLM",
-   "px": 0.0007924,
-   "score": 66,
-   "chg24": 19.716,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": -0.0241336,
-   "d15": 0.143135,
-   "baseLo": 0.0006557,
-   "baseHi": 0.0007141,
-   "volX": 7.65933,
-   "barX": 40.7808,
-   "brk": 0.0106428,
-   "oiPct": 7.35742,
-   "taker": 0.430345,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2834,27 +2809,23 @@
     "res": "NONE",
     "tp2hit": false,
     "R": 0.7
+   },
+   {
+    "t": 1798200900000,
+    "sk": "2026-12-25 13:15",
+    "coin": "VELVET",
+    "side": "L",
+    "gate": "B·мал flush",
+    "entry": 0.06351,
+    "sl": 0.0630287,
+    "tp1": 0.06407,
+    "tp2": 0.06431,
+    "res": "TP1",
+    "tp2hit": true,
+    "R": 1.66
    }
   ],
   "alarms": [
-   {
-    "t": 1798045812897,
-    "sk": "2026-12-23 18:10",
-    "type": "PALI",
-    "coin": "TLM",
-    "px": 0.0007924,
-    "sim": {
-     "v": "P",
-     "res": "TP1",
-     "tp2hit": false,
-     "R": 3.68
-    },
-    "after4h": {
-     "up": 0.0446744,
-     "dn": -0.0976779,
-     "end": -0.0323069
-    }
-   },
    {
     "t": 1798051692907,
     "sk": "2026-12-23 19:48",
@@ -3412,18 +3383,36 @@
      "dn": -0.301663,
      "end": -0.156635
     }
+   },
+   {
+    "t": 1798187590445,
+    "sk": "2026-12-25 09:33",
+    "type": "PALI",
+    "coin": "GWEI",
+    "px": 0.01612,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.028536,
+     "dn": -0.0707196,
+     "end": 0.0217122
+    }
    }
   ],
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 12,
-    "TP": 2,
+    "n": 13,
+    "TP": 3,
     "SL": 5
    },
    "alarms": {
     "n": 32,
-    "TP": 5,
+    "TP": 4,
     "SL": 5
    }
   }
