@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T01:30:23.750Z",
- "generatedSk": "2026-12-25 02:30",
+ "generated": "2026-12-25T02:15:24.420Z",
+ "generatedSk": "2026-12-25 03:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,44 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 23,
   "PALI": 34,
   "RUN": 3,
   "CLEAN15": 14,
-  "CT": 22,
   "DMP": 5,
-  "IGN": 27,
-  "GASI": 1
+  "IGN": 27
  },
  "events": [
+  {
+   "t": 1798164000000,
+   "sk": "2026-12-25 03:00",
+   "type": "CT",
+   "coin": "FRAX",
+   "phase": "NEWBASE",
+   "from": "PAUSE",
+   "px": 0.3534,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": 9.44612,
+   "oi24UsdPct": 23.8497,
+   "oiPkPct": -39.0846,
+   "leg14d": 1.739,
+   "l0": 0.1613,
+   "peak": 0.4418,
+   "retr": 0.315152,
+   "baseLo": 0.3031,
+   "baseHi": 0.3769,
+   "story": [
+    "12-21 06:00 IGNITE",
+    "12-21 13:00 TREND",
+    "12-21 19:00 PAUSE",
+    "12-23 15:00 NEWBASE",
+    "12-24 00:00 PULLBACK",
+    "12-24 15:00 PAUSE",
+    "12-25 03:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798161987404,
    "sk": "2026-12-25 02:26",
@@ -2611,33 +2640,6 @@
     "12-23 05:00 GASI"
    ],
    "sent": true
-  },
-  {
-   "t": 1797991372781,
-   "sk": "2026-12-23 03:02",
-   "type": "GASI",
-   "side": "S",
-   "coin": "MIRA",
-   "px": 0.02618,
-   "score": 85,
-   "chg24": 12.554,
-   "sent": true,
-   "peak": 0.02854,
-   "legLow": 0.0231,
-   "leg": 0.235498,
-   "dd": 0.0795375,
-   "ddAtr": 4.53352,
-   "retr": 0.417279,
-   "barsNoHigh": 21,
-   "taker": 0.46073,
-   "obvDiv": true,
-   "adDiv": true,
-   "oiFromPeakPct": -10.3788,
-   "trapped": false,
-   "unwind": true,
-   "f236": 0.0272562,
-   "f382": 0.0264619,
-   "f5": 0.02582
   }
  ],
  "outcomes": {
@@ -2798,24 +2800,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1797991372781,
-    "sk": "2026-12-23 03:02",
-    "type": "GASI",
-    "coin": "MIRA",
-    "px": 0.02618,
-    "sim": {
-     "v": "A",
-     "res": "TP1",
-     "tp2hit": false,
-     "R": 0.15
-    },
-    "after4h": {
-     "up": 0.00343774,
-     "dn": -0.0271199,
-     "end": -0.0217723
-    }
-   },
    {
     "t": 1798001033211,
     "sk": "2026-12-23 05:43",
@@ -3383,8 +3367,8 @@
     "SL": 5
    },
    "alarms": {
-    "n": 32,
-    "TP": 5,
+    "n": 31,
+    "TP": 4,
     "SL": 5
    }
   }
