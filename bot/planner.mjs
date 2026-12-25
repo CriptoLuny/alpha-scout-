@@ -14,10 +14,10 @@ function pivots(k, w, last) {
   return o;
 }
 // ---------- levels: swings of every TF + Fibonacci of the last big 4h leg + MA200, merged into zones ----------
-export function levels({ k15, k1h, k4h, k1d }) {
+export function levels({ k15, k1h, k2h, k4h, k1d }) {
   const raw = [], add = (p, w, tag) => { if (p > 0) raw.push({ p, w, tag }); };
   const sw = (k, w, last, wt, tf) => { if (k?.length > 2 * w + 5) for (const x of pivots(k, w, last)) add(x.p, wt, tf + (x.top ? ' врв' : ' дно')); };
-  sw(k15, 3, 96, 1, '15m'); sw(k1h, 3, 168, 2, '1h'); sw(k4h, 3, 180, 3, '4h'); sw(k1d, 2, 90, 4, '1d');
+  sw(k15, 3, 96, 1, '15m'); sw(k1h, 3, 168, 2, '1h'); sw(k2h, 3, 180, 2.5, '2h'); sw(k4h, 3, 180, 3, '4h'); sw(k1d, 2, 90, 4, '1d');
   if (k4h?.length >= 30) {                                             // the leg between the highest and the lowest point of 7 days
     const z = k4h.slice(-42); let hi = 0, lo = 0; z.forEach((b, i) => { if (H(b) > H(z[hi])) hi = i; if (Lo(b) < Lo(z[lo])) lo = i; });
     const a = H(z[hi]), b = Lo(z[lo]), up = lo < hi;
@@ -37,7 +37,7 @@ export const STRONG = 3;
 // ---------- one plan for one entry ----------
 // px = current price, for an OPEN position and for a limit behind the price (a pullback): the stop is behind it and the targets in front of it.
 // A pullback target under the current price made no sense: the order is cancelled when the price reaches TP1 unfilled, so at once (EGLD 24.12).
-export function build({ side, entry, lv, k15, tick = 0, R = 0, board = null, px = 0 }) {
+export function build({ side, entry, lv, k15, tick = 0, R = 0, board = null, px = 0, stop = 0 }) {
   const L = side === 'L', d = L ? 1 : -1, a = atr(k15); if (!(entry > 0) || !(a > 0)) return null;
   const near = z => L ? z.lo : z.hi, far = z => L ? z.hi : z.lo;       // near = the edge met first when price moves in the trade direction
   // SL behind the nearest zone of weight >= 2 that leaves room for noise; a stop tighter than 1.5 ATR15 is a coin flip
@@ -45,7 +45,8 @@ export function build({ side, entry, lv, k15, tick = 0, R = 0, board = null, px 
   const under = lv.filter(z => z.w >= 2 && (entry - near(z)) * d + 0.3 * a >= min && (entry - far(z)) * d > -0.2 * a && (!px || (px - near(z)) * d > 0.4 * a)).sort((x, y) => (near(y) - near(x)) * d);
   let sl = 0, src = '';
   // the weekly board stop only when it is a usable distance away; a far one (EGLD: 1.92 for an entry at 2.42) must not hide the near structure
-  if (board && (entry - board.sl) * d > 0 && (entry - board.sl) * d / entry <= 0.08 && (!px || (px - board.sl) * d > 0)) { sl = board.sl; src = 'табла'; }
+  if (stop) { sl = stop; src = 'зад допирот'; }                         // auto.mjs brings its own stop
+  else if (board && (entry - board.sl) * d > 0 && (entry - board.sl) * d / entry <= 0.08 && (!px || (px - board.sl) * d > 0)) { sl = board.sl; src = 'табла'; }
   else if (under[0]) { sl = near(under[0]) - d * 0.3 * a; src = (L ? 'под ' : 'над ') + under[0].tags.join(' + '); }
   else return null;
   sl = roundTick(sl, tick); const risk = Math.abs(entry - sl); if (!(risk > 0) || risk / entry > 0.12) return null;
@@ -138,7 +139,7 @@ export function resolve(t, k15, now) {
   return !filled && now > t.t + (FILL_H + 1) * 3600e3 ? { res: 'NOFILL', R: 0 } : null;
 }
 // the same plan with the ladder of trader.mjs: 50% TP1, 25% TP2, the last 25% behind a climbing stop. Worse side first inside a bar.
-export function resolveLadder(t, k15, now) {
+export function resolveLadder(t, k15, now, open = false) {                    // open = true: also say where a running trade stands
   const d = t.side === 'L' ? 1 : -1, risk = Math.abs(t.e - t.sl), rr = p => (p - t.e) * d / risk; if (!(t.tp2 > 0)) return resolve(t, k15, now);
   const L = [t.tp1, t.tp2, ...(t.more || [])], rung = n => n <= L.length ? L[n - 1] : L.at(-1) + (n - L.length) * (t.tp2 - t.tp1);
   let filled = t.mkt ? t.t : 0, n = 0, got = 0, left = 1;
@@ -149,6 +150,7 @@ export function resolveLadder(t, k15, now) {
     if (!first) while (n < 100 && (fav - rung(n + 1)) * d >= 0) { n++; const q = n === 1 ? 0.5 : n === 2 ? 0.25 : 0; got += q * rr(rung(n)); left -= q; }
     if (+b[0] - filled >= HOLD_H * 3600e3) return { res: 'TIME', R: got + left * rr(C(b)) };
   }
+  if (open && filled) return { open: true, n, got, left, stop: n === 0 ? t.sl : n === 1 ? t.e : rung(n - 1) };
   return !filled && now > t.t + (FILL_H + 1) * 3600e3 ? { res: 'NOFILL', R: 0 } : null;
 }
 export function ladderStats(list) {            // only plans where both ways are finished: the same trades, two exits

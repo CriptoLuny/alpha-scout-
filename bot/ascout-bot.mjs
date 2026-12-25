@@ -19,6 +19,7 @@ let GRD = null, GRD_ERR = '';
 let PLN = null, TRD = null, TRD_ERR = '';
 try { GRD = await import('./guard.mjs'); PLN = await import('./planner.mjs'); } catch (e) { GRD_ERR = String(e && e.message || e).slice(0, 160); console.error('guard off:', GRD_ERR); }
 try { TRD = await import('./trader.mjs'); } catch (e) { TRD_ERR = String(e && e.message || e).slice(0, 160); console.error('trader off:', TRD_ERR); }
+let AUT = null; try { AUT = await import('./auto.mjs'); } catch (e) { console.error('auto off:', e?.message); }   // 🤖 paper only
 
 // ---------- ENV ----------
 const DIR = path.dirname(new URL(import.meta.url).pathname);
@@ -1282,6 +1283,7 @@ const HELP = [
   '/risk 64 2 — 📏 сметка и % ризик (големина во секој план) · /guard — 🛡 позиции и стопови · /guard off|on',
   '/plan BANK long 0.0128 — 📐 SL, TP и големина пред влез (без цена = сегашна) · /plan BANK — за отворена позиција · /planstats — колку биле добри',
   '/trade — 📝 нарачки со твоја потврда: копче 🟢 Активирај / ⏹ Исклучи, состојба, резултати · /cancel BANK — откажи влез што чека',
+  '/auto — 🤖 автоматски трејдови на хартија (без пари), извештај секоја вечер во 21:00 · /auto off|on',
   '/ct — 🧭 сите следени коини по фаза · /ct off|on — пораки за фаза',
   '/story XYZ — историја и фаза на коин',
   '/ctstats 14 — што следи по секоја фаза (72h)',
@@ -1408,6 +1410,12 @@ async function handle(text) {
       t.cancel = true; save(); return send(`⏳ Ја откажувам нарачката за ${esc(t.c)}...`);
     }
     case '/planstats': return send(planStatsText());
+    case '/auto': {
+      if (!AUT) return send('🤖 Авто: исклучено, фали auto.mjs');
+      const A = autoState(); if (/^live$/i.test(argRaw || '')) return send('🤖 Вистински режим не постои. Ова е само хартија, без пари.');
+      if (/^(off|on)$/i.test(argRaw || '')) { A.on = /^on$/i.test(argRaw); if (!A.on) A.sets = {}; save(); return send(A.on ? '🤖 Авто (хартија): ON' : '🤖 Авто (хартија): OFF. Нема нови влезови, отворените се бројат до крај.'); }
+      return send(AUT.report(A, Date.now(), esc) + (autoErr ? '\n⚠ Последните проверки не успеаја: ' + esc(autoErr) : ''));
+    }
     case '/guard': {
       if (/^(off|on)$/i.test(argRaw || '')) { state.guard.on = /^on$/i.test(argRaw); save(); return send('🛡 Чувар: ' + (state.guard.on ? 'ON' : 'OFF')); }
       await guardCycle(); return send(guardText());
@@ -1701,6 +1709,26 @@ function tradeText() {
     (done.length ? `\n\nЗавршени ${done.length}/30 · добивка ${(done.filter(t => t.pnl > 0).length / done.length * 100).toFixed(0)}% · вкупно ${R >= 0 ? '+' : ''}${R.toFixed(1)}R` : '');
 }
 
+// ---------- 🤖 АВТО НА ХАРТИЈА (2026-12-25) ----------
+// auto.mjs keeps the rule and the score. Public prices only: it never gets a key or the trade client, so it can not place an order.
+let autoErr = '', autoBad = 0;
+const autoState = () => state.auto ||= AUT.fresh(state.risk?.bal > 0 ? state.risk.bal : 50, Date.now());
+async function autoLoop() {
+  if (!AUT) return;
+  for (;;) {
+    const t = (Math.floor(Date.now() / BAR) + 1) * BAR; await sleep(t + 15e3 - Date.now()); const A = autoState();
+    try {
+      if (A.on || A.tr.some(x => !x.end)) {
+        const r = await AUT.scan(A, { t, skip: state.igsSkip, get: p => bget(FAPI + p) }); if (!r.ok) throw new Error('нема цени од Binance');
+        for (const x of r.opened) if (x.tk) log('auto open', x.c, x.side, x.e); autoErr = ''; autoBad = 0; }
+    } catch (e) { autoErr = e.message; log('auto', e.message); if (++autoBad === 8 && state.chatId && !inQuiet()) await send('🤖 Авто (хартија) не работи веќе 2 часа: ' + esc(e.message)); }
+    // one message a day, the first pass after 21:00 Skopje
+    const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Skopje' });
+    if (state.chatId && A.on && A.rep !== day && skMin() >= 21 * 60) { A.rep = day; await send(AUT.report(A, Date.now(), esc)); }
+    save();
+  }
+}
+
 // ---------- SCHEDULER ----------
 function nextEvent() {
   const now = Date.now(), base = Math.floor(now / BAR) * BAR, ev = [];
@@ -1759,4 +1787,5 @@ boardLoop();   // 🪜 2026-12-21
 guardLoop();   // 🛡 2026-12-24
 planLoop();    // 📐 2026-12-24
 tradeLoop();   // 📝 2026-12-24
+autoLoop();    // 🤖 2026-12-25
 igsLoop();

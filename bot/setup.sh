@@ -22,6 +22,7 @@ curl -fsSL "$RAW/dossier.mjs" -o dossier.mjs   # 🔎 ДОСИЕ (2026-12-21)
 curl -fsSL "$RAW/guard.mjs" -o guard.mjs   # 🛡 ЧУВАР + 📏 1R (2026-12-24)
 curl -fsSL "$RAW/planner.mjs" -o planner.mjs   # 📐 ПЛАНЕР (2026-12-24)
 curl -fsSL "$RAW/trader.mjs" -o trader.mjs   # 📝 НАРАЧКИ СО ПОТВРДА (2026-12-24)
+curl -fsSL "$RAW/auto.mjs" -o auto.mjs   # 🤖 АВТО НА ХАРТИЈА (2026-12-25)
 curl -fsSL "$RAW/igsync.js"      -o igsync.js        # 🟢 IGN SYNC engine (bot v2.0)
 curl -fsSL "$RAW/package.json"   -o package.json
 
