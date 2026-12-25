@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T00:00:31.473Z",
- "generatedSk": "2026-12-25 01:00",
+ "generated": "2026-12-25T00:15:22.622Z",
+ "generatedSk": "2026-12-25 01:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,8 +20,8 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "CLEAN15": 14,
+  "CT": 22,
   "PALI": 32,
-  "CT": 21,
   "DMP": 5,
   "IGN": 27,
   "RUN": 2,
@@ -58,6 +58,36 @@
    ],
    "why": [
     "шорт во поддршка · LOC15 AT-S 0.00337808 Fib.786+POC+swingL"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1798156800000,
+   "sk": "2026-12-25 01:00",
+   "type": "CT",
+   "coin": "CHILLGUY",
+   "phase": "IGNITE",
+   "from": "PAUSE",
+   "px": 0.007359,
+   "brkLvl": 0.007126,
+   "brkVolX": 31.6519,
+   "oi24Pct": 13.6497,
+   "oi24UsdPct": 18.1832,
+   "oiPkPct": 8.69295,
+   "leg14d": 0.510783,
+   "l0": 0.005147,
+   "peak": 0.007776,
+   "retr": 0.158615,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-02 17:00 BASE",
+    "12-09 12:00 BASE",
+    "12-15 14:00 IGNITE",
+    "12-17 08:00 PAUSE",
+    "12-17 19:00 IGNITE",
+    "12-18 01:00 PAUSE",
+    "12-25 01:00 IGNITE"
    ],
    "sent": true
   },
