@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T02:15:24.420Z",
- "generatedSk": "2026-12-25 03:15",
+ "generated": "2026-12-25T03:00:25.151Z",
+ "generatedSk": "2026-12-25 04:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,75 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 16,
   "CT": 23,
   "PALI": 34,
   "RUN": 3,
-  "CLEAN15": 14,
   "DMP": 5,
   "IGN": 27
  },
  "events": [
+  {
+   "t": 1798167600000,
+   "sk": "2026-12-25 04:00",
+   "type": "CLEAN15",
+   "coin": "CFG",
+   "side": "S",
+   "grade": "B",
+   "go": "GO",
+   "mode": "SWEEP",
+   "entry": "0.05805",
+   "et": "LIMIT",
+   "sl": "0.05842",
+   "slAtr": 1.01711,
+   "tp1": "0.05759",
+   "rr": 1.2161,
+   "tp2": "0.05682",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 0,
+   "loc": "AT-R",
+   "score": 11,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.12%)",
+    "TP1 1.2R делумно → TP2 3.3R"
+   ],
+   "why": [],
+   "sent": true
+  },
+  {
+   "t": 1798167600000,
+   "sk": "2026-12-25 04:00",
+   "type": "CLEAN15",
+   "coin": "ARPA",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.00709300",
+   "et": "MKT",
+   "sl": "0.00712857",
+   "slAtr": 0.64398,
+   "tp1": "0.00700600",
+   "rr": 2.44583,
+   "tp2": "0.00693300",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": -1,
+   "loc": "AT-S",
+   "score": 13,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.11%)"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 0.00709100 swingL"
+   ],
+   "sent": true
+  },
   {
    "t": 1798164000000,
    "sk": "2026-12-25 03:00",
@@ -3357,6 +3418,24 @@
      "dn": -0.0278756,
      "end": 0.0438764
     }
+   },
+   {
+    "t": 1798135747699,
+    "sk": "2026-12-24 19:09",
+    "type": "PALI",
+    "coin": "GALA",
+    "px": 0.000914,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.111597,
+     "dn": -0.0251641,
+     "end": 0.0897155
+    }
    }
   ],
   "sync": [],
@@ -3367,7 +3446,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 31,
+    "n": 32,
     "TP": 4,
     "SL": 5
    }
