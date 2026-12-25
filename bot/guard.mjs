@@ -160,3 +160,7 @@ export function client(key, secret, fetchFn = fetch) {
     },
   };
 }
+
+// 💰 (2026-12-25) a trade that ends above 3R net: 10% of its profit is put aside for Earn. Bookkeeping only, the bot moves no money.
+export const ASIDE_R = 3, ASIDE = 0.1;
+export const setAside = (pnl, oneR) => oneR > 0 && pnl / oneR > ASIDE_R ? Math.round(pnl * ASIDE * 100) / 100 : 0;

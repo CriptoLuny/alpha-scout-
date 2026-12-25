@@ -1698,6 +1698,7 @@ async function tradeLoop() {
   for (;;) { await sleep(trdOn() && trdActive().length ? 3000 : 5000); if (!trdOn() || !TK.live) continue;
     for (const t of trdActive()) { if (tapBusy) break; const ev = []; try { await TRD.step(tapi(), t, Date.now(), ev); t.errN = 0; }
       catch (e) { t.errN = (t.errN || 0) + 1; log('trade', t.c, e.message); if (t.errN === 5) ev.push(`🚨 <b>${esc(t.c)}</b>: не можам да ја следам нарачката (${esc(e.message)}). Провери стоп и позиција на Binance.`); }
+      if (t.st === 'DONE' && t.out === 'CLOSED' && t.as == null) { t.as = GRD.setAside(t.pnl, t.R); if (t.as) { state.pot = (state.pot || 0) + t.as; ev[ev.length - 1] += `\n💰 ${usd(t.as)} (10%) за Earn. Собрано овој месец: ${usd(state.pot)}`; } }
       save(); for (const z of ev) await send(z); } }
 }
 function tradeText() {
@@ -1706,7 +1707,7 @@ function tradeText() {
   const done = state.trades.filter(t => t.out === 'CLOSED'), R = done.reduce((s, t) => s + t.pnl / t.R, 0), nm = { SENDING: 'се проверува', WAIT: 'чека влез', OPEN: 'отворена' };
   return `📝 <b>НАРАЧКИ</b> ${state.tradeOn === true ? '🟢 АКТИВНИ' : '⏹ ИСКЛУЧЕНИ'} · ${TK.live ? '🔴 ВИСТИНСКИ' : '🧪 ПРОБА'}\nЛимити: 1R по трејд · ${TRD.MAX_POS} позиции · −${TRD.DAY_LOSS_R}R на ден\n` +
     (trdActive().map(t => `• <b>${esc(t.c)}</b> ${sideTxt(t.side)} ${t.e} · ${nm[t.st]} · SL ${t.cur || t.sl}${t.rung ? ` · 🪜 ${t.rung}` : ''}`).join('\n') || 'Нема активни.') +
-    (done.length ? `\n\nЗавршени ${done.length}/30 · добивка ${(done.filter(t => t.pnl > 0).length / done.length * 100).toFixed(0)}% · вкупно ${R >= 0 ? '+' : ''}${R.toFixed(1)}R` : '');
+    (done.length ? `\n\nЗавршени ${done.length}/30 · добивка ${(done.filter(t => t.pnl > 0).length / done.length * 100).toFixed(0)}% · вкупно ${R >= 0 ? '+' : ''}${R.toFixed(1)}R` : '') + (state.pot > 0 ? `\n💰 За Earn овој месец: ${usd(state.pot)}` : '');
 }
 
 // ---------- 🤖 АВТО НА ХАРТИЈА (2026-12-25) ----------
@@ -1722,8 +1723,12 @@ async function autoLoop() {
         const r = await AUT.scan(A, { t, skip: state.igsSkip, get: p => bget(FAPI + p) }); if (!r.ok) throw new Error('нема цени од Binance');
         for (const x of r.opened) if (x.tk) log('auto open', x.c, x.side, x.e); autoErr = ''; autoBad = 0; }
     } catch (e) { autoErr = e.message; log('auto', e.message); if (++autoBad === 8 && state.chatId && !inQuiet()) await send('🤖 Авто (хартија) не работи веќе 2 часа: ' + esc(e.message)); }
-    // one message a day, the first pass after 21:00 Skopje
     const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Skopje' });
+    // 💰 once a month: what the real trades have put aside. The transfer itself is the user's.
+    state.potMon ||= day.slice(0, 7);
+    if (state.chatId && state.potMon !== day.slice(0, 7) && skMin() >= 9 * 60 && !inQuiet()) { state.potMon = day.slice(0, 7);
+      if (state.pot > 0) { const x = state.pot; state.potAll = (state.potAll || 0) + x; state.pot = 0; save(); await send(`💰 <b>Време за Earn:</b> префрли <b>${usd(x)}</b> од Futures во Earn (10% од трејдовите над 3R минатиот месец).\nВкупно од почеток: ${usd(state.potAll)}\nПотоа ажурирај ја сметката со /risk.`); } }
+    // one message a day, the first pass after 21:00 Skopje
     if (state.chatId && A.on && A.rep !== day && skMin() >= 21 * 60) { A.rep = day; await send(AUT.report(A, Date.now(), esc)); }
     save();
   }

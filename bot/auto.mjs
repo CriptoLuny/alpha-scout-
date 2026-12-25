@@ -4,6 +4,7 @@
 //   direction = 1h, 2h, 4h and 1d all agree · zone = a strong level of the same frames · entry = the price touches the zone and a 30m bar closes
 //   back out of it past the previous bar · stop behind the touch · 50 / 25 / 25 ladder. Fewer than four agreeing frames lost money in the test.
 import { levels, build, sma, atr, resolveLadder, STRONG } from './planner.mjs';
+import { setAside } from './guard.mjs';
 
 // GOAL: in the replay only 51-68% of the 30-trade windows were positive, 58-81% of the 60-trade ones. Even 60 is weak evidence.
 export const CORE = ['BTC', 'ETH', 'BNB', 'SOL', 'XRP', 'ADA', 'DOGE', 'DOT', 'AVAX', 'LINK'];     // the tested coins: only these are "traded"
@@ -64,7 +65,7 @@ export function settle(A, t, k15, now) {       // true when the trade has just e
   const r = resolveLadder({ ...t, mkt: true }, k15, now, true); if (!r) return false;
   if (r.open) { t.n = r.n; t.stop = r.stop; return false; }
   t.res = r.res; t.R = r.R - FEE / t.pct; t.end = now; delete t.more; delete t.stop;
-  if (t.tk) { A.eq += t.R * t.usd; A.pk = Math.max(A.pk, A.eq); }
+  if (t.tk) { const p = t.R * t.usd, x = setAside(p, t.usd); A.eq += p; A.pk = Math.max(A.pk, A.eq); if (x) { t.as = x; A.pot = (A.pot || 0) + x; A.eq -= x; A.pk -= x; } }      // the part put aside is no longer at risk and is not a drawdown
   return true;
 }
 
@@ -112,6 +113,7 @@ export function report(A, now, esc = x => x) {
   x += td.length ? `Денес ${td.length === 1 ? '1 завршен' : td.length + ' завршени'}, <b>${sg(td.reduce((a, t) => a + t.R, 0))}</b>\n` + td.map(t => `• ${nm(t)} ${sg(t.R)} (${how(t)})`).join('\n') : `Денес нема завршени${nw ? `, отворени нови: ${nw}` : ''}.`;
   if (s.open.length) x += '\n\nОтворени:\n' + s.open.map(t => `• ${nm(t)} од ${t.e}, SL ${t.n === 1 ? 'на влез' : t.stop || t.sl}${t.n > 1 ? ` 🪜 ${t.n}` : ''}`).join('\n');
   x += s.tk ? `\n\n<b>${s.tk.n < GOAL ? `${s.tk.n}/${GOAL}` : `${s.tk.n} завршени`}</b> · просек <b>${sg(s.tk.avg, 2)}</b> · добивка ${(s.tk.win * 100).toFixed(0)}% · сметка ${A.eq0.toFixed(1)} → ${A.eq.toFixed(1)} USDT (хартија)` : `\n\n0/${GOAL} завршени`;
+  if (A.pot > 0) x += `\n💰 На страна за Earn: ${A.pot.toFixed(2)} USDT (хартија)`;
   if (s.dd >= DD) x += `\n⚠ Пад од врвот ${(s.dd * 100).toFixed(0)}%. Вистински режим сега ќе беше изгасен.`; if (b) x += `\n⏸ Нема нови влезови: ${b}.`;
   if (s.core && s.tk && s.core.n > s.tk.n) x += `\nСите сигнали на 10-те коини: ${s.core.n} · ${sg(s.core.avg, 2)}`; if (s.alt) x += `\nАлтови, само мерење: ${s.alt.n} · ${sg(s.alt.avg, 2)}`;
   if (s.tk && s.tk.n >= GOAL) x += s.tk.avg > 0 ? `\n\n✅ ${GOAL}+ трејдови со просек над 0R. Кажи му на Claude да го погледнеме чекор 2.` : `\n\n❌ ${GOAL}+ трејдови, просекот не е над 0R. Не оди на вистински пари.`;
