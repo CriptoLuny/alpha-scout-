@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T07:15:22.623Z",
- "generatedSk": "2026-12-25 08:15",
+ "generated": "2026-12-25T07:45:26.303Z",
+ "generatedSk": "2026-12-25 08:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -27,6 +27,31 @@
   "IGN": 27
  },
  "events": [
+  {
+   "t": 1798184020660,
+   "sk": "2026-12-25 08:33",
+   "type": "PALI",
+   "side": "L",
+   "coin": "ESPORTS",
+   "px": 0.008357,
+   "score": 63,
+   "chg24": 23.606,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0212065,
+   "d15": 0.0277815,
+   "baseLo": 0.006679,
+   "baseHi": 0.007992,
+   "volX": 13.1903,
+   "barX": 16.8011,
+   "brk": 0.0202703,
+   "oiPct": 9.50729,
+   "taker": 0.495986,
+   "obv": true,
+   "ad": false,
+   "chase": "CHASE +24%",
+   "shortPlan": null
+  },
   {
    "t": 1798182130213,
    "sk": "2026-12-25 08:02",
@@ -2454,31 +2479,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798011083270,
-   "sk": "2026-12-23 08:31",
-   "type": "PALI",
-   "side": "L",
-   "coin": "LAB",
-   "px": 0.02026,
-   "score": 68,
-   "chg24": 9.573,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": -0.00629889,
-   "d15": 0.0629084,
-   "baseLo": 0.01815,
-   "baseHi": 0.02009,
-   "volX": 6.91664,
-   "barX": 38.3219,
-   "brk": 0.0184171,
-   "oiPct": 6.21691,
-   "taker": 0.539695,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2622,27 +2622,37 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1798167600000,
+    "sk": "2026-12-25 04:00",
+    "coin": "ARPA",
+    "side": "S",
+    "gate": "B·мал flush",
+    "entry": 0.007093,
+    "sl": 0.00712857,
+    "tp1": 0.007006,
+    "tp2": 0.006933,
+    "res": "SL",
+    "tp2hit": false,
+    "R": -1
+   },
+   {
+    "t": 1798167600000,
+    "sk": "2026-12-25 04:00",
+    "coin": "CFG",
+    "side": "S",
+    "gate": "B·мал flush",
+    "entry": 0.0580458,
+    "sl": 0.0584205,
+    "tp1": 0.05759,
+    "tp2": 0.05682,
+    "res": "NOFILL",
+    "tp2hit": false,
+    "R": 0
    }
   ],
   "alarms": [
-   {
-    "t": 1798011083270,
-    "sk": "2026-12-23 08:31",
-    "type": "PALI",
-    "coin": "LAB",
-    "px": 0.02026,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0365252,
-     "dn": -0.0246792,
-     "end": 0.029615
-    }
-   },
    {
     "t": 1798018433271,
     "sk": "2026-12-23 10:33",
@@ -3133,12 +3143,12 @@
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 10,
+    "n": 12,
     "TP": 3,
-    "SL": 4
+    "SL": 5
    },
    "alarms": {
-    "n": 28,
+    "n": 27,
     "TP": 4,
     "SL": 4
    }
