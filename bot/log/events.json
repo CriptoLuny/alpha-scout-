@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T14:00:33.825Z",
- "generatedSk": "2026-12-25 15:00",
+ "generated": "2026-12-25T15:15:25.137Z",
+ "generatedSk": "2026-12-25 16:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 15,
   "PALI": 38,
   "CT": 20,
-  "CLEAN15": 14,
   "IGN": 29,
   "DMP": 5,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1798211700000,
+   "sk": "2026-12-25 16:15",
+   "type": "CLEAN15",
+   "coin": "ZEC",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "795.6800",
+   "et": "MKT",
+   "sl": "806.3514",
+   "slAtr": 1.25969,
+   "tp1": "767.4100",
+   "rr": 2.64913,
+   "tp2": "757.9500",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": -1,
+   "loc": "AT-S",
+   "score": 10,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.24%)"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 793.2100 swingL"
+   ],
+   "sent": true
+  },
   {
    "t": 1798206331141,
    "sk": "2026-12-25 14:45",
@@ -3305,6 +3336,60 @@
      "dn": -0.0150275,
      "end": 0.0309478
     }
+   },
+   {
+    "t": 1798178337798,
+    "sk": "2026-12-25 06:58",
+    "type": "PALI",
+    "coin": "SUPER",
+    "px": 0.11111,
+    "sim": {
+     "v": "P",
+     "res": "TP1",
+     "tp2hit": false,
+     "R": 3.68
+    },
+    "after4h": {
+     "up": 0.097111,
+     "dn": -0.140401,
+     "end": -0.0142201
+    }
+   },
+   {
+    "t": 1798178757829,
+    "sk": "2026-12-25 07:05",
+    "type": "PALI",
+    "coin": "EVAA",
+    "px": 0.4908,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.121842,
+     "dn": -0.0215974,
+     "end": 0.0755909
+    }
+   },
+   {
+    "t": 1798180240429,
+    "sk": "2026-12-25 07:30",
+    "type": "PALI",
+    "coin": "RED",
+    "px": 0.08871,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": 0.21
+    },
+    "after4h": {
+     "up": 0.00698907,
+     "dn": -0.082967,
+     "end": -0.0624507
+    }
    }
   ],
   "sync": [],
@@ -3315,8 +3400,8 @@
     "SL": 5
    },
    "alarms": {
-    "n": 28,
-    "TP": 4,
+    "n": 31,
+    "TP": 5,
     "SL": 4
    }
   }
