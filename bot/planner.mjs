@@ -85,7 +85,7 @@ export function smartPlan(x) {
   const { side, px, ask = 0, fixed = false, k15, tick = 0, R = 0, board = null } = x;
   if (!(k15?.length >= 40) || !(px > 0)) return null;
   const L = side === 'L', d = L ? 1 : -1, lv = levels(x), a = atr(k15), ctx = context(x), sum = ctx.reduce((s, c) => s + c.v, 0);
-  const mk = e => build({ side, entry: e, lv, k15, tick, R, board, px: fixed || (px - e) * d > 0 ? px : 0 }), now = mk(ask || px);
+  const mk = e => build({ side, entry: e, lv, k15, tick, R, board, px: fixed || (px - e) * d > 0 ? px : 0 }), now = mk(ask || roundTick(px, tick) || px);
   const against = ctx.filter(c => c.v < 0).length; let better = null;
   if (!fixed && sum >= 0 && against <= 1) {                             // not against the context; the front edge of a strong zone behind the price, at most 4 ATR1h away
     const reach = 4 * atr(x.k1h?.length > 15 ? x.k1h : k15), ref = ask || px;
@@ -94,6 +94,26 @@ export function smartPlan(x) {
   }
   const grade = !now ? 'NO' : now.r1 >= MIN_R1 && sum >= 2 && against <= 1 ? 'GO' : now.r1 >= MIN_R1 && sum >= 0 ? 'OK' : 'WAIT';
   return { now, better, ctx, sum, grade, against };
+}
+
+// ---------- "not now" is half an answer: what would make it a trade ----------
+// The same side after a 1h close beyond the wall in front of the price. A condition to wait for, never an order: the bot has no stop entries.
+export function breakPlan(x) {
+  const { side, px, k15, tick = 0, R = 0 } = x; if (!(k15?.length >= 40) || !(px > 0)) return null;
+  const L = side === 'L', d = L ? 1 : -1, lv = levels(x), a = atr(k15), reach = 6 * atr(x.k1h?.length > 15 ? x.k1h : k15), far = z => L ? z.hi : z.lo;
+  for (const z of lv.filter(z => z.w >= STRONG && (far(z) - px) * d > 0.3 * a && (far(z) - px) * d <= reach).sort((p, q) => (far(p) - far(q)) * d).slice(0, 3)) {
+    const trig = roundTick(far(z), tick), b = build({ side, entry: roundTick(far(z) + d * 0.25 * a, tick), lv, k15, tick, R });
+    if (b && b.r1 >= MIN_R1 && (b.entry - trig) * d >= 0 && (trig - b.sl) * d > 0) return { ...b, trig, zone: z.tags.join(' + ') };
+  }
+  return null;
+}
+// asked = the plan the user got, x / o = the inputs of his side and of the other one. Only for a plan without a usable entry.
+export function suggest(asked, x, o) {
+  if (!asked || asked.better || asked.grade === 'GO' || asked.grade === 'OK') return null;
+  const r = smartPlan(o), hot = r?.ctx.some(c => c.v < 0 && c.t.startsWith('прегреано'));            // never advise chasing a spike at the market (PLAY 25.12)
+  const p = r && (r.better || (!hot && (r.grade === 'GO' || r.grade === 'OK') ? r.now : null));
+  const other = p ? { side: o.side, p, limit: p === r.better, grade: p === r.better ? 'LIMIT' : r.grade, r } : null;
+  return { other, wait: breakPlan(x), otherWait: other ? null : breakPlan(o) };
 }
 
 // ---------- forward test of the proposals ----------
