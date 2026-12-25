@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T07:45:26.303Z",
- "generatedSk": "2026-12-25 08:45",
+ "generated": "2026-12-25T08:15:24.428Z",
+ "generatedSk": "2026-12-25 09:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,99 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "IGN": 31,
+  "DMP": 6,
   "PALI": 35,
   "CLEAN15": 13,
   "CT": 19,
-  "RUN": 2,
-  "DMP": 5,
-  "IGN": 27
+  "RUN": 2
  },
  "events": [
+  {
+   "t": 1798185600000,
+   "sk": "2026-12-25 09:00",
+   "type": "IGN",
+   "coin": "NIGHT",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.03875,
+   "inv": 0.03568,
+   "riskPct": 7.92258,
+   "mom": "Mom DIV",
+   "momT": 1798128000000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 7041387,
+   "sent": false
+  },
+  {
+   "t": 1798185600000,
+   "sk": "2026-12-25 09:00",
+   "type": "IGN",
+   "coin": "EVAA",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.5224,
+   "inv": 0.4369,
+   "riskPct": 16.3668,
+   "mom": "CCI DIV",
+   "momT": 1798156800000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 29027000,
+   "sent": false
+  },
+  {
+   "t": 1798185600000,
+   "sk": "2026-12-25 09:00",
+   "type": "IGN",
+   "coin": "BOME",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.0004435,
+   "inv": 0.0004014,
+   "riskPct": 9.49267,
+   "mom": "CCI DIV",
+   "momT": 1798070400000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 6443290,
+   "sent": false
+  },
+  {
+   "t": 1798185600000,
+   "sk": "2026-12-25 09:00",
+   "type": "IGN",
+   "coin": "SENT",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.02885,
+   "inv": 0.02515,
+   "riskPct": 12.825,
+   "mom": "CCI DIV",
+   "momT": 1798099200000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 6491840,
+   "sent": false
+  },
+  {
+   "t": 1798185600000,
+   "sk": "2026-12-25 09:00",
+   "type": "DMP",
+   "coin": "FORM",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.1191,
+   "inv": 0.1444,
+   "riskPct": 21.2427,
+   "mom": "Mom DIV",
+   "momT": 1798171200000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 7573100,
+   "sent": false
+  },
   {
    "t": 1798184020660,
    "sk": "2026-12-25 08:33",
@@ -3138,6 +3223,24 @@
      "dn": -0.0949049,
      "end": -0.0558094
     }
+   },
+   {
+    "t": 1798155057406,
+    "sk": "2026-12-25 00:30",
+    "type": "PALI",
+    "coin": "CHILLGUY",
+    "px": 0.007369,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0280907,
+     "dn": -0.0154702,
+     "end": -0.0100421
+    }
    }
   ],
   "sync": [],
@@ -3148,7 +3251,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 27,
+    "n": 28,
     "TP": 4,
     "SL": 4
    }
