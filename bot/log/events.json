@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T08:45:38.780Z",
- "generatedSk": "2026-12-25 09:45",
+ "generated": "2026-12-25T09:15:23.468Z",
+ "generatedSk": "2026-12-25 10:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,76 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 14,
+  "CT": 20,
   "PALI": 36,
   "IGN": 31,
   "DMP": 6,
-  "CLEAN15": 13,
-  "CT": 19,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1798190100000,
+   "sk": "2026-12-25 10:15",
+   "type": "CLEAN15",
+   "coin": "FLOW",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.01263",
+   "et": "LIMIT",
+   "sl": "0.01273",
+   "slAtr": 1.02103,
+   "tp1": "0.01245",
+   "rr": 1.99984,
+   "tp2": "0.01222",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": -1,
+   "loc": "AT-S",
+   "score": 10,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "TP1 2.0R делумно → TP2 4.5R",
+    "OI ≈ 30d max (96%)"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 0.01255 Fib.618"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1798189200000,
+   "sk": "2026-12-25 10:00",
+   "type": "CT",
+   "coin": "RIVER",
+   "phase": "NEWBASE",
+   "from": "TREND",
+   "px": 1.2824,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -3.56936,
+   "oi24UsdPct": 4.22497,
+   "oiPkPct": -28.942,
+   "leg14d": 1.45137,
+   "l0": 0.5933,
+   "peak": 1.4544,
+   "retr": 0.199745,
+   "baseLo": 1.0744,
+   "baseHi": 1.3137,
+   "story": [
+    "12-20 18:00 PAUSE",
+    "12-21 06:00 NEWBASE",
+    "12-21 13:00 PULLBACK",
+    "12-22 21:00 NEWBASE",
+    "12-24 01:00 PAUSE",
+    "12-24 18:00 TREND",
+    "12-25 10:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798187590445,
    "sk": "2026-12-25 09:33",
@@ -3284,6 +3346,24 @@
      "dn": -0.126969,
      "end": -0.113386
     }
+   },
+   {
+    "t": 1798159677391,
+    "sk": "2026-12-25 01:47",
+    "type": "PALI",
+    "coin": "BAT",
+    "px": 0.06533,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": 1.74
+    },
+    "after4h": {
+     "up": 0.0913822,
+     "dn": -0.024491,
+     "end": 0.00673504
+    }
    }
   ],
   "sync": [],
@@ -3294,7 +3374,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 29,
+    "n": 30,
     "TP": 5,
     "SL": 4
    }
