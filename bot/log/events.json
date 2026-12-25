@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T09:15:23.468Z",
- "generatedSk": "2026-12-25 10:15",
+ "generated": "2026-12-25T10:15:33.346Z",
+ "generatedSk": "2026-12-25 11:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,44 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 21,
   "CLEAN15": 14,
-  "CT": 20,
-  "PALI": 36,
+  "PALI": 35,
   "IGN": 31,
   "DMP": 6,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1798192800000,
+   "sk": "2026-12-25 11:00",
+   "type": "CT",
+   "coin": "SAHARA",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.003859,
+   "brkLvl": 0.003845,
+   "brkVolX": 6.04957,
+   "oi24Pct": -2.56109,
+   "oi24UsdPct": -0.389191,
+   "oiPkPct": -3.99855,
+   "leg14d": 0.242756,
+   "l0": 0.003382,
+   "peak": 0.004203,
+   "retr": 0.419001,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-23 16:00 IGNITE",
+    "11-23 19:00 BASE",
+    "11-26 17:00 BASE",
+    "11-30 07:00 BASE",
+    "12-02 17:00 IGNITE",
+    "12-20 17:00 BASE",
+    "12-25 11:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798190100000,
    "sk": "2026-12-25 10:15",
@@ -2626,31 +2656,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798018433271,
-   "sk": "2026-12-23 10:33",
-   "type": "PALI",
-   "side": "L",
-   "coin": "BR",
-   "px": 0.3381,
-   "score": 64,
-   "chg24": 7.538,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0132076,
-   "d15": 0.0355774,
-   "baseLo": 0.302,
-   "baseHi": 0.3248,
-   "volX": 5.77119,
-   "barX": 24.1196,
-   "brk": 0.0215517,
-   "oiPct": 3.41077,
-   "taker": 0.58461,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2825,24 +2830,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798018433271,
-    "sk": "2026-12-23 10:33",
-    "type": "PALI",
-    "coin": "BR",
-    "px": 0.3381,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0165631,
-     "dn": -0.0488021,
-     "end": -0.0458444
-    }
-   },
    {
     "t": 1798020953273,
     "sk": "2026-12-23 11:15",
@@ -3363,6 +3350,24 @@
      "up": 0.0913822,
      "dn": -0.024491,
      "end": 0.00673504
+    }
+   },
+   {
+    "t": 1798161987404,
+    "sk": "2026-12-25 02:26",
+    "type": "PALI",
+    "coin": "GWEI",
+    "px": 0.01525,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0196721,
+     "dn": -0.0636066,
+     "end": -0.0268852
     }
    }
   ],
