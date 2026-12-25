@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T19:15:24.152Z",
- "generatedSk": "2026-12-25 20:15",
+ "generated": "2026-12-25T19:30:23.244Z",
+ "generatedSk": "2026-12-25 20:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 39,
+  "CLEAN15": 16,
+  "PALI": 38,
   "CT": 21,
-  "CLEAN15": 15,
   "IGN": 26,
   "DMP": 5,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1798227000000,
+   "sk": "2026-12-25 20:30",
+   "type": "CLEAN15",
+   "coin": "TOSHI",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.00006864",
+   "et": "LIMIT",
+   "sl": "0.00006899",
+   "slAtr": 1.11822,
+   "tp1": "0.00006820",
+   "rr": 1.26031,
+   "tp2": "0.00006740",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": -1,
+   "loc": "AT-S",
+   "score": 15,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "TP1 1.3R делумно → TP2 3.5R"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 0.00006860 swingL"
+   ],
+   "sent": true
+  },
   {
    "t": 1798225202284,
    "sk": "2026-12-25 20:00",
@@ -2638,31 +2669,6 @@
    "htf1D": 1,
    "vol24": 96181722,
    "sent": false
-  },
-  {
-   "t": 1798054214233,
-   "sk": "2026-12-23 20:30",
-   "type": "PALI",
-   "side": "L",
-   "coin": "Q",
-   "px": 0.03103,
-   "score": 73,
-   "chg24": 33.52,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0127806,
-   "d15": 0.0391829,
-   "baseLo": 0.02308,
-   "baseHi": 0.02775,
-   "volX": 76.358,
-   "barX": 142.092,
-   "brk": 0.123604,
-   "oiPct": 3.3109,
-   "taker": 0.496357,
-   "obv": true,
-   "ad": true,
-   "chase": "CHASE +34%",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2851,24 +2857,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798054214233,
-    "sk": "2026-12-23 20:30",
-    "type": "PALI",
-    "coin": "Q",
-    "px": 0.03103,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.158556,
-     "dn": -0.194006,
-     "end": -0.155011
-    }
-   },
    {
     "t": 1798076883119,
     "sk": "2026-12-24 02:48",
@@ -3436,9 +3424,9 @@
     "SL": 5
    },
    "alarms": {
-    "n": 32,
+    "n": 31,
     "TP": 4,
-    "SL": 5
+    "SL": 4
    }
   }
  }
