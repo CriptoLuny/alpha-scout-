@@ -59,7 +59,11 @@ export function build({ side, entry, lv, k15, tick = 0, R = 0, board = null, px 
   const w2 = ahead.find(z => z.w >= 1.5 && ahd(front(z)) >= ahd(tp1) + 0.8 && ahd(front(z)) <= Math.max(6, ahd(tp1) + 1.5));
   let tp2 = w2 ? front(w2) : bt.find(t => ahd(t) > ahd(tp1) + 0.8) || from + d * (ahd(tp1) + 2) * risk;
   tp1 = roundTick(tp1, tick); tp2 = roundTick(tp2, tick);
-  return { entry, sl, src, pct: risk / entry * 100, tp1, tp2: tp2 > 0 ? tp2 : 0, r1: rr(tp1), r2: rr(tp2), wall1: w1 ? w1.tags.join(' + ') : '', wall2: w2 ? w2.tags.join(' + ') : '', size: R > 0 ? sizeFor(entry, sl, R) : null };
+  // the ladder's rungs after TP2: the next zone when it is near, else one step of TP1..TP2, so the stop never lags far behind
+  const more = [], st = Math.abs(tp2 - tp1) / risk; for (let i = 0, l = tp2; i < 4 && tp2 > 0 && st > 0; i++) {
+    const z = ahead.find(z => z.w >= 1.5 && ahd(front(z)) >= ahd(l) + Math.min(0.8, st) && ahd(front(z)) <= ahd(l) + 1.5 * st);
+    l = roundTick(z ? front(z) : l + d * st * risk, tick); if (!(l > 0) || (l - (more.at(-1) || tp2)) * d <= 0) break; more.push(l); }
+  return { entry, sl, src, pct: risk / entry * 100, tp1, tp2: tp2 > 0 ? tp2 : 0, more, r1: rr(tp1), r2: rr(tp2), wall1: w1 ? w1.tags.join(' + ') : '', wall2: w2 ? w2.tags.join(' + ') : '', size: R > 0 ? sizeFor(entry, sl, R) : null };
 }
 
 // ---------- context: + for, - against, 0 neutral. No data = no check, never a silent plus. ----------
@@ -132,6 +136,23 @@ export function resolve(t, k15, now) {
     if (+b[0] - filled >= HOLD_H * 3600e3) { const e = rr(C(b)); return { res: 'TIME', R: half ? (rr(t.tp1) + e) / 2 : e }; }
   }
   return !filled && now > t.t + (FILL_H + 1) * 3600e3 ? { res: 'NOFILL', R: 0 } : null;
+}
+// the same plan with the ladder of trader.mjs: 50% TP1, 25% TP2, the last 25% behind a climbing stop. Worse side first inside a bar.
+export function resolveLadder(t, k15, now) {
+  const d = t.side === 'L' ? 1 : -1, risk = Math.abs(t.e - t.sl), rr = p => (p - t.e) * d / risk; if (!(t.tp2 > 0)) return resolve(t, k15, now);
+  const L = [t.tp1, t.tp2, ...(t.more || [])], rung = n => n <= L.length ? L[n - 1] : L.at(-1) + (n - L.length) * (t.tp2 - t.tp1);
+  let filled = t.mkt ? t.t : 0, n = 0, got = 0, left = 1;
+  for (const b of k15) {
+    if (+b[0] < t.t) continue; const adv = d > 0 ? Lo(b) : H(b), fav = d > 0 ? H(b) : Lo(b); let first = false;
+    if (!filled) { if (+b[0] > t.t + FILL_H * 3600e3) return { res: 'NOFILL', R: 0 }; if ((adv - t.e) * d <= 0) { filled = +b[0]; first = true; } else continue; }
+    const st = n === 0 ? t.sl : n === 1 ? t.e : rung(n - 1); if ((adv - st) * d <= 0) return { res: n ? 'LAD' + n : 'SL', R: got + left * rr(st) };
+    if (!first) while (n < 100 && (fav - rung(n + 1)) * d >= 0) { n++; const q = n === 1 ? 0.5 : n === 2 ? 0.25 : 0; got += q * rr(rung(n)); left -= q; }
+    if (+b[0] - filled >= HOLD_H * 3600e3) return { res: 'TIME', R: got + left * rr(C(b)) };
+  }
+  return !filled && now > t.t + (FILL_H + 1) * 3600e3 ? { res: 'NOFILL', R: 0 } : null;
+}
+export function ladderStats(list) {            // only plans where both ways are finished: the same trades, two exits
+  const a = list.filter(t => t.res && t.resL && t.res.res !== 'NOFILL'), avg = k => a.reduce((s, t) => s + t[k].R, 0) / a.length; return a.length ? { n: a.length, two: avg('res'), lad: avg('resL') } : null;
 }
 export function stats(list) {
   const g = {}; for (const t of list) if (t.res && t.res.res !== 'NOFILL') (g[t.g] ||= []).push(t.res);

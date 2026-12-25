@@ -1,5 +1,6 @@
 // 📝 НАРАЧКИ СО ПОТВРДА (2026-12-24). The bot prepares one order; NOTHING is sent without the user's tap on ✅ for that order.
 // What a confirmed ticket covers, and nothing else: entry LIMIT, SL for the whole position, TP1 50% / TP2 rest, SL to the entry after TP1,
+// or the ladder (2026-12-25): TP1 50%, TP2 25%, the last 25% has no target, its stop climbs one rung behind the price (never back),
 // cancel of an unfilled entry. No averaging, no re-entry, no leverage or margin-mode changes, no transfers.
 // Private: state.json + Telegram only. Mode "test" (default) sends the entry only to Binance's order/test, which never reaches the book.
 import crypto from 'node:crypto';
@@ -29,8 +30,14 @@ export function ticket({ c, side, plan, px, f, R, bal }) {
   if (qty < f.minQty || not < f.minNot) return err(`премала позиција (${not.toFixed(1)} USDT, минимум ${f.minNot})`);
   if (not > bal * MAX_LEV) return err(`позиција ${not.toFixed(0)} USDT е над ${MAX_LEV}x од сметката, стопот е претесен`);
   let q1 = floorStep(qty / 2, f.step), q2 = floorStep(qty - q1, f.step); if (!tp2 || q1 < f.minQty) { q1 = qty; q2 = 0; }
-  return { c, sym: c + 'USDT', side, e, sl, tp1, tp2: q2 ? tp2 : 0, qty, q1, q2, step: f.step, tick: f.tick, not, loss: qty * risk, R, r1: (tp1 - e) * d / risk, r2: tp2 ? (tp2 - e) * d / risk : 0 };
+  // ladder: a quarter stays without a target. Too small to split in three, or no usable rungs = the old 50/50.
+  const more = []; let lad = false; const q2l = floorStep(qty / 4, f.step), q3 = floorStep(qty - q1 - q2l, f.step);
+  if (q2 && q2l >= f.minQty && q3 >= f.minQty) { lad = true; q2 = q2l; for (const v of plan.more || []) { const p = roundTick(v, f.tick); if ((p - (more.at(-1) || tp2)) * d > 0) more.push(p); } }
+  return { c, sym: c + 'USDT', side, e, sl, tp1, tp2: q2 ? tp2 : 0, qty, q1, q2, ...(lad ? { lad, more, q3 } : {}), step: f.step, tick: f.tick, not, loss: qty * risk, R, r1: (tp1 - e) * d / risk, r2: tp2 ? (tp2 - e) * d / risk : 0 };
 }
+
+// rung 1 = TP1, 2 = TP2, then the planned levels, then equal steps of TP1..TP2. The stop of rung n is rung n-1 (n = 1: the entry).
+export function rungAt(t, n) { const L = [t.tp1, t.tp2, ...(t.more || [])]; return n <= L.length ? L[n - 1] : roundTick(L.at(-1) + (n - L.length) * (t.tp2 - t.tp1), t.tick); }
 
 // ---------- client: only these calls exist ----------
 const CALLS = { 'GET /sapi/v1/account/apiRestrictions': 1, 'GET /fapi/v1/positionSide/dual': 1, 'GET /fapi/v3/positionRisk': 1, 'GET /fapi/v1/openOrders': 1, 'GET /fapi/v1/openAlgoOrders': 1, 'GET /fapi/v1/order': 1,
@@ -132,11 +139,12 @@ export async function step(api, t, now, ev) {
     if (!ex) { await dropSl(api, t); t.st = 'DONE'; t.out = 'NOFILL'; ev.push(`✖ <b>${t.c}</b>: влезот е откажан${t.why ? ' (' + t.why + ')' : ''}. Нема позиција.`); return; }
     if (!t.slFin) { t.slOk = false; await ensureStop(api, t, ev); if (t.st !== 'WAIT') return; t.slFin = true; }   // a stop may have fired on the first part of the fill
     t.fill = ex; t.avg = num(o.avgPrice) || t.e;                                   // filled (or partly filled and then cancelled)
-    if (!t.tpOk) { let q1 = t.q2 ? floorStep(ex / 2, t.step) : ex, q2 = floorStep(ex - q1, t.step); if (!(q1 > 0)) { q1 = ex; q2 = 0; } t.q1 = q1; t.q2 = q2;
+    if (!t.tpOk) { let q1 = t.q2 ? floorStep(ex / 2, t.step) : ex, q2 = floorStep(ex - q1, t.step); if (!(q1 > 0)) { q1 = ex; q2 = 0; }
+      if (t.lad) { const z = floorStep(ex / 4, t.step); if (z > 0 && q2 > z) q2 = z; else t.lad = false; } t.q1 = q1; t.q2 = q2;      // a small partial fill: no ladder
       const tp = async (id, p, q) => { if (!(q > 0) || t['ok' + id]) return; if (!(await findAlgo(api, t, id))) await algo(api, t, id, { type: 'TAKE_PROFIT_MARKET', triggerPrice: p, quantity: q, reduceOnly: 'true' }); t['ok' + id] = 1; };
       try { await tp(I.t1, t.tp1, q1); await tp(I.t2, t.tp2, q2); } catch (e) { if (e.unknown || !e.code || (t.tpN = (t.tpN || 0) + 1) < 3) throw e; ev.push(`⚠ <b>${t.c}</b>: TP не се стави (${e.message}). Стави го рачно, стопот е активен.`); }
       t.tpOk = true; }
-    t.st = 'OPEN'; ev.push(`✅ <b>${t.c}</b> ${t.side === 'L' ? 'лонг' : 'шорт'} е отворен: ${t.fill} на ${t.avg}\nSL ${t.sl} · TP1 ${t.tp1}${t.q2 ? ` · TP2 ${t.tp2}` : ''} се внесени.`);
+    t.st = 'OPEN'; ev.push(`✅ <b>${t.c}</b> ${t.side === 'L' ? 'лонг' : 'шорт'} е отворен: ${t.fill} на ${t.avg}\nSL ${t.sl} · TP1 ${t.tp1}${t.q2 ? ` · TP2 ${t.tp2}` : ''} се внесени.${t.lad ? '\n🪜 Последната четвртина нема TP, стопот ќе се качува по скалила.' : ''}`);
     return;
   }
   if (t.st === 'OPEN') {
@@ -149,10 +157,24 @@ export async function step(api, t, now, ev) {
       t.st = 'DONE'; t.out = 'CLOSED'; t.end = now; ev.push(`🏁 <b>${t.c}</b> затворен: ${t.pnl >= 0 ? '+' : '−'}$${Math.abs(t.pnl).toFixed(2)} (${(t.pnl / t.R).toFixed(1)}R, со провизии)`); return; }
     // price is past the confirmed SL, no stop of ours is open and something is still there (it fired on a part): out, as confirmed.
     // A stop the user moved or removed himself, with the price on the good side, is left alone; the guard reports a missing one.
-    if ((await markOf(api, t) - t.sl) * d <= 0) { const a = await api.call('GET', '/fapi/v1/openAlgoOrders', { symbol: t.sym }); if (Array.isArray(a) && !a.some(o => /STOP/.test(o.orderType || '') && !/TAKE/.test(o.orderType || '') && o.side === closeSide(t))) return void (await panic(api, t, 'цената го помина договорениот SL', ev)); }
+    const px = await markOf(api, t);
+    if (px > 0 && (px - (t.cur || t.sl)) * d <= 0) { const a = await api.call('GET', '/fapi/v1/openAlgoOrders', { symbol: t.sym }); if (Array.isArray(a) && !a.some(o => /STOP/.test(o.orderType || '') && !/TAKE/.test(o.orderType || '') && o.side === closeSide(t))) return void (await panic(api, t, 'цената го помина договорениот SL', ev)); }
     // TP1 filled -> stop of the rest to the entry. The new stop goes in first, the old one is removed only after that.
     if (t.q2 && !t.beOk && q <= t.fill - t.q1 * 0.9) { const o = await findAlgo(api, t, I.t1);
-      if (!o) { try { if (!(await findAlgo(api, t, I.be))) await algo(api, t, I.be, { type: 'STOP_MARKET', triggerPrice: roundTick(t.avg * (1 + d * 0.0012), t.tick), quantity: floorStep(q, t.step), reduceOnly: 'true' }); await dropSl(api, t); ev.push(`🎯 <b>${t.c}</b>: TP1 е земен. Стопот на остатокот е на влезот.`); }
+      if (!o) { try { if (!(await findAlgo(api, t, I.be))) await algo(api, t, I.be, { type: 'STOP_MARKET', triggerPrice: roundTick(t.avg * (1 + d * 0.0012), t.tick), quantity: floorStep(q, t.step), reduceOnly: 'true' }); await dropSl(api, t); if (t.lad) { t.cur = roundTick(t.avg * (1 + d * 0.0012), t.tick); t.rung = 1; } ev.push(`🎯 <b>${t.c}</b>: TP1 е земен. Стопот на остатокот е на влезот.`); }
         catch (e) { if (e.unknown || !e.code) throw e; ev.push(`🎯 <b>${t.c}</b>: TP1 е земен. Стопот остана на ${t.sl} (${e.message}).`); } t.beOk = true; } }
+    if (t.lad && t.beOk) await climb(api, t, q, px, d, ev);
   }
+}
+// the ladder: TP2 filled, or the price at a later rung -> the stop goes one rung behind. New stop first, the older ones out after it.
+async function climb(api, t, q, px, d, ev) {
+  const was = t.rung || 1; let n = was;
+  if (n < 2 && q <= t.fill - t.q1 - t.q2 * 0.9 && !(await findAlgo(api, t, ids(t).t2))) n = 2;
+  for (let m = Math.max(3, n + 1); m < 100 && px > 0 && rungAt(t, m) > 0 && (px - rungAt(t, m)) * d >= 0; m++) n = m;
+  if (n <= was) return;
+  const lv = rungAt(t, n - 1), id = `as${t.id}L${n}`; t.ladIds ||= []; if (!t.ladIds.includes(id)) t.ladIds.push(id);
+  try { if (!(await findAlgo(api, t, id))) await algo(api, t, id, { type: 'STOP_MARKET', triggerPrice: lv, quantity: floorStep(q, t.step), reduceOnly: 'true' }); }
+  catch (e) { if (e.unknown || !e.code) throw e; if (t.ladErr !== n) { t.ladErr = n; ev.push(`⚠ <b>${t.c}</b>: стопот не се качи на ${lv} (${e.message}). Останува на ${t.cur || t.sl}, пробувам пак.`); } return; }      // the old stop is still there
+  await clean(api, t, [...(t.slIds || []), ids(t).be, ...t.ladIds.filter(x => x !== id)]);
+  t.rung = n; t.cur = lv; ev.push(`🪜 <b>${t.c}</b>: ${n === 2 ? 'TP2 е земен' : `цената стигна до скалило ${n} (${rungAt(t, n)})`}. Стопот е качен на ${lv}, следно скалило ${rungAt(t, n + 1)}.`);
 }

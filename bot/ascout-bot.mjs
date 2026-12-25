@@ -1533,7 +1533,7 @@ async function planGet(c, side, entry, mark, open = false) {
 if (!Array.isArray(state.plans)) state.plans = [];
 function planTrack(c, side, r) {
   const now = Date.now(), add = (p, g, mkt) => { if (!p || state.plans.some(t => t.c === c && t.side === side && t.g === g && now - t.t < 4 * 3600e3 && Math.abs(t.e / p.entry - 1) < 0.005)) return;
-    state.plans.push({ c, side, t: now, e: p.entry, sl: p.sl, tp1: p.tp1, tp2: p.tp2, g, mkt, sum: r.sum }); };
+    state.plans.push({ c, side, t: now, e: p.entry, sl: p.sl, tp1: p.tp1, tp2: p.tp2, more: p.more || [], g, mkt, sum: r.sum }); };
   add(r.now, r.grade, Math.abs(r.now?.entry / r.px - 1) < 0.001); add(r.better, 'LIMIT', false);
   const o = r.alt?.other; if (o) { side = o.side; add(o.p, o.grade, !o.limit); }      // the other side counts in /planstats too
   state.plans = state.plans.slice(-400); save();
@@ -1541,15 +1541,16 @@ function planTrack(c, side, r) {
 async function planLoop() {
   for (;;) { await sleep(20 * 60e3);
     if (!PLN) continue;
-    for (const t of state.plans.filter(t => !t.res)) { const k = await bget(`${FAPI}/klines?symbol=${encodeURIComponent(t.c + 'USDT')}&interval=15m&startTime=${Math.ceil(t.t / BAR) * BAR}&limit=400`);
-      if (Array.isArray(k)) { const z = PLN.resolve(t, k.filter(b => +b[6] < Date.now()), Date.now()); if (z) t.res = z; } await sleep(300); }
+    for (const t of state.plans.filter(t => !t.res || (t.more && !t.resL))) { const k = await bget(`${FAPI}/klines?symbol=${encodeURIComponent(t.c + 'USDT')}&interval=15m&startTime=${Math.ceil(t.t / BAR) * BAR}&limit=400`);
+      if (Array.isArray(k)) { const cl = k.filter(b => +b[6] < Date.now()), z = !t.res && PLN.resolve(t, cl, Date.now()), y = t.more && !t.resL && PLN.resolveLadder(t, cl, Date.now()); if (z) t.res = z; if (y) t.resL = y; } await sleep(300); }
     save(); }
 }
 function planStatsText() {
   if (!PLN) return 'Планерот е исклучен (фали planner.mjs).';
   const s = PLN.stats(state.plans), nm = { GO: '🟢 добар', OK: '🟡 може', WAIT: '🔴 чекај', LIMIT: '🎯 подобар влез' }, rw = r => `${r.n} · добивка ${(r.win / r.n * 100).toFixed(0)}% · просек ${r.avg >= 0 ? '+' : ''}${r.avg.toFixed(2)}R`;
   if (!s.all) return `📊 Уште нема завршени планови. Отворени ${s.open} · неисполнети ${s.nofill}`;
-  return `📊 <b>ПЛАНОВИ</b> · сите: ${rw(s.all)}\n` + ['GO', 'OK', 'WAIT', 'LIMIT'].filter(k => s.by[k]).map(k => `${nm[k]}: ${rw(s.by[k])}`).join('\n') + `\nотворени ${s.open} · неисполнети ${s.nofill}${s.all.n < 30 ? '\n⚠ Под 30 планови бројките уште не значат ништо.' : ''}\nБез провизии и funding.`;
+  const ld = PLN.ladderStats(state.plans), sg = v => (v >= 0 ? '+' : '') + v.toFixed(2) + 'R';
+  return `📊 <b>ПЛАНОВИ</b> · сите: ${rw(s.all)}\n` + ['GO', 'OK', 'WAIT', 'LIMIT'].filter(k => s.by[k]).map(k => `${nm[k]}: ${rw(s.by[k])}`).join('\n') + `${ld ? `\n🪜 исти ${ld.n} планови: скалила ${sg(ld.lad)} · 50/50 ${sg(ld.two)} (просек)` : ''}\nотворени ${s.open} · неисполнети ${s.nofill}${s.all.n < 30 ? '\n⚠ Под 30 планови бројките уште не значат ништо.' : ''}\nБез провизии и funding.`;
 }
 const code = v => `<code>${v}</code>`;
 const planLines = p => `SL ${code(p.sl)} (${p.pct.toFixed(1)}%, ${esc(p.src)})\nTP1 ${code(p.tp1)} · 50% · ${p.r1.toFixed(1)}R${p.wall1 ? ' · пред ' + esc(p.wall1) : ''}${p.tp2 ? `\nTP2 ${code(p.tp2)} · остаток · ${p.r2.toFixed(1)}R${p.wall2 ? ' · пред ' + esc(p.wall2) : ''}` : ''}` +
@@ -1632,7 +1633,7 @@ async function sendKb(text, kb, chat = state.chatId) {
 function tradeButtons(c, side, r) {
   if (!trdOn() || state.tradeOn !== true) return null;
   const now = Date.now(); for (const k in state.tickets) if (now - state.tickets[k].t > 30 * 60e3) delete state.tickets[k];
-  const mk = (p, name, sd = side) => { const n = TRD.nonce(); state.tickets[n] = { t: now, k: 'plan', c, side: sd, plan: { entry: p.entry, sl: p.sl, tp1: p.tp1, tp2: p.tp2 } }; return [{ text: `📝 ${name} ${p.entry}`, callback_data: 'tk:' + n }]; };
+  const mk = (p, name, sd = side) => { const n = TRD.nonce(); state.tickets[n] = { t: now, k: 'plan', c, side: sd, plan: { entry: p.entry, sl: p.sl, tp1: p.tp1, tp2: p.tp2, more: p.more } }; return [{ text: `📝 ${name} ${p.entry}`, callback_data: 'tk:' + n }]; };
   const kb = []; if (r.better) kb.push(mk(r.better, 'Подготви 🎯')); const good = r.grade === 'GO' || r.grade === 'OK';
   const o = r.alt?.other; if (o) kb.push(mk(o.p, `${sideTxt(o.side).toUpperCase()}${o.limit ? ' 🎯' : ''}`, o.side));      // the label names the side
   if (r.now && (good || !TK.live)) kb.push(mk(r.now, good ? 'Подготви' : '🧪 Само проба'));
@@ -1667,7 +1668,7 @@ async function onTap(q) {
     const t = TRD.ticket({ c: x.c, side: x.side, plan: x.plan, px, f: TRD.filtersOf(await symOf(x.c)), R: GRD.oneR(state.risk), bal: state.risk?.bal || 0 });
     if (t.err) return send(`❌ ${esc(x.c)}: ${esc(t.err)}`);
     const id = TRD.nonce(); state.tickets[id] = { t: Date.now(), k: 'ok', o: t }; save();
-    return sendKb(`${TK.live ? '🔴 <b>ВИСТИНСКА НАРАЧКА</b>' : '🧪 <b>ПРОБА</b> (ништо не се внесува)'}\n\n<b>${esc(t.c)} ${sideTxt(t.side).toUpperCase()}</b> · сега ${fp(px)}\nВлез LIMIT ${code(t.e)}\nКоличина ${t.qty} (${t.not.toFixed(1)} USDT)\nSL ${code(t.sl)} → најмногу ~${usd(-t.loss)} + провизии\nTP1 ${code(t.tp1)} · ${t.q1} · ${t.r1.toFixed(1)}R${t.q2 ? `\nTP2 ${code(t.tp2)} · ${t.q2} · ${t.r2.toFixed(1)}R\nПо TP1 стопот оди на влез.` : ''}\nНеисполнет влез се откажува по ${TRD.ENTRY_H} ч или ако цената стигне до TP1.\n\nВажи 2 минути.`,
+    return sendKb(`${TK.live ? '🔴 <b>ВИСТИНСКА НАРАЧКА</b>' : '🧪 <b>ПРОБА</b> (ништо не се внесува)'}\n\n<b>${esc(t.c)} ${sideTxt(t.side).toUpperCase()}</b> · сега ${fp(px)}\nВлез LIMIT ${code(t.e)}\nКоличина ${t.qty} (${t.not.toFixed(1)} USDT)\nSL ${code(t.sl)} → најмногу ~${usd(-t.loss)} + провизии\nTP1 ${code(t.tp1)} · ${t.q1} · ${t.r1.toFixed(1)}R${t.q2 ? `\nTP2 ${code(t.tp2)} · ${t.q2} · ${t.r2.toFixed(1)}R\n${t.lad ? `🪜 Остаток ${t.q3} без краен TP. Стопот само се качува:\nTP1 → влез · TP2 → ${t.tp1} · ${[3, 4].map(i => `${TRD.rungAt(t, i)} → ${TRD.rungAt(t, i - 1)}`).join(' · ')} · и понатаму` : 'По TP1 стопот оди на влез.'}` : ''}\nНеисполнет влез се откажува по ${TRD.ENTRY_H} ч или ако цената стигне до TP1.\n\nВажи 2 минути.`,
       [[{ text: TK.live ? '✅ ПОТВРДИ' : '✅ Пробај', callback_data: 'ok:' + id }, { text: '✖ Откажи', callback_data: 'no:' + id }]]);
   }
   if (k === 'ok' && x.k === 'ok') {
@@ -1696,7 +1697,7 @@ function tradeText() {
   if (!trdOn()) return '📝 Нарачки: нема клуч. TRADE_KEY се внесува на серверот со setup.sh.';
   const done = state.trades.filter(t => t.out === 'CLOSED'), R = done.reduce((s, t) => s + t.pnl / t.R, 0), nm = { SENDING: 'се проверува', WAIT: 'чека влез', OPEN: 'отворена' };
   return `📝 <b>НАРАЧКИ</b> ${state.tradeOn === true ? '🟢 АКТИВНИ' : '⏹ ИСКЛУЧЕНИ'} · ${TK.live ? '🔴 ВИСТИНСКИ' : '🧪 ПРОБА'}\nЛимити: 1R по трејд · ${TRD.MAX_POS} позиции · −${TRD.DAY_LOSS_R}R на ден\n` +
-    (trdActive().map(t => `• <b>${esc(t.c)}</b> ${sideTxt(t.side)} ${t.e} · ${nm[t.st]} · SL ${t.sl}`).join('\n') || 'Нема активни.') +
+    (trdActive().map(t => `• <b>${esc(t.c)}</b> ${sideTxt(t.side)} ${t.e} · ${nm[t.st]} · SL ${t.cur || t.sl}${t.rung ? ` · 🪜 ${t.rung}` : ''}`).join('\n') || 'Нема активни.') +
     (done.length ? `\n\nЗавршени ${done.length}/30 · добивка ${(done.filter(t => t.pnl > 0).length / done.length * 100).toFixed(0)}% · вкупно ${R >= 0 ? '+' : ''}${R.toFixed(1)}R` : '');
 }
 
