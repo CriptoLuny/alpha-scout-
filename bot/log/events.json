@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T04:15:23.362Z",
- "generatedSk": "2026-12-25 05:15",
+ "generated": "2026-12-25T05:30:38.507Z",
+ "generatedSk": "2026-12-25 06:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 35,
-  "CLEAN15": 16,
+  "PALI": 33,
+  "CLEAN15": 14,
   "CT": 21,
   "RUN": 3,
   "DMP": 5,
@@ -2551,153 +2551,10 @@
    "ad": true,
    "chase": "CHASE!! +55%",
    "shortPlan": null
-  },
-  {
-   "t": 1798002000000,
-   "sk": "2026-12-23 06:00",
-   "type": "CLEAN15",
-   "coin": "DOT",
-   "side": "S",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.54164",
-   "et": "LIMIT",
-   "sl": "0.54580",
-   "slAtr": 0.962048,
-   "tp1": "0.53550",
-   "rr": 1.4775,
-   "tp2": "0.53370",
-   "lev": 20,
-   "trend": "RANGE",
-   "votes": -1,
-   "loc": "AT-S",
-   "score": 11,
-   "alpha": false,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.10%)",
-    "TP1 1.5R без TP2≥2R",
-    "1D фитил против"
-   ],
-   "why": [
-    "шорт во поддршка · LOC15 AT-S 0.53961 Fib.618+swingH+POC+Fib.5"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1798002000000,
-   "sk": "2026-12-23 06:00",
-   "type": "CLEAN15",
-   "coin": "1000FLOKI",
-   "side": "S",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.01525",
-   "et": "MKT",
-   "sl": "0.01535",
-   "slAtr": 1.03393,
-   "tp1": "0.01514",
-   "rr": 1.11547,
-   "tp2": "0.01498",
-   "lev": 20,
-   "trend": "RANGE",
-   "votes": 1,
-   "loc": "AT-S",
-   "score": 11,
-   "alpha": false,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.17%)",
-    "TP1 1.1R делумно → TP2 2.7R"
-   ],
-   "why": [
-    "шорт во поддршка · LOC15 AT-S 0.01524 Fib.5+swingH+MA200"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1798001033211,
-   "sk": "2026-12-23 05:43",
-   "type": "PALI",
-   "side": "L",
-   "coin": "ARK",
-   "px": 0.1247,
-   "score": 71,
-   "chg24": 4.966,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.000362643,
-   "d15": -0.0513555,
-   "baseLo": 0.1171,
-   "baseHi": 0.1253,
-   "volX": 19.0261,
-   "barX": 62.4659,
-   "brk": 0.0351157,
-   "oiPct": 8.13596,
-   "taker": 0.5358,
-   "obv": true,
-   "ad": false,
-   "chase": "",
-   "shortPlan": null
-  },
-  {
-   "t": 1798001033211,
-   "sk": "2026-12-23 05:43",
-   "type": "PALI",
-   "side": "L",
-   "coin": "ON",
-   "px": 0.07359,
-   "score": 66,
-   "chg24": 6.053,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0123594,
-   "d15": 0.0307394,
-   "baseLo": 0.06532,
-   "baseHi": 0.07036,
-   "volX": 19.6037,
-   "barX": 114.101,
-   "brk": 0.00227402,
-   "oiPct": 6.321,
-   "taker": 0.646165,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1798002000000,
-    "sk": "2026-12-23 06:00",
-    "coin": "DOT",
-    "side": "S",
-    "gate": "B·мал flush",
-    "entry": 0.54164,
-    "sl": 0.545796,
-    "tp1": 0.5355,
-    "tp2": 0.5337,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
-   {
-    "t": 1798002000000,
-    "sk": "2026-12-23 06:00",
-    "coin": "1000FLOKI",
-    "side": "S",
-    "gate": "B·мал flush",
-    "entry": 0.01525,
-    "sl": 0.0153486,
-    "tp1": 0.01514,
-    "tp2": 0.0149814,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
    {
     "t": 1798026300000,
     "sk": "2026-12-23 12:45",
@@ -2823,45 +2680,23 @@
     "res": "TP1",
     "tp2hit": false,
     "R": 1.34
+   },
+   {
+    "t": 1798156800000,
+    "sk": "2026-12-25 01:00",
+    "coin": "PENGU",
+    "side": "S",
+    "gate": "B·мал flush",
+    "entry": 0.003379,
+    "sl": 0.0033966,
+    "tp1": 0.00336,
+    "tp2": 0.003299,
+    "res": "SL",
+    "tp2hit": false,
+    "R": -1
    }
   ],
   "alarms": [
-   {
-    "t": 1798001033211,
-    "sk": "2026-12-23 05:43",
-    "type": "PALI",
-    "coin": "ARK",
-    "px": 0.1247,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": 1
-    },
-    "after4h": {
-     "up": 0.0441059,
-     "dn": -0.02085,
-     "end": -0.00721732
-    }
-   },
-   {
-    "t": 1798001033211,
-    "sk": "2026-12-23 05:43",
-    "type": "PALI",
-    "coin": "ON",
-    "px": 0.07359,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.00557141,
-     "dn": -0.0949857,
-     "end": -0.0852018
-    }
-   },
    {
     "t": 1798007513485,
     "sk": "2026-12-23 07:31",
@@ -3401,17 +3236,35 @@
      "dn": -0.0251641,
      "end": 0.0897155
     }
+   },
+   {
+    "t": 1798144987224,
+    "sk": "2026-12-24 21:43",
+    "type": "PALI",
+    "coin": "CTR",
+    "px": 0.017291,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.0183332,
+     "dn": -0.0949049,
+     "end": -0.0558094
+    }
    }
   ],
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 11,
+    "n": 10,
     "TP": 3,
-    "SL": 5
+    "SL": 4
    },
    "alarms": {
-    "n": 32,
+    "n": 31,
     "TP": 4,
     "SL": 5
    }
