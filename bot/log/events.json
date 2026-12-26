@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-26T09:00:24.652Z",
- "generatedSk": "2026-12-26 10:00",
+ "generated": "2026-12-26T09:15:24.090Z",
+ "generatedSk": "2026-12-26 10:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,9 +20,9 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "CLEAN15": 14,
+  "CT": 21,
   "IGN": 13,
   "PALI": 44,
-  "CT": 20,
   "DMP": 6,
   "RUN": 1
  },
@@ -55,6 +55,36 @@
     "4h фитил против"
    ],
    "why": [],
+   "sent": true
+  },
+  {
+   "t": 1798275600000,
+   "sk": "2026-12-26 10:00",
+   "type": "CT",
+   "coin": "龙虾",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.013098,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -3.13559,
+   "oi24UsdPct": 1.59635,
+   "oiPkPct": -18.0898,
+   "leg14d": 1.15838,
+   "l0": 0.00764,
+   "peak": 0.01649,
+   "retr": 0.383277,
+   "baseLo": 0.011582,
+   "baseHi": 0.013975,
+   "story": [
+    "12-23 05:00 PAUSE",
+    "12-24 18:00 PULLBACK",
+    "12-25 21:00 PAUSE",
+    "12-26 00:00 PULLBACK",
+    "12-26 03:00 PAUSE",
+    "12-26 08:00 PULLBACK",
+    "12-26 10:00 NEWBASE"
+   ],
    "sent": true
   },
   {
@@ -3280,6 +3310,24 @@
      "dn": -0.0525839,
      "end": -0.0398912
     }
+   },
+   {
+    "t": 1798245982093,
+    "sk": "2026-12-26 01:46",
+    "type": "PALI",
+    "coin": "MOVE",
+    "px": 0.003895,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.288062,
+     "dn": -0.0102696,
+     "end": 0.272401
+    }
    }
   ],
   "sync": [],
@@ -3290,7 +3338,7 @@
     "SL": 4
    },
    "alarms": {
-    "n": 34,
+    "n": 35,
     "TP": 5,
     "SL": 3
    }
