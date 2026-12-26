@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-25T23:30:23.894Z",
- "generatedSk": "2026-12-26 00:30",
+ "generated": "2026-12-26T00:30:24.386Z",
+ "generatedSk": "2026-12-26 01:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,95 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 39,
-  "DMP": 7,
   "CLEAN15": 14,
+  "PALI": 41,
+  "DMP": 7,
   "CT": 20,
-  "IGN": 16,
+  "IGN": 15,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1798245000000,
+   "sk": "2026-12-26 01:30",
+   "type": "CLEAN15",
+   "coin": "SIREN",
+   "side": "S",
+   "grade": "B",
+   "go": "GO",
+   "mode": "SWEEP",
+   "entry": "0.01048",
+   "et": "LIMIT",
+   "sl": "0.01058",
+   "slAtr": 1.00649,
+   "tp1": "0.01034",
+   "rr": 1.45222,
+   "tp2": "0.01030",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 0,
+   "loc": "AT-R",
+   "score": 12,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.07%)",
+    "TP1 1.5R без TP2≥2R",
+    "сабота 00–06 UTC"
+   ],
+   "why": [],
+   "sent": true
+  },
+  {
+   "t": 1798244311958,
+   "sk": "2026-12-26 01:18",
+   "type": "PALI",
+   "side": "L",
+   "coin": "WET",
+   "px": 0.04431,
+   "score": 96,
+   "chg24": 21.898,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.0151145,
+   "d15": 0.0570012,
+   "baseLo": 0.03604,
+   "baseHi": 0.03957,
+   "volX": 110.573,
+   "barX": 659.468,
+   "brk": 0.115239,
+   "oiPct": 47.524,
+   "taker": 0.521651,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +22%",
+   "shortPlan": null
+  },
+  {
+   "t": 1798244311958,
+   "sk": "2026-12-26 01:18",
+   "type": "PALI",
+   "side": "L",
+   "coin": "AUCTION",
+   "px": 2.206,
+   "score": 84,
+   "chg24": 7.873,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.0212955,
+   "d15": 0.0472333,
+   "baseLo": 2.027,
+   "baseHi": 2.099,
+   "volX": 126.648,
+   "barX": 753.853,
+   "brk": 0.0509767,
+   "oiPct": 12.4061,
+   "taker": 0.522149,
+   "obv": true,
+   "ad": false,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798240532403,
    "sk": "2026-12-26 00:15",
@@ -2411,74 +2492,10 @@
    ],
    "why": [],
    "sent": true
-  },
-  {
-   "t": 1798070400000,
-   "sk": "2026-12-24 01:00",
-   "type": "IGN",
-   "coin": "JTO",
-   "side": "L",
-   "tf": "1D",
-   "px": 0.159,
-   "inv": 0.1344,
-   "riskPct": 15.4717,
-   "mom": "Mom DIV",
-   "momT": 1797811200000,
-   "flow": "sync UP",
-   "htf1D": null,
-   "vol24": 12707550,
-   "sent": false
-  },
-  {
-   "t": 1798069500000,
-   "sk": "2026-12-24 00:45",
-   "type": "CLEAN15",
-   "coin": "SENT",
-   "side": "L",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.02680",
-   "et": "MKT",
-   "sl": "0.02662",
-   "slAtr": 0.917716,
-   "tp1": "0.02699",
-   "rr": 1.06574,
-   "tp2": "0.02709",
-   "lev": 20,
-   "trend": "UP",
-   "votes": 3,
-   "loc": "AT-S",
-   "score": 10,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.09%)",
-    "TP1 1.1R без TP2≥2R",
-    "4h фитил против"
-   ],
-   "why": [
-    "EXT↑ MOMz +5.46 · не брзај"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1798069500000,
-    "sk": "2026-12-24 00:45",
-    "coin": "SENT",
-    "side": "L",
-    "gate": "B·мал flush",
-    "entry": 0.0268,
-    "sl": 0.0266217,
-    "tp1": 0.02699,
-    "tp2": 0.02709,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
    {
     "t": 1798074000000,
     "sk": "2026-12-24 02:00",
@@ -3264,17 +3281,35 @@
      "dn": -0.0755896,
      "end": 0.0141101
     }
+   },
+   {
+    "t": 1798212630906,
+    "sk": "2026-12-25 16:30",
+    "type": "PALI",
+    "coin": "RECALL",
+    "px": 0.018,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0316667,
+     "dn": -0.08,
+     "end": -0.00888889
+    }
    }
   ],
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 12,
+    "n": 11,
     "TP": 3,
-    "SL": 4
+    "SL": 3
    },
    "alarms": {
-    "n": 35,
+    "n": 36,
     "TP": 5,
     "SL": 4
    }
