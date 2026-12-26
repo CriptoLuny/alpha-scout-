@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-26T04:15:25.007Z",
- "generatedSk": "2026-12-26 05:15",
+ "generated": "2026-12-26T05:00:24.959Z",
+ "generatedSk": "2026-12-26 06:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,39 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CT": 24,
+  "PALI": 45,
+  "CT": 23,
   "DMP": 6,
   "IGN": 17,
-  "PALI": 44,
   "CLEAN15": 13,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1798260472084,
+   "sk": "2026-12-26 05:47",
+   "type": "PALI",
+   "side": "L",
+   "coin": "MOVE",
+   "px": 0.005003,
+   "score": 80,
+   "chg24": 36.956,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0285419,
+   "d15": 0.0236385,
+   "baseLo": 0.003592,
+   "baseHi": 0.004833,
+   "volX": 759.773,
+   "barX": 1144.48,
+   "brk": 0.02545,
+   "oiPct": 19.9564,
+   "taker": 0.505876,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +37%",
+   "shortPlan": null
+  },
   {
    "t": 1798257600000,
    "sk": "2026-12-26 05:00",
@@ -2637,36 +2662,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798088400000,
-   "sk": "2026-12-24 06:00",
-   "type": "CT",
-   "coin": "KAVA",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 0.02786,
-   "brkLvl": 0.02784,
-   "brkVolX": 6.15269,
-   "oi24Pct": -1.97717,
-   "oi24UsdPct": 0.10689,
-   "oiPkPct": null,
-   "leg14d": 0.302794,
-   "l0": 0.02183,
-   "peak": 0.02844,
-   "retr": 0.0877458,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "11-28 17:00 PULLBACK",
-    "11-30 09:00 BASE",
-    "12-07 14:00 BASE",
-    "12-18 12:00 IGNITE",
-    "12-18 19:00 BASE",
-    "12-20 05:00 BASE",
-    "12-24 06:00 IGNITE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -2807,6 +2802,20 @@
     "sl": 806.351,
     "tp1": 767.41,
     "tp2": 757.95,
+    "res": "SL",
+    "tp2hit": false,
+    "R": -1
+   },
+   {
+    "t": 1798245000000,
+    "sk": "2026-12-26 01:30",
+    "coin": "SIREN",
+    "side": "S",
+    "gate": "B·мал flush",
+    "entry": 0.0104816,
+    "sl": 0.0105791,
+    "tp1": 0.01034,
+    "tp2": 0.0103,
     "res": "SL",
     "tp2hit": false,
     "R": -1
@@ -3465,9 +3474,9 @@
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 10,
+    "n": 11,
     "TP": 3,
-    "SL": 3
+    "SL": 4
    },
    "alarms": {
     "n": 36,
