@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-26T17:30:24.055Z",
- "generatedSk": "2026-12-26 18:30",
+ "generated": "2026-12-26T18:00:25.021Z",
+ "generatedSk": "2026-12-26 19:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,13 +20,43 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "CLEAN15": 15,
-  "CT": 25,
+  "CT": 24,
   "PALI": 46,
   "DMP": 6,
   "IGN": 12,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1798308000000,
+   "sk": "2026-12-26 19:00",
+   "type": "CLEAN15",
+   "coin": "AUCTION",
+   "side": "S",
+   "grade": "B",
+   "go": "GO",
+   "mode": "SWEEP",
+   "entry": "2.0776",
+   "et": "LIMIT",
+   "sl": "2.0898",
+   "slAtr": 0.956452,
+   "tp1": "2.0630",
+   "rr": 1.19478,
+   "tp2": "2.0560",
+   "lev": 20,
+   "trend": "DOWN",
+   "votes": -2,
+   "loc": "AT-R",
+   "score": 11,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "TP1 1.2R без TP2≥2R",
+    "OI ≈ 30d max (102%)"
+   ],
+   "why": [],
+   "sent": true
+  },
   {
    "t": 1798306200000,
    "sk": "2026-12-26 18:30",
@@ -2662,87 +2692,10 @@
    "ad": false,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798135200000,
-   "sk": "2026-12-24 19:00",
-   "type": "CLEAN15",
-   "coin": "4",
-   "side": "L",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.01009",
-   "et": "MKT",
-   "sl": "0.00960563",
-   "slAtr": 1.43278,
-   "tp1": "0.01104",
-   "rr": 2,
-   "tp2": "0.01152",
-   "lev": 10,
-   "trend": "UP",
-   "votes": 3,
-   "loc": "AT-S",
-   "score": 9,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.04%)",
-    "TP1=2R (нема структура)",
-    "OI ≈ 30d max (136%)"
-   ],
-   "why": [
-    "EXT↑ MOMz +3.97 · не брзај"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1798135200000,
-   "sk": "2026-12-24 19:00",
-   "type": "CT",
-   "coin": "INIT",
-   "phase": "NEWBASE",
-   "from": "PULLBACK",
-   "px": 0.16543,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": -5.77014,
-   "oi24UsdPct": -15.4185,
-   "oiPkPct": -47.8606,
-   "leg14d": 2.33987,
-   "l0": 0.1091,
-   "peak": 0.36438,
-   "retr": 0.77934,
-   "baseLo": 0.137,
-   "baseHi": 0.19387,
-   "story": [
-    "12-19 17:00 PAUSE",
-    "12-19 21:00 GASI",
-    "12-20 12:00 PAUSE",
-    "12-20 14:00 TREND",
-    "12-21 09:00 PAUSE",
-    "12-21 14:00 PULLBACK",
-    "12-24 19:00 NEWBASE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1798135200000,
-    "sk": "2026-12-24 19:00",
-    "coin": "4",
-    "side": "L",
-    "gate": "B·мал flush",
-    "entry": 0.010085,
-    "sl": 0.00960563,
-    "tp1": 0.0110437,
-    "tp2": 0.0115231,
-    "res": "NONE",
-    "tp2hit": false,
-    "R": 0.87
-   },
    {
     "t": 1798142400000,
     "sk": "2026-12-24 21:00",
@@ -3546,19 +3499,55 @@
      "dn": -0.0791402,
      "end": -0.074255
     }
+   },
+   {
+    "t": 1798276823243,
+    "sk": "2026-12-26 10:20",
+    "type": "PALI",
+    "coin": "SKYAI",
+    "px": 0.10267,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.063894,
+     "dn": -0.0558099,
+     "end": 0.035356
+    }
+   },
+   {
+    "t": 1798277243694,
+    "sk": "2026-12-26 10:27",
+    "type": "PALI",
+    "coin": "AIGENSYN",
+    "px": 0.01304,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.083589,
+     "dn": -0.102761,
+     "end": -0.0874233
+    }
    }
   ],
   "sync": [],
   "summary": {
    "clean15": {
-    "n": 12,
+    "n": 11,
     "TP": 3,
     "SL": 6
    },
    "alarms": {
-    "n": 36,
+    "n": 38,
     "TP": 3,
-    "SL": 4
+    "SL": 5
    }
   }
  }
