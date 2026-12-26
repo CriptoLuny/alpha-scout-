@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-26T12:10:20.667Z",
- "generatedSk": "2026-12-26 13:10",
+ "generated": "2026-12-26T13:15:24.347Z",
+ "generatedSk": "2026-12-26 14:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,7 +20,7 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "PALI": 43,
-  "CLEAN15": 15,
+  "CLEAN15": 14,
   "CT": 21,
   "DMP": 6,
   "IGN": 11,
@@ -2481,37 +2481,6 @@
     "EXT↑ MOMz +3.88 · не брзај"
    ],
    "sent": true
-  },
-  {
-   "t": 1798114500000,
-   "sk": "2026-12-24 13:15",
-   "type": "CLEAN15",
-   "coin": "APR",
-   "side": "S",
-   "grade": "B",
-   "go": "GO",
-   "mode": "SWEEP",
-   "entry": "0.02291",
-   "et": "LIMIT",
-   "sl": "0.02306",
-   "slAtr": 0.92723,
-   "tp1": "0.02269",
-   "rr": 1.51898,
-   "tp2": "0.02232",
-   "lev": 20,
-   "trend": "RANGE",
-   "votes": -1,
-   "loc": "MID",
-   "score": 10,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.09%)",
-    "TP1 1.5R делумно → TP2 4.1R",
-    "1D фитил против"
-   ],
-   "why": [],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -3265,6 +3234,24 @@
      "dn": -0.0396341,
      "end": -0.0174612
     }
+   },
+   {
+    "t": 1798260472084,
+    "sk": "2026-12-26 05:47",
+    "type": "PALI",
+    "coin": "MOVE",
+    "px": 0.005003,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0573656,
+     "dn": -0.0559664,
+     "end": 0.0157905
+    }
    }
   ],
   "sync": [],
@@ -3275,7 +3262,7 @@
     "SL": 4
    },
    "alarms": {
-    "n": 33,
+    "n": 34,
     "TP": 3,
     "SL": 3
    }
