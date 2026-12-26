@@ -1290,6 +1290,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--ui);display:flex;f
 //    Digest: OI@ gets "*" and the tags get "OI FIX n" when points were removed; OI24h
 //    cell gets "*"; CLEAN15 line gets "OIfix n". Trade-off: a REAL flush of >= 25% that
 //    fully rebuilds within 16 periods is hidden too -- the FIX tag says where to look.
+//  2026-12-26-a  📲 on each card with a direction: opens the Telegram bot with a /plan request for that coin and side (the
+//    CONFL side, else the card side; no button on NEU). A request only: the bot answers with a plan, an order still needs ✅.
+//    The bot name is asked once and stays in this browser (localStorage as_tgbot), never in this public file. Hold 📲 = change it.
 //  2026-12-21-b  🪜 BOARD link in the control row (next to 📊) -> ./board.html: the weekly long/short list as price
 //    ladders (SL · zone · price · targets) with live prices every 15 min. The list is ./board.json on main, written after
 //    the weekly analysis; the bot reads it too and sends 🪜 on zone entry / SL / target 1. Display only.
@@ -1454,7 +1457,7 @@ const APP_VER='2.7';
 const APP_CODENAME='STRUCT';
 // Build stamp: PWA-то кешира, па верзијата сама по себе не кажува кој билд е вчитан.
 // Секоја испорака добива нов стринг тука — без исклучок, дури и за две линии измена.
-const APP_BUILD='2026-12-21-b';
+const APP_BUILD='2026-12-26-a';
 // 🧭 BigT's CoinGlass Legend workspace (his layout, heatmaps, indicators). Change here if he makes a new one.
 const LEGEND_URL='https://legend.coinglass.com/chart/uHuDlgcx';
 const legendUrl=coin=>LEGEND_URL+'?symbol='+encodeURIComponent(coin+'USDT')+'&exchange=Binance';
@@ -3464,7 +3467,7 @@ function rowHTML(s){
       <div class="crow-tags">${tags.join('')}</div>
     </div></div>
     <div class="crow-right">
-      <div style="display:flex;align-items:center;gap:5px;justify-content:flex-end"><div class="crow-price">$${fmt(s.price)}</div><span onclick="event.stopPropagation();openTV('${s.coin}','${s.tf}')" style="font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(41,98,255,.12);color:#2962ff;border:1px solid rgba(41,98,255,.25);cursor:pointer;font-family:var(--mono)" title="TradingView">TV</span></div>
+      <div style="display:flex;align-items:center;gap:5px;justify-content:flex-end"><div class="crow-price">$${fmt(s.price)}</div><span onclick="event.stopPropagation();openTV('${s.coin}','${s.tf}')" style="font-size:9px;padding:2px 5px;border-radius:3px;background:rgba(41,98,255,.12);color:#2962ff;border:1px solid rgba(41,98,255,.25);cursor:pointer;font-family:var(--mono)" title="TradingView">TV</span>${tgBtn(s)}</div>
       <div class="crow-chg ${pc?'up':'dn'}">${pc?'+':''}${s.priceChg.toFixed(2)}%</div>
       <div class="crow-vol">${fmtM(s.volume)}</div>
       <div class="sdots">${dots}<span class="crow-arr">›</span></div>
@@ -5691,6 +5694,36 @@ function cleanDigest(rows){
   return o;
 }
 
+
+// -- 📲 TELEGRAM: ask the bot for a /plan (2026-12-26-a) --
+// Telegram start payload: A-Z a-z 0-9 _ - only, 64 at most. p_L_TOSHI, or u_L_<base64url of the name> for a non-latin coin.
+function tgPayload(coin,side){
+  if(/^[A-Za-z0-9]+$/.test(coin))return'p_'+side+'_'+coin;
+  return'u_'+side+'_'+btoa(String.fromCharCode(...new TextEncoder().encode(coin))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function tgSide(s){const d=s.confLabel?s.confDir:s.dir;return d==='bull'?'L':d==='bear'?'S':'';}
+function tgBtn(s){
+  const sd=tgSide(s);if(!sd)return'';
+  const c=sd==='L'?'color:var(--green);background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.35)':'color:var(--red);background:rgba(255,34,68,.1);border:1px solid rgba(255,34,68,.35)';
+  return`<span class="tg-plan" data-c="${wEsc(s.coin)}" data-s="${sd}" onclick="event.stopPropagation();tgPlan(this.dataset.c,this.dataset.s)" onpointerdown="tgHold(1)" onpointerup="tgHold(0)" onpointerleave="tgHold(0)" onpointercancel="tgHold(0)" oncontextmenu="return false" style="font-size:11px;padding:5px 7px;border-radius:4px;${c};cursor:pointer;font-family:var(--mono);white-space:nowrap;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none" title="Побарај план од ботот во Telegram. Држи притиснато за друго име на бот.">📲${sd==='L'?'L':'S'}</span>`;
+}
+let _tgT=0,_tgHeld=false;
+function tgHold(on){clearTimeout(_tgT);if(on){_tgHeld=false;_tgT=setTimeout(()=>{_tgHeld=true;tgName(true);},700);}}
+function tgName(ask){
+  let u='';try{u=localStorage.getItem('as_tgbot')||'';}catch(e){}
+  if(u&&!ask)return u;
+  const v=prompt('Име на твојот бот во Telegram (завршува на bot):',u?'@'+u:'');if(v===null)return'';
+  const n=v.trim().replace(/^https?:\/\//i,'').replace(/^t\.me\//i,'').replace(/^@/,'').split(/[/?\s]/)[0];
+  if(!/^[A-Za-z][A-Za-z0-9_]{2,29}bot$/i.test(n)){toast('Името не е точно. Го гледаш во Telegram, во профилот на ботот.');return'';}
+  try{localStorage.setItem('as_tgbot',n);}catch(e){}
+  if(ask)toast('📲 Зачувано: @'+n);
+  return n;
+}
+function tgPlan(coin,side){
+  if(_tgHeld){_tgHeld=false;return;}
+  const u=tgName(false);if(!u)return;
+  window.open('https://t.me/'+u+'?start='+tgPayload(coin,side),'_blank','noopener');
+}
 
 // -- TRADINGVIEW DEEP LINK --
 function openTV(coin, tf) {

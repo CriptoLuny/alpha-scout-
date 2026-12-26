@@ -1299,7 +1299,12 @@ async function handle(text) {
   const coinArg = String(argRaw || '').toUpperCase().replace(/\.P$/, '').replace(/USDT$/, '');
   const busy = () => queueLen ? send(`⏳ Во ред (${queueLen} задачи пред тебе)...`) : null;
   switch (cmd) {
-    case '/start': case '/help': return send(HELP);
+    case '/start': {                          // 📲 from the scanner page: /start p_L_TOSHI = /plan TOSHI long. A plan only, never an order.
+      const m = /^([pu])_([LS])_([A-Za-z0-9_-]{1,60})$/.exec(argRaw || ''); if (!m) return send(HELP);
+      const c = m[1] === 'p' ? m[3] : Buffer.from(m[3], 'base64url').toString('utf8');
+      return /^[\p{L}\p{N}]{1,30}$/u.test(c) ? handle(`/plan ${c} ${m[2] === 'L' ? 'long' : 'short'}`) : send(HELP);
+    }
+    case '/help': return send(HELP);
     case '/scan': {
       await busy(); await send('⏳ Цел скен + CLEAN15 (неколку минути)...');
       const r = await job(async () => { await fullScan(); return cleanCycle(); });
