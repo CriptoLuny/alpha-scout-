@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-21-b"
  },
- "generated": "2026-12-26T09:15:24.090Z",
- "generatedSk": "2026-12-26 10:15",
+ "generated": "2026-12-26T09:30:23.571Z",
+ "generatedSk": "2026-12-26 10:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,64 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 46,
   "CLEAN15": 14,
   "CT": 21,
   "IGN": 13,
-  "PALI": 44,
   "DMP": 6,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1798277243694,
+   "sk": "2026-12-26 10:27",
+   "type": "PALI",
+   "side": "L",
+   "coin": "AIGENSYN",
+   "px": 0.01304,
+   "score": 64,
+   "chg24": 12.22,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0219436,
+   "d15": 0.0332805,
+   "baseLo": 0.01158,
+   "baseHi": 0.01255,
+   "volX": 8.79058,
+   "barX": 23.7766,
+   "brk": 0.00956175,
+   "oiPct": 5.58037,
+   "taker": 0.521601,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
+  {
+   "t": 1798276823243,
+   "sk": "2026-12-26 10:20",
+   "type": "PALI",
+   "side": "L",
+   "coin": "SKYAI",
+   "px": 0.10267,
+   "score": 62,
+   "chg24": 41.069,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0161969,
+   "d15": 0.0374487,
+   "baseLo": 0.07177,
+   "baseHi": 0.09702,
+   "volX": 3.25936,
+   "barX": 4.30672,
+   "brk": 0.0437023,
+   "oiPct": 7.1911,
+   "taker": 0.50086,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE!! +41%",
+   "shortPlan": null
+  },
   {
    "t": 1798275600000,
    "sk": "2026-12-26 10:00",
@@ -3328,6 +3378,24 @@
      "dn": -0.0102696,
      "end": 0.272401
     }
+   },
+   {
+    "t": 1798247032087,
+    "sk": "2026-12-26 02:03",
+    "type": "PALI",
+    "coin": "RONIN",
+    "px": 0.03219,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.0177074,
+     "dn": -0.115253,
+     "end": -0.091954
+    }
    }
   ],
   "sync": [],
@@ -3338,9 +3406,9 @@
     "SL": 4
    },
    "alarms": {
-    "n": 35,
+    "n": 36,
     "TP": 5,
-    "SL": 3
+    "SL": 4
    }
   }
  }
