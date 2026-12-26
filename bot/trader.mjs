@@ -33,7 +33,9 @@ export function ticket({ c, side, plan, px, f, R, bal }) {
   // ladder: a quarter stays without a target. Too small to split in three, or no usable rungs = the old 50/50.
   const more = []; let lad = false; const q2l = floorStep(qty / 4, f.step), q3 = floorStep(qty - q1 - q2l, f.step);
   if (q2 && q2l >= f.minQty && q3 >= f.minQty) { lad = true; q2 = q2l; for (const v of plan.more || []) { const p = roundTick(v, f.tick); if ((p - (more.at(-1) || tp2)) * d > 0) more.push(p); } }
-  return { c, sym: c + 'USDT', side, e, sl, tp1, tp2: q2 ? tp2 : 0, qty, q1, q2, ...(lad ? { lad, more, q3 } : {}), step: f.step, tick: f.tick, not, loss: qty * risk, R, r1: (tp1 - e) * d / risk, r2: tp2 ? (tp2 - e) * d / risk : 0 };
+  // cx = where a waiting entry is given up: TP2, the move is over without us. TP1 sits ~1% from the price for a pullback limit and killed 42% of them
+  // (PLAY 26.12, 31,700 limits replayed: no gain from it). Orders confirmed before 2026-12-26 have no cx and keep their TP1 rule.
+  return { c, sym: c + 'USDT', side, e, sl, tp1, cx: tp2 > 0 ? tp2 : tp1, tp2: q2 ? tp2 : 0, qty, q1, q2, ...(lad ? { lad, more, q3 } : {}), step: f.step, tick: f.tick, not, loss: qty * risk, R, r1: (tp1 - e) * d / risk, r2: tp2 ? (tp2 - e) * d / risk : 0 };
 }
 
 // rung 1 = TP1, 2 = TP2, then the planned levels, then equal steps of TP1..TP2. The stop of rung n is rung n-1 (n = 1: the entry).
@@ -132,7 +134,7 @@ export async function step(api, t, now, ev) {
     t.st = 'WAIT'; const ex = num(o.executedQty), live = o.status === 'NEW' || o.status === 'PARTIALLY_FILLED';
     if (ex > 0 && !t.slOk) await ensureStop(api, t, ev); if (t.st !== 'WAIT') return;
     if (live) {
-      const px = await markOf(api, t), why = t.cancel ? 'откажана од тебе' : now - t.t > ENTRY_H * 3600e3 ? `${ENTRY_H} часа без исполнување` : px > 0 && (px - t.tp1) * d >= 0 ? 'цената стигна до TP1 без влез' : px > 0 && !ex && (px - t.sl) * d <= 0 ? 'цената го помина SL' : '';
+      const px = await markOf(api, t), why = t.cancel ? 'откажана од тебе' : now - t.t > ENTRY_H * 3600e3 ? `${ENTRY_H} часа без исполнување` : px > 0 && (px - (t.cx || t.tp1)) * d >= 0 ? `цената стигна до ${t.cx && t.cx !== t.tp1 ? 'TP2' : 'TP1'} ${t.cx || t.tp1} без влез` : px > 0 && !ex && (px - t.sl) * d <= 0 ? 'цената го помина SL' : '';
       if (why) { t.why = why; try { await api.call('DELETE', '/fapi/v1/order', { symbol: t.sym, origClientOrderId: I.e }); } catch (e) { if (!GONE.has(e.code)) throw e; } }   // the next pass reads the final state
       return;
     }
