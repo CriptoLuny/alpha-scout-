@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-26T14:49:30.629Z",
- "generatedSk": "2026-12-26 15:49",
+ "generated": "2026-12-26T15:00:25.236Z",
+ "generatedSk": "2026-12-26 16:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,39 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 43,
+  "PALI": 44,
   "CLEAN15": 14,
-  "CT": 21,
+  "CT": 22,
   "DMP": 6,
   "IGN": 11,
   "RUN": 1
  },
  "events": [
+  {
+   "t": 1798296921142,
+   "sk": "2026-12-26 15:55",
+   "type": "PALI",
+   "side": "L",
+   "coin": "COW",
+   "px": 0.1292,
+   "score": 98,
+   "chg24": 18.75,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0395003,
+   "d15": null,
+   "baseLo": 0.108,
+   "baseHi": 0.1158,
+   "volX": 44.186,
+   "barX": 257.185,
+   "brk": 0.052677,
+   "oiPct": 30.6729,
+   "taker": 0.554397,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798295563610,
    "sk": "2026-12-26 15:32",
@@ -81,6 +106,36 @@
     "1D фитил против"
    ],
    "why": [],
+   "sent": true
+  },
+  {
+   "t": 1798293600000,
+   "sk": "2026-12-26 15:00",
+   "type": "CT",
+   "coin": "BLESS",
+   "phase": "IGNITE",
+   "from": "NONE",
+   "px": 0.010157,
+   "brkLvl": 0.009844,
+   "brkVolX": 9.92448,
+   "oi24Pct": 2.59148,
+   "oi24UsdPct": 10.4912,
+   "oiPkPct": 33.8537,
+   "leg14d": 0.225374,
+   "l0": 0.01202,
+   "peak": 0.014729,
+   "retr": 1.68771,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-15 19:00 PULLBACK",
+    "12-16 17:00 DEAD",
+    "12-18 02:00 IGNITE",
+    "12-18 09:00 PULLBACK",
+    "12-18 15:00 DEAD",
+    "12-25 17:00 BASE",
+    "12-26 15:00 IGNITE"
+   ],
    "sent": true
   },
   {
