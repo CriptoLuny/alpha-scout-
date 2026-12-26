@@ -1280,7 +1280,7 @@ const HELP = [
   '/igstats 72 — што се случило после 🔥 ⚡ 🧯 (1h/4h)',
   '/check XYZ — 🔎 досие на коин (структура, поврат, тек, OI, FR/L/S)',
   '/board — 🪜 неделна табла (зона/SL/цел) · /board off|on — пораки',
-  '/risk 64 2 — 📏 сметка и % ризик (големина во секој план) · /guard — 🛡 позиции и стопови · /guard off|on',
+  '/risk 64 2 — 📏 сметка и % ризик (секој ден сама се ажурира; /risk auto off|on) · /guard — 🛡 позиции и стопови · /guard off|on',
   '/plan BANK long 0.0128 — 📐 SL, TP и големина пред влез (без цена = сегашна) · /plan BANK — за отворена позиција · /planstats — колку биле добри',
   '/trade — 📝 нарачки со твоја потврда: копче 🟢 Активирај / ⏹ Исклучи, состојба, резултати · /cancel BANK — откажи влез што чека',
   '/auto — 🤖 автоматски трејдови на хартија (без пари), извештај секоја вечер во 21:00 · /auto off|on',
@@ -1382,9 +1382,10 @@ async function handle(text) {
     case '/risk': {
       if (!GRD) return send(guardText());
       const args = text.split(/\s+/).slice(1);
+      if (/^auto$/i.test(args[0] || '')) { state.riskAuto = !/^off$/i.test(args[1] || ''); save(); args.length = 0; }
       if (args.length) { const r = GRD.parseRisk(args); if (r.err) return send('⚠️ ' + r.err); state.risk = r; for (const m of Object.values(state.guard.pos)) delete m.riskR; save(); }
       const R = GRD.oneR(state.risk);
-      return send(R ? `📏 Сметка ${state.risk.bal} USDT · ризик ${state.risk.pct}% → <b>1R = ${usd(R)}</b>\nНе ја менувај до крајот на 30-те трејда.` : '📏 1R не е поставен. Пример: /risk 64 2');
+      return send(R ? `📏 Сметка ${state.risk.bal} USDT · ризик ${state.risk.pct}% → <b>1R = ${usd(R)}</b>\n${state.riskAuto !== false && grdOn() ? 'Секој ден во 09:00 сам ја читам сметката. За рачно: /risk auto off' : 'Сметката ја менуваш рачно. За автоматски секој ден: /risk auto on'}` : '📏 1R не е поставен. Пример: /risk 64 2');
     }
     case '/plan': {
       if (!GRD) return send(guardText());
@@ -1398,7 +1399,7 @@ async function handle(text) {
       if (!r) return send(`❌ ${esc(coinArg)}USDT: нема податоци`);
       if (!mine) planTrack(coinArg, s, r);
       const alt = !mine ? r.alt?.other : null, show = alt ? alt.p : !mine && r.better && r.grade !== 'GO' ? r.better : r.now;             // what the 📐 link draws
-      const msg = `<b>${esc(coinArg)}</b> ${sideTxt(s)} · ${mine ? 'влез ' + fp(e) + ' (отворена)' : e ? 'влез ' + fp(e) + ' · сега ' + fp(r.px) : 'сега ' + fp(r.px)}\n${planText(r, mine ? mine.qty * mine.entry : 0, s)}\n${binLinks(coinArg, null, show ? { side: alt ? alt.side : s, e: show.entry, sl: show.sl, tp: [show.tp1, show.tp2] } : null)}${!mine && r.better && show === r.better ? '\n(📐 го црта подобриот влез)' : alt ? `\n(📐 го црта предлогот за ${sideTxt(alt.side)})` : ''}`;
+      const msg = `<b>${esc(coinArg)}</b> ${sideTxt(s)} · ${mine ? 'влез ' + fp(e) + ' (отворена)' : e ? 'влез ' + fp(e) + ' · сега ' + fp(r.px) : 'сега ' + fp(r.px)}\n${planText(r, mine ? mine.qty * mine.entry : 0, s, mine ? GRD.riskOf(mine, GRD.stopsFor(mine, grdLast.algo)) : null)}\n${binLinks(coinArg, null, show ? { side: alt ? alt.side : s, e: show.entry, sl: show.sl, tp: [show.tp1, show.tp2] } : null)}${!mine && r.better && show === r.better ? '\n(📐 го црта подобриот влез)' : alt ? `\n(📐 го црта предлогот за ${sideTxt(alt.side)})` : ''}`;
       return sendKb(msg, mine ? null : tradeButtons(coinArg, s, r));
     }
     case '/trade': {
@@ -1570,13 +1571,17 @@ function altText(a, side) {                    // 🔴 plan: what to do instead
   if (a.wait) out.push(waitLine(a.wait, side)); if (a.otherWait) out.push(waitLine(a.otherWait, os));
   return '💡 <b>ШТО ДА ПРАВИШ</b>\n' + (out.length ? out.join('\n\n') + (a.wait || a.otherWait ? '\n(⏳ не е нарачка: кога ќе се исполни условот, побарај нов /plan)' : '') : 'Прескокни го засега: ни лонг ни шорт немаат добар влез.');
 }
-function planText(r, have = 0, side = 'L') {               // have = the size already open, USDT
+function planText(r, have = 0, side = 'L', own = null) {   // have = the size already open, USDT · own = riskOf() of that position
   if (!r) return '📐 Нема податоци за план.';
   const n = r.now, open = have > 0;
   const head = { GO: '🟢 <b>ДОБАР ПЛАН</b>', OK: '🟡 <b>МОЖЕ</b>, но не е силен', WAIT: '🔴 <b>НЕ СЕГА</b>', NO: '🔴 <b>НЕМА ЈАСЕН СТОП</b>' }[r.grade];
   let t = open ? '' : head + (r.grade === 'WAIT' ? (n.r1 < PLN.MIN_R1 ? `: до првиот ѕид има само ${n.r1.toFixed(1)}R` : ': контекстот е против') : '') + '\n';
   if (n) { t += (open ? '📐 ' : '') + planLines(n);
-    if (open && n.size && have > n.size.usdt * GRD.LIMIT_R) t += `\n⚠ Имаш ${have.toFixed(0)} USDT = ${(have / n.size.usdt).toFixed(1)}R. Затвори ~${((1 - n.size.usdt / have) * 100).toFixed(0)}%, па стави SL.`;
+    // his own stop decides, not the planned one: CLO 26.12 had its stop past the entry and was still told to close 83%
+    const R = GRD.oneR(state.risk), mine = open && own && own.covered >= 0.98 ? own : null;
+    if (mine && mine.loss <= 0) t += `\n✅ Твојот SL ${fp(mine.near)} е ${side === 'L' ? 'над' : 'под'} влезот, позицијата не носи ризик. SL погоре е само за споредба, не го враќај таму.`;
+    else if (mine && R) t += mine.loss > R * GRD.LIMIT_R ? `\n⚠ Со твојот SL ${fp(mine.near)} ризикот е ${(mine.loss / R).toFixed(1)}R. Затвори ~${((1 - R / mine.loss) * 100).toFixed(0)}% за да биде 1R.` : `\n✅ Со твојот SL ${fp(mine.near)} ризикот е ${(mine.loss / R).toFixed(1)}R.`;
+    else if (open && n.size && have > n.size.usdt * GRD.LIMIT_R) t += `\n⚠ Имаш ${have.toFixed(0)} USDT = ${(have / n.size.usdt).toFixed(1)}R. Затвори ~${((1 - n.size.usdt / have) * 100).toFixed(0)}%, па стави SL.`;
     if (open && n.r1 < 1) t += `\n⚠ До првиот ѕид има само ${n.r1.toFixed(1)}R.`; }
   if (r.better) t += `\n\n🎯 <b>Подобар влез: LIMIT ${code(r.better.entry)}</b> (${esc(r.better.zone)})\n` + planLines(r.better);
   if (r.alt) t += '\n\n' + altText(r.alt, side);
@@ -1615,7 +1620,19 @@ async function guardCycle() {
     if (!state.guard.errSent && state.chatId && !inQuiet()) { state.guard.errSent = true; await send('🛡 Чуварот не работи: ' + esc(e.message)); }
   } finally { grdBusy = false; save(); }
 }
-async function guardLoop() { await sleep(90e3); for (;;) { await guardCycle(); await sleep(60e3); } }
+// 📏 every day from 09:00: 1R follows the wallet. Running bot trades keep the R they were opened with.
+let rwErr = 0;
+async function riskDaily() {
+  if (!grdOn() || !GRD.nextBal || !grdOk || !(state.risk?.bal > 0) || state.riskAuto === false) return;
+  const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Skopje' }); if (!state.riskDay) { state.riskDay = day; save(); return; }      // first run: from tomorrow
+  if (state.riskDay === day || skMin() < 9 * 60 || inQuiet() || Date.now() < rwErr) return;
+  let w; try { w = await grdApi.wallet(); } catch (e) { rwErr = Date.now() + 30 * 60e3; log('risk daily', e.message); return; }
+  const n = GRD.nextBal(state.risk.bal, w), old = state.risk.bal; state.riskDay = day;
+  if (n?.ask) { save(); return send(`📏 Сметката е ${w.toFixed(1)} USDT, а јас сметам со ${old}. Разликата е голема, па не менувам сам. Ако е точна: ${code(`/risk ${n.bal} ${state.risk.pct}`)}`); }
+  if (n) state.risk = { ...state.risk, bal: n.bal }; save();
+  if (n) await send(`📏 Сметка ${old} → <b>${n.bal} USDT</b> · ризик ${state.risk.pct}% → 1R = <b>${usd(GRD.oneR(state.risk))}</b>`);
+}
+async function guardLoop() { await sleep(90e3); for (;;) { await guardCycle(); try { await riskDaily(); } catch (e) { log('risk daily', e.message); } await sleep(60e3); } }
 function guardText() {
   if (!GRD) return '🛡 Чувар: исклучен, фали guard.mjs (' + esc(GRD_ERR) + ')';
   const R = GRD.oneR(state.risk), top = `🛡 <b>ЧУВАР</b> ${state.guard.on !== false ? 'ON' : 'OFF'} · ${R ? `1R = ${usd(R)} (${state.risk.bal} USDT × ${state.risk.pct}%)` : '1R не е поставен: /risk 64 2'}`;

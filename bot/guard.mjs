@@ -129,8 +129,14 @@ export function mark(mem, a, now = Date.now()) {
   else m.sent[a.id] = now;
 }
 
+// 📏 once a day 1R follows the account. null = leave it (under 2% apart), ask = too big a jump to take silently (deposit, withdrawal, wrong read)
+export function nextBal(old, now) {
+  if (!(old > 0) || !(now > 0)) return null; const d = Math.abs(now / old - 1), bal = Math.round(now * 10) / 10;
+  return d < 0.02 || bal === old ? null : { bal, ask: d > 0.5 };
+}
+
 // ---------- read-only client ----------
-const PATHS = new Set(['/fapi/v3/positionRisk', '/fapi/v1/openAlgoOrders', '/sapi/v1/account/apiRestrictions']);
+const PATHS = new Set(['/fapi/v3/positionRisk', '/fapi/v1/openAlgoOrders', '/fapi/v3/balance', '/sapi/v1/account/apiRestrictions']);
 export function client(key, secret, fetchFn = fetch) {
   const get = async p => {
     if (!PATHS.has(p)) throw new Error('недозволена патека');
@@ -157,6 +163,10 @@ export function client(key, secret, fetchFn = fetch) {
       const [ps, algo] = await Promise.all([get('/fapi/v3/positionRisk'), get('/fapi/v1/openAlgoOrders')]);
       if (!Array.isArray(ps) || !Array.isArray(algo)) throw new Error('неочекуван одговор од Binance');
       return { positions: normPositions(ps), algo };
+    },
+    async wallet() {                                                   // USDT wallet balance: closed results only, open PnL is not in it
+      const b = await get('/fapi/v3/balance'), v = Array.isArray(b) ? num(b.find(x => x.asset === 'USDT')?.balance) : 0;
+      if (!(v > 0)) throw new Error('нема USDT салдо во одговорот'); return v;
     },
   };
 }
