@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-27T02:00:32.091Z",
- "generatedSk": "2026-12-27 03:00",
+ "generated": "2026-12-27T02:15:24.322Z",
+ "generatedSk": "2026-12-27 03:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,13 +19,43 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 24,
   "PALI": 44,
-  "CT": 23,
   "CLEAN15": 13,
   "IGN": 13,
   "DMP": 7
  },
  "events": [
+  {
+   "t": 1798336800000,
+   "sk": "2026-12-27 03:00",
+   "type": "CT",
+   "coin": "MIRA",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.02594,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -4.42194,
+   "oi24UsdPct": -4.01648,
+   "oiPkPct": -50.912,
+   "leg14d": 1.4364,
+   "l0": 0.02209,
+   "peak": 0.05382,
+   "retr": 0.878664,
+   "baseLo": 0.02482,
+   "baseHi": 0.02652,
+   "story": [
+    "12-14 19:00 PULLBACK",
+    "12-17 01:00 NEWBASE",
+    "12-21 16:00 PULLBACK",
+    "12-22 14:00 IGNITE",
+    "12-22 21:00 NEWBASE",
+    "12-27 01:00 PULLBACK",
+    "12-27 03:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798335925280,
    "sk": "2026-12-27 02:45",
