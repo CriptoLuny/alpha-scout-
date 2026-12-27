@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-27T16:15:24.836Z",
- "generatedSk": "2026-12-27 17:15",
+ "generated": "2026-12-27T16:30:25.691Z",
+ "generatedSk": "2026-12-27 17:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,39 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 47,
   "CT": 31,
   "DMP": 13,
   "IGN": 8,
   "GASI": 1,
-  "PALI": 47,
   "CLEAN15": 9
  },
  "events": [
+  {
+   "t": 1798388854455,
+   "sk": "2026-12-27 17:27",
+   "type": "PALI",
+   "side": "L",
+   "coin": "THE",
+   "px": 0.02241,
+   "score": 98,
+   "chg24": 8.156,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0199979,
+   "d15": 0.0916709,
+   "baseLo": 0.02005,
+   "baseHi": 0.02077,
+   "volX": 27.1435,
+   "barX": 160.092,
+   "brk": 0.0539239,
+   "oiPct": 20.1138,
+   "taker": 0.561214,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798387200000,
    "sk": "2026-12-27 17:00",
@@ -2746,31 +2771,6 @@
    "ad": true,
    "chase": "CHASE!! +40%",
    "shortPlan": null
-  },
-  {
-   "t": 1798215360678,
-   "sk": "2026-12-25 17:16",
-   "type": "PALI",
-   "side": "L",
-   "coin": "AIO",
-   "px": 0.02204,
-   "score": 74,
-   "chg24": 5.962,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.00676146,
-   "d15": -0.0363432,
-   "baseLo": 0.0202,
-   "baseHi": 0.02168,
-   "volX": 124.175,
-   "barX": 394.479,
-   "brk": 0.0184502,
-   "oiPct": 17.5893,
-   "taker": 0.465761,
-   "obv": true,
-   "ad": false,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2889,24 +2889,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798215360678,
-    "sk": "2026-12-25 17:16",
-    "type": "PALI",
-    "coin": "AIO",
-    "px": 0.02204,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0399274,
-     "dn": -0.0022686,
-     "end": 0.0267695
-    }
-   },
    {
     "t": 1798221660926,
     "sk": "2026-12-25 19:01",
@@ -3607,6 +3589,24 @@
      "up": 0.00828213,
      "dn": -0.0581085,
      "end": -0.0528987
+    }
+   },
+   {
+    "t": 1798359205516,
+    "sk": "2026-12-27 09:13",
+    "type": "PALI",
+    "coin": "BLESS",
+    "px": 0.011326,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.073371,
+     "dn": -0.0458238,
+     "end": 0.0536818
     }
    }
   ],
