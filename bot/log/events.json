@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-27T19:45:25.438Z",
- "generatedSk": "2026-12-27 20:45",
+ "generated": "2026-12-27T21:00:34.382Z",
+ "generatedSk": "2026-12-27 22:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -22,7 +22,7 @@
   "PALI": 48,
   "CLEAN15": 9,
   "CT": 33,
-  "DMP": 13,
+  "DMP": 12,
   "IGN": 8,
   "GASI": 1
  },
@@ -2837,23 +2837,6 @@
    "ad": false,
    "chase": "CHASE +34%",
    "shortPlan": null
-  },
-  {
-   "t": 1798228800000,
-   "sk": "2026-12-25 21:00",
-   "type": "DMP",
-   "coin": "H",
-   "side": "S",
-   "tf": "4h",
-   "px": 0.004007,
-   "inv": 0.004486,
-   "riskPct": 11.9541,
-   "mom": "Mom DIV",
-   "momT": 1798128000000,
-   "flow": "sync DOWN",
-   "htf1D": 0,
-   "vol24": 3693234,
-   "sent": false
   }
  ],
  "outcomes": {
