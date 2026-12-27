@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-27T06:30:26.336Z",
- "generatedSk": "2026-12-27 07:30",
+ "generated": "2026-12-27T07:00:25.546Z",
+ "generatedSk": "2026-12-27 08:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,13 +19,38 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CT": 28,
   "PALI": 46,
+  "CT": 28,
   "DMP": 12,
   "CLEAN15": 12,
   "IGN": 13
  },
  "events": [
+  {
+   "t": 1798353955513,
+   "sk": "2026-12-27 07:45",
+   "type": "PALI",
+   "side": "L",
+   "coin": "STRK",
+   "px": 0.06705,
+   "score": 67,
+   "chg24": 6.31,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.00356665,
+   "d15": 0.0329923,
+   "baseLo": 0.05926,
+   "baseHi": 0.06347,
+   "volX": 5.88864,
+   "barX": 13.138,
+   "brk": 0.0568773,
+   "oiPct": 4.50898,
+   "taker": 0.533339,
+   "obv": false,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798347600000,
    "sk": "2026-12-27 06:00",
@@ -2773,31 +2798,6 @@
    "ad": true,
    "chase": "CHASE +26%",
    "shortPlan": null
-  },
-  {
-   "t": 1798180240429,
-   "sk": "2026-12-25 07:30",
-   "type": "PALI",
-   "side": "L",
-   "coin": "RED",
-   "px": 0.08871,
-   "score": 99,
-   "chg24": 13.614,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0156711,
-   "d15": 0.068111,
-   "baseLo": 0.0772,
-   "baseHi": 0.08154,
-   "volX": 49.2407,
-   "barX": 208.928,
-   "brk": 0.0870738,
-   "oiPct": 27.1031,
-   "taker": 0.578031,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2944,24 +2944,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798180240429,
-    "sk": "2026-12-25 07:30",
-    "type": "PALI",
-    "coin": "RED",
-    "px": 0.08871,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": 0.21
-    },
-    "after4h": {
-     "up": 0.00698907,
-     "dn": -0.082967,
-     "end": -0.0624507
-    }
-   },
    {
     "t": 1798182130213,
     "sk": "2026-12-25 08:02",
@@ -3637,7 +3619,7 @@
     "SL": 6
    },
    "alarms": {
-    "n": 38,
+    "n": 37,
     "TP": 2,
     "SL": 9
    }
