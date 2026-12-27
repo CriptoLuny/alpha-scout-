@@ -1,4 +1,5 @@
 // 📝 НАРАЧКИ СО ПОТВРДА (2026-12-24). The bot prepares one order; NOTHING is sent without the user's tap on ✅ for that order.
+// One exception, off until he switches it on in /trade (2026-12-27): SL + TP for a position he opened himself. Closing orders only, never an entry.
 // What a confirmed ticket covers, and nothing else: entry LIMIT, SL for the whole position, TP1 50% / TP2 rest, SL to the entry after TP1,
 // or the ladder (2026-12-25): TP1 50%, TP2 25%, the last 25% has no target, its stop climbs one rung behind the price (never back),
 // cancel of an unfilled entry. No averaging, no re-entry, no leverage or margin-mode changes, no transfers.
@@ -65,7 +66,7 @@ export function client(key, secret, fetchFn = fetch) {
 }
 
 // ---------- order helpers. Every order has our own id, so an unanswered request is looked up and never sent twice. ----------
-const ids = t => ({ e: `as${t.id}E`, sl: `as${t.id}S`, be: `as${t.id}B`, t1: `as${t.id}T`, t2: `as${t.id}U`, x: `as${t.id}X` });
+const ids = t => ({ e: `as${t.id}E`, sl: `as${t.id}S`, be: `as${t.id}B`, t1: `as${t.id}T${t.tpK || ''}`, t2: `as${t.id}U${t.tpK || ''}`, x: `as${t.id}X` });
 const closeSide = t => t.side === 'L' ? 'SELL' : 'BUY', openSide = t => t.side === 'L' ? 'BUY' : 'SELL';
 const GONE = new Set([-2011, -2013]);
 async function find(api, path, q) { try { return await api.call('GET', path, q); } catch (e) { if (GONE.has(e.code)) return null; throw e; } }
@@ -113,6 +114,72 @@ export async function putStop(api, s) {        // s = { id, c, side, sl }. Retur
 export const guardStopId = id => `gd${id}S`;
 export async function dropGuardStop(api, id) { if (!/^gd[0-9a-f]+S$/.test(id)) return; await del(api, id); }
 
+// ---------- 🛡 AUTO SL + TP for a position the user opened himself (2026-12-27). Only after he switched it on. ----------
+// The position gets the same care as a confirmed trade: SL for all of it, TP1 / TP2, the stop to the entry, the ladder. It never opens, adds, or closes at
+// the market by itself (no panic exit here), and never touches an order that is not ours.
+export function adoptTrade({ c, side, plan, f, R, now, from = 0 }) {
+  const d = side === 'L' ? 1 : -1, risk = (plan.entry - plan.sl) * d; if (!f || !(risk > 0)) return null;
+  // a target closer than 1R is only a wall right in front of the entry: the first one from 1R on is TP1
+  const lv = [plan.tp1, plan.tp2, ...(plan.more || [])].filter(v => v > 0 && (v - plan.entry) * d >= risk).map(v => roundTick(v, f.tick)), tp1 = lv[0] || roundTick(plan.entry + d * 2 * risk, f.tick), tp2 = lv[1] || roundTick(tp1 + d * 1.5 * risk, f.tick);
+  return { id: nonce(), man: true, c, sym: c + 'USDT', side, e: plan.entry, sl: roundTick(plan.sl, f.tick), tp1, tp2: tp2 > 0 ? tp2 : 0, more: lv.slice(2), step: f.step, tick: f.tick, minQty: f.minQty, R, t: now, from, st: 'ADOPT' };
+}
+function split(t, q) {                         // 50 / 25 / 25, or 50 / 50 when it is too small for that
+  let q1 = t.tp2 ? floorStep(q / 2, t.step) : q, q2 = floorStep(q - q1, t.step); t.lad = false; if (!(q1 >= t.minQty) || !(q2 >= t.minQty)) { q1 = q; q2 = 0; }
+  const z = floorStep(q / 4, t.step); if (q2 && z >= t.minQty && floorStep(q - q1 - z, t.step) >= t.minQty) { q2 = z; t.lad = true; }
+  t.fill = q; t.q1 = q1; t.q2 = q2;
+}
+const manPos = async (api, t) => { const a = await api.call('GET', '/fapi/v3/positionRisk', { symbol: t.sym }), d = t.side === 'L' ? 1 : -1, p = (Array.isArray(a) ? a : []).find(p => p.symbol === t.sym && num(p.positionAmt) * d > 0); return p ? { q: Math.abs(num(p.positionAmt)), avg: num(p.entryPrice) } : null; };
+async function manTps(api, t, ev) {
+  for (const [id, p, q] of [[ids(t).t1, t.tp1, t.q1], [ids(t).t2, t.tp2, t.q2]]) { if (!(q > 0) || t['ok' + id]) continue;
+    try { if (!(await findAlgo(api, t, id))) await algo(api, t, id, { type: 'TAKE_PROFIT_MARKET', triggerPrice: p, quantity: q, reduceOnly: 'true' }); }
+    catch (e) { if (e.unknown || !e.code || (t.tpN = (t.tpN || 0) + 1) < 3) throw e; t.tpErr = true; ev.push(`⚠ <b>${t.c}</b>: TP ${p} не се стави (${e.message}). Стави го рачно, стопот е активен.`); }
+    t['ok' + id] = 1; }
+}
+async function adopting(api, t, ev) {
+  const end = async (out, msg) => { await clean(api, t); t.st = 'DONE'; t.out = out; if (msg) ev.push(msg); };
+  const p = await manPos(api, t); if (!p) { if ((t.zero = (t.zero || 0) + 1) >= 3) await end('GONE'); return; } t.zero = 0;
+  if (!t.chk) {                                  // once, before the first order
+    const why = await api.refuse(); if (why) return end('NOSTOP', `🚨 <b>${t.c}</b>: не можам да ставам SL (${why}). <b>Стави го рачно.</b>`);
+    const dual = await api.call('GET', '/fapi/v1/positionSide/dual'); if (String(dual.dualSidePosition) === 'true') return end('NOSTOP', `🚨 <b>${t.c}</b>: сметката е во Hedge Mode, не ставам SL. <b>Стави го рачно.</b>`);
+    const al = await api.call('GET', '/fapi/v1/openAlgoOrders', { symbol: t.sym }), oo = await api.call('GET', '/fapi/v1/openOrders', { symbol: t.sym }); if (!Array.isArray(al) || !Array.isArray(oo)) throw new BErr('неочекуван одговор');
+    if (al.some(o => o.side === closeSide(t))) return end('OWN', `🛡 <b>${t.c}</b>: веќе имаш свој SL или TP, не менувам ништо.`);
+    t.noTp = oo.some(o => o.side === closeSide(t)); t.chk = true; }
+  if (!t.slOk) {
+    for (const id of t.slIds || []) if (await findAlgo(api, t, id)) t.slOk = true;
+    if (!t.slOk) try { await slAll(api, t); t.slOk = true; } catch (e) { if (e.unknown || !e.code || (e.code !== -2021 && (t.slN = (t.slN || 0) + 1) < 3)) throw e; return end('NOSTOP', `🚨 <b>${t.c}</b>: SL ${t.sl} <b>не е</b> ставен (${e.message}). <b>Стави го рачно веднаш.</b>`); } }
+  if (!t.fill) { split(t, p.q); t.avg = p.avg; if (t.noTp) { t.q1 = p.q; t.q2 = 0; t.lad = false; } }
+  if (!t.noTp) await manTps(api, t, ev);
+  t.st = 'OPEN'; t.hello = true;                 // the caller writes the message
+}
+// he added or closed a part by hand while TP1 still waits: the SL covers everything anyway, the targets get the new size. Seen twice, so not a half-read fill.
+async function manSize(api, t, ev) {
+  const p = await manPos(api, t); if (!p || Math.abs(p.q - t.fill) < t.step / 2) { t.dif = 0; return false; }
+  const has = t.noTp || !!(await findAlgo(api, t, ids(t).t1)); if (!has && p.q < t.fill) return false;       // TP1 is gone and the size is down: that is TP1
+  if (t.dif !== p.q) { t.dif = p.q; return true; }
+  t.dif = 0; t.avg = p.avg; if (t.noTp || !has) { t.fill = p.q; if (t.noTp) t.q1 = p.q; return true; }
+  await clean(api, t, [ids(t).t1, ids(t).t2]); t.tpK = (t.tpK || 0) + 1; t.tpN = 0; split(t, p.q); t.redo = true; await manTps(api, t, ev); t.redo = false;
+  ev.push(`🛡 <b>${t.c}</b>: позицијата сега е ${t.fill}. TP се усогласени: ${t.q1} на ${t.tp1}${t.q2 ? `, ${t.q2} на ${t.tp2}` : ''}. SL ${t.sl} важи за целата.`); return true;
+}
+// after TP1 the stop has a fixed size (Binance takes one close-all stop only): when he adds, or it fired on a part, the rest gets a stop at the same level
+async function manCover(api, t, q, px, d, ev) {
+  if (px > 0 && (px - t.cur) * d <= 0) return; const was = t.lastQ || q; if (q <= t.stQ && q >= was) { t.lastQ = q; return; }
+  if (q <= t.stQ) { const a = await api.call('GET', '/fapi/v1/openAlgoOrders', { symbol: t.sym }); if (!Array.isArray(a) || a.some(o => /STOP/.test(o.orderType || '') && !/TAKE/.test(o.orderType || '') && o.side === closeSide(t))) { t.lastQ = q; return; } }
+  else if (t.dif !== q) { t.dif = q; return; }
+  const id = `as${t.id}C${t.cvK = (t.cvK || 0) + 1}`, old = [...(t.slIds || []), ids(t).be, ...(t.ladIds || [])]; (t.ladIds ||= []).push(id);
+  try { await algo(api, t, id, { type: 'STOP_MARKET', triggerPrice: t.cur, quantity: floorStep(q, t.step), reduceOnly: 'true' }); } catch (e) { if (e.unknown || !e.code) throw e; if (t.cvE !== q) { t.cvE = q; ev.push(`⚠ <b>${t.c}</b>: SL за новата големина не се стави (${e.message}). Провери го на Binance.`); } return; }
+  t.stQ = q; t.lastQ = q; t.dif = 0; await clean(api, t, old); ev.push(`🛡 <b>${t.c}</b>: SL ${t.cur} сега ги покрива сите ${q}.`);
+}
+// ✂️ on his tap: closes the part above 1R at the market, reduce-only
+export async function cutTo(api, s) {          // s = { id, c, side, sl, R, step, minQty }. Returns { err } or { closed, left }
+  const t = { sym: s.c + 'USDT', side: s.side }, id = `gd${s.id}X`, why = await api.refuse(); if (why) return { err: why };
+  const dual = await api.call('GET', '/fapi/v1/positionSide/dual'); if (String(dual.dualSidePosition) === 'true') return { err: 'сметката е во Hedge Mode' };
+  const p = await manPos(api, t), d = s.side === 'L' ? 1 : -1; if (!p) return { err: 'нема отворена позиција' };
+  const risk = (p.avg - s.sl) * d; if (!(risk > 0)) return { err: 'SL е веќе зад влезот, нема што да се намалува' };
+  const keep = floorStep(s.R / risk, s.step), q = floorStep(p.q - keep, s.step); if (keep < s.minQty) return { err: 'за 1R би останало помалку од минимумот' }; if (!(q >= s.minQty)) return { err: 'позицијата е веќе во 1R' };
+  try { await send(api, '/fapi/v1/order', { symbol: t.sym, side: closeSide(t), type: 'MARKET', quantity: q, reduceOnly: 'true', newClientOrderId: id }, () => findOrder(api, t, id)); } catch (e) { if (e.unknown || !e.code) throw e; return { err: e.message }; }
+  return { closed: q, left: floorStep(p.q - q, s.step) };
+}
+
 // ---------- checks at the moment of ✅. Any doubt = nothing is sent. ----------
 export async function precheck(api, t, { active, dayStart }) {
   const why = await api.refuse(); if (why) return why;
@@ -138,6 +205,7 @@ export async function submit(api, t) {
   t.st = 'WAIT';
 }
 async function panic(api, t, why, ev) {        // no stop possible: cancel what is left of the entry, then get out at market, reduce-only
+  if (t.man) { if (!t.warn) { t.warn = true; ev.push(`🚨 <b>${t.c}</b>: нема активен SL (${why}), а позицијата е уште отворена. <b>Провери веднаш на Binance.</b>`); } return; }      // his own position is never closed for him
   await api.call('DELETE', '/fapi/v1/order', { symbol: t.sym, origClientOrderId: ids(t).e }).catch(e => { if (!GONE.has(e.code)) throw e; });
   const q = floorStep(await posOf(api, t), t.step); t.panicN = (t.panicN || 0) + 1; const id = ids(t).x + t.panicN;
   if (q > 0) await send(api, '/fapi/v1/order', { symbol: t.sym, side: closeSide(t), type: 'MARKET', quantity: q, reduceOnly: 'true', newClientOrderId: id }, () => findOrder(api, t, id));
@@ -150,6 +218,8 @@ async function ensureStop(api, t, ev) {
 }
 // one pass over one active trade; ev collects messages for Telegram
 export async function step(api, t, now, ev) {
+  if (t.st === 'ADOPT') return adopting(api, t, ev);
+  if (t.st === 'OPEN' && t.redo) { await manTps(api, t, ev); t.redo = false; }                    // a lost answer between the old and the new targets
   const I = ids(t), d = t.side === 'L' ? 1 : -1;
   if (t.st === 'SENDING' || t.st === 'WAIT') {
     const o = await findOrder(api, t, I.e);
@@ -178,16 +248,18 @@ export async function step(api, t, now, ev) {
     // the position list may lag behind a fill: three empty reads in a row before anything is cleaned up
     if (q <= 0 && (t.zero = (t.zero || 0) + 1) < 3) return; if (q > 0) t.zero = 0;
     if (q <= 0) { await clean(api, t);
-      const inc = await api.call('GET', '/fapi/v1/income', { symbol: t.sym, startTime: t.t, limit: 1000 }); t.pnl = inc.filter(x => ['REALIZED_PNL', 'COMMISSION', 'FUNDING_FEE'].includes(x.incomeType)).reduce((s, x) => s + num(x.income), 0);
+      const inc = await api.call('GET', '/fapi/v1/income', { symbol: t.sym, startTime: t.from || t.t, limit: 1000 }); t.pnl = inc.filter(x => ['REALIZED_PNL', 'COMMISSION', 'FUNDING_FEE'].includes(x.incomeType)).reduce((s, x) => s + num(x.income), 0);
       t.st = 'DONE'; t.out = 'CLOSED'; t.end = now; ev.push(`🏁 <b>${t.c}</b> затворен: ${t.pnl >= 0 ? '+' : '−'}$${Math.abs(t.pnl).toFixed(2)} (${(t.pnl / t.R).toFixed(1)}R, со провизии)`); return; }
     // price is past the confirmed SL, no stop of ours is open and something is still there (it fired on a part): out, as confirmed.
     // A stop the user moved or removed himself, with the price on the good side, is left alone; the guard reports a missing one.
     const px = await markOf(api, t);
     if (px > 0 && (px - (t.cur || t.sl)) * d <= 0) { const a = await api.call('GET', '/fapi/v1/openAlgoOrders', { symbol: t.sym }); if (Array.isArray(a) && !a.some(o => /STOP/.test(o.orderType || '') && !/TAKE/.test(o.orderType || '') && o.side === closeSide(t))) return void (await panic(api, t, 'цената го помина договорениот SL', ev)); }
+    if (t.man && !t.beOk && await manSize(api, t, ev)) return;
     // TP1 filled -> stop of the rest to the entry. The new stop goes in first, the old one is removed only after that.
     if (t.q2 && !t.beOk && q <= t.fill - t.q1 * 0.9) { const o = await findAlgo(api, t, I.t1);
-      if (!o) { try { if (!(await findAlgo(api, t, I.be))) await algo(api, t, I.be, { type: 'STOP_MARKET', triggerPrice: roundTick(t.avg * (1 + d * 0.0012), t.tick), quantity: floorStep(q, t.step), reduceOnly: 'true' }); await dropSl(api, t); if (t.lad) { t.cur = roundTick(t.avg * (1 + d * 0.0012), t.tick); t.rung = 1; } ev.push(`🎯 <b>${t.c}</b>: TP1 е земен. Стопот на остатокот е на влезот.`); }
-        catch (e) { if (e.unknown || !e.code) throw e; ev.push(`🎯 <b>${t.c}</b>: TP1 е земен. Стопот остана на ${t.sl} (${e.message}).`); } t.beOk = true; } }
+      if (!o) { try { if (!(await findAlgo(api, t, I.be))) await algo(api, t, I.be, { type: 'STOP_MARKET', triggerPrice: roundTick(t.avg * (1 + d * 0.0012), t.tick), quantity: floorStep(q, t.step), reduceOnly: 'true' }); if (t.man) { t.cur = roundTick(t.avg * (1 + d * 0.0012), t.tick); t.stQ = t.lastQ = q; } await dropSl(api, t); if (t.lad) { t.cur = roundTick(t.avg * (1 + d * 0.0012), t.tick); t.rung = 1; } ev.push(`🎯 <b>${t.c}</b>: TP1 е земен. Стопот на остатокот е на влезот.`); }
+        catch (e) { if (e.unknown || !e.code) throw e; ev.push(`🎯 <b>${t.c}</b>: TP1 е земен. Стопот остана на ${t.sl} (${e.message}).`); if (t.man && !t.cur) { t.cur = t.sl; t.stQ = 1e15; } } t.beOk = true; } }
+    if (t.man && t.beOk && t.cur) await manCover(api, t, q, px, d, ev);
     if (t.lad && t.beOk) await climb(api, t, q, px, d, ev);
   }
 }
@@ -201,5 +273,5 @@ async function climb(api, t, q, px, d, ev) {
   try { if (!(await findAlgo(api, t, id))) await algo(api, t, id, { type: 'STOP_MARKET', triggerPrice: lv, quantity: floorStep(q, t.step), reduceOnly: 'true' }); }
   catch (e) { if (e.unknown || !e.code) throw e; if (t.ladErr !== n) { t.ladErr = n; ev.push(`⚠ <b>${t.c}</b>: стопот не се качи на ${lv} (${e.message}). Останува на ${t.cur || t.sl}, пробувам пак.`); } return; }      // the old stop is still there
   await clean(api, t, [...(t.slIds || []), ids(t).be, ...t.ladIds.filter(x => x !== id)]);
-  t.rung = n; t.cur = lv; ev.push(`🪜 <b>${t.c}</b>: ${n === 2 ? 'TP2 е земен' : `цената стигна до скалило ${n} (${rungAt(t, n)})`}. Стопот е качен на ${lv}, следно скалило ${rungAt(t, n + 1)}.`);
+  t.rung = n; t.cur = lv; t.stQ = t.lastQ = q; ev.push(`🪜 <b>${t.c}</b>: ${n === 2 ? 'TP2 е земен' : `цената стигна до скалило ${n} (${rungAt(t, n)})`}. Стопот е качен на ${lv}, следно скалило ${rungAt(t, n + 1)}.`);
 }
