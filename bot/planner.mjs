@@ -3,7 +3,7 @@
 // The weights and thresholds are hand-set, not fitted: only /planstats can tell whether the grades mean anything.
 import { roundTick, sizeFor } from './guard.mjs';
 
-export const MIN_R1 = 1.5;
+export const MIN_R1 = 1.5, PUMP = 1.5;
 const H = k => +k[2], Lo = k => +k[3], C = k => +k[4];
 export function atr(k, n = 14) { let s = 0, m = 0; for (let i = Math.max(1, k.length - n); i < k.length; i++) { s += Math.max(H(k[i]) - Lo(k[i]), Math.abs(H(k[i]) - C(k[i - 1])), Math.abs(Lo(k[i]) - C(k[i - 1]))); m++; } return m ? s / m : 0; }
 export function sma(k, n, back = 0) { const e = k.length - back; if (e < n) return null; let s = 0; for (let i = e - n; i < e; i++) s += C(k[i]); return s / n; }
@@ -81,6 +81,8 @@ export function context({ side, k15, k1h, k4h, btc1h, oi, fr, frH = 8, opp }) {
   if (fr != null) { const h = fr * 100 / frH * d; put(h >= 0.01 ? -1 : h <= -0.01 ? 1 : 0, `FR ${(fr * 100).toFixed(3)}%/${frH}h`); }
   const m = sma(k15, 25), a = atr(k15); if (m && a > 0) { const x = (C(k15.at(-1)) - m) * d / a; if (x >= 3) put(-1, `прегреано (${x.toFixed(1)} ATR)`); }
   if (opp) put(-2, 'спротивен сигнал');
+  // half the price (or more) already made in 24h: no new entry in that direction, also not as a limit (MAGMA +99%, 27.12)
+  if (k15.length >= 97) { const q = C(k15.at(-1)) / C(k15.at(-97)), up = d > 0 ? q : 1 / q; if (up >= PUMP) out.push({ v: -2, t: `веќе ${d > 0 ? '+' : ''}${((q - 1) * 100).toFixed(0)}% за 24h`, pump: true }); }
   return out;
 }
 
@@ -91,13 +93,13 @@ export function smartPlan(x) {
   if (!(k15?.length >= 40) || !(px > 0)) return null;
   const L = side === 'L', d = L ? 1 : -1, lv = levels(x), a = atr(k15), ctx = context(x), sum = ctx.reduce((s, c) => s + c.v, 0);
   const mk = e => build({ side, entry: e, lv, k15, tick, R, board, px: fixed || (px - e) * d > 0 ? px : 0 }), now = mk(ask || roundTick(px, tick) || px);
-  const against = ctx.filter(c => c.v < 0).length; let better = null;
-  if (!fixed && sum >= 0 && against <= 1) {                             // not against the context; the front edge of a strong zone behind the price, at most 4 ATR1h away
+  const against = ctx.filter(c => c.v < 0).length, pump = !fixed && ctx.some(c => c.pump); let better = null;
+  if (!fixed && !pump && sum >= 0 && against <= 1) {                             // not against the context; the front edge of a strong zone behind the price, at most 4 ATR1h away
     const reach = 4 * atr(x.k1h?.length > 15 ? x.k1h : k15), ref = ask || px;
     for (const z of lv.filter(z => z.w >= STRONG && (ref - (L ? z.hi : z.lo)) * d > 0.4 * a && (ref - (L ? z.hi : z.lo)) * d <= reach).sort((p, q) => ((L ? q.hi : q.lo) - (L ? p.hi : p.lo)) * d).slice(0, 3)) {
       const b = mk(roundTick((L ? z.hi : z.lo) + d * 0.1 * a, tick)); if (b && b.r1 >= 2 && (!now || b.r1 >= now.r1 + 0.4)) { better = { ...b, zone: z.tags.join(' + ') }; break; } }
   }
-  const grade = !now ? 'NO' : now.r1 >= MIN_R1 && sum >= 2 && against <= 1 ? 'GO' : now.r1 >= MIN_R1 && sum >= 0 ? 'OK' : 'WAIT';
+  const grade = !now ? 'NO' : pump ? 'WAIT' : now.r1 >= MIN_R1 && sum >= 2 && against <= 1 ? 'GO' : now.r1 >= MIN_R1 && sum >= 0 ? 'OK' : 'WAIT';
   return { now, better, ctx, sum, grade, against };
 }
 
@@ -118,7 +120,8 @@ export function suggest(asked, x, o) {
   const r = smartPlan(o), hot = r?.ctx.some(c => c.v < 0 && c.t.startsWith('прегреано'));            // never advise chasing a spike at the market (PLAY 25.12)
   const p = r && (r.better || (!hot && (r.grade === 'GO' || r.grade === 'OK') ? r.now : null));
   const other = p ? { side: o.side, p, limit: p === r.better, grade: p === r.better ? 'LIMIT' : r.grade, r } : null;
-  return { other, wait: breakPlan(x), otherWait: other ? null : breakPlan(o) };
+  const pump = z => !!z?.ctx.some(c => c.pump);
+  return { other, wait: pump(asked) ? null : breakPlan(x), otherWait: other || pump(r) ? null : breakPlan(o) };
 }
 
 // ---------- forward test of the proposals ----------
