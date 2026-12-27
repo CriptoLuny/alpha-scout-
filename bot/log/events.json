@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-27T09:30:23.905Z",
- "generatedSk": "2026-12-27 10:30",
+ "generated": "2026-12-27T10:30:25.715Z",
+ "generatedSk": "2026-12-27 11:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,13 +19,38 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 48,
-  "CT": 31,
+  "PALI": 49,
+  "CT": 30,
   "DMP": 12,
   "CLEAN15": 11,
   "IGN": 9
  },
  "events": [
+  {
+   "t": 1798367185515,
+   "sk": "2026-12-27 11:26",
+   "type": "PALI",
+   "side": "L",
+   "coin": "AIOT",
+   "px": 0.04572,
+   "score": 64,
+   "chg24": 16.07,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0221328,
+   "d15": 0.0203936,
+   "baseLo": 0.03695,
+   "baseHi": 0.044,
+   "volX": 10.09,
+   "barX": 26.2395,
+   "brk": 0.0197727,
+   "oiPct": 10.2906,
+   "taker": 0.467714,
+   "obv": true,
+   "ad": false,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798362985518,
    "sk": "2026-12-27 10:16",
@@ -2808,36 +2833,6 @@
    "ad": false,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798192800000,
-   "sk": "2026-12-25 11:00",
-   "type": "CT",
-   "coin": "SAHARA",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 0.003859,
-   "brkLvl": 0.003845,
-   "brkVolX": 6.04957,
-   "oi24Pct": -2.56109,
-   "oi24UsdPct": -0.389191,
-   "oiPkPct": -3.99855,
-   "leg14d": 0.242756,
-   "l0": 0.003382,
-   "peak": 0.004203,
-   "retr": 0.419001,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "11-23 16:00 IGNITE",
-    "11-23 19:00 BASE",
-    "11-26 17:00 BASE",
-    "11-30 07:00 BASE",
-    "12-02 17:00 IGNITE",
-    "12-20 17:00 BASE",
-    "12-25 11:00 IGNITE"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
@@ -3631,6 +3626,24 @@
      "dn": -0.0852046,
      "end": -0.073362
     }
+   },
+   {
+    "t": 1798335925280,
+    "sk": "2026-12-27 02:45",
+    "type": "PALI",
+    "coin": "DIA",
+    "px": 0.1591,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.00502828,
+     "dn": -0.123821,
+     "end": -0.113136
+    }
    }
   ],
   "sync": [],
@@ -3641,9 +3654,9 @@
     "SL": 6
    },
    "alarms": {
-    "n": 36,
+    "n": 37,
     "TP": 2,
-    "SL": 8
+    "SL": 9
    }
   }
  }
