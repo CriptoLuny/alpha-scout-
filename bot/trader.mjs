@@ -90,6 +90,29 @@ const dropSl = (api, t) => clean(api, t, t.slIds || []);
 const posOf = async (api, t) => { const a = await api.call('GET', '/fapi/v3/positionRisk', { symbol: t.sym }); return (Array.isArray(a) ? a : []).filter(p => p.symbol === t.sym).reduce((s, p) => s + num(p.positionAmt), 0) * (t.side === 'L' ? 1 : -1); };
 const markOf = async (api, t) => num((await api.call('GET', '/fapi/v1/premiumIndex', { symbol: t.sym })).markPrice);
 
+// ---------- 🛡 a stop for a position the user opened himself, on his tap (2026-12-27) ----------
+// One STOP_MARKET with closePosition: it can only close. It never replaces, moves or removes an order, and never touches the size.
+export async function putStop(api, s) {        // s = { id, c, side, sl }. Returns { err } = nothing was placed, or { loss, qty }. Throws unknown = look at Binance
+  const t = { sym: s.c + 'USDT', side: s.side }, d = s.side === 'L' ? 1 : -1, id = guardStopId(s.id);
+  if (!(s.sl > 0)) return { err: 'нема цена за SL' };
+  const why = await api.refuse(); if (why) return { err: why };
+  const dual = await api.call('GET', '/fapi/v1/positionSide/dual'); if (dual.dualSidePosition === true || dual.dualSidePosition === 'true') return { err: 'сметката е во Hedge Mode' };
+  const ps = await api.call('GET', '/fapi/v3/positionRisk', { symbol: t.sym }), p = (Array.isArray(ps) ? ps : []).find(p => p.symbol === t.sym && num(p.positionAmt) * d > 0);
+  if (!p) return { err: `нема отворена ${s.side === 'L' ? 'лонг' : 'шорт'} позиција` };
+  const al = await api.call('GET', '/fapi/v1/openAlgoOrders', { symbol: t.sym }); if (!Array.isArray(al)) return { err: 'неочекуван одговор од Binance' };
+  const has = al.find(o => /STOP/.test(o.orderType || '') && !/TAKE/.test(o.orderType || '') && o.side === closeSide(t) && (o.closePosition === true || o.closePosition === 'true'));
+  if (has) return { err: `веќе има SL на ${num(has.triggerPrice)}, не го менувам` };
+  const px = await markOf(api, t); if (!(px > 0)) return { err: 'нема цена од Binance' };
+  if ((px - s.sl) * d <= px * 0.001) return { err: `цената (${px}) е веќе на SL или зад него. Побарај нов /plan ${s.c}` };
+  try { await algo(api, t, id, { type: 'STOP_MARKET', triggerPrice: s.sl, closePosition: 'true' }); } catch (e) { if (e.unknown || !e.code) throw e; return { err: e.message }; }
+  if (!(await findAlgo(api, t, id))) throw new BErr('Binance го прими налогот, но не го гледам во листата', 0, true);
+  const qty = Math.abs(num(p.positionAmt)); return { qty, loss: qty * (num(p.entryPrice) - s.sl) * d };
+}
+
+// our own 🛡 stop is taken away once the position is gone: left behind, it could close a later trade on the same coin
+export const guardStopId = id => `gd${id}S`;
+export async function dropGuardStop(api, id) { if (!/^gd[0-9a-f]+S$/.test(id)) return; await del(api, id); }
+
 // ---------- checks at the moment of ✅. Any doubt = nothing is sent. ----------
 export async function precheck(api, t, { active, dayStart }) {
   const why = await api.refuse(); if (why) return why;

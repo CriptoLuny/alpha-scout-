@@ -136,11 +136,11 @@ export function nextBal(old, now) {
 }
 
 // ---------- read-only client ----------
-const PATHS = new Set(['/fapi/v3/positionRisk', '/fapi/v1/openAlgoOrders', '/fapi/v3/balance', '/sapi/v1/account/apiRestrictions']);
+const PATHS = new Set(['/fapi/v3/positionRisk', '/fapi/v1/openAlgoOrders', '/fapi/v3/balance', '/fapi/v1/symbolConfig', '/sapi/v1/account/apiRestrictions']);
 export function client(key, secret, fetchFn = fetch) {
-  const get = async p => {
+  const get = async (p, pre = '') => {
     if (!PATHS.has(p)) throw new Error('недозволена патека');
-    const q = `recvWindow=10000&timestamp=${Date.now()}`;
+    const q = `${pre}recvWindow=10000&timestamp=${Date.now()}`;
     const sig = crypto.createHmac('sha256', secret).update(q).digest('hex');
     const host = p.startsWith('/sapi') ? 'https://api.binance.com' : 'https://fapi.binance.com';
     let r, j;
@@ -163,6 +163,11 @@ export function client(key, secret, fetchFn = fetch) {
       const [ps, algo] = await Promise.all([get('/fapi/v3/positionRisk'), get('/fapi/v1/openAlgoOrders')]);
       if (!Array.isArray(ps) || !Array.isArray(algo)) throw new Error('неочекуван одговор од Binance');
       return { positions: normPositions(ps), algo };
+    },
+    async sizing(sym) {                                                // what the order form of Binance shows: the leverage set for the coin and the free USDT
+      const [c, b] = await Promise.all([get('/fapi/v1/symbolConfig', `symbol=${encodeURIComponent(sym)}&`), get('/fapi/v3/balance')]);
+      const lev = num((Array.isArray(c) ? c : []).find(x => x.symbol === sym)?.leverage), av = num((Array.isArray(b) ? b : []).find(x => x.asset === 'USDT')?.availableBalance);
+      return lev > 0 && av > 0 ? { lev, av } : null;
     },
     async wallet() {                                                   // USDT wallet balance: closed results only, open PnL is not in it
       const b = await get('/fapi/v3/balance'), v = Array.isArray(b) ? num(b.find(x => x.asset === 'USDT')?.balance) : 0;

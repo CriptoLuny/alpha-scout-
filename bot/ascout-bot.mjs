@@ -1405,7 +1405,8 @@ async function handle(text) {
       if (!mine) planTrack(coinArg, s, r);
       const alt = !mine ? r.alt?.other : null, show = alt ? alt.p : !mine && r.better && r.grade !== 'GO' ? r.better : r.now;             // what the 📐 link draws
       const msg = `<b>${esc(coinArg)}</b> ${sideTxt(s)} · ${mine ? 'влез ' + fp(e) + ' (отворена)' : e ? 'влез ' + fp(e) + ' · сега ' + fp(r.px) : 'сега ' + fp(r.px)}\n${planText(r, mine ? mine.qty * mine.entry : 0, s, mine ? GRD.riskOf(mine, GRD.stopsFor(mine, grdLast.algo)) : null)}\n${binLinks(coinArg, null, show ? { side: alt ? alt.side : s, e: show.entry, sl: show.sl, tp: [show.tp1, show.tp2] } : null)}${!mine && r.better && show === r.better ? '\n(📐 го црта подобриот влез)' : alt ? `\n(📐 го црта предлогот за ${sideTxt(alt.side)})` : ''}`;
-      return sendKb(msg, mine ? null : tradeButtons(coinArg, s, r));
+      const nk = mine ? slButton(mine, GRD.riskOf(mine, GRD.stopsFor(mine, grdLast.algo)), r) : null;
+      return sendKb(msg + (nk ? '\n' + nk.txt : ''), mine ? nk && [nk.row] : tradeButtons(coinArg, s, r));
     }
     case '/trade': {
       if (/^(on|off)$/i.test(argRaw || '')) return tradeSwitch(/^on$/i.test(argRaw));
@@ -1541,6 +1542,8 @@ async function planGet(c, side, entry, mark, open = false) {
       fr: pi?.lastFundingRate != null ? +pi.lastFundingRate : null, frH: frMap[c + 'USDT'] || 8, opp: sig.some(z => z.c === c && z.side !== sd && (z.board || z.t >= Date.now() - 6 * 3600e3)), tick, R: GRD.oneR(state.risk), board: near ? it : null }; };
   const x = inp(side, entry), r = PLN.smartPlan(x);
   if (r && !open && PLN.suggest) r.alt = PLN.suggest(r, x, inp(side === 'L' ? 'S' : 'L', 0));      // an older planner.mjs has no suggest
+  if (r && !open && grdOn() && grdOk && grdApi?.sizing) { const bin = await grdApi.sizing(c + 'USDT').catch(e => (log('sizing', e.message), null));
+    if (bin) for (const p of [r.now, r.better, r.alt?.other?.p]) if (p?.size) p.size.bin = bin; }
   return r && { px, ...r };
 }
 // every proposal is measured forward (/planstats). Private: state.json only.
@@ -1567,8 +1570,11 @@ function planStatsText() {
   return `📊 <b>ПЛАНОВИ</b> · сите: ${rw(s.all)}\n` + ['GO', 'OK', 'WAIT', 'LIMIT'].filter(k => s.by[k]).map(k => `${nm[k]}: ${rw(s.by[k])}`).join('\n') + `${ld ? `\n🪜 исти ${ld.n} планови: скалила ${sg(ld.lad)} · 50/50 ${sg(ld.two)} (просек)` : ''}\nотворени ${s.open} · неисполнети ${s.nofill}${s.all.n < 30 ? '\n⚠ Под 30 планови бројките уште не значат ништо.' : ''}\nБез провизии и funding.`;
 }
 const code = v => `<code>${v}</code>`;
+// the same size in the words of the Binance order form: % of its slider and the margin (= Cost)
+const binSize = z => { if (!z.bin) return ''; const f = z.usdt / (z.bin.av * z.bin.lev) * 100;
+  return f > 100 ? `\n     ⚠ на ${z.bin.lev}x нема доволно слободни USDT` : `\n     Binance: ${f < 1 ? 'под 1%' : '~' + f.toFixed(0) + '%'} од лизгачот на ${z.bin.lev}x · Cost ${usd(z.usdt / z.bin.lev)}`; };
 const planLines = p => `SL ${code(p.sl)} (${p.pct.toFixed(1)}%, ${esc(p.src)})\nTP1 ${code(p.tp1)} · 50% · ${p.r1.toFixed(1)}R${p.wall1 ? ' · пред ' + esc(p.wall1) : ''}${p.tp2 ? `\nTP2 ${code(p.tp2)} · остаток · ${p.r2.toFixed(1)}R${p.wall2 ? ' · пред ' + esc(p.wall2) : ''}` : ''}` +
-  (p.size ? `\n📏 ${p.size.usdt.toFixed(0)} USDT = 1R (${usd(GRD.oneR(state.risk))})` : '\n📏 За големина: /risk 59 2');
+  (p.size ? `\n📏 <b>Size ${p.size.usdt.toFixed(p.size.usdt < 20 ? 1 : 0)} USDT</b> = 1R (${usd(GRD.oneR(state.risk))})${binSize(p.size)}` : '\n📏 За големина: /risk 59 2');
 const waitLine = (w, sd) => `⏳ <b>${sideTxt(sd).toUpperCase()} дури ако 1h свеќа затвори ${sd === 'L' ? 'над' : 'под'} ${code(w.trig)}</b> (${esc(w.zone)})\nТогаш: влез ~${w.entry} · SL ${w.sl} · TP1 ${w.tp1} (${w.r1.toFixed(1)}R)${w.tp2 ? ` · TP2 ${w.tp2} (${w.r2.toFixed(1)}R)` : ''}`;
 function altText(a, side) {                    // 🔴 plan: what to do instead
   const os = side === 'L' ? 'S' : 'L', o = a.other, out = [];
@@ -1605,12 +1611,24 @@ function grdText(a) {
   if (a.kind === 'OPP') return `🛡 СПРОТИВЕН СИГНАЛ (${sideTxt(p.side === 'L' ? 'S' : 'L')})\n${h}\n${a.opp.slice(-4).map(s => '• ' + esc(s.name)).join('\n')}\n➡ Денес одлучи: затвори, преполови или запиши зошто остануваш.`;
   return `🛡 +${a.gainR.toFixed(1)}R БЕЗ ЗЕМЕН ПРОФИТ\n${h}\n➡ Земи дел (пр. 50%), а стопот за остатокот на влез.`;
 }
+// 🛡 one tap = a stop for the whole position, at the proposed price. Only when it has none, and not for the bot's own trades.
+function slButton(p, r, plan) {
+  if (!trdOn() || !TK.live || !TRD.putStop || r.covered > 0.02 || r.trail || !(plan?.now?.sl > 0) || trdActive().some(t => t.c === p.c)) return null;
+  const d = p.side === 'L' ? 1 : -1, sl = plan.now.sl; if ((p.mark - sl) * d <= p.mark * 0.001) return null;
+  const n = TRD.nonce(), loss = p.qty * (p.entry - sl) * d, R = GRD.oneR(state.risk); state.tickets[n] = { t: Date.now(), k: 'sl', c: p.c, side: p.side, sl, ttl: 4 * 3600e3 };
+  return { row: [{ text: `✅ Стави SL ${sl} · ${p.c}`, callback_data: 'sl:' + n }], txt: `👇 Копчето става SL ${sl} на целата позиција: ${loss > 0 ? `најмногу ~${usd(-loss)}${R ? ` (${(loss / R).toFixed(1)}R)` : ''}` : 'заклучува добивка'}` };
+}
 async function guardCycle() {
   if (!grdOn() || grdBusy) return; grdBusy = true;
   try {
     grdApi ||= GRD.client(GK.key, GK.secret);
     if (!grdOk) { const why = await grdApi.refuse(); if (why) throw new Error(why); grdOk = true; }
     const snap = await grdApi.snapshot(); grdLast = { t: Date.now(), ...snap };
+    if (state.gsl?.length && trdOn() && TK.live) { const keep = [];                 // 🛡 stops placed by the button: removed after 3 reads without the position
+      for (const g of state.gsl) { g.miss = snap.positions.some(p => p.c === g.c && p.side === g.side) ? 0 : (g.miss || 0) + 1; const there = snap.algo.some(o => o.clientAlgoId === g.id);
+        if (g.miss < 3) { keep.push(g); continue; }
+        if (there) { try { await TRD.dropGuardStop(tapi(), g.id); } catch (e) { log('gsl', e.message); } keep.push(g); } }     // kept until it is really not in the list
+      state.gsl = keep; }
     if (state.guard.err) { state.guard.err = ''; state.guard.errSent = false; }
     let al = GRD.evaluate({ ...snap, signals: grdSignals(), R: GRD.oneR(state.risk), mem: state.guard });
     for (const a of al) if (a.kind === 'PLAN' && state.trades.some(t => t.c === a.p.c && t.st !== 'DONE')) { GRD.mark(state.guard, a); a.skip = true; }   // our own confirmed order already has its plan
@@ -1618,7 +1636,9 @@ async function guardCycle() {
     if (al.length && state.chatId && state.guard.on !== false && !inQuiet() && Date.now() >= state.muteUntil) {
       for (const a of al) if (a.kind === 'PLAN' || (a.kind === 'NOSL' && !al.some(z => z.kind === 'PLAN' && z.key === a.key))) a.plan = await planGet(a.p.c, a.p.side, a.p.entry, a.p.mark, true).catch(() => null);
       for (const a of al) GRD.mark(state.guard, a);
-      await send(al.map(a => grdText(a) + '\n' + binLinks(a.p.c, null, a.plan?.now ? { side: a.p.side, e: a.p.entry, sl: a.plan.now.sl, tp: [a.plan.now.tp1, a.plan.now.tp2] } : posPl(a.p, snap.algo))).join('\n\n'));
+      const kb = []; for (const a of al) if (a.kind === 'NOSL' || a.kind === 'PLAN') { const b = slButton(a.p, a.r, a.plan); if (b) { a.btn = b.txt; kb.push(b.row); } }
+      const txt = (al.map(a => grdText(a) + (a.btn ? '\n' + a.btn : '') + '\n' + binLinks(a.p.c, null, a.plan?.now ? { side: a.p.side, e: a.p.entry, sl: a.plan.now.sl, tp: [a.plan.now.tp1, a.plan.now.tp2] } : posPl(a.p, snap.algo))).join('\n\n'));
+      if (kb.length && txt.length < 3900) await sendKb(txt, kb); else { await send(txt); if (kb.length) await sendKb('🛡 Стави SL:', kb); }
     }
   } catch (e) {
     state.guard.err = e.message; log('guard', e.message);
@@ -1662,7 +1682,7 @@ async function sendKb(text, kb, chat = state.chatId) {
 }
 function tradeButtons(c, side, r) {
   if (!trdOn() || state.tradeOn !== true) return null;
-  const now = Date.now(); for (const k in state.tickets) if (now - state.tickets[k].t > 30 * 60e3) delete state.tickets[k];
+  const now = Date.now(); for (const k in state.tickets) if (now - state.tickets[k].t > (state.tickets[k].ttl || 30 * 60e3)) delete state.tickets[k];
   const mk = (p, name, sd = side) => { const n = TRD.nonce(); state.tickets[n] = { t: now, k: 'plan', c, side: sd, plan: { entry: p.entry, sl: p.sl, tp1: p.tp1, tp2: p.tp2, more: p.more } }; return [{ text: `📝 ${name} ${p.entry}`, callback_data: 'tk:' + n }]; };
   const kb = []; if (r.better) kb.push(mk(r.better, 'Подготви 🎯')); const good = r.grade === 'GO' || r.grade === 'OK';
   const o = r.alt?.other; if (o) kb.push(mk(o.p, `${sideTxt(o.side).toUpperCase()}${o.limit ? ' 🎯' : ''}`, o.side));      // the label names the side
@@ -1688,6 +1708,16 @@ async function onTap(q) {
   if (!owner) return ans();
   const [k, n] = String(q.data || '').split(':'), x = state.tickets[n], noKb = () => tg('editMessageReplyMarkup', { chat_id: m.chat.id, message_id: m.message_id, reply_markup: { inline_keyboard: [] } });
   if (k === 'tr') { await ans(); await noKb(); return n === 'show' ? sendKb(tradeText(), tradePanel()) : tradeSwitch(n === 'on'); }
+  if (k === 'sl') {                                                          // a protective stop: works also when new orders are switched off
+    if (!x || x.k !== 'sl' || Date.now() - x.t > x.ttl) { delete state.tickets[n]; save(); await ans(`Истечено. Пушти /plan`); return noKb(); }
+    if (!trdOn() || !TK.live) return ans('Нарачките не се во вистински режим');
+    if (tapBusy) return ans('Се обработува друга нарачка'); tapBusy = true; delete state.tickets[n]; save();
+    try { await ans('Го ставам SL'); await noKb(); const gid = TRD.guardStopId(n); (state.gsl ||= []).push({ c: x.c, side: x.side, id: gid }); save();
+      const z = await TRD.putStop(tapi(), { ...x, id: n }); if (z.err) { state.gsl = state.gsl.filter(g => g.id !== gid); save(); }
+      return send(z.err ? `❌ ${esc(x.c)}: SL <b>не е</b> ставен (${esc(z.err)}).` : `🛡 <b>${esc(x.c)}</b>: SL ${x.sl} е ставен на целата позиција. ${z.loss > 0 ? `Најмногу ~${usd(-z.loss)} + провизии.` : `Заклучено ~${usd(-z.loss)}.`}`);
+    } catch (e) { return send(`🚨 <b>${esc(x.c)}</b>: не знам дали SL е ставен (${esc(e.message)}). <b>Провери веднаш на Binance.</b>`); }
+    finally { tapBusy = false; }
+  }
   if (!trdOn() || state.tradeOn !== true) return ans('Нарачките се исклучени. /trade');
   if (k === 'no') { delete state.tickets[n]; save(); await ans('Откажано'); return noKb(); }
   if (!x) { await ans('Истечено. Побарај нов /plan'); return noKb(); }
