@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-27T19:09:34.679Z",
- "generatedSk": "2026-12-27 20:09",
+ "generated": "2026-12-27T19:45:25.438Z",
+ "generatedSk": "2026-12-27 20:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,39 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 10,
+  "PALI": 48,
+  "CLEAN15": 9,
   "CT": 33,
-  "PALI": 47,
   "DMP": 13,
   "IGN": 8,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798400395642,
+   "sk": "2026-12-27 20:39",
+   "type": "PALI",
+   "side": "L",
+   "coin": "HOME",
+   "px": 0.009368,
+   "score": 73,
+   "chg24": 20.862,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0235992,
+   "d15": 0.0176513,
+   "baseLo": 0.00724,
+   "baseHi": 0.008521,
+   "volX": 7.79344,
+   "barX": 13.4044,
+   "brk": 0.0830888,
+   "oiPct": 4.17345,
+   "taker": 0.520485,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +21%",
+   "shortPlan": null
+  },
   {
    "t": 1798398000000,
    "sk": "2026-12-27 20:00",
@@ -2829,37 +2854,6 @@
    "htf1D": 0,
    "vol24": 3693234,
    "sent": false
-  },
-  {
-   "t": 1798227000000,
-   "sk": "2026-12-25 20:30",
-   "type": "CLEAN15",
-   "coin": "TOSHI",
-   "side": "S",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.00006864",
-   "et": "LIMIT",
-   "sl": "0.00006899",
-   "slAtr": 1.11822,
-   "tp1": "0.00006820",
-   "rr": 1.26031,
-   "tp2": "0.00006740",
-   "lev": 20,
-   "trend": "RANGE",
-   "votes": -1,
-   "loc": "AT-S",
-   "score": 15,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "TP1 1.3R делумно → TP2 3.5R"
-   ],
-   "why": [
-    "шорт во поддршка · LOC15 AT-S 0.00006860 swingL"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
