@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-28T18:45:24.380Z",
- "generatedSk": "2026-12-28 19:45",
+ "generated": "2026-12-28T19:30:24.888Z",
+ "generatedSk": "2026-12-28 20:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 5,
-  "RUN": 2,
+  "CLEAN15": 6,
+  "RUN": 3,
   "PALI": 39,
   "DMP": 14,
   "CT": 28,
@@ -28,6 +28,68 @@
   "IGN": 2
  },
  "events": [
+  {
+   "t": 1798486200000,
+   "sk": "2026-12-28 20:30",
+   "type": "CLEAN15",
+   "coin": "MMT",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.13630",
+   "et": "MKT",
+   "sl": "0.13729",
+   "slAtr": 0.758906,
+   "tp1": "0.13513",
+   "rr": 1.17663,
+   "tp2": "0.13420",
+   "lev": 20,
+   "trend": "DOWN",
+   "votes": -3,
+   "loc": "AT-S",
+   "score": 10,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.06%)",
+    "TP1 1.2R делумно → TP2 2.1R"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 0.13620 swingH",
+    "EXT↓ MOMz -3.06 · не брзај"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1798485490238,
+   "sk": "2026-12-28 20:18",
+   "type": "RUN",
+   "side": "L",
+   "coin": "BANANA",
+   "px": 2.832,
+   "score": 96,
+   "chg24": 19.292,
+   "sent": true,
+   "phase": "RUN",
+   "d5": -0.0541704,
+   "d15": 0.0810698,
+   "baseLo": 2.185,
+   "baseHi": 2.395,
+   "volX": 296.557,
+   "barX": 1522.55,
+   "brk": 0.223382,
+   "oiPct": 108.318,
+   "taker": 0.525944,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": {
+    "sl": 2.98469,
+    "tp1": 2.58485,
+    "tp2": 2.5085
+   }
+  },
   {
    "t": 1798483500000,
    "sk": "2026-12-28 19:45",
@@ -2951,6 +3013,24 @@
      "dn": -0.0537772,
      "end": 0.153009
     }
+   },
+   {
+    "t": 1798455989045,
+    "sk": "2026-12-28 12:06",
+    "type": "RUN",
+    "coin": "TRUST",
+    "px": 0.1081,
+    "sim": {
+     "v": "R1",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.0777058,
+     "dn": -0.119334,
+     "end": -0.046901
+    }
    }
   ],
   "sync": [
@@ -3046,9 +3126,9 @@
     "SL": 2
    },
    "alarms": {
-    "n": 30,
+    "n": 31,
     "TP": 3,
-    "SL": 7
+    "SL": 8
    }
   }
  }
