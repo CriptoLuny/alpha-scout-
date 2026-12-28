@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-28T18:30:24.733Z",
- "generatedSk": "2026-12-28 19:30",
+ "generated": "2026-12-28T18:45:24.380Z",
+ "generatedSk": "2026-12-28 19:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 4,
+  "CLEAN15": 5,
   "RUN": 2,
   "PALI": 39,
   "DMP": 14,
@@ -28,6 +28,38 @@
   "IGN": 2
  },
  "events": [
+  {
+   "t": 1798483500000,
+   "sk": "2026-12-28 19:45",
+   "type": "CLEAN15",
+   "coin": "HBAR",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.04465",
+   "et": "LIMIT",
+   "sl": "0.04488",
+   "slAtr": 1.02971,
+   "tp1": "0.04441",
+   "rr": 1.0325,
+   "tp2": "0.04417",
+   "lev": 20,
+   "trend": "DOWN",
+   "votes": -3,
+   "loc": "AT-S",
+   "score": 10,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.03%)",
+    "TP1 1.0R без TP2≥2R"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 0.04461 Fib.5"
+   ],
+   "sent": true
+  },
   {
    "t": 1798482600000,
    "sk": "2026-12-28 19:30",
