@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-28T02:15:24.224Z",
- "generatedSk": "2026-12-28 03:15",
+ "generated": "2026-12-28T03:15:24.086Z",
+ "generatedSk": "2026-12-28 04:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,44 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 32,
   "GASI": 2,
-  "CT": 31,
   "PALI": 41,
   "DMP": 15,
   "CLEAN15": 8,
   "IGN": 7
  },
  "events": [
+  {
+   "t": 1798426800000,
+   "sk": "2026-12-28 04:00",
+   "type": "CT",
+   "coin": "PLAY",
+   "phase": "GASI",
+   "from": "PAUSE",
+   "px": 0.00765,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -17.776,
+   "oi24UsdPct": -25.8819,
+   "oiPkPct": -17.8718,
+   "leg14d": 0.761749,
+   "l0": 0.005192,
+   "peak": 0.009147,
+   "retr": 0.378508,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-25 16:00 TREND",
+    "12-26 01:00 PAUSE",
+    "12-26 13:00 TREND",
+    "12-26 15:00 PAUSE",
+    "12-26 19:00 TREND",
+    "12-27 05:00 PAUSE",
+    "12-28 04:00 GASI"
+   ],
+   "sent": true
+  },
   {
    "t": 1798423255475,
    "sk": "2026-12-28 03:00",
@@ -3458,6 +3488,24 @@
      "dn": -0.0243655,
      "end": -0.00522117
     }
+   },
+   {
+    "t": 1798397161404,
+    "sk": "2026-12-27 19:46",
+    "type": "PALI",
+    "coin": "ZIL",
+    "px": 0.0010852,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0588832,
+     "dn": -0.0117029,
+     "end": 0.00608183
+    }
    }
   ],
   "sync": [],
@@ -3468,7 +3516,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 39,
+    "n": 40,
     "TP": 3,
     "SL": 12
    }
