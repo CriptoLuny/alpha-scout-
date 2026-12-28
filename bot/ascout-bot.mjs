@@ -1633,6 +1633,8 @@ function planText(r, have = 0, side = 'L', own = null) {   // have = the size al
     else if (mine && R) t += mine.loss > R * GRD.LIMIT_R ? `\n⚠ Со твојот SL ${fp(mine.near)} ризикот е ${(mine.loss / R).toFixed(1)}R. Затвори ~${((1 - R / mine.loss) * 100).toFixed(0)}% за да биде 1R.` : `\n✅ Со твојот SL ${fp(mine.near)} ризикот е ${(mine.loss / R).toFixed(1)}R.`;
     else if (open && n.size && have > n.size.usdt * GRD.LIMIT_R) t += `\n⚠ Имаш ${have.toFixed(0)} USDT = ${(have / n.size.usdt).toFixed(1)}R. Затвори ~${((1 - n.size.usdt / have) * 100).toFixed(0)}%, па стави SL.`;
     if (open && n.r1 < 1) t += `\n⚠ До првиот ѕид има само ${n.r1.toFixed(1)}R.`; }
+  else if (open) { const R = GRD.oneR(state.risk), mine = own && own.covered >= 0.98 ? own : null;                    // this line was empty on 28.12 (BANK)
+    t += `📐 <b>Нема јасен SL.</b> На разумно растојание нема силна зона, па не предлагам SL ни TP.` + (mine ? mine.loss > 0 ? `\nТвојот SL ${fp(mine.near)} → губиш ${usd(mine.loss)}${R ? ` (${(mine.loss / R).toFixed(1)}R)` : ''}.` : `\n✅ Твојот SL ${fp(mine.near)} не носи загуба.` : '\nБез јасен SL е поумно да излезеш, или стави свој и мала позиција.'); }
   if (r.better) t += `\n\n🎯 <b>Подобар влез: LIMIT ${code(r.better.entry)}</b> (${esc(r.better.zone)})\n` + planLines(r.better);
   if (r.alt) t += '\n\n' + altText(r.alt, side);
   const pl = r.ctx.filter(c => c.v > 0).map(c => c.t), mi = r.ctx.filter(c => c.v < 0).map(c => c.t);
@@ -1641,8 +1643,8 @@ function planText(r, have = 0, side = 'L', own = null) {   // have = the size al
 }
 function grdText(a) {
   const { p, r } = a, h = `<b>${esc(p.c)}</b> ${sideTxt(p.side)} · влез ${fp(p.entry)} · сега ${fp(p.mark)} · PnL ${usd(p.pnl)}`;
-  if (a.kind === 'PLAN') return `🆕 НОВА ПОЗИЦИЈА\n${h}\n${planText(a.plan, p.qty * p.entry)}`;
-  if (a.kind === 'NOSL') return `🛡 ${r.covered > 0 ? `СТОП САМО НА ${(r.covered * 100).toFixed(0)}% ОД ПОЗИЦИЈАТА` : 'НЕМА СТОП'}\n${h}\n➡ Постави стоп за целата позиција.${a.plan ? '\n' + planText(a.plan, p.qty * p.entry) : ''}`;
+  if (a.kind === 'PLAN') return `🆕 НОВА ПОЗИЦИЈА\n${h}\n${planText(a.plan, p.qty * p.entry, p.side, r)}`;
+  if (a.kind === 'NOSL') return `🛡 ${r.covered > 0 ? `СТОП САМО НА ${(r.covered * 100).toFixed(0)}% ОД ПОЗИЦИЈАТА` : 'НЕМА СТОП'}\n${h}\n➡ Постави стоп за целата позиција.${a.plan ? '\n' + planText(a.plan, p.qty * p.entry, p.side, r) : ''}`;
   if (a.kind === 'RISK') {
     const keep = GRD.LIMIT_R / a.lossR;
     return `🛡 РИЗИК ${a.lossR.toFixed(1)}R (лимит ${GRD.LIMIT_R}R)\n${h}\nНа стопот губиш ${usd(a.r.loss)}, а 1R = ${usd(a.R)}\n➡ Намали ја позицијата на ~${(p.qty * p.mark / a.lossR).toFixed(1)} USDT (1R). Стопот не го оддалечувај.`;
@@ -1700,6 +1702,20 @@ async function dayStop(snap) {
     let day; try { day = await TRD.dayPnl(tapi(), skDayStart()); } catch (e) { log('day', e.message); return; }
     m.sent.DAY = Date.now(); if (day <= -TRD.DAY_LOSS_R * R) await send(`🛑 <b>СТОП ЗА ДЕНЕС</b>\nДенес си на ${usd(day)} (${(day / R).toFixed(1)}R), а лимитот е −${TRD.DAY_LOSS_R}R.\nОтвори <b>${esc(p.c)}</b> ${sideTxt(p.side)} за ${(p.qty * p.entry).toFixed(0)} USDT. Затвори ја и продолжи утре.`); }
 }
+// 📏 his own stop inside the normal 15m noise (2026-12-28). From a random entry on 10 large coins, 98,000 moments, 2025-26: a stop at 1.5 x ATR(15m) is
+// touched within 4h in 54% of the cases, at 2.5 x in 33%. A wider stop does not earn more by itself, so it always comes with the smaller size.
+const TIGHT = 1.5, ROOM = 2.5;
+async function tightStop(snap) {
+  if (!state.chatId || !PLN) return; const R = GRD.oneR(state.risk);
+  for (const p of snap.positions) { const m = state.guard.pos[p.c + ':' + p.side]; if (!m?.fresh || m.sent.TIGHT || Date.now() - m.t0 > 30 * 60e3) continue;
+    const close = p.side === 'L' ? 'SELL' : 'BUY', d = p.side === 'L' ? 1 : -1, r = GRD.riskOf(p, GRD.stopsFor(p, snap.algo)); if (r.covered < 0.98 || !(r.loss > 0)) continue;
+    if (snap.algo.some(o => o.symbol === p.sym && o.side === close && /^(as|gd)[0-9a-f]/.test(o.clientAlgoId || ''))) continue;                 // a stop of the bot: from the plan
+    const k = await kls(p.c, '15m', 20); if (!k || k.length < 15) continue; const a = PLN.atr(k); if (!(a > 0)) continue;
+    m.sent.TIGHT = Date.now(); if ((p.mark - r.near) * d >= TIGHT * a) continue;
+    const x = ROOM * a / p.entry, size = R > 0 ? R / x : 0, pc = v => (v * 100).toFixed(1) + '%';
+    await send(`📏 <b>${esc(p.c)}: SL е преблиску</b>\nSL ${fp(r.near)} е на ${pc(Math.abs(p.mark - r.near) / p.mark)} од цената, а една 15m свеќа овде во просек се движи ${pc(a / p.entry)}. Лесно ќе те исфрли и ако си во право.\n` +
+      `За овој коин треба барем ~${pc(x)}: SL околу ${code(fp(p.entry - d * ROOM * a))}${size >= 5 ? ` и <b>Size најмногу ~${size.toFixed(0)} USDT</b> (1R)` : ''}.\n` + (size > 0 && size < 5 ? 'За 1R тоа е под минимумот на Binance, па коинот е премногу разигран за оваа сметка.' : p.qty * p.entry > size * GRD.LIMIT_R && size ? fullOn() && m.t0 >= (state.protAt || 0) ? 'Само оддалечи го SL на Binance, а јас ќе ја намалам позицијата на 1R.' : '⚠ Прво намали ја позицијата, па дури потоа оддалечи го SL.' : 'Големината е во ред, смееш да го оддалечиш SL.')); }
+}
 async function protect(snap, al) {
   if (!protOn()) return al; const mute = new Set();
   for (const p of snap.positions) {
@@ -1738,7 +1754,7 @@ async function guardCycle() {
       state.gsl = keep; }
     if (state.guard.err) { state.guard.err = ''; state.guard.errSent = false; }
     let al = GRD.evaluate({ ...snap, signals: grdSignals(), R: GRD.oneR(state.risk), mem: state.guard });
-    await dayStop(snap); al = await protect(snap, await autoFull(al));
+    await dayStop(snap); await tightStop(snap).catch(e => log('tight', e.message)); al = await protect(snap, await autoFull(al));
     for (const a of al) if (a.kind === 'PLAN' && state.trades.some(t => t.c === a.p.c && t.st !== 'DONE')) { GRD.mark(state.guard, a); a.skip = true; }   // our own confirmed order already has its plan
     al = al.filter(a => !a.skip);
     if (al.length && state.chatId && state.guard.on !== false && !inQuiet() && Date.now() >= state.muteUntil) {
