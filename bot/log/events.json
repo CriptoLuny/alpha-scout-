@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-28T18:15:23.965Z",
- "generatedSk": "2026-12-28 19:15",
+ "generated": "2026-12-28T18:30:24.733Z",
+ "generatedSk": "2026-12-28 19:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,76 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 4,
+  "RUN": 2,
   "PALI": 39,
   "DMP": 14,
   "CT": 28,
-  "RUN": 1,
   "GASI": 2,
-  "CLEAN15": 3,
   "IGN": 2
  },
  "events": [
+  {
+   "t": 1798482600000,
+   "sk": "2026-12-28 19:30",
+   "type": "CLEAN15",
+   "coin": "ARX",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.20546",
+   "et": "LIMIT",
+   "sl": "0.21143",
+   "slAtr": 1.45788,
+   "tp1": "0.19940",
+   "rr": 1.01584,
+   "tp2": "0.19540",
+   "lev": 15,
+   "trend": "RANGE",
+   "votes": 0,
+   "loc": "AT-S",
+   "score": 12,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.04%)",
+    "TP1 1.0R без TP2≥2R"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 0.20280 Fib.5"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1798481710513,
+   "sk": "2026-12-28 19:15",
+   "type": "RUN",
+   "side": "L",
+   "coin": "MAGMA",
+   "px": 0.98412,
+   "score": 56,
+   "chg24": 105.939,
+   "sent": true,
+   "phase": "RUN",
+   "d5": -0.00624998,
+   "d15": 0.0485976,
+   "baseLo": 0.43212,
+   "baseHi": 0.78884,
+   "volX": 6.56435,
+   "barX": 14.4297,
+   "brk": 0.235003,
+   "oiPct": -30.7988,
+   "taker": 0.531168,
+   "obv": true,
+   "ad": false,
+   "chase": "CHASE!! +106%",
+   "shortPlan": {
+    "sl": 1.11439,
+    "tp1": 0.773256,
+    "tp2": 0.70812
+   }
+  },
   {
    "t": 1798481080694,
    "sk": "2026-12-28 19:04",
