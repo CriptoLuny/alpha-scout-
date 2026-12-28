@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-28T07:15:25.034Z",
- "generatedSk": "2026-12-28 08:15",
+ "generated": "2026-12-28T08:15:24.483Z",
+ "generatedSk": "2026-12-28 09:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,39 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CT": 34,
   "PALI": 38,
+  "CT": 34,
   "DMP": 15,
   "GASI": 2,
   "CLEAN15": 8,
-  "IGN": 5
+  "IGN": 4
  },
  "events": [
+  {
+   "t": 1798445699503,
+   "sk": "2026-12-28 09:14",
+   "type": "PALI",
+   "side": "L",
+   "coin": "BAN",
+   "px": 0.05961,
+   "score": 59,
+   "chg24": 31.589,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0234158,
+   "d15": 0.0205435,
+   "baseLo": 0.04496,
+   "baseHi": 0.05698,
+   "volX": 9.75268,
+   "barX": 14.9211,
+   "brk": 0.045279,
+   "oiPct": 3.41785,
+   "taker": 0.542115,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +32%",
+   "shortPlan": null
+  },
   {
    "t": 1798441200000,
    "sk": "2026-12-28 08:00",
@@ -2576,48 +2601,6 @@
     "12-26 10:00 NEWBASE"
    ],
    "sent": true
-  },
-  {
-   "t": 1798272000000,
-   "sk": "2026-12-26 09:00",
-   "type": "IGN",
-   "coin": "INIT",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.18665,
-   "inv": 0.1581,
-   "riskPct": 15.296,
-   "mom": "CCI DIV",
-   "momT": 1798200000000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 99604366,
-   "sent": false
-  },
-  {
-   "t": 1798270102803,
-   "sk": "2026-12-26 08:28",
-   "type": "PALI",
-   "side": "L",
-   "coin": "ZKC",
-   "px": 0.02047,
-   "score": 87,
-   "chg24": 11.009,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0229885,
-   "d15": 0.0366407,
-   "baseLo": 0.01792,
-   "baseHi": 0.01962,
-   "volX": 24.7548,
-   "barX": 115.687,
-   "brk": 0.0239551,
-   "oiPct": 16.7719,
-   "taker": 0.540035,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2736,24 +2719,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798270102803,
-    "sk": "2026-12-26 08:28",
-    "type": "PALI",
-    "coin": "ZKC",
-    "px": 0.02047,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": -0.72
-    },
-    "after4h": {
-     "up": 0.0180752,
-     "dn": -0.0791402,
-     "end": -0.074255
-    }
-   },
    {
     "t": 1798276823243,
     "sk": "2026-12-26 10:20",
@@ -3393,7 +3358,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 36,
+    "n": 35,
     "TP": 3,
     "SL": 11
    }
