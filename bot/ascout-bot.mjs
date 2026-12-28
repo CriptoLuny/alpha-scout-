@@ -1283,7 +1283,7 @@ const HELP = [
   '/risk 64 2 — 📏 сметка и % ризик (секој ден сама се ажурира; /risk auto off|on) · /guard — 🛡 позиции и стопови · /guard off|on',
   '/plan BANK long 0.0128 — 📐 SL, TP и големина пред влез (без цена = сегашна) · /plan BANK — за отворена позиција · /planstats — колку биле добри',
   '/watch — 👁 условите што ги чекам од /plan (1h затворање) · /watch off|on',
-  '/trade — 📝 нарачки со твоја потврда: копче 🟢 Активирај / ⏹ Исклучи, состојба, резултати · /cancel BANK — откажи влез што чека · копче 🛡 авто SL/TP за позиции што ги отвораш рачно',
+  '/trade — 📝 нарачки со твоја потврда: копче 🟢 Активирај / ⏹ Исклучи, состојба, резултати · /cancel BANK — откажи влез што чека · копче 🛡 авто за рачни позиции: 1R + SL + TP',
   '/auto — 🤖 автоматски трејдови на хартија (без пари), извештај секоја вечер во 21:00 · /auto off|on',
   '/ct — 🧭 сите следени коини по фаза · /ct off|on — пораки за фаза',
   '/story XYZ — историја и фаза на коин',
@@ -1407,7 +1407,7 @@ async function handle(text) {
       const alt = !mine ? r.alt?.other : null, show = alt ? alt.p : !mine && r.better && r.grade !== 'GO' ? r.better : r.now;             // what the 📐 link draws
       const msg = `<b>${esc(coinArg)}</b> ${sideTxt(s)} · ${mine ? 'влез ' + fp(e) + ' (отворена)' : e ? 'влез ' + fp(e) + ' · сега ' + fp(r.px) : 'сега ' + fp(r.px)}\n${planText(r, mine ? mine.qty * mine.entry : 0, s, mine ? GRD.riskOf(mine, GRD.stopsFor(mine, grdLast.algo)) : null)}\n${binLinks(coinArg, null, show ? { side: alt ? alt.side : s, e: show.entry, sl: show.sl, tp: [show.tp1, show.tp2] } : null)}${!mine && r.better && show === r.better ? '\n(📐 го црта подобриот влез)' : alt ? `\n(📐 го црта предлогот за ${sideTxt(alt.side)})` : ''}`;
       const nk = mine ? slButton(mine, GRD.riskOf(mine, GRD.stopsFor(mine, grdLast.algo)), r) : null;
-      return sendKb(msg + (nk ? '\n' + nk.txt : ''), mine ? nk && [nk.row] : tradeButtons(coinArg, s, r));
+      return sendKb(msg + (nk ? '\n' + nk.txt : ''), mine ? nk && nk.rows : tradeButtons(coinArg, s, r));
     }
     case '/trade': {
       if (/^(on|off)$/i.test(argRaw || '')) return tradeSwitch(/^on$/i.test(argRaw));
@@ -1645,7 +1645,7 @@ function grdText(a) {
   if (a.kind === 'NOSL') return `🛡 ${r.covered > 0 ? `СТОП САМО НА ${(r.covered * 100).toFixed(0)}% ОД ПОЗИЦИЈАТА` : 'НЕМА СТОП'}\n${h}\n➡ Постави стоп за целата позиција.${a.plan ? '\n' + planText(a.plan, p.qty * p.entry) : ''}`;
   if (a.kind === 'RISK') {
     const keep = GRD.LIMIT_R / a.lossR;
-    return `🛡 РИЗИК ${a.lossR.toFixed(1)}R (лимит ${GRD.LIMIT_R}R)\n${h}\nНа стопот губиш ${usd(a.r.loss)}, а 1R = ${usd(a.R)}\n➡ Намали ја позицијата на ~${(p.qty * p.mark * keep).toFixed(1)} USDT. Стопот не го оддалечувај.`;
+    return `🛡 РИЗИК ${a.lossR.toFixed(1)}R (лимит ${GRD.LIMIT_R}R)\n${h}\nНа стопот губиш ${usd(a.r.loss)}, а 1R = ${usd(a.R)}\n➡ Намали ја позицијата на ~${(p.qty * p.mark / a.lossR).toFixed(1)} USDT (1R). Стопот не го оддалечувај.`;
   }
   if (a.kind === 'OPP') return `🛡 СПРОТИВЕН СИГНАЛ (${sideTxt(p.side === 'L' ? 'S' : 'L')})\n${h}\n${a.opp.slice(-4).map(s => '• ' + esc(s.name)).join('\n')}\n➡ Денес одлучи: затвори, преполови или запиши зошто остануваш.`;
   return `🛡 +${a.gainR.toFixed(1)}R БЕЗ ЗЕМЕН ПРОФИТ\n${h}\n➡ Земи дел (пр. 50%), а стопот за остатокот на влез.`;
@@ -1655,10 +1655,51 @@ function slButton(p, r, plan) {
   if (!trdOn() || !TK.live || !TRD.putStop || r.covered > 0.02 || r.trail || !(plan?.now?.sl > 0) || trdActive().some(t => t.c === p.c && !t.man)) return null;
   const d = p.side === 'L' ? 1 : -1, sl = plan.now.sl; if ((p.mark - sl) * d <= p.mark * 0.001) return null;
   const n = TRD.nonce(), loss = p.qty * (p.entry - sl) * d, R = GRD.oneR(state.risk); state.tickets[n] = { t: Date.now(), k: 'sl', c: p.c, side: p.side, sl, ttl: 4 * 3600e3 };
-  return { row: [{ text: `✅ Стави SL ${sl} · ${p.c}`, callback_data: 'sl:' + n }], txt: `👇 Копчето става SL ${sl} на целата позиција: ${loss > 0 ? `најмногу ~${usd(-loss)}${R ? ` (${(loss / R).toFixed(1)}R)` : ''}` : 'заклучува добивка'}` };
+  if (R && TRD.cutTo && loss > R * GRD.LIMIT_R) return { rows: [[{ text: `✂️ Намали на 1R + SL ${sl} · ${p.c}`, callback_data: 'sc:' + n }], [{ text: `Само SL (ризик ${(loss / R).toFixed(1)}R)`, callback_data: 'sl:' + n }]],
+    txt: `👇 ✂️ става SL ${sl} и затвора ~${(p.qty * p.entry * (1 - R / loss)).toFixed(0)} USDT на пазар, па на стопот губиш ~${usd(-R)} наместо ${usd(-loss)}` };
+  return { rows: [[{ text: `✅ Стави SL ${sl} · ${p.c}`, callback_data: 'sl:' + n }]], txt: `👇 Копчето става SL ${sl} на целата позиција: ${loss > 0 ? `најмногу ~${usd(-loss)}${R ? ` (${(loss / R).toFixed(1)}R)` : ''}` : 'заклучува добивка'}` };
+}
+// ✂️ for a position that has a stop, but is too big for it
+// a cut is not a taken profit: the +1.5R rule counts from the new size
+const cutPeak = (c, side, z) => { const m = state.guard.pos?.[c + ':' + side]; if (m && z.left > 0) m.peak = z.left; };
+const stopEff = (p, r) => p.entry - (p.side === 'L' ? 1 : -1) * r.loss / p.qty;      // one price that stands for all his stops
+function cutButton(p, r) {
+  const R = GRD.oneR(state.risk); if (!trdOn() || !TK.live || !TRD.cutTo || !(R > 0) || r.covered < 0.98 || !(r.loss > R * GRD.LIMIT_R)) return null;
+  const n = TRD.nonce(); state.tickets[n] = { t: Date.now(), k: 'cut', ttl: 4 * 3600e3, c: p.c, side: p.side, sl: stopEff(p, r) };
+  return { rows: [[{ text: `✂️ Намали на 1R: затвори ~${(p.qty * p.entry * (1 - R / r.loss)).toFixed(0)} USDT · ${p.c}`, callback_data: 'cut:' + n }]], txt: '' };
 }
 // 🛡 AUTO (2026-12-27): a new position of his own without any SL / TP gets both, seen twice so his own orders come first. Off until he switches it on.
-const protOn = () => state.protect === true && trdOn() && TK.live && !!TRD.adoptTrade;
+// state.protect: true = SL + TP (27.12) · 'full' = also cut to 1R and the stop to the entry at +1.5R (28.12). 'full' closes at the market in his name, so an older ON never becomes it by itself.
+const fullOn = () => protOn() && state.protect === 'full' && !!TRD.beStop;
+const protOn = () => (state.protect === true || state.protect === 'full') && trdOn() && TK.live && !!TRD.adoptTrade;
+async function autoFull(al) {
+  if (!fullOn() || tapBusy) return al; const R = GRD.oneR(state.risk), out = []; if (!(R > 0)) return al;
+  for (const a of al) { const { p, r } = a, m = state.guard.pos[a.key], own = trdActive().find(t => t.c === p.c);
+    // only positions opened after he switched it on, with a stop on all of it; never a trade he confirmed in the bot
+    if (!['RISK', 'PROFIT'].includes(a.kind) || !m?.fresh || m.t0 < (state.protAt || 0) || r.covered < 0.98 || (own && !own.man) || (a.kind === 'PROFIT' && own)) { out.push(a); continue; }
+    const id = a.kind === 'RISK' ? (m.cutId ||= TRD.nonce()) : (m.beId ||= TRD.nonce()), nk = a.kind === 'RISK' ? 'cutN' : 'beN'; if ((m[nk] || 0) >= 3) { out.push(a); continue; }
+    if (a.kind === 'RISK' && !own && (m.overN = (m.overN || 0) + 1) < 2) continue;      // seen twice: he may be moving his stop right now
+    const f = TRD.filtersOf(await symOf(p.c)); if (!f) { m[nk] = (m[nk] || 0) + 1; continue; }
+    tapBusy = true; save();                                                    // the id is on disk before anything is sent: a retry never sends twice
+    try {
+      if (a.kind === 'RISK') { const z = await TRD.cutTo(tapi(), { id, c: p.c, side: p.side, sl: stopEff(p, r), R, step: f.step, minQty: f.minQty });
+        if (z.err) { m.cutN = z.done ? 3 : (m.cutN || 0) + 1; delete m.cutId; } else { delete m.cutId; m.cutN = 0; cutPeak(p.c, p.side, z);
+          await send(`✂️ <b>${esc(p.c)}</b>: позицијата беше ${a.lossR.toFixed(1)}R. <b>Сам затворив ${z.closed}, остануваат ${z.left}</b> (~${z.r.toFixed(1)}R).${own ? ' TP ги усогласувам.' : ' Твојот SL е ист.'}`); } }
+      else { const gid = TRD.guardStopId(id); if (!(state.gsl ||= []).some(g => g.id === gid)) state.gsl.push({ c: p.c, side: p.side, id: gid }); save();
+        const z = await TRD.beStop(tapi(), { id, c: p.c, side: p.side, step: f.step, tick: f.tick });
+        if (z.err) { m.beN = (m.beN || 0) + 1; delete m.beId; state.gsl = state.gsl.filter(g => g.id !== gid); } else { GRD.mark(state.guard, a); await send(`🔒 <b>${esc(p.c)}</b>: +${a.gainR.toFixed(1)}R. Ставив SL и на влезот (${z.be}). Твоите SL и TP не ги менувам.`); } }
+    } catch (e) { log('auto', p.c, e.message); m[nk] = (m[nk] || 0) + 1; if (m[nk] === 3) await send(`🚨 <b>${esc(p.c)}</b>: не знам дали ${a.kind === 'RISK' ? 'е намалена' : 'SL е на влезот'} (${esc(e.message)}). <b>Провери на Binance.</b>`); }
+    finally { tapBusy = false; save(); }
+  }
+  return out;
+}
+// 🛑 after −3R today every new position opened by hand gets one plain sentence. Said also in quiet hours: he has just opened it.
+async function dayStop(snap) {
+  if (!trdOn() || !TRD.dayPnl || !state.chatId) return; const R = GRD.oneR(state.risk); if (!(R > 0)) return;
+  for (const p of snap.positions) { const m = state.guard.pos[p.c + ':' + p.side]; if (!m?.fresh || m.sent.DAY || Date.now() - m.t0 > 30 * 60e3) continue;
+    let day; try { day = await TRD.dayPnl(tapi(), skDayStart()); } catch (e) { log('day', e.message); return; }
+    m.sent.DAY = Date.now(); if (day <= -TRD.DAY_LOSS_R * R) await send(`🛑 <b>СТОП ЗА ДЕНЕС</b>\nДенес си на ${usd(day)} (${(day / R).toFixed(1)}R), а лимитот е −${TRD.DAY_LOSS_R}R.\nОтвори <b>${esc(p.c)}</b> ${sideTxt(p.side)} за ${(p.qty * p.entry).toFixed(0)} USDT. Затвори ја и продолжи утре.`); }
+}
 async function protect(snap, al) {
   if (!protOn()) return al; const mute = new Set();
   for (const p of snap.positions) {
@@ -1667,9 +1708,9 @@ async function protect(snap, al) {
     if (!m?.fresh || m.sent.PLAN || m.prot >= 3 || Date.now() - m.t0 > 30 * 60e3 || trdActive().some(t => t.c === p.c) || snap.algo.some(o => o.symbol === p.sym && o.side === close)) continue;
     mute.add(key); if (m.bare < 2) continue;
     const plan = await planGet(p.c, p.side, p.entry, p.mark, true).catch(() => null), R = GRD.oneR(state.risk), f = TRD.filtersOf(await symOf(p.c));
-    const t = plan?.now && R > 0 ? TRD.adoptTrade({ c: p.c, side: p.side, plan: { ...plan.now, entry: p.entry }, f, R, now: Date.now(), from: m.t0 - 60e3 }) : null;
+    const t = plan?.now && R > 0 ? TRD.adoptTrade({ c: p.c, side: p.side, plan: { ...plan.now, entry: p.entry }, f, R, now: Date.now(), from: m.t0 - 60e3, full: fullOn() && m.t0 >= (state.protAt || 0) }) : null;
     if (!t) { m.prot = (m.prot || 0) + 1; if (m.prot >= 3) mute.delete(key); continue; }                    // no clear stop: the normal alert after three tries
-    m.sent.PLAN = Date.now(); t.riskSaid = p.qty * Math.abs(p.entry - t.sl) / R; state.trades.push(t); save();      // saved before anything is sent; tradeLoop does the rest
+    m.sent.PLAN = Date.now(); t.riskSaid = t.full ? 0 : p.qty * Math.abs(p.entry - t.sl) / R; state.trades.push(t); save();      // saved before anything is sent; tradeLoop does the rest
   }
   // what the message of the bot already said (the risk), or already does (the targets), is not said twice
   return al.filter(a => { if (mute.has(a.key) && (a.kind === 'PLAN' || a.kind === 'NOSL')) return false;
@@ -1678,7 +1719,8 @@ async function protect(snap, al) {
 }
 async function protHello(t) {
   const d = t.side === 'L' ? 1 : -1, risk = (t.avg - t.sl) * d, loss = t.fill * risk, u = t.fill * t.avg, rr = v => ((v - t.avg) * d / risk).toFixed(1) + 'R', over = loss > t.R * GRD.LIMIT_R; let kb = null, cut = '';
-  if (over) { const keep = t.R / risk, n = TRD.nonce(); state.tickets[n] = { t: Date.now(), k: 'cut', ttl: 30 * 60e3, c: t.c, side: t.side, tid: t.id }; save();
+  if (over && t.full) cut = `\n\n✂️ Ризикот е ${(loss / t.R).toFixed(1)}R. <b>Веднаш ја намалувам на 1R.</b>`;
+  else if (over) { const keep = t.R / risk, n = TRD.nonce(); state.tickets[n] = { t: Date.now(), k: 'cut', ttl: 30 * 60e3, c: t.c, side: t.side, tid: t.id }; save();
     cut = `\n\n⚠ Имаш ${u.toFixed(0)} USDT, а за 1R (${usd(t.R)}) се ${(keep * t.avg).toFixed(0)} USDT.`; kb = [[{ text: `✂️ Намали на 1R: затвори ~${(u - keep * t.avg).toFixed(0)} USDT`, callback_data: 'cut:' + n }]]; }
   const tp = t.noTp ? 'TP не ставам, веќе имаш своја нарачка за затворање.' : `TP1 ${code(t.tp1)} · ${t.q2 ? '50%' : 'сѐ'} · ${rr(t.tp1)}${t.q2 ? `\nTP2 ${code(t.tp2)} · ${t.lad ? '25%' : 'остаток'} · ${rr(t.tp2)}\nПо TP1 стопот оди на влез${t.lad ? ', па се качува по скалила 🪜' : ''}.` : ''}`;
   return sendKb(`🛡 <b>${esc(t.c)}</b> ${sideTxt(t.side)} · влез ${fp(t.avg)} · ${u.toFixed(0)} USDT\n<b>Ставив SL${t.noTp || t.tpErr ? '' : ' и TP'}:</b>\nSL ${code(t.sl)} → најмногу ~${usd(-loss)} (${(loss / t.R).toFixed(1)}R)\n${tp}${cut}\n\nАко сакаш друг SL или TP, смени ги на Binance.\n${binLinks(t.c, null, { open: true, side: t.side, e: t.avg, sl: t.sl, tp: [t.tp1, t.tp2], t: t.t })}`, kb);
@@ -1696,15 +1738,15 @@ async function guardCycle() {
       state.gsl = keep; }
     if (state.guard.err) { state.guard.err = ''; state.guard.errSent = false; }
     let al = GRD.evaluate({ ...snap, signals: grdSignals(), R: GRD.oneR(state.risk), mem: state.guard });
-    al = await protect(snap, al);
+    await dayStop(snap); al = await protect(snap, await autoFull(al));
     for (const a of al) if (a.kind === 'PLAN' && state.trades.some(t => t.c === a.p.c && t.st !== 'DONE')) { GRD.mark(state.guard, a); a.skip = true; }   // our own confirmed order already has its plan
     al = al.filter(a => !a.skip);
     if (al.length && state.chatId && state.guard.on !== false && !inQuiet() && Date.now() >= state.muteUntil) {
       for (const a of al) if (a.kind === 'PLAN' || (a.kind === 'NOSL' && !al.some(z => z.kind === 'PLAN' && z.key === a.key))) a.plan = await planGet(a.p.c, a.p.side, a.p.entry, a.p.mark, true).catch(() => null);
       for (const a of al) GRD.mark(state.guard, a);
-      const kb = []; for (const a of al) if (a.kind === 'NOSL' || a.kind === 'PLAN') { const b = slButton(a.p, a.r, a.plan); if (b) { a.btn = b.txt; kb.push(b.row); } }
+      const kb = []; for (const a of al) if (a.kind === 'NOSL' || a.kind === 'PLAN' || a.kind === 'RISK') { const b = a.kind === 'RISK' ? cutButton(a.p, a.r) : slButton(a.p, a.r, a.plan); if (b) { a.btn = b.txt; kb.push(...b.rows); } }
       const txt = (al.map(a => grdText(a) + (a.btn ? '\n' + a.btn : '') + '\n' + binLinks(a.p.c, null, a.plan?.now ? { side: a.p.side, e: a.p.entry, sl: a.plan.now.sl, tp: [a.plan.now.tp1, a.plan.now.tp2] } : posPl(a.p, snap.algo))).join('\n\n'));
-      if (kb.length && txt.length < 3900) await sendKb(txt, kb); else { await send(txt); if (kb.length) await sendKb('🛡 Стави SL:', kb); }
+      if (kb.length && txt.length < 3900) await sendKb(txt, kb); else { await send(txt); if (kb.length) await sendKb('🛡 Копчиња:', kb); }
     }
   } catch (e) {
     state.guard.err = e.message; log('guard', e.message);
@@ -1757,7 +1799,7 @@ function tradeButtons(c, side, r) {
 }
 // OFF until the owner activates it (/trade -> 🟢). OFF stops new orders only: open ones stay watched. Live / test is set on the server.
 const tradePanel = () => !trdOn() ? null : [[state.tradeOn === true ? { text: '⏹ Исклучи нарачки', callback_data: 'tr:off' } : { text: '🟢 Активирај нарачки', callback_data: 'tr:on' }, { text: '🔄 Освежи', callback_data: 'tr:show' }],
-  ...(TK.live && TRD.adoptTrade ? [[state.protect === true ? { text: '🛡 Исклучи авто SL/TP', callback_data: 'pr:off' } : { text: '🛡 Вклучи авто SL/TP за рачни позиции', callback_data: 'pr:on' }]] : [])];
+  ...(TK.live && TRD.adoptTrade ? [...(state.protect === 'full' ? [] : [[{ text: '🛡 Вклучи авто: 1R + SL + TP', callback_data: 'pr:on' }]]), ...(state.protect ? [[{ text: '🛡 Исклучи авто', callback_data: 'pr:off' }]] : [])] : [])];
 async function tradeSwitch(on) {
   if (on) { if (!trdOn()) return send(tradeText());
     let why; try { why = await tapi().refuse(); } catch (e) { why = e.message; }
@@ -1768,8 +1810,8 @@ async function tradeSwitch(on) {
 async function protSwitch(on) {
   if (on) { let why = !trdOn() || !TK.live ? 'нарачките не се во вистински режим' : !(GRD.oneR(state.risk) > 0) ? 'прво /risk' : !grdOn() ? 'чуварот нема клуч' : ''; if (!why) try { why = await tapi().refuse(); } catch (e) { why = e.message; }
     if (why) return send('❌ Не е вклучено: ' + esc(why)); }
-  state.protect = on; save();
-  return send(on ? '🛡 <b>Авто SL/TP: ON.</b>\nКога рачно ќе отвориш позиција без SL и TP, за околу половина минута сам ги ставам. Ако ставиш свои, не ги менувам. Важи за нови позиции.' : '🛡 <b>Авто SL/TP: OFF.</b> Веќе преземените позиции ги водам до крај.');
+  state.protect = on ? 'full' : false; if (on) state.protAt = Date.now(); save();
+  return send(on ? `🛡 <b>Авто за рачни позиции: ON</b>\nЗа секоја нова позиција што ќе ја отвориш рачно, без да прашувам:\n1. Без SL и TP → ги ставам јас, за околу половина минута.\n2. Над ${GRD.LIMIT_R}R → <b>ја намалувам на 1R, на пазар</b>.\n3. На +${TRD.BE_R}R → SL оди на влезот.\nТвоите SL и TP не ги бришам. Не отворам и не додавам.` : '🛡 <b>Авто: OFF.</b> Веќе преземените позиции ги водам до крај.');
 }
 let symInfo = null, symAt = 0;
 async function symOf(c) { if (!symInfo || Date.now() - symAt > 3600e3) { const x = await bget(`${FAPI}/exchangeInfo`, 15000); if (Array.isArray(x?.symbols)) { symInfo = {}; symAt = Date.now(); for (const q of x.symbols) symInfo[q.symbol] = q; } } return symInfo?.[c + 'USDT']; }
@@ -1786,20 +1828,24 @@ async function onTap(q) {
     if (!x || x.k !== 'cut' || Date.now() - x.t > x.ttl) { delete state.tickets[n]; save(); await ans('Веќе искористено или истечено. Погледни на Binance'); return noKb(); }
     if (!trdOn() || !TK.live) return ans('Нарачките не се во вистински режим');
     if (tapBusy) return ans('Се обработува друга нарачка'); tapBusy = true; delete state.tickets[n]; save();
-    try { await ans('Намалувам'); await noKb(); const t = state.trades.find(t => t.id === x.tid); if (!t || t.st !== 'OPEN') return send(`❌ ${esc(x.c)}: позицијата веќе не ја водам, ништо не е затворено.`);
-      const z = await TRD.cutTo(tapi(), { id: n, c: t.c, side: t.side, sl: t.cur || t.sl, R: t.R, step: t.step, minQty: t.minQty });
-      return send(z.err ? `❌ ${esc(x.c)}: ништо не е затворено (${esc(z.err)}).` : `✂️ <b>${esc(x.c)}</b>: затворив ${z.closed}, остануваат ${z.left} (~1R). TP ги усогласувам за неколку секунди.`);
+    try { await ans('Намалувам'); await noKb(); const t = x.tid ? state.trades.find(t => t.id === x.tid) : trdActive().find(t => t.c === x.c && t.man && t.st === 'OPEN'), f = t || TRD.filtersOf(await symOf(x.c)); if (x.tid && (!t || t.st !== 'OPEN')) return send(`❌ ${esc(x.c)}: позицијата веќе не ја водам, ништо не е затворено.`);
+      if (!f) return send(`❌ ${esc(x.c)}: нема податоци од Binance, ништо не е затворено.`);
+      const z = await TRD.cutTo(tapi(), { id: n, c: x.c, side: x.side, sl: t ? t.cur || t.sl : x.sl, R: t ? t.R : GRD.oneR(state.risk), step: f.step, minQty: f.minQty }); if (!z.err) cutPeak(x.c, x.side, z);
+      return send(z.err ? `❌ ${esc(x.c)}: ништо не е затворено (${esc(z.err)}).` : `✂️ <b>${esc(x.c)}</b>: затворив ${z.closed}, остануваат ${z.left} (~${z.r.toFixed(1)}R).${t ? ' TP ги усогласувам за неколку секунди.' : ''}`);
     } catch (e) { return send(`🚨 <b>${esc(x.c)}</b>: не знам дали е намалена (${esc(e.message)}). <b>Провери на Binance.</b>`); }
     finally { tapBusy = false; }
   }
   if (k === 'wx') { const w = state.watch.find(w => w.c + '_' + w.side === n); state.watch = state.watch.filter(z => z !== w); save(); await ans(w ? 'Не го чекам веќе' : 'Го нема во листата'); await noKb(); return sendKb(watchText(), watchKb()); }
-  if (k === 'sl') {                                                          // a protective stop: works also when new orders are switched off
-    if (!x || x.k !== 'sl' || Date.now() - x.t > x.ttl) { delete state.tickets[n]; save(); await ans(`Истечено. Пушти /plan`); return noKb(); }
+  if (k === 'sl' || k === 'sc') {                                                          // a protective stop: works also when new orders are switched off
+    if (!x || x.k !== 'sl' || Date.now() - x.t > x.ttl) { delete state.tickets[n]; save(); await ans(`Веќе искористено или истечено. Пушти /plan`); return noKb(); }
     if (!trdOn() || !TK.live) return ans('Нарачките не се во вистински режим');
     if (tapBusy) return ans('Се обработува друга нарачка'); tapBusy = true; delete state.tickets[n]; save();
     try { await ans('Го ставам SL'); await noKb(); const gid = TRD.guardStopId(n); (state.gsl ||= []).push({ c: x.c, side: x.side, id: gid }); save();
       const z = await TRD.putStop(tapi(), { ...x, id: n }); if (z.err) { state.gsl = state.gsl.filter(g => g.id !== gid); save(); }
-      return send(z.err ? `❌ ${esc(x.c)}: SL <b>не е</b> ставен (${esc(z.err)}).` : `🛡 <b>${esc(x.c)}</b>: SL ${x.sl} е ставен на целата позиција. ${z.loss > 0 ? `Најмногу ~${usd(-z.loss)} + провизии.` : `Заклучено ~${usd(-z.loss)}.`}`);
+      if (k === 'sc' && !z.err) { const f = TRD.filtersOf(await symOf(x.c)); let q; try { q = f ? await TRD.cutTo(tapi(), { id: n, c: x.c, side: x.side, sl: x.sl, R: GRD.oneR(state.risk), step: f.step, minQty: f.minQty }) : { err: 'нема податоци за коинот' }; } catch (e) { return send(`🛡 <b>${esc(x.c)}</b>: SL ${x.sl} е ставен.\n🚨 Не знам дали е намалена (${esc(e.message)}). <b>Провери на Binance.</b>`); }
+        if (!q.err) cutPeak(x.c, x.side, q);
+        return send(`🛡 <b>${esc(x.c)}</b>: SL ${x.sl} е ставен.\n${q.err ? `⚠ Не е намалена (${esc(q.err)}).` : `✂️ Затворив ${q.closed}, остануваат ${q.left} (~${q.r.toFixed(1)}R).`}`); }
+      return send(z.err ? `❌ ${esc(x.c)}: SL <b>не е</b> ставен (${esc(z.err)}).${k === 'sc' ? ' Ништо не е затворено.' : ''}` : `🛡 <b>${esc(x.c)}</b>: SL ${x.sl} е ставен на целата позиција. ${z.loss > 0 ? `Најмногу ~${usd(-z.loss)} + провизии.` : `Заклучено ~${usd(-z.loss)}.`}`);
     } catch (e) { return send(`🚨 <b>${esc(x.c)}</b>: не знам дали SL е ставен (${esc(e.message)}). <b>Провери веднаш на Binance.</b>`); }
     finally { tapBusy = false; }
   }
@@ -1842,7 +1888,7 @@ function tradeText() {
   if (!TRD) return '📝 Нарачки: исклучени, фали trader.mjs (' + esc(TRD_ERR) + ')';
   if (!trdOn()) return '📝 Нарачки: нема клуч. TRADE_KEY се внесува на серверот со setup.sh.';
   const done = state.trades.filter(t => t.out === 'CLOSED'), R = done.reduce((s, t) => s + t.pnl / t.R, 0), nm = { ADOPT: 'ставам SL/TP', SENDING: 'се проверува', WAIT: 'чека влез', OPEN: 'отворена' };
-  return `📝 <b>НАРАЧКИ</b> ${state.tradeOn === true ? '🟢 АКТИВНИ' : '⏹ ИСКЛУЧЕНИ'} · ${TK.live ? '🔴 ВИСТИНСКИ' : '🧪 ПРОБА'}\nЛимити: 1R по трејд · ${TRD.MAX_POS} позиции · −${TRD.DAY_LOSS_R}R на ден\n${TK.live ? `🛡 Авто SL/TP за рачни позиции: ${state.protect === true ? 'ON' : 'OFF'}\n` : ''}` +
+  return `📝 <b>НАРАЧКИ</b> ${state.tradeOn === true ? '🟢 АКТИВНИ' : '⏹ ИСКЛУЧЕНИ'} · ${TK.live ? '🔴 ВИСТИНСКИ' : '🧪 ПРОБА'}\nЛимити: 1R по трејд · ${TRD.MAX_POS} позиции · −${TRD.DAY_LOSS_R}R на ден\n${TK.live ? `🛡 Авто за рачни позиции: ${state.protect === 'full' ? 'ON (1R + SL + TP)' : state.protect ? 'само SL + TP' : 'OFF'}\n` : ''}` +
     (trdActive().map(t => `• <b>${esc(t.c)}</b> ${sideTxt(t.side)} ${t.e} · ${nm[t.st]} · SL ${t.cur || t.sl}${t.rung ? ` · 🪜 ${t.rung}` : ''}`).join('\n') || 'Нема активни.') +
     (done.length ? `\n\nЗавршени ${done.length}/30 · добивка ${(done.filter(t => t.pnl > 0).length / done.length * 100).toFixed(0)}% · вкупно ${R >= 0 ? '+' : ''}${R.toFixed(1)}R` : '') + (state.pot > 0 ? `\n💰 За Earn овој месец: ${usd(state.pot)}` : '');
 }
