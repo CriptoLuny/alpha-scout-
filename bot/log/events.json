@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-28T06:30:23.491Z",
- "generatedSk": "2026-12-28 07:30",
+ "generated": "2026-12-28T07:15:25.034Z",
+ "generatedSk": "2026-12-28 08:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,14 +19,74 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 39,
-  "CT": 32,
+  "CT": 34,
+  "PALI": 38,
   "DMP": 15,
   "GASI": 2,
   "CLEAN15": 8,
   "IGN": 5
  },
  "events": [
+  {
+   "t": 1798441200000,
+   "sk": "2026-12-28 08:00",
+   "type": "CT",
+   "coin": "AIOT",
+   "phase": "IGNITE",
+   "from": "NONE",
+   "px": 0.05995,
+   "brkLvl": 0.05819,
+   "brkVolX": 20.3823,
+   "oi24Pct": 100.226,
+   "oi24UsdPct": 191.971,
+   "oiPkPct": 140.061,
+   "leg14d": 0.0761971,
+   "l0": 0.07205,
+   "peak": 0.07754,
+   "retr": 3.20401,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-30 16:00 GASI",
+    "12-01 14:00 PULLBACK",
+    "12-02 08:00 NEWBASE",
+    "12-22 03:00 BASE",
+    "12-27 12:00 IGNITE",
+    "12-27 20:00 TREND",
+    "12-28 08:00 IGNITE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1798441200000,
+   "sk": "2026-12-28 08:00",
+   "type": "CT",
+   "coin": "CATI",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.04459,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -11.23,
+   "oi24UsdPct": -12.2474,
+   "oiPkPct": -44.2097,
+   "leg14d": 1.47985,
+   "l0": 0.02655,
+   "peak": 0.06584,
+   "retr": 0.54085,
+   "baseLo": 0.04271,
+   "baseHi": 0.05234,
+   "story": [
+    "12-23 16:00 PAUSE",
+    "12-23 19:00 BASE",
+    "12-24 12:00 IGNITE",
+    "12-24 19:00 TREND",
+    "12-25 23:00 PAUSE",
+    "12-26 11:00 PULLBACK",
+    "12-28 08:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798438795474,
    "sk": "2026-12-28 07:19",
@@ -2558,31 +2618,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798268423030,
-   "sk": "2026-12-26 08:00",
-   "type": "PALI",
-   "side": "L",
-   "coin": "IDOL",
-   "px": 0.031151,
-   "score": 62,
-   "chg24": 28.569,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.00287201,
-   "d15": 0.0306432,
-   "baseLo": 0.024056,
-   "baseHi": 0.030333,
-   "volX": 8.24771,
-   "barX": 14.7681,
-   "brk": 0.0235058,
-   "oiPct": 3.62628,
-   "taker": 0.523755,
-   "obv": true,
-   "ad": true,
-   "chase": "CHASE +29%",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2701,24 +2736,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798268423030,
-    "sk": "2026-12-26 08:00",
-    "type": "PALI",
-    "coin": "IDOL",
-    "px": 0.031151,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0269333,
-     "dn": -0.0149915,
-     "end": 0.010722
-    }
-   },
    {
     "t": 1798270102803,
     "sk": "2026-12-26 08:28",
@@ -3376,7 +3393,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 37,
+    "n": 36,
     "TP": 3,
     "SL": 11
    }
