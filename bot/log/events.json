@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-29T17:00:33.937Z",
- "generatedSk": "2026-12-29 18:00",
+ "generated": "2026-12-29T17:15:23.997Z",
+ "generatedSk": "2026-12-29 18:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 25,
   "PALI": 46,
-  "CT": 24,
   "CLEAN15": 11,
   "RUN": 5,
   "DMP": 12,
@@ -28,6 +28,36 @@
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798563600000,
+   "sk": "2026-12-29 18:00",
+   "type": "CT",
+   "coin": "HAEDAL",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.01578,
+   "brkLvl": 0.015,
+   "brkVolX": 112.922,
+   "oi24Pct": 18.6653,
+   "oi24UsdPct": 33.9801,
+   "oiPkPct": null,
+   "leg14d": 0.185725,
+   "l0": 0.01373,
+   "peak": 0.01628,
+   "retr": 0.196078,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-27 12:00 PAUSE",
+    "11-27 16:00 PULLBACK",
+    "12-03 13:00 DEAD",
+    "12-03 17:00 PULLBACK",
+    "12-03 19:00 DEAD",
+    "12-28 20:00 BASE",
+    "12-29 18:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798563035619,
    "sk": "2026-12-29 17:50",
@@ -3459,6 +3489,24 @@
      "dn": -0.0876575,
      "end": -0.067828
     }
+   },
+   {
+    "t": 1798534165996,
+    "sk": "2026-12-29 09:49",
+    "type": "PALI",
+    "coin": "CLO",
+    "px": 0.0619,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.453958,
+     "dn": -0.0174475,
+     "end": 0.194992
+    }
    }
   ],
   "sync": [
@@ -3540,7 +3588,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 36,
+    "n": 37,
     "TP": 4,
     "SL": 8
    }
