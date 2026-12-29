@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-29T16:00:36.441Z",
- "generatedSk": "2026-12-29 17:00",
+ "generated": "2026-12-29T16:15:24.795Z",
+ "generatedSk": "2026-12-29 17:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,67 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 45,
+  "PALI": 46,
+  "CT": 25,
   "CLEAN15": 11,
-  "CT": 24,
   "RUN": 5,
   "DMP": 12,
   "IGN": 5,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798560305851,
+   "sk": "2026-12-29 17:05",
+   "type": "PALI",
+   "side": "L",
+   "coin": "CETUS",
+   "px": 0.01657,
+   "score": 97,
+   "chg24": 30.37,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.247864,
+   "d15": 0.27046,
+   "baseLo": 0.0126,
+   "baseHi": 0.0135,
+   "volX": 45.1456,
+   "barX": 260.286,
+   "brk": 0.112593,
+   "oiPct": 22.337,
+   "taker": 0.543202,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +30%",
+   "shortPlan": null
+  },
+  {
+   "t": 1798560000000,
+   "sk": "2026-12-29 17:00",
+   "type": "CT",
+   "coin": "AIO",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.02352,
+   "brkLvl": 0.02255,
+   "brkVolX": 8.99364,
+   "oi24Pct": -1.10099,
+   "oi24UsdPct": 7.99,
+   "oiPkPct": -18.3487,
+   "leg14d": 0.264539,
+   "l0": 0.01943,
+   "peak": 0.02457,
+   "retr": 0.20428,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "11-21 21:00 BASE",
+    "12-24 20:00 BASE",
+    "12-27 10:00 BASE",
+    "12-29 17:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798559255643,
    "sk": "2026-12-29 16:47",
@@ -3493,6 +3545,20 @@
      "fav": 0.0328779,
      "adv": 0.028181,
      "end": -0.0239112
+    },
+    "sim": null
+   },
+   {
+    "t": 1798473600000,
+    "sk": "2026-12-28 17:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "龙虾",
+    "px": 0.012706,
+    "d1": {
+     "fav": 0.0224303,
+     "adv": 0.0879899,
+     "end": -0.00755549
     },
     "sim": null
    }
