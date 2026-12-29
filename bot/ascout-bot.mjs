@@ -1549,6 +1549,8 @@ async function planGet(c, side, entry, mark, open = false) {
   if (r && !open && PLN.suggest) r.alt = PLN.suggest(r, x, inp(side === 'L' ? 'S' : 'L', 0));      // an older planner.mjs has no suggest
   if (r && !open && grdOn() && grdOk && grdApi?.sizing) { const bin = await grdApi.sizing(c + 'USDT').catch(e => (log('sizing', e.message), null));
     if (bin) for (const p of [r.now, r.better, r.alt?.other?.p]) if (p?.size) p.size.bin = bin; }
+  if (r && !open && TRD?.sizeQty) { const f = TRD.filtersOf(await symOf(c)), R = GRD.oneR(state.risk);                    // the size on the card is the size that can really be entered
+    if (f && R > 0) for (const p of [r.now, r.better, r.alt?.other?.p]) if (p?.size) { const z = TRD.sizeQty(p.entry, Math.abs(p.entry - p.sl), R, f); if (z.up) { p.size.need = p.size.usdt; p.size.usdt = z.qty * p.entry; p.size.r = z.r; p.size.bad = z.bad; } } }
   return r && { px, ...r };
 }
 // every proposal is measured forward (/planstats). Private: state.json only.
@@ -1571,7 +1573,7 @@ function watchAdd(c, side, r) {
   for (const [w, sd] of [[a?.wait, side], [a?.otherWait, os]]) if (w) state.watch.push({ c, side: sd, trig: w.trig, zone: w.zone, t: now, chk: 0 });
   state.watch = state.watch.slice(-WATCH_MAX); save();
 }
-const watchUse = r => !!(r && (r.better || r.grade === 'GO' || r.grade === 'OK'));
+const watchUse = r => !!(r && ((r.better && !r.better.size?.bad) || ((r.grade === 'GO' || r.grade === 'OK') && !r.now?.size?.bad)));
 const watchHead = w => `👁 <b>${esc(w.c)} ${sideTxt(w.side).toUpperCase()}</b>: 1h затвори ${w.side === 'L' ? 'над' : 'под'} ${code(w.trig)}`;
 async function watchCycle(now = Date.now()) {
   state.watch = state.watch.filter(w => now - w.t < WATCH_H * 3600e3);
@@ -1613,7 +1615,9 @@ const code = v => `<code>${v}</code>`;
 const binSize = z => { if (!z.bin) return ''; const f = z.usdt / (z.bin.av * z.bin.lev) * 100;
   return f > 100 ? `\n     ⚠ на ${z.bin.lev}x нема доволно слободни USDT` : `\n     Binance: ${f < 1 ? 'под 1%' : '~' + f.toFixed(0) + '%'} од лизгачот на ${z.bin.lev}x · Cost ${usd(z.usdt / z.bin.lev)}`; };
 const planLines = p => `SL ${code(p.sl)} (${p.pct.toFixed(1)}%, ${esc(p.src)})\nTP1 ${code(p.tp1)} · 50% · ${p.r1.toFixed(1)}R${p.wall1 ? ' · пред ' + esc(p.wall1) : ''}${p.tp2 ? `\nTP2 ${code(p.tp2)} · остаток · ${p.r2.toFixed(1)}R${p.wall2 ? ' · пред ' + esc(p.wall2) : ''}` : ''}` +
-  (p.size ? `\n📏 <b>Size ${p.size.usdt.toFixed(p.size.usdt < 20 ? 1 : 0)} USDT</b> = 1R (${usd(GRD.oneR(state.risk))})${binSize(p.size)}` : '\n📏 За големина: /risk 59 2');
+  (p.size?.bad ? `\n📏 ⚠ <b>Не се влегува:</b> за 1R треба ${p.size.need.toFixed(1)} USDT, а минимумот на Binance е ${p.size.usdt.toFixed(1)} (${p.size.r.toFixed(1)}R). SL е предалеку за оваа сметка.` :
+    p.size?.r ? `\n📏 <b>Size ${p.size.usdt.toFixed(1)} USDT</b> = ${p.size.r.toFixed(1)}R (${usd(p.size.r * GRD.oneR(state.risk))}), минимумот на Binance${binSize(p.size)}` :
+    p.size ? `\n📏 <b>Size ${p.size.usdt.toFixed(p.size.usdt < 20 ? 1 : 0)} USDT</b> = 1R (${usd(GRD.oneR(state.risk))})${binSize(p.size)}` : '\n📏 За големина: /risk 59 2');
 const waitLine = (w, sd) => `⏳ <b>${sideTxt(sd).toUpperCase()} дури ако 1h свеќа затвори ${sd === 'L' ? 'над' : 'под'} ${code(w.trig)}</b> (${esc(w.zone)})\nТогаш: влез ~${w.entry} · SL ${w.sl} · TP1 ${w.tp1} (${w.r1.toFixed(1)}R)${w.tp2 ? ` · TP2 ${w.tp2} (${w.r2.toFixed(1)}R)` : ''}`;
 function altText(a, side) {                    // 🔴 plan: what to do instead
   const os = side === 'L' ? 'S' : 'L', o = a.other, out = [];
@@ -1810,9 +1814,9 @@ function tradeButtons(c, side, r) {
   if (!trdOn() || state.tradeOn !== true) return null;
   const now = Date.now(); for (const k in state.tickets) if (now - state.tickets[k].t > (state.tickets[k].ttl || 30 * 60e3)) delete state.tickets[k];
   const mk = (p, name, sd = side) => { const n = TRD.nonce(); state.tickets[n] = { t: now, k: 'plan', c, side: sd, plan: { entry: p.entry, sl: p.sl, tp1: p.tp1, tp2: p.tp2, more: p.more } }; return [{ text: `📝 ${name} ${p.entry}`, callback_data: 'tk:' + n }]; };
-  const kb = []; if (r.better) kb.push(mk(r.better, 'Подготви 🎯')); const good = r.grade === 'GO' || r.grade === 'OK';
-  const o = r.alt?.other; if (o) kb.push(mk(o.p, `${sideTxt(o.side).toUpperCase()}${o.limit ? ' 🎯' : ''}`, o.side));      // the label names the side
-  if (r.now && (good || !TK.live)) kb.push(mk(r.now, good ? 'Подготви' : '🧪 Само проба'));
+  const kb = []; if (r.better && !r.better.size?.bad) kb.push(mk(r.better, 'Подготви 🎯')); const good = r.grade === 'GO' || r.grade === 'OK';
+  const o = r.alt?.other; if (o && !o.p.size?.bad) kb.push(mk(o.p, `${sideTxt(o.side).toUpperCase()}${o.limit ? ' 🎯' : ''}`, o.side));      // the label names the side
+  if (r.now && !r.now.size?.bad && (good || !TK.live)) kb.push(mk(r.now, good ? 'Подготви' : '🧪 Само проба'));
   save(); return kb.length ? kb : null;                                     // live: 🔴 plans get no button. Test mode: they do, nothing is sent
 }
 // OFF until the owner activates it (/trade -> 🟢). OFF stops new orders only: open ones stay watched. Live / test is set on the server.

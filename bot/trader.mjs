@@ -21,6 +21,12 @@ export function filtersOf(sym) {               // one symbol of exchangeInfo
 }
 
 // ---------- the ticket: everything the user confirms, already rounded to what Binance accepts ----------
+// the smallest order Binance takes. When 1R is below it, the minimum itself is used while its loss stays inside the guard limit (PLAY 29.12: 4.5 USDT, minimum 5 = 1.1R)
+export const MAX_R = 1.2;
+export function sizeQty(e, risk, R, f) {
+  const q = floorStep(R / risk, f.step); if (q >= f.minQty && q * e >= f.minNot) return { qty: q, r: q * risk / R };
+  const m = floorStep(Math.ceil(Math.max(f.minQty, f.minNot / e) / f.step - 1e-6) * f.step, f.step), r = m * risk / R; return { qty: m, r, up: true, bad: r > MAX_R };
+}
 export function ticket({ c, side, plan, px, f, R, bal }) {
   const d = side === 'L' ? 1 : -1, err = m => ({ err: m });
   if (!f) return err('коинот не се тргува или нема правила од Binance'); if (!(R > 0) || !(bal > 0)) return err('прво /risk (сметка и %)');
@@ -28,8 +34,8 @@ export function ticket({ c, side, plan, px, f, R, bal }) {
   if (!(risk > 0) || (tp1 - e) * d <= 0 || (tp2 && (tp2 - tp1) * d <= 0)) return err('нивоата не се во ред');
   if ((px - sl) * d <= risk * 0.15) return err('цената е веќе кај стопот'); if ((px - tp1) * d >= 0) return err('цената е веќе кај TP1');
   if ((e - px) * d / px > 0.003) return err('влезот е полош од сегашната цена, побарај нов /plan');
-  const qty = floorStep(R / risk, f.step), not = qty * e;                       // floor: the loss at the stop is never above 1R
-  if (qty < f.minQty || not < f.minNot) return err(`премала позиција (${not.toFixed(1)} USDT, минимум ${f.minNot})`);
+  const z = sizeQty(e, risk, R, f), qty = z.qty, not = qty * e;                 // floor: the loss at the stop is not above 1R, except for the minimum order (up to 1.2R)
+  if (z.bad) return err(`SL е предалеку за оваа сметка: за 1R треба ${(R / risk * e).toFixed(1)} USDT, а минимумот на Binance е ${not.toFixed(1)} (${z.r.toFixed(1)}R)`);
   if (not > bal * MAX_LEV) return err(`позиција ${not.toFixed(0)} USDT е над ${MAX_LEV}x од сметката, стопот е претесен`);
   let q1 = floorStep(qty / 2, f.step), q2 = floorStep(qty - q1, f.step); if (!tp2 || q1 < f.minQty) { q1 = qty; q2 = 0; }
   // ladder: a quarter stays without a target. Too small to split in three, or no usable rungs = the old 50/50.
