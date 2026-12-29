@@ -1,6 +1,8 @@
 // 🔬 LAB (2026-12-29): which timeframe, and does shorting a broken pump work? Runs beside the bot, once. Public prices only: no Binance key, no orders.
+// Result of 29.12.2026: nothing beats a random entry. 5m -0.15..-0.36R, 15m -0.10..-0.19R, 1h about -0.08R, 4h about 0. 20-day breakouts on 3x volume -0.20R (1,182).
 // Three parts: 15m bars of 180 days (15m 30m 1h 4h), 5m bars of 45 days (is 5m worth it), daily bars of all coins (the big moves of weeks).
 // From .env it reads the Telegram token alone, to send the result. node lab.mjs [days=180] [coins=200]
+// node lab.mjs stairs = only the 🪜 question: joining the next step after a pump and a pause
 import fs from 'node:fs';
 const H = 3600e3, Q15 = 900e3, Q5 = 300e3, T15 = [[1, '15m'], [2, '30m'], [4, '1h'], [16, '4h']], T5 = [[1, '5m'], [3, '15m'], [6, '30m'], [12, '1h']], COST = 0.12;      // % both ways, fees + slippage
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -60,17 +62,47 @@ export function reportBig(ev, info) {
   for (const [s, t] of [['L', 'ЛОНГ'], ['S', 'ШОРТ']]) { const e = ev.filter(r => r[2] === s); L.push('', `■ ${t}`, row('сите', e), row('после −60%', e.filter(r => r[3] <= -.6)), row('волумен 3x+', e.filter(r => r[4] >= 3)), row('−60% и волумен 3x+', e.filter(r => r[3] <= -.6 && r[4] >= 3)), row('−60% и волумен 6x+', e.filter(r => r[3] <= -.6 && r[4] >= 6))); }
   const x = ev.map(r => r[5]).sort((p, q) => p - q); L.push('', `SL во средина ${(x[x.length >> 1] * 100).toFixed(0)}% од влезот → за 5 USDT позиција ризик $${(x[x.length >> 1] * 5).toFixed(2)}`); return L.join('\n');
 }
+// ---------- 🪜 stairs (MAGMA 28-29.12): after a pump the price stands for 8 hours, then leaves the range upward on volume. Is that worth joining? ----------
+// k = 15m bars with the quote volume in [5]. SL under the range. Three exits on the same entries: A 50% at 2R + 50% at 4R, B stop under the low of the last 8h, C stop 1R under the best close
+export function stairs(coin, k, rnd = Math.random) {
+  const out = [], N = 32, LAST = 96 * 7, min = (a, b, f) => { let v = Infinity; for (let i = Math.max(0, a); i < b; i++) v = Math.min(v, k[i][f]); return v; }, max = (a, b, f) => { let v = 0; for (let i = Math.max(0, a); i < b; i++) v = Math.max(v, k[i][f]); return v; };
+  const go = (i, sl, lim = 0) => { const e = lim || k[i + 1][1], x = e - sl;                      // lim = a limit filled inside bar i + 1: no profit is taken in that bar
+    if (!(x > 0)) return null; const cost = 0.2 / (x / e * 100), end = Math.min(k.length - 1, i + LAST); let A = null, half = false, B = null, C = null, sb = sl, sc = sl, best = e;
+    for (let j = i + 1; j <= end && (A == null || B == null || C == null); j++) { const p = k[j], g = s => (Math.min(s, p[1]) - e) / x;                                  // a gap fills at the open, not at the stop
+      if (A == null) { if (!half) { if (p[3] <= sl) A = g(sl); else if (p[2] >= e + 2 * x && !(lim && j === i + 1)) half = true; } else if (p[3] <= e) A = 1 + g(e) / 2; else if (p[2] >= e + 4 * x) A = 3; }
+      if (B == null && p[3] <= sb) B = g(sb); if (C == null && p[3] <= sc) C = g(sc); if (lim && j === i + 1) continue; best = Math.max(best, p[4]); sc = Math.max(sc, best - x); if (j - i >= N) sb = Math.max(sb, min(j - N + 1, j + 1, 3)); }
+    const z = (k[end][4] - e) / x; return [A ?? (half ? 1 + z / 2 : z), B ?? z, C ?? z].map(r => r - cost).concat(x / e); };
+  let free = 0; for (let i = 230; i < k.length - 2; i++) { if (i < free) continue; const rh = max(i - N, i, 2), c = k[i][4]; if (c <= rh) continue; const rl = min(i - N, i, 3); if (rh / rl - 1 > 0.18) continue;
+    const v = k.slice(i - N, i).map(b => b[5]).sort((a, b) => a - b)[N >> 1], pump = rh / min(i - N - 192, i - N, 3) - 1, sl = rl * 0.995, r = go(i, sl); if (!r || r[3] > 0.25 || r[3] < 0.008) continue; free = i + N;
+    const j = 230 + Math.floor(rnd() * (k.length - 233)), z = go(j, k[j + 1][1] * (1 - r[3])); out.push([coin, k[i][0], pump, k[i][5] / (v || 1), r[3], r[0], r[1], r[2], z[0], z[1], z[2], 'S']); }
+  // the first pullback of the pump to a Fibonacci level of the leg KNOWN AT THAT MOMENT (MAGMA 29.12: 0.20 -> 1.33, held 0.382 at 0.89). SL two levels lower
+  for (const [f, g, n] of [[.236, .5, '0.236'], [.382, .618, '0.382'], [.5, .786, '0.5'], [.618, .886, '0.618']]) { let done = -1, hi = 230, busy = 0;
+    for (let j = 231; j < k.length - 2; j++) { if (hi < j - 192) { hi = j - 192; for (let q = hi; q < j; q++) if (k[q][2] >= k[hi][2]) hi = q; } const top = k[hi][2], lo = min(hi - 192, hi + 1, 3), leg = top - lo, e = top - f * leg;
+      if (hi !== done && leg / lo >= 0.3 && j > hi && k[j][3] <= e) { done = hi; if (j >= busy) { const en = Math.min(e, k[j][1]), r = go(j - 1, top - g * leg * 1.01, en); if (r && r[3] >= 0.02 && r[3] <= 0.35) { busy = j + 16; const q = 230 + Math.floor(rnd() * (k.length - 233)), z = go(q, k[q + 1][1] * (1 - r[3])); out.push([coin, k[j][0], leg / lo, 0, r[3], r[0], r[1], r[2], z[0], z[1], z[2], n]); } } }
+      if (k[j][2] >= k[hi][2]) hi = j; } }
+  return out;
+}
+export function reportStairs(ev, info) {
+  let sd = 13; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, L = [`🪜 СКАЛИЛА · 15m · ${info}`, '8 часа мирно, па пробив нагоре. SL под опсегот. R просек (случаен влез · 90% опсег · над 5R)'];
+  const row = (n, x) => { if (x.length < 30) return `${n}: малку (${x.length})`; return `${n} (${x.length}, SL ${(avg(x.map(z => z[4])) * 100).toFixed(0)}%)\n` + [['TP 2R/4R', 5], ['SL под 8h дно', 6], ['SL на 1R', 7]].map(([t, q]) => { const c = blockCI(x.map(z => { const y = []; y[1] = z[1]; y[8] = z[q]; return y; }), rnd); return `  ${t}: ${sg(avg(x.map(z => z[q])))} (${sg(avg(x.map(z => z[q + 3])))} · ${sg(c[0])}..${sg(c[1])} · ${(x.filter(z => z[q] >= 5).length / x.length * 100).toFixed(1)}%)`; }).join('\n'); };
+  for (const [a, b, n] of [[-1, .15, 'Без пумпа'], [.15, .3, 'По +15–30%'], [.3, .5, 'По +30–50%'], [.5, 1, 'По +50–100%'], [1, 99, 'По над +100%']]) { const e = ev.filter(r => r[11] === 'S' && r[2] >= a && r[2] < b); L.push('', '■ ' + row(n, e), row('  со волумен 3x+', e.filter(r => r[3] >= 3))); }
+  L.push('', '🎯 ПРВО ВРАЌАЊЕ НА ФИБО, лонг, SL две нивоа подолу'); for (const [a, b, n] of [[.3, .5, 'пумпа 30–50%'], [.5, 1, '50–100%'], [1, 99, 'над 100%']]) for (const f of ['0.236', '0.382', '0.5', '0.618']) L.push('■ ' + row(`${n} · на ${f}`, ev.filter(r => r[11] === f && r[2] >= a && r[2] < b)));
+  return L.join('\n');
+}
 const F = 'https://fapi.binance.com/fapi/v1'; let used = 0;
 async function get(p) { for (let n = 0; n < 4; n++) { try { const r = await fetch(F + p, { signal: AbortSignal.timeout(20000) }); used = +(r.headers.get('x-mbx-used-weight-1m') || 0);
   if (r.status === 418) throw Object.assign(new Error('Binance: блокирано, прекинувам'), { stop: true }); if (r.status === 429) { await sleep(90e3); continue; }
   if (used > 1000) await sleep(61e3 - Date.now() % 60e3); if (r.ok) return await r.json(); } catch (e) { if (e.stop) throw e; } await sleep(5000); } return null; }      // the bot shares this IP: never above ~40% of the limit
-async function klines(sym, days, tf = '15m', Q = Q15) { const now = Math.floor(Date.now() / Q) * Q, out = []; for (let t = now - days * 24 * H; t < now; ) { const a = await get(`/klines?symbol=${encodeURIComponent(sym)}&interval=${tf}&startTime=${t}&limit=1500`); if (!Array.isArray(a)) return out; if (!a.length) break; for (const b of a) if (+b[0] < now) out.push([+b[0], +b[1], +b[2], +b[3], +b[4]]); t = +a.at(-1)[0] + Q; await sleep(700); if (a.length < 1500 && t >= now) break; } return out; }
+async function klines(sym, days, tf = '15m', Q = Q15, vol = false) { const now = Math.floor(Date.now() / Q) * Q, out = []; for (let t = now - days * 24 * H; t < now; ) { const a = await get(`/klines?symbol=${encodeURIComponent(sym)}&interval=${tf}&startTime=${t}&limit=1500`); if (!Array.isArray(a)) return out; if (!a.length) break; for (const b of a) if (+b[0] < now) out.push(vol ? [+b[0], +b[1], +b[2], +b[3], +b[4], +b[7]] : [+b[0], +b[1], +b[2], +b[3], +b[4]]); t = +a.at(-1)[0] + Q; await sleep(700); if (a.length < 1500 && t >= now) break; } return out; }
 async function tell(text) { try { const env = fs.readFileSync('/opt/ascout/.env', 'utf8'), tok = env.match(/^BOT_TOKEN=(.+)$/m)?.[1]?.trim(), chat = JSON.parse(fs.readFileSync('/opt/ascout/state.json', 'utf8')).chatId || env.match(/^CHAT_ID=(.+)$/m)?.[1]?.trim(); if (!tok || !chat) return;
   for (let i = 0; i < text.length; i += 3800) await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: text.slice(i, i + 3800) }), signal: AbortSignal.timeout(20000) }); } catch { console.log('Telegram: не се прати, резултатот е во /tmp/lab.txt'); } }
 async function main() {
-  const days = +process.argv[2] || 180, max = +process.argv[3] || 200, info = await get('/exchangeInfo'), tick = await get('/ticker/24hr'); if (!info || !tick) throw new Error('Binance не одговара');
-  const vol = Object.fromEntries(tick.map(t => [t.symbol, +t.quoteVolume])), all = info.symbols.filter(s => s.status === 'TRADING' && s.contractType === 'PERPETUAL' && s.quoteAsset === 'USDT' && (s.underlyingType || 'COIN') === 'COIN').map(s => s.symbol).sort((a, b) => (vol[b] || 0) - (vol[a] || 0)), S = all.slice(0, max);
+  const step = process.argv[2] === 'stairs', days = step ? 180 : +process.argv[2] || 180, max = +process.argv[3] || 200, info = await get('/exchangeInfo'), tick = await get('/ticker/24hr'); if (!info || !tick) throw new Error('Binance не одговара');
+  const vol = Object.fromEntries(tick.map(t => [t.symbol, +t.quoteVolume])), all = info.symbols.filter(s => s.status === 'TRADING' && s.contractType === 'PERPETUAL' && s.quoteAsset === 'USDT' && (s.underlyingType || 'COIN') === 'COIN').map(s => s.symbol).sort((a, b) => (vol[b] || 0) - (vol[a] || 0)), hash = z => [...z].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7),
+    S = step ? [...all].sort((a, b) => hash(a) - hash(b)).slice(0, max) : all.slice(0, max);      // stairs: any 200 coins. The loudest of today are the ones that have just pumped, and would flatter the rule
   fs.writeFileSync('/tmp/lab.txt', ''); const out = async t => { fs.appendFileSync('/tmp/lab.txt', t + '\n\n'); console.log(t); await tell(t); };
+  if (step) { await tell(`🪜 Проверка на скалилата почна: ${S.length} коини, ${days} дена. Околу ${Math.ceil(S.length * 12 * 1.2 / 60)} мин.`); const e = []; let q = 0;
+    for (const s of S) { const k = await klines(s, days, '15m', Q15, true); if (k.length > 1000) { for (const x of stairs(s, k)) e.push(x); q++; } } await out(reportStairs(e, `${q} коини · ${days} дена · ${e.length} влеза`)); return tell('🪜 Готово. Прати ја пораката на Claude.'); }
   await tell(`🔬 Проверката почна: ${S.length} коини, ${days} дена. Трае околу ${Math.ceil((S.length * Math.ceil(days * 96 / 1500) * 1.2 + Math.min(100, S.length) * 9 * 1.2 + all.length * 0.7) / 60)} мин. Ботот работи нормално.`);
   const ev = []; let bars = 0, n = 0; for (const s of S) { const k = await klines(s, days); if (k.length > 1000) { for (const e of scan(s, k)) ev.push(e); bars += k.length; n++; } if (n % 20 === 0) console.log(n, s, ev.length, 'weight', used); }
   await out(report(ev, `${n} коини · ${days} дена · ${ev.length} трејда`));

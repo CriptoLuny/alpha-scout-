@@ -15,14 +15,15 @@ function pivots(k, w, last) {
 }
 // ---------- levels: swings of every TF + Fibonacci of the last big 4h leg + MA200, merged into zones ----------
 // tf = the timeframe the user picked for the entry (29.12). kb = its bars. Its own swings then count as real levels, its ATR is the noise, its trend is read one and two steps higher.
-export const TF = { '5m': ['15m', '1h'], '15m': ['1h', '4h'], '30m': ['1h', '4h'], '1h': ['4h', '1d'] };
+export const TF = { '5m': ['15m', '1h'], '15m': ['1h', '4h'], '30m': ['1h', '4h'], '1h': ['4h', '1d'], '4h': ['4h', '1d'] };
 export const day24 = k15 => { const z = k15.slice(-96); return Math.max(...z.map(H)) / Math.min(...z.map(Lo)) - 1; };
-// 10 large coins 2025-26: quiet coins lose on 15m (costs), moving ones do better on 30m / 1h. A hint next to the buttons, never a decision by itself.
-export const tfHint = r => r >= 0.2 ? '30m' : '1h';
+// lab.mjs on the server, 29.12: 200 coins, 180 days, 276,860 trades by one swing rule. No timeframe beats a random entry; the short ones lose more, to costs.
+// Average R by the move of the day: under 10% 15m -0.18, 30m -0.12, 1h -0.10, 4h -0.08. The only clear plus: 20-40% on 4h, +0.14 (864). One cell of many, so a hint.
+export const tfHint = r => r >= 0.2 && r < 0.4 ? '4h' : '1h';
 export function levels({ k15, k1h, k2h, k4h, k1d, tf, kb }) {
   const raw = [], add = (p, w, tag) => { if (p > 0) raw.push({ p, w, tag }); };
   const sw = (k, w, last, wt, tf) => { if (k?.length > 2 * w + 5) for (const x of pivots(k, w, last)) add(x.p, wt, tf + (x.top ? ' врв' : ' дно')); };
-  if (tf && tf !== '1h' && kb) sw(kb, 3, 96, 2, tf); if (tf !== '15m') sw(k15, 3, 96, 1, '15m'); sw(k1h, 3, 168, 2, '1h'); sw(k2h, 3, 180, 2.5, '2h'); sw(k4h, 3, 180, 3, '4h'); sw(k1d, 2, 90, 4, '1d');
+  if (tf && tf !== '1h' && tf !== '4h' && kb) sw(kb, 3, 96, 2, tf); if (tf !== '15m') sw(k15, 3, 96, 1, '15m'); sw(k1h, 3, 168, 2, '1h'); sw(k2h, 3, 180, 2.5, '2h'); sw(k4h, 3, 180, 3, '4h'); sw(k1d, 2, 90, 4, '1d');
   if (k4h?.length >= 30) {                                             // the leg between the highest and the lowest point of 7 days
     const z = k4h.slice(-42); let hi = 0, lo = 0; z.forEach((b, i) => { if (H(b) > H(z[hi])) hi = i; if (Lo(b) < Lo(z[lo])) lo = i; });
     const a = H(z[hi]), b = Lo(z[lo]), up = lo < hi;
@@ -111,7 +112,8 @@ export function smartPlan(x) {
 // ---------- 🔻 short after a broken pump (29.12, asked for BANK and PLAY) ----------
 // A leg up of 12%+ on 15m / 30m / 1h that gave back 38.2%: a limit short at 0.618 of the bounce, the stop over the top. Against the trend on purpose, so the
 // context is not asked. This function on 10 large coins 2025-26, one trade per top, after costs: 15m +0.40R (322), 30m +0.17R (647), 1h +0.19R (780), both years positive;
-// the 90% ranges still touch zero and there is no small coin in it: shown as a trial.
+// NOT CONFIRMED the same day on 200 coins (lab.mjs, 1,300-1,650 trades per timeframe): 15m -0.01R, 30m -0.03R, 1h -0.07R. So TURN_ON is false: no plan, no button.
+export const TURN_ON = false;
 export const TURN = 0.12;
 export function turnPlan({ kb, tf, px, tick = 0, R = 0 }) {
   if (!(kb?.length >= 60) || !(px > 0) || tf === '5m') return null; const k = kb, n = k.length, a = atr(k); if (!(a > 0)) return null;
