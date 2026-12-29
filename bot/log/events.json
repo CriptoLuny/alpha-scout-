@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-29T02:30:23.987Z",
- "generatedSk": "2026-12-29 03:30",
+ "generated": "2026-12-29T02:45:24.724Z",
+ "generatedSk": "2026-12-29 03:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 7,
   "PALI": 37,
+  "CLEAN15": 7,
   "DMP": 13,
   "RUN": 3,
   "CT": 23,
@@ -28,6 +28,31 @@
   "IGN": 1
  },
  "events": [
+  {
+   "t": 1798511495413,
+   "sk": "2026-12-29 03:31",
+   "type": "PALI",
+   "side": "L",
+   "coin": "ZRX",
+   "px": 0.0691,
+   "score": 97,
+   "chg24": 13.093,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.00542688,
+   "d15": 0.0975671,
+   "baseLo": 0.0594,
+   "baseHi": 0.0631,
+   "volX": 89.9018,
+   "barX": 515.846,
+   "brk": 0.0855784,
+   "oiPct": 49.1076,
+   "taker": 0.530831,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798506900000,
    "sk": "2026-12-29 02:15",
@@ -2206,31 +2231,6 @@
     "12-27 04:00 IGNITE"
    ],
    "sent": true
-  },
-  {
-   "t": 1798338654840,
-   "sk": "2026-12-27 03:30",
-   "type": "PALI",
-   "side": "L",
-   "coin": "SAHARA",
-   "px": 0.004473,
-   "score": 85,
-   "chg24": 16.454,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0342023,
-   "d15": 0.0469647,
-   "baseLo": 0.003781,
-   "baseHi": 0.004327,
-   "volX": 12.6786,
-   "barX": 25.0835,
-   "brk": 0.0311994,
-   "oiPct": 32.6112,
-   "taker": 0.512397,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2307,24 +2307,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798338654840,
-    "sk": "2026-12-27 03:30",
-    "type": "PALI",
-    "coin": "SAHARA",
-    "px": 0.004473,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": 2.51
-    },
-    "after4h": {
-     "up": 0.0283926,
-     "dn": -0.0849542,
-     "end": -0.054326
-    }
-   },
    {
     "t": 1798340544832,
     "sk": "2026-12-27 04:02",
@@ -2972,6 +2954,24 @@
      "dn": -0.0492126,
      "end": 0.0259485
     }
+   },
+   {
+    "t": 1798481710513,
+    "sk": "2026-12-28 19:15",
+    "type": "RUN",
+    "coin": "MAGMA",
+    "px": 0.98412,
+    "sim": {
+     "v": "R1",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.287282,
+     "dn": -0.170823,
+     "end": 0.228844
+    }
    }
   ],
   "sync": [
@@ -3055,7 +3055,7 @@
    "alarms": {
     "n": 37,
     "TP": 4,
-    "SL": 8
+    "SL": 9
    }
   }
  }
