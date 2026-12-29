@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-29T09:30:24.111Z",
- "generatedSk": "2026-12-29 10:30",
+ "generated": "2026-12-29T10:15:24.053Z",
+ "generatedSk": "2026-12-29 11:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,70 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 39,
+  "PALI": 40,
+  "CT": 19,
   "IGN": 5,
   "DMP": 10,
   "CLEAN15": 8,
   "RUN": 4,
-  "CT": 18,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1798538765805,
+   "sk": "2026-12-29 11:06",
+   "type": "PALI",
+   "side": "L",
+   "coin": "CC",
+   "px": 0.09535,
+   "score": 73,
+   "chg24": 12.481,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.000524109,
+   "d15": 0.0415973,
+   "baseLo": 0.0789,
+   "baseHi": 0.09076,
+   "volX": 5.56554,
+   "barX": 27.7804,
+   "brk": 0.0506831,
+   "oiPct": 6.79009,
+   "taker": 0.451394,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
+  {
+   "t": 1798538400000,
+   "sk": "2026-12-29 11:00",
+   "type": "CT",
+   "coin": "PLAY",
+   "phase": "IGNITE",
+   "from": "PAUSE",
+   "px": 0.009471,
+   "brkLvl": 0.008685,
+   "brkVolX": 13.5768,
+   "oi24Pct": 10.7005,
+   "oi24UsdPct": 41.439,
+   "oiPkPct": null,
+   "leg14d": 0.74784,
+   "l0": 0.005441,
+   "peak": 0.00951,
+   "retr": 0.00958466,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-26 15:00 PAUSE",
+    "12-26 19:00 TREND",
+    "12-27 05:00 PAUSE",
+    "12-28 04:00 GASI",
+    "12-28 09:00 PULLBACK",
+    "12-29 07:00 PAUSE",
+    "12-29 11:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798536055987,
    "sk": "2026-12-29 10:20",
@@ -2294,6 +2349,20 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1798521300000,
+    "sk": "2026-12-29 06:15",
+    "coin": "OPEN",
+    "side": "L",
+    "gate": "B·мал flush",
+    "entry": 0.07561,
+    "sl": 0.0750635,
+    "tp1": 0.0764625,
+    "tp2": 0.07677,
+    "res": "TP1",
+    "tp2hit": true,
+    "R": 2.12
    }
   ],
   "alarms": [
@@ -2980,8 +3049,8 @@
   ],
   "summary": {
    "clean15": {
-    "n": 6,
-    "TP": 0,
+    "n": 7,
+    "TP": 1,
     "SL": 4
    },
    "alarms": {
