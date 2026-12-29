@@ -14,10 +14,15 @@ function pivots(k, w, last) {
   return o;
 }
 // ---------- levels: swings of every TF + Fibonacci of the last big 4h leg + MA200, merged into zones ----------
-export function levels({ k15, k1h, k2h, k4h, k1d }) {
+// tf = the timeframe the user picked for the entry (29.12). kb = its bars. Its own swings then count as real levels, its ATR is the noise, its trend is read one and two steps higher.
+export const TF = { '5m': ['15m', '1h'], '15m': ['1h', '4h'], '30m': ['1h', '4h'], '1h': ['4h', '1d'] };
+export const day24 = k15 => { const z = k15.slice(-96); return Math.max(...z.map(H)) / Math.min(...z.map(Lo)) - 1; };
+// 10 large coins 2025-26: quiet coins lose on 15m (costs), moving ones do better on 30m / 1h. A hint next to the buttons, never a decision by itself.
+export const tfHint = r => r >= 0.2 ? '30m' : '1h';
+export function levels({ k15, k1h, k2h, k4h, k1d, tf, kb }) {
   const raw = [], add = (p, w, tag) => { if (p > 0) raw.push({ p, w, tag }); };
   const sw = (k, w, last, wt, tf) => { if (k?.length > 2 * w + 5) for (const x of pivots(k, w, last)) add(x.p, wt, tf + (x.top ? ' врв' : ' дно')); };
-  sw(k15, 3, 96, 1, '15m'); sw(k1h, 3, 168, 2, '1h'); sw(k2h, 3, 180, 2.5, '2h'); sw(k4h, 3, 180, 3, '4h'); sw(k1d, 2, 90, 4, '1d');
+  if (tf && tf !== '1h' && kb) sw(kb, 3, 96, 2, tf); if (tf !== '15m') sw(k15, 3, 96, 1, '15m'); sw(k1h, 3, 168, 2, '1h'); sw(k2h, 3, 180, 2.5, '2h'); sw(k4h, 3, 180, 3, '4h'); sw(k1d, 2, 90, 4, '1d');
   if (k4h?.length >= 30) {                                             // the leg between the highest and the lowest point of 7 days
     const z = k4h.slice(-42); let hi = 0, lo = 0; z.forEach((b, i) => { if (H(b) > H(z[hi])) hi = i; if (Lo(b) < Lo(z[lo])) lo = i; });
     const a = H(z[hi]), b = Lo(z[lo]), up = lo < hi;
@@ -68,11 +73,11 @@ export function build({ side, entry, lv, k15, tick = 0, R = 0, board = null, px 
 }
 
 // ---------- context: + for, - against, 0 neutral. No data = no check, never a silent plus. ----------
-export function context({ side, k15, k1h, k4h, btc1h, oi, fr, frH = 8, opp }) {
+export function context({ side, k15, k1h, k4h, k1d, btc1h, oi, fr, frH = 8, opp, c15, tf }) {
   const d = side === 'L' ? 1 : -1, out = [], put = (v, t) => out.push({ v, t });
   const trend = (k, n) => { const m = sma(k, n), p = sma(k, n, 5); if (m == null || p == null) return null; const x = C(k.at(-1)); return x > m && m >= p ? 1 : x < m && m <= p ? -1 : 0; };
   const T = (k, n, name) => { const t = k ? trend(k, n) : null; if (t != null) put(t * d, `${name} ${t > 0 ? '↑' : t < 0 ? '↓' : '→'}`); };
-  T(k1h, 25, '1h'); T(k4h, 25, '4h'); if (btc1h) T(btc1h, 25, 'BTC 1h');
+  const K = { '15m': k15, '1h': k1h, '4h': k4h, '1d': k1d }; for (const n of TF[tf] || ['1h', '4h']) T(K[n], 25, n); if (btc1h) T(btc1h, 25, 'BTC 1h');
   if (oi?.length >= 25) {                                              // 15m points, coins: 6h change read together with the price
     const o = (oi.at(-1) / oi.at(-25) - 1) * 100, p = (C(k15.at(-1)) / C(k15.at(-25)) - 1) * 100 * d;
     put(o >= 2 && p > 0 ? 1 : o >= 2 && p < 0 ? -1 : o <= -3 && p > 0 ? -1 : 0, `OI 6h ${o >= 0 ? '+' : ''}${o.toFixed(1)}%`); }
@@ -80,7 +85,7 @@ export function context({ side, k15, k1h, k4h, btc1h, oi, fr, frH = 8, opp }) {
   if (v > 0 && z.every(b => b[9] != null)) { const q = tb / v * 100, x = (q - 50) * d; put(x >= 2 ? 1 : x <= -2 ? -1 : 0, `taker купува ${q.toFixed(0)}%`); }
   if (fr != null) { const h = fr * 100 / frH * d; put(h >= 0.01 ? -1 : h <= -0.01 ? 1 : 0, `FR ${(fr * 100).toFixed(3)}%/${frH}h`); }
   const m = sma(k15, 25), a = atr(k15); if (m && a > 0) { const x = (C(k15.at(-1)) - m) * d / a; if (x >= 3) put(-1, `прегреано (${x.toFixed(1)} ATR)`); }
-  if (opp) put(-2, 'спротивен сигнал');
+  if (c15) put(2, 'CLEAN15 ✅'); if (opp) put(-2, 'спротивен сигнал');
   // half the price (or more) already made in 24h: no new entry in that direction, also not as a limit (MAGMA +99%, 27.12)
   if (k15.length >= 97) { const q = C(k15.at(-1)) / C(k15.at(-97)), up = d > 0 ? q : 1 / q; if (up >= PUMP) out.push({ v: -2, t: `веќе ${d > 0 ? '+' : ''}${((q - 1) * 100).toFixed(0)}% за 24h`, pump: true }); }
   return out;
@@ -89,13 +94,13 @@ export function context({ side, k15, k1h, k4h, btc1h, oi, fr, frH = 8, opp }) {
 // ---------- the answer ----------
 // ask = entry typed by the user or of an open position (fixed: true). Without it: the current price, plus a better limit if there is one.
 export function smartPlan(x) {
-  const { side, px, ask = 0, fixed = false, k15, tick = 0, R = 0, board = null } = x;
+  const { side, px, ask = 0, fixed = false, tick = 0, R = 0, board = null, tf = '' } = x, k15 = tf && x.kb ? x.kb : x.k15;      // k15 = the bars of the entry timeframe
   if (!(k15?.length >= 40) || !(px > 0)) return null;
   const L = side === 'L', d = L ? 1 : -1, lv = levels(x), a = atr(k15), ctx = context(x), sum = ctx.reduce((s, c) => s + c.v, 0);
   const mk = e => build({ side, entry: e, lv, k15, tick, R, board, px: fixed || (px - e) * d > 0 ? px : 0 }), now = mk(ask || roundTick(px, tick) || px);
   const against = ctx.filter(c => c.v < 0).length, pump = !fixed && ctx.some(c => c.pump); let better = null;
   if (!fixed && !pump && sum >= 0 && against <= 1) {                             // not against the context; the front edge of a strong zone behind the price, at most 4 ATR1h away
-    const reach = 4 * atr(x.k1h?.length > 15 ? x.k1h : k15), ref = ask || px;
+    const reach = tf ? 8 * a : 4 * atr(x.k1h?.length > 15 ? x.k1h : k15), ref = ask || px;
     for (const z of lv.filter(z => z.w >= STRONG && (ref - (L ? z.hi : z.lo)) * d > 0.4 * a && (ref - (L ? z.hi : z.lo)) * d <= reach).sort((p, q) => ((L ? q.hi : q.lo) - (L ? p.hi : p.lo)) * d).slice(0, 3)) {
       const b = mk(roundTick((L ? z.hi : z.lo) + d * 0.1 * a, tick)); if (b && b.r1 >= 2 && (!now || b.r1 >= now.r1 + 0.4)) { better = { ...b, zone: z.tags.join(' + ') }; break; } }
   }
@@ -103,10 +108,25 @@ export function smartPlan(x) {
   return { now, better, ctx, sum, grade, against };
 }
 
+// ---------- 🔻 short after a broken pump (29.12, asked for BANK and PLAY) ----------
+// A leg up of 12%+ on 15m / 30m / 1h that gave back 38.2%: a limit short at 0.618 of the bounce, the stop over the top. Against the trend on purpose, so the
+// context is not asked. This function on 10 large coins 2025-26, one trade per top, after costs: 15m +0.40R (322), 30m +0.17R (647), 1h +0.19R (780), both years positive;
+// the 90% ranges still touch zero and there is no small coin in it: shown as a trial.
+export const TURN = 0.12;
+export function turnPlan({ kb, tf, px, tick = 0, R = 0 }) {
+  if (!(kb?.length >= 60) || !(px > 0) || tf === '5m') return null; const k = kb, n = k.length, a = atr(k); if (!(a > 0)) return null;
+  let hi = Math.max(0, n - 48); for (let i = hi; i < n; i++) if (H(k[i]) >= H(k[hi])) hi = i; if (hi >= n - 1) return null;
+  let lo = Infinity; for (let i = Math.max(0, hi - 96); i <= hi; i++) lo = Math.min(lo, Lo(k[i])); let back = Infinity; for (let i = hi; i < n; i++) back = Math.min(back, Lo(k[i]));
+  const top = H(k[hi]), leg = top - lo, w = top - back; if (top / lo - 1 < TURN || leg < 3 * a || w < 0.382 * leg || back < lo || px >= top || px < back) return null;
+  const lim = back + 0.618 * w, entry = roundTick(Math.max(px, lim), tick), sl = roundTick(top + 0.25 * a, tick), risk = sl - entry, tp1 = roundTick(back, tick), tp2 = roundTick(back - 0.5 * w, tick);
+  if (!(risk > 0) || risk / entry > 0.12 || !(tp2 > 0)) return null; const rr = p => (entry - p) / risk; if (rr(tp1) < 0.8) return null;
+  return { entry, sl, src: 'над врвот на пумпата', pct: risk / entry * 100, tp1, tp2, more: [], r1: rr(tp1), r2: rr(tp2), wall1: 'дното по падот', wall2: '', size: R > 0 ? sizeFor(entry, sl, R) : null, leg: top / lo - 1, tf, turn: true };
+}
+
 // ---------- "not now" is half an answer: what would make it a trade ----------
 // The same side after a 1h close beyond the wall in front of the price. A condition to wait for, never an order: the bot has no stop entries.
 export function breakPlan(x) {
-  const { side, px, k15, tick = 0, R = 0 } = x; if (!(k15?.length >= 40) || !(px > 0)) return null;
+  const { side, px, tick = 0, R = 0 } = x, k15 = x.tf && x.kb ? x.kb : x.k15; if (!(k15?.length >= 40) || !(px > 0)) return null;
   const L = side === 'L', d = L ? 1 : -1, lv = levels(x), a = atr(k15), reach = 6 * atr(x.k1h?.length > 15 ? x.k1h : k15), far = z => L ? z.hi : z.lo;
   for (const z of lv.filter(z => z.w >= STRONG && (far(z) - px) * d > 0.3 * a && (far(z) - px) * d <= reach).sort((p, q) => (far(p) - far(q)) * d).slice(0, 3)) {
     const trig = roundTick(far(z), tick), b = build({ side, entry: roundTick(far(z) + d * 0.25 * a, tick), lv, k15, tick, R });

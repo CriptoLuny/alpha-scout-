@@ -318,6 +318,7 @@ async function cleanCycle() {
 // ---------- DIAGNOSTICS ----------
 const GNAME = ['Тренд 1h', 'Локација', 'Тригер', 'OI◆', 'CVD/Taker', 'Моментум', 'Компресија', 'Crowding', 'Ризик', 'Замка'];
 function recordDiag(r) {
+  lastDiag = {}; lastDiagT = Date.now(); for (const d of r.diag || []) (lastDiag[d.coin] ||= {})[d.side] = { n: d.ok.reduce((a, b) => a + b, 0), fails: d.ok.map((v, i) => v ? 0 : i + 1).filter(Boolean), flags: d.flags, mode: d.mode || '' };
   const closeT = r.rows[0]?.closeT || Math.floor(Date.now() / BAR) * BAR;
   const fail = Array(10).fill(0), single = Array(10).fill(0), na = Array(10).fill(0), pc = Array(11).fill(0);
   const near = [];
@@ -406,7 +407,8 @@ function judge(x, kl) {
   }
   if (!filled) return { res: 'NOFILL', tp2: false, mfe: 0, mae: 0, R: 0 };
   const endR = last == null ? 0 : (L ? last - x.entry : x.entry - last) / risk;
-  const R = res === 'SL' ? -1 : res === 'TP1' ? (tp2 ? (Math.abs(x.tp2 - x.entry) / risk) : (x.rr || 1)) : endR;
+  // 50% at TP1, the rest at TP2 or back at the entry. Until 29.12 a TP2 counted for the whole position AND a TP1 for the whole position: too good
+  const r1 = Math.abs(x.tp1 - x.entry) / risk, R = res === 'SL' ? -1 : res === 'TP1' ? (r1 + (tp2 ? Math.abs(x.tp2 - x.entry) / risk : 0)) / 2 : endR;
   return { res, tp2, mfe: +mfe.toFixed(2), mae: +mae.toFixed(2), R: +R.toFixed(2) };
 }
 let tracking = false;
@@ -468,6 +470,7 @@ function card(x) {
     `📐 ${esc(x.trend)} ${x.votes > 0 ? '+' : ''}${esc(x.votes)} · ${esc(x.loc)}${x.score != null ? ' · S' + x.score : ''} ${tags}`;
   const sz = sizeTxt(x.entryN, x.slN); if (sz) t += '\n' + sz;
   if (x.flags.length) t += `\n🚩 ${esc(x.flags.join(' · '))}`;
+  if (weakC15(x)) t += '\nℹ Слаб вид (мал flush): досега −0.39R во просек. Само информација.';
   if (x.go !== 'GO' && x.why.length) t += `\n⛔ ${esc(x.why.join(' · '))}`;
   t += '\n' + binLinks(x.coin, { label: 'C15' + x.grade, side: L ? 'L' : 'S', t: x.closeT || x.t0 || Date.now() }, x.slN > 0 ? { side: x.side, e: x.entryN, sl: x.slN, tp: x.tpN } : null);
   return t;
@@ -1281,7 +1284,7 @@ const HELP = [
   '/check XYZ — 🔎 досие на коин (структура, поврат, тек, OI, FR/L/S)',
   '/board — 🪜 неделна табла (зона/SL/цел) · /board off|on — пораки',
   '/risk 64 2 — 📏 сметка и % ризик (секој ден сама се ажурира; /risk auto off|on) · /guard — 🛡 позиции и стопови · /guard off|on',
-  '/plan BANK long 0.0128 — 📐 SL, TP и големина пред влез (без цена = сегашна) · /plan BANK — за отворена позиција · /planstats — колку биле добри',
+  '/plan BANK short 15m (или 5m, 30m, 1h) · /plan BANK long 0.0128 — 📐 SL, TP и големина пред влез (без цена = сегашна) · /plan BANK — за отворена позиција · /planstats — колку биле добри',
   '/watch — 👁 условите што ги чекам од /plan (1h затворање) · /watch off|on',
   '/trade — 📝 нарачки со твоја потврда: копче 🟢 Активирај / ⏹ Исклучи, состојба, резултати · /cancel BANK — откажи влез што чека · копче 🛡 авто за рачни позиции: 1R + SL + TP',
   '/auto — 🤖 автоматски трејдови на хартија (без пари), извештај секоја вечер во 21:00 · /auto off|on',
@@ -1396,14 +1399,14 @@ async function handle(text) {
     case '/plan': {
       if (!GRD) return send(guardText());
       if (!coinArg) return send('Пример: /plan BANK long 0.0128');
-      const [, , sd, pr] = text.split(/\s+/), open = grdLast && Date.now() - grdLast.t < 5 * 60e3 ? grdLast.positions.find(p => p.c === coinArg) : null;
+      const tfm = text.match(/\s(5m|15m|30m|1h)\b/i), tf = tfm && PLN?.TF ? tfm[1].toLowerCase() : '', [, , sd, pr] = text.replace(/\s(5m|15m|30m|1h)\b/i, '').split(/\s+/), open = grdLast && Date.now() - grdLast.t < 5 * 60e3 ? grdLast.positions.find(p => p.c === coinArg) : null;
       const side = /^(l|long|лонг)$/i.test(sd || '') ? 'L' : /^(s|short|шорт)$/i.test(sd || '') ? 'S' : null;
       if (!side && !open) return send('Напиши и насока: /plan ' + esc(coinArg) + ' long или short');
       const mine = !side || (open && open.side === side && !pr) ? open : null, s = mine ? mine.side : side;
       const e = mine ? mine.entry : +String(pr || '').replace(',', '.') || 0;
-      const r = await planGet(coinArg, s, e, mine?.mark, !!mine);
+      const r = await planGet(coinArg, s, e, mine?.mark, !!mine, mine ? '' : tf);
       if (!r) return send(`❌ ${esc(coinArg)}USDT: нема податоци`);
-      if (!mine) { planTrack(coinArg, s, r); watchAdd(coinArg, s, r); }
+      if (!mine) { planTrack(coinArg, s, r, '', tf); watchAdd(coinArg, s, r); return planReply(coinArg, s, r, e); }
       const alt = !mine ? r.alt?.other : null, show = alt ? alt.p : !mine && r.better && r.grade !== 'GO' ? r.better : r.now;             // what the 📐 link draws
       const msg = `<b>${esc(coinArg)}</b> ${sideTxt(s)} · ${mine ? 'влез ' + fp(e) + ' (отворена)' : e ? 'влез ' + fp(e) + ' · сега ' + fp(r.px) : 'сега ' + fp(r.px)}\n${planText(r, mine ? mine.qty * mine.entry : 0, s, mine ? GRD.riskOf(mine, GRD.stopsFor(mine, grdLast.algo)) : null)}\n${binLinks(coinArg, null, show ? { side: alt ? alt.side : s, e: show.entry, sl: show.sl, tp: [show.tp1, show.tp2] } : null)}${!mine && r.better && show === r.better ? '\n(📐 го црта подобриот влез)' : alt ? `\n(📐 го црта предлогот за ${sideTxt(alt.side)})` : ''}`;
       const nk = mine ? slButton(mine, GRD.riskOf(mine, GRD.stopsFor(mine, grdLast.algo)), r) : null;
@@ -1510,7 +1513,7 @@ if (!state.guard) state.guard = { pos: {}, on: true };
 let grdApi = null, grdOk = false, grdBusy = false, grdLast = null;
 function grdSignals() {
   const cut = Date.now() - 24 * 3600e3, bd = state.board;
-  const live = state.evLog.filter(x => x.t >= cut && ['CLEAN15', 'IGN', 'DMP'].includes(x.type)).map(x => ({ c: x.coin, side: x.side, t: x.t,
+  const live = state.evLog.filter(x => x.t >= cut && ['CLEAN15', 'IGN', 'DMP'].includes(x.type) && !(x.type === 'CLEAN15' && weakC15(x))).map(x => ({ c: x.coin, side: x.side, t: x.t,
     name: `${x.type}${x.grade ? ' ' + x.grade : ''}${x.tf ? ' ' + x.tf : ''} ${hhmm(x.t)}`, id: `${x.type}:${x.tf || ''}:${x.t}` }));
   // a plan that is already over (SL / цел 1 / отиде без влез) is no signal
   const plan = (bd?.items || []).filter(x => !['SL', 'T1', 'MISS'].includes(bd.st?.[x.c])).map(x => ({ c: x.c, side: x.s, board: true, t: 0,
@@ -1532,32 +1535,64 @@ const btcK = { at: 0, k: null };
 async function kls(c, tf, n) { const k = await bget(`${FAPI}/klines?symbol=${encodeURIComponent(c + 'USDT')}&interval=${tf}&limit=${n}`); return Array.isArray(k) ? k.filter(b => +b[6] < Date.now()) : null; }
 let frMap = {}, frAt = 0;
 // entry = typed price or the entry of an open position; 0 = current price. open = this is an open position (no better limit, not tracked).
-async function planGet(c, side, entry, mark, open = false) {
+async function planGet(c, side, entry, mark, open = false, tf = '') {
   if (!PLN) return null;
   const sym = encodeURIComponent(c + 'USDT');
   if (Date.now() - frAt > 6 * 3600e3) { const f = await bget(`${FAPI}/fundingInfo`); if (Array.isArray(f)) { frMap = {}; frAt = Date.now(); for (const x of f) frMap[x.symbol] = +x.fundingIntervalHours || 8; } }
   if (Date.now() - btcK.at > 10 * 60e3) { const k = await kls('BTC', '1h', 60); if (k) { btcK.k = k; btcK.at = Date.now(); } }
-  const [k15, k1h, k4h, k1d, oiR, pi, tick] = await Promise.all([kls(c, '15m', 130), kls(c, '1h', 260), kls(c, '4h', 260), kls(c, '1d', 100),
-    bget(`${FDATA}/openInterestHist?symbol=${sym}&period=15m&limit=30`), bget(`${FAPI}/premiumIndex?symbol=${sym}`), tickOf(c)]);
+  const [k15, k1h, k4h, k1d, oiR, pi, tick, k5, k30, scan] = await Promise.all([kls(c, '15m', 130), kls(c, '1h', 260), kls(c, '4h', 260), kls(c, '1d', 100),
+    bget(`${FDATA}/openInterestHist?symbol=${sym}&period=15m&limit=30`), bget(`${FAPI}/premiumIndex?symbol=${sym}`), tickOf(c),
+    tf === '5m' ? kls(c, '5m', 130) : null, open ? null : kls(c, '30m', 130), open ? null : scanGet(c)]);
   if (!k15?.length) return null;
   const bd = state.board, live = x => !['SL', 'T1', 'MISS'].includes(bd.st?.[c]), it = (bd?.items || []).find(x => x.c === c && live(x));
   const sig = grdSignals(), px = mark || +pi?.markPrice || +k15.at(-1)[4];
+  const base = { '5m': k5, '15m': k15, '30m': k30, '1h': k1h?.slice(-130) };
   const inp = (sd, e) => { const near = it && it.s === sd && (e || px) >= it.z[0] * 0.98 && (e || px) <= it.z[1] * 1.02;      // the board stop only fits an entry near the board zone
-    return { side: sd, px, ask: e || 0, fixed: open, k15, k1h, k4h, k1d, btc1h: c === 'BTC' ? null : btcK.k, oi: Array.isArray(oiR) ? oiR.map(x => +x.sumOpenInterest) : null,
+    return { side: sd, px, ask: e || 0, fixed: open, tf, kb: base[tf], c15: strongC15(c, sd), k15, k1h, k4h, k1d, btc1h: c === 'BTC' ? null : btcK.k, oi: Array.isArray(oiR) ? oiR.map(x => +x.sumOpenInterest) : null,
       fr: pi?.lastFundingRate != null ? +pi.lastFundingRate : null, frH: frMap[c + 'USDT'] || 8, opp: sig.some(z => z.c === c && z.side !== sd && (z.board || z.t >= Date.now() - 6 * 3600e3)), tick, R: GRD.oneR(state.risk), board: near ? it : null }; };
   const x = inp(side, entry), r = PLN.smartPlan(x);
+  if (r) { r.scan = scan; r.tf = tf; r.d24 = PLN.day24 ? PLN.day24(k15) : 0; }
+  if (r && !open && !entry && side === 'S' && PLN.turnPlan) for (const t of tf ? [tf] : ['30m', '15m', '1h']) { r.turn = PLN.turnPlan({ kb: base[t], tf: t, px, tick, R: GRD.oneR(state.risk) }); if (r.turn) break; }
   if (r && !open && PLN.suggest) r.alt = PLN.suggest(r, x, inp(side === 'L' ? 'S' : 'L', 0));      // an older planner.mjs has no suggest
+  if (r?.turn && r.alt) { r.alt.other = null; r.alt.otherWait = null; }                    // he asked for a short and there is one: no lecture about the long
   if (r && !open && grdOn() && grdOk && grdApi?.sizing) { const bin = await grdApi.sizing(c + 'USDT').catch(e => (log('sizing', e.message), null));
-    if (bin) for (const p of [r.now, r.better, r.alt?.other?.p]) if (p?.size) p.size.bin = bin; }
+    if (bin) for (const p of [r.now, r.better, r.alt?.other?.p, r.turn]) if (p?.size) p.size.bin = bin; }
   if (r && !open && TRD?.sizeQty) { const f = TRD.filtersOf(await symOf(c)), R = GRD.oneR(state.risk);                    // the size on the card is the size that can really be entered
-    if (f && R > 0) for (const p of [r.now, r.better, r.alt?.other?.p]) if (p?.size) { const z = TRD.sizeQty(p.entry, Math.abs(p.entry - p.sl), R, f); if (z.up) { p.size.need = p.size.usdt; p.size.usdt = z.qty * p.entry; p.size.r = z.r; p.size.bad = z.bad; } } }
+    if (f && R > 0) for (const p of [r.now, r.better, r.alt?.other?.p, r.turn]) if (p?.size) { const z = TRD.sizeQty(p.entry, Math.abs(p.entry - p.sl), R, f); if (z.up) { p.size.need = p.size.usdt; p.size.usdt = z.qty * p.entry; p.size.r = z.r; p.size.bad = z.bad; } } }
   return r && { px, ...r };
+}
+// ---------- 🔬 the scanner's ten checks inside /plan (2026-12-29). Until now /plan knew only that an opposite signal existed. ----------
+// CLEAN15 8-29.12, 93 filled, 50/50 exits, after costs: with the flag 'мал flush' -0.39R (72), without it +0.49R (21). So only the second kind counts for a plan.
+const weakC15 = x => (x.flags || []).some(f => /мал flush/i.test(f));
+const strongC15 = (c, side) => state.evLog.some(x => x.type === 'CLEAN15' && x.coin === c && x.side === side && Date.now() - x.t < 45 * 60e3 && !weakC15(x));
+let lastDiag = {}, lastDiagT = 0;
+async function scanGet(c) {
+  if (lastDiag[c] && Date.now() - lastDiagT < 16 * 60e3) return lastDiag[c];
+  if (queueLen > 0 || !page || !pageOk) return null;                                    // a scan is running: the plan does not wait for it
+  try { return await withTimeout(job(() => inPage(async c => { const r = await evalClean15Cached(c, true); if (!r) return null;
+    const f = sd => ({ n: sd.gates.filter(g => g.ok).length, fails: sd.gates.filter(g => !g.ok).map(g => +g.id.slice(1)), flags: (sd.flags || []).map(x => String(x).slice(0, 60)), mode: sd.mode || '' }); return { L: f(r.L), S: f(r.S) }; }, c)), 15e3, 'scan'); }
+  catch (e) { log('scanGet', e.message); return null; }
+}
+const scanLine = (s, side) => { const x = s?.[side]; if (!x) return ''; const o = s[side === 'L' ? 'S' : 'L'];
+  return `\n🔬 Скенер 15m: ${sideTxt(side)} <b>${x.n}/10</b>` + (x.n === 10 ? weakC15(x) ? ' · ✅ CLEAN15, но слаб (мал flush)' : ` · ✅ <b>CLEAN15 ${esc(x.mode)}</b>` : ` · ✗ ${x.fails.map(i => GNAME[i - 1]).join(', ')}`) + (o && o.n >= 9 && o.n > x.n ? ` · ⚠ ${sideTxt(side === 'L' ? 'S' : 'L')} ${o.n}/10` : ''); };
+// the timeframe of the entry: the user picks, the movement of the day is only a hint
+const tfRow = (c, side, tf = '') => [Object.keys(PLN.TF || {}).map(t => ({ text: (t === tf ? '● ' : '') + t, callback_data: `pt:${side}_${t}_${c}` }))];
+const tfLine = r => !PLN.tfHint ? '' : `\n⏱ ${r.tf ? `План на <b>${r.tf}</b>` : 'План на сите TF'} · за 24h се движел ${(r.d24 * 100).toFixed(0)}% → повеќе одговара ${PLN.tfHint(r.d24)}` + (r.tf === '5m' && r.d24 >= 0.1 ? '\n⚠ 5m уште не е проверено, а провизиите таму тежат најмногу.' : (r.tf === '5m' || r.tf === '15m') && r.d24 < 0.1 ? `\n⚠ Мирен коин: на ${r.tf} провизиите го јадат трејдот.` : '');
+async function planSend(c, s, tf) {
+  const r = await planGet(c, s, 0, 0, false, tf); if (!r) return send(`❌ ${esc(c)}USDT: нема податоци`);
+  planTrack(c, s, r, '', tf); watchAdd(c, s, r); return planReply(c, s, r, 0);
+}
+function planReply(c, s, r, e) {
+  const alt = r.alt?.other || null, show = alt ? alt.p : r.better && r.grade !== 'GO' ? r.better : r.now || r.turn, sd = alt ? alt.side : s;
+  const msg = `<b>${esc(c)}</b> ${sideTxt(s)} · ${e ? 'влез ' + fp(e) + ' · сега ' + fp(r.px) : 'сега ' + fp(r.px)}${tfLine(r)}\n${planText(r, 0, s)}${scanLine(r.scan, s)}\n${binLinks(c, null, show ? { side: sd, e: show.entry, sl: show.sl, tp: [show.tp1, show.tp2] } : null)}${r.better && show === r.better ? '\n(📐 го црта подобриот влез)' : alt ? `\n(📐 го црта предлогот за ${sideTxt(alt.side)})` : ''}`;
+  const kb = [...(tradeButtons(c, s, r) || []), ...(PLN.TF && !e ? tfRow(c, s, r.tf) : [])]; return sendKb(msg, kb.length ? kb : null);
 }
 // every proposal is measured forward (/planstats). Private: state.json only.
 if (!Array.isArray(state.plans)) state.plans = [];
-function planTrack(c, side, r, tag = '') {
-  const now = Date.now(), add = (p, g, mkt) => { if (!p || state.plans.some(t => t.c === c && t.side === side && t.g === g && now - t.t < 4 * 3600e3 && Math.abs(t.e / p.entry - 1) < 0.005)) return;
+function planTrack(c, side, r, tag = '', tf = '') {
+  const now = Date.now(), add = (p, g0, mkt) => { const g = g0 === 'TURN' || !tf ? g0 : g0 + '·' + tf; if (!p || state.plans.some(t => t.c === c && t.side === side && t.g === g && now - t.t < 4 * 3600e3 && Math.abs(t.e / p.entry - 1) < 0.005)) return;
     state.plans.push({ c, side, t: now, e: p.entry, sl: p.sl, tp1: p.tp1, tp2: p.tp2, more: p.more || [], g, mkt, sum: r.sum }); };
+  if (r.turn) add(r.turn, 'TURN', r.turn.entry <= r.px);
   if (tag) { const p = r.better || r.now; add(p, tag, p === r.now); state.plans = state.plans.slice(-400); return save(); }
   add(r.now, r.grade, Math.abs(r.now?.entry / r.px - 1) < 0.001); add(r.better, 'LIMIT', false);
   const o = r.alt?.other; if (o) { side = o.side; add(o.p, o.grade, !o.limit); }      // the other side counts in /planstats too
@@ -1605,10 +1640,10 @@ async function planLoop() {
 }
 function planStatsText() {
   if (!PLN) return 'Планерот е исклучен (фали planner.mjs).';
-  const s = PLN.stats(state.plans), nm = { GO: '🟢 добар', OK: '🟡 може', WAIT: '🔴 чекај', LIMIT: '🎯 подобар влез', BREAK: '👁 по исполнет услов' }, rw = r => `${r.n} · добивка ${(r.win / r.n * 100).toFixed(0)}% · просек ${r.avg >= 0 ? '+' : ''}${r.avg.toFixed(2)}R`;
+  const s = PLN.stats(state.plans), nm = { GO: '🟢 добар', OK: '🟡 може', WAIT: '🔴 чекај', LIMIT: '🎯 подобар влез', BREAK: '👁 по исполнет услов', TURN: '🔻 проба шорт' }, rw = r => `${r.n} · добивка ${(r.win / r.n * 100).toFixed(0)}% · просек ${r.avg >= 0 ? '+' : ''}${r.avg.toFixed(2)}R`;
   if (!s.all) return `📊 Уште нема завршени планови. Отворени ${s.open} · неисполнети ${s.nofill}`;
   const ld = PLN.ladderStats(state.plans), sg = v => (v >= 0 ? '+' : '') + v.toFixed(2) + 'R';
-  return `📊 <b>ПЛАНОВИ</b> · сите: ${rw(s.all)}\n` + ['GO', 'OK', 'WAIT', 'LIMIT', 'BREAK'].filter(k => s.by[k]).map(k => `${nm[k]}: ${rw(s.by[k])}`).join('\n') + `${ld ? `\n🪜 исти ${ld.n} планови: скалила ${sg(ld.lad)} · 50/50 ${sg(ld.two)} (просек)` : ''}\nотворени ${s.open} · неисполнети ${s.nofill}${s.all.n < 30 ? '\n⚠ Под 30 планови бројките уште не значат ништо.' : ''}\nБез провизии и funding.`;
+  return `📊 <b>ПЛАНОВИ</b> · сите: ${rw(s.all)}\n` + ['GO', 'OK', 'WAIT', 'LIMIT', 'BREAK', 'TURN'].flatMap(k => Object.keys(s.by).filter(z => z.split('·')[0] === k).sort()).map(k => `${nm[k.split('·')[0]]}${k.includes('·') ? ' ' + k.split('·')[1] : ''}: ${rw(s.by[k])}`).join('\n') + `${ld ? `\n🪜 исти ${ld.n} планови: скалила ${sg(ld.lad)} · 50/50 ${sg(ld.two)} (просек)` : ''}\nотворени ${s.open} · неисполнети ${s.nofill}${s.all.n < 30 ? '\n⚠ Под 30 планови бројките уште не значат ништо.' : ''}\nБез провизии и funding.`;
 }
 const code = v => `<code>${v}</code>`;
 // the same size in the words of the Binance order form: % of its slider and the margin (= Cost)
@@ -1630,7 +1665,8 @@ function planText(r, have = 0, side = 'L', own = null) {   // have = the size al
   const n = r.now, open = have > 0;
   const head = { GO: '🟢 <b>ДОБАР ПЛАН</b>', OK: '🟡 <b>МОЖЕ</b>, но не е силен', WAIT: '🔴 <b>НЕ СЕГА</b>', NO: '🔴 <b>НЕМА ЈАСЕН СТОП</b>' }[r.grade];
   let t = open ? '' : head + (r.grade === 'WAIT' ? (n.r1 < PLN.MIN_R1 ? `: до првиот ѕид има само ${n.r1.toFixed(1)}R` : ': контекстот е против') : '') + '\n';
-  if (n) { t += (open ? '📐 ' : '') + planLines(n);
+  if (n && r.turn && r.grade === 'WAIT') t = t.trimEnd();                                    // the trial below is the answer, not a second set of numbers
+  else if (n) { t += (open ? '📐 ' : '') + planLines(n);
     // his own stop decides, not the planned one: CLO 26.12 had its stop past the entry and was still told to close 83%
     const R = GRD.oneR(state.risk), mine = open && own && own.covered >= 0.98 ? own : null;
     if (mine && mine.loss <= 0) t += `\n✅ Твојот SL ${fp(mine.near)} е ${side === 'L' ? 'над' : 'под'} влезот, позицијата не носи ризик. SL погоре е само за споредба, не го враќај таму.`;
@@ -1640,6 +1676,7 @@ function planText(r, have = 0, side = 'L', own = null) {   // have = the size al
   else if (open) { const R = GRD.oneR(state.risk), mine = own && own.covered >= 0.98 ? own : null;                    // this line was empty on 28.12 (BANK)
     t += `📐 <b>Нема јасен SL.</b> На разумно растојание нема силна зона, па не предлагам SL ни TP.` + (mine ? mine.loss > 0 ? `\nТвојот SL ${fp(mine.near)} → губиш ${usd(mine.loss)}${R ? ` (${(mine.loss / R).toFixed(1)}R)` : ''}.` : `\n✅ Твојот SL ${fp(mine.near)} не носи загуба.` : '\nБез јасен SL е поумно да излезеш, или стави свој и мала позиција.'); }
   if (r.better) t += `\n\n🎯 <b>Подобар влез: LIMIT ${code(r.better.entry)}</b> (${esc(r.better.zone)})\n` + planLines(r.better);
+  if (r.turn) t += `\n\n🔻 <b>ПРОБА: ШОРТ по скршена пумпа</b> (${r.turn.tf}, +${(r.turn.leg * 100).toFixed(0)}% па назад)\n${r.turn.entry > r.px ? `LIMIT ${code(r.turn.entry)}, на враќање нагоре` : `Влез сега ${code(r.turn.entry)}`}\n${planLines(r.turn)}\n⚠ Против трендот. На 10 големи коини беше добитно, на мали не е проверено.`;
   if (r.alt) t += '\n\n' + altText(r.alt, side);
   const pl = r.ctx.filter(c => c.v > 0).map(c => c.t), mi = r.ctx.filter(c => c.v < 0).map(c => c.t);
   if (pl.length) t += `\n\n✔ ${esc(pl.join(' · '))}`; if (mi.length) t += `${pl.length ? '\n' : '\n\n'}✗ ${esc(mi.join(' · '))}`;
@@ -1810,12 +1847,22 @@ async function sendKb(text, kb, chat = state.chatId) {
   if (!kb) return send(text, chat);
   return tg('sendMessage', { chat_id: chat, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: kb } });
 }
+// a strong CLEAN15 comes with its own entry, SL and TP and one button. The order still needs his ✅.
+async function c15Plan(x) {
+  if (!trdOn() || state.tradeOn !== true) return; const d = x.side === 'L' ? 1 : -1, [t1, t2] = x.tpN, R = GRD.oneR(state.risk), f = TRD.filtersOf(await symOf(x.coin)), risk = (x.entryN - x.slN) * d; if (!(R > 0) || !f || !(risk > 0) || !(t1 > 0)) return;
+  const z = TRD.sizeQty(x.entryN, risk, R, f), rr = p => ((p - x.entryN) * d / risk).toFixed(1) + 'R', two = t2 > 0 && (t2 - t1) * d > 0;
+  const txt = `✅ <b>${esc(x.coin)} ${sideTxt(x.side).toUpperCase()}</b> · силен CLEAN15\nВлез ${code(fp(x.entryN))} · SL ${code(fp(x.slN))} (${(risk / x.entryN * 100).toFixed(1)}%)\nTP1 ${code(fp(t1))} · ${rr(t1)}${two ? `\nTP2 ${code(fp(t2))} · ${rr(t2)}` : ''}\n`;
+  if (z.bad) return send(txt + '📏 ⚠ Не се влегува: SL е предалеку за оваа сметка.');
+  const n = TRD.nonce(); state.tickets[n] = { t: Date.now(), k: 'plan', c: x.coin, side: x.side, plan: { entry: x.entryN, sl: x.slN, tp1: t1, tp2: two ? t2 : 0, more: [] } }; save();
+  return sendKb(txt + `📏 <b>Size ${(z.qty * x.entryN).toFixed(1)} USDT</b> = ${z.r.toFixed(1)}R\n⚠ Досега 21 ваков, во просек +0.49R. Малку за доказ. Копчето важи 30 мин.`, [[{ text: `📝 Подготви ${fp(x.entryN)}`, callback_data: 'tk:' + n }]]);
+}
 function tradeButtons(c, side, r) {
   if (!trdOn() || state.tradeOn !== true) return null;
   const now = Date.now(); for (const k in state.tickets) if (now - state.tickets[k].t > (state.tickets[k].ttl || 30 * 60e3)) delete state.tickets[k];
   const mk = (p, name, sd = side) => { const n = TRD.nonce(); state.tickets[n] = { t: now, k: 'plan', c, side: sd, plan: { entry: p.entry, sl: p.sl, tp1: p.tp1, tp2: p.tp2, more: p.more } }; return [{ text: `📝 ${name} ${p.entry}`, callback_data: 'tk:' + n }]; };
   const kb = []; if (r.better && !r.better.size?.bad) kb.push(mk(r.better, 'Подготви 🎯')); const good = r.grade === 'GO' || r.grade === 'OK';
   const o = r.alt?.other; if (o && !o.p.size?.bad) kb.push(mk(o.p, `${sideTxt(o.side).toUpperCase()}${o.limit ? ' 🎯' : ''}`, o.side));      // the label names the side
+  if (r.turn && !r.turn.size?.bad) kb.push(mk(r.turn, '🔻 Проба шорт', 'S'));
   if (r.now && !r.now.size?.bad && (good || !TK.live)) kb.push(mk(r.now, good ? 'Подготви' : '🧪 Само проба'));
   save(); return kb.length ? kb : null;                                     // live: 🔴 plans get no button. Test mode: they do, nothing is sent
 }
@@ -1845,6 +1892,7 @@ async function onTap(q) {
   if (!owner) return ans();
   const [k, n] = String(q.data || '').split(':'), x = state.tickets[n], noKb = () => tg('editMessageReplyMarkup', { chat_id: m.chat.id, message_id: m.message_id, reply_markup: { inline_keyboard: [] } });
   if (k === 'tr') { await ans(); await noKb(); return n === 'show' ? sendKb(tradeText(), tradePanel()) : tradeSwitch(n === 'on'); }
+  if (k === 'pt') { const [sd, t, ...cc] = String(n).split('_'); await ans('План на ' + t); return ['L', 'S'].includes(sd) && PLN?.TF?.[t] && cc.length ? planSend(cc.join('_'), sd, t) : null; }
   if (k === 'pr') { await ans(); await noKb(); return protSwitch(n === 'on'); }
   if (k === 'cut') {
     if (!x || x.k !== 'cut' || Date.now() - x.t > x.ttl) { delete state.tickets[n]; save(); await ans('Веќе искористено или истечено. Погледни на Binance'); return noKb(); }
@@ -1971,6 +2019,7 @@ async function schedLoop() {
         publishLog().catch(e => log('gh', e.message));
         if (silent) continue;
         if (out.length) await send(head(r) + '\n\n' + out.map(card).join('\n\n'));
+        for (const x of out) if (!weakC15(x) && x.slN > 0) await c15Plan(x).catch(e => log('c15plan', e.message));
         if (state.near && r.near9?.length) {
           const now = Date.now(), nn = r.near9.filter(z => {
             const k = z.coin + ':' + z.side, p = state.nearSent[k];
