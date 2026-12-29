@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-29T20:45:25.301Z",
- "generatedSk": "2026-12-29 21:45",
+ "generated": "2026-12-29T21:45:25.277Z",
+ "generatedSk": "2026-12-29 22:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 47,
+  "PALI": 48,
   "CT": 25,
   "CLEAN15": 10,
   "RUN": 5,
@@ -28,6 +28,31 @@
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798580468168,
+   "sk": "2026-12-29 22:41",
+   "type": "PALI",
+   "side": "L",
+   "coin": "APR",
+   "px": 0.02294,
+   "score": 61,
+   "chg24": 7.953,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.027994,
+   "d15": 0.041038,
+   "baseLo": 0.02069,
+   "baseHi": 0.02161,
+   "volX": 12.6135,
+   "barX": 21.901,
+   "brk": 0.0379454,
+   "oiPct": 2.22661,
+   "taker": 0.462732,
+   "obv": true,
+   "ad": false,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798576268182,
    "sk": "2026-12-29 21:31",
@@ -3514,6 +3539,42 @@
      "dn": -0.0566715,
      "end": -0.0290009
     }
+   },
+   {
+    "t": 1798547376278,
+    "sk": "2026-12-29 13:29",
+    "type": "PALI",
+    "coin": "PENGU",
+    "px": 0.003509,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.0145341,
+     "dn": -0.0703904,
+     "end": -0.0170989
+    }
+   },
+   {
+    "t": 1798548425814,
+    "sk": "2026-12-29 13:47",
+    "type": "PALI",
+    "coin": "BANANA",
+    "px": 3.412,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0413247,
+     "dn": -0.0899766,
+     "end": -0.0518757
+    }
    }
   ],
   "sync": [
@@ -3595,9 +3656,9 @@
     "SL": 4
    },
    "alarms": {
-    "n": 37,
+    "n": 39,
     "TP": 4,
-    "SL": 9
+    "SL": 10
    }
   }
  }
