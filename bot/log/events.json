@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-29T13:11:49.336Z",
- "generatedSk": "2026-12-29 14:11",
+ "generated": "2026-12-29T13:15:26.562Z",
+ "generatedSk": "2026-12-29 14:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,46 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 10,
   "PALI": 41,
   "DMP": 13,
   "IGN": 6,
-  "CLEAN15": 9,
   "CT": 19,
   "RUN": 4,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1798550100000,
+   "sk": "2026-12-29 14:15",
+   "type": "CLEAN15",
+   "coin": "COAI",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.14310",
+   "et": "MKT",
+   "sl": "0.14743",
+   "slAtr": 1.39219,
+   "tp1": "0.13320",
+   "rr": 2.28432,
+   "tp2": "0.12330",
+   "lev": 15,
+   "trend": "DOWN",
+   "votes": -2,
+   "loc": "AT-R",
+   "score": 13,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "1D фитил против"
+   ],
+   "why": [
+    "EXT↓ MOMz -3.41 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1798548425814,
    "sk": "2026-12-29 13:47",
