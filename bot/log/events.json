@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-29T17:15:23.997Z",
- "generatedSk": "2026-12-29 18:15",
+ "generated": "2026-12-29T17:45:25.013Z",
+ "generatedSk": "2026-12-29 18:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "PALI": 48,
   "CT": 25,
-  "PALI": 46,
   "CLEAN15": 11,
   "RUN": 5,
   "DMP": 12,
@@ -28,6 +28,56 @@
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798565555610,
+   "sk": "2026-12-29 18:32",
+   "type": "PALI",
+   "side": "L",
+   "coin": "BASED",
+   "px": 0.0634,
+   "score": 70,
+   "chg24": 13.356,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0111164,
+   "d15": 0.0353787,
+   "baseLo": 0.05526,
+   "baseHi": 0.05982,
+   "volX": 8.00668,
+   "barX": 20.963,
+   "brk": 0.0595119,
+   "oiPct": 3.57153,
+   "taker": 0.529147,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
+  {
+   "t": 1798564505620,
+   "sk": "2026-12-29 18:15",
+   "type": "PALI",
+   "side": "L",
+   "coin": "AIO",
+   "px": 0.02597,
+   "score": 84,
+   "chg24": 20.455,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0321036,
+   "d15": 0.0316865,
+   "baseLo": 0.02137,
+   "baseHi": 0.02352,
+   "volX": 51.2857,
+   "barX": 136.956,
+   "brk": 0.102466,
+   "oiPct": 8.24549,
+   "taker": 0.472511,
+   "obv": true,
+   "ad": true,
+   "chase": "CHASE +20%",
+   "shortPlan": null
+  },
   {
    "t": 1798563600000,
    "sk": "2026-12-29 18:00",
@@ -2839,6 +2889,20 @@
     "res": "SL",
     "tp2hit": false,
     "R": -1
+   },
+   {
+    "t": 1798550100000,
+    "sk": "2026-12-29 14:15",
+    "coin": "COAI",
+    "side": "S",
+    "gate": "B",
+    "entry": 0.1431,
+    "sl": 0.147434,
+    "tp1": 0.1332,
+    "tp2": 0.1233,
+    "res": "NONE",
+    "tp2hit": false,
+    "R": 0.35
    }
   ],
   "alarms": [
@@ -3507,6 +3571,24 @@
      "dn": -0.0174475,
      "end": 0.194992
     }
+   },
+   {
+    "t": 1798536055987,
+    "sk": "2026-12-29 10:20",
+    "type": "PALI",
+    "coin": "PLAY",
+    "px": 0.008583,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.232669,
+     "dn": -0.0138646,
+     "end": 0.104159
+    }
    }
   ],
   "sync": [
@@ -3583,12 +3665,12 @@
   ],
   "summary": {
    "clean15": {
-    "n": 8,
+    "n": 9,
     "TP": 1,
     "SL": 5
    },
    "alarms": {
-    "n": 37,
+    "n": 38,
     "TP": 4,
     "SL": 8
    }
