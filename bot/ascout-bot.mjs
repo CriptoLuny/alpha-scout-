@@ -1752,7 +1752,8 @@ async function guardCycle() {
         if (g.miss < 3) { keep.push(g); continue; }
         if (there) { try { await TRD.dropGuardStop(tapi(), g.id); } catch (e) { log('gsl', e.message); } keep.push(g); } }     // kept until it is really not in the list
       state.gsl = keep; }
-    if (state.guard.err) { state.guard.err = ''; state.guard.errSent = false; }
+    if (state.guard.err) { const was = state.guard.errSent, min = Math.max(1, Math.round((Date.now() - (state.guard.errAt || Date.now())) / 60e3)); state.guard.err = ''; state.guard.errAt = 0; state.guard.errSent = false;
+      if (was && state.chatId && !inQuiet()) await send(`🛡 Чуварот пак работи. Немаше врска ~${min} мин.`); }
     let al = GRD.evaluate({ ...snap, signals: grdSignals(), R: GRD.oneR(state.risk), mem: state.guard });
     await dayStop(snap); await tightStop(snap).catch(e => log('tight', e.message)); al = await protect(snap, await autoFull(al));
     for (const a of al) if (a.kind === 'PLAN' && state.trades.some(t => t.c === a.p.c && t.st !== 'DONE')) { GRD.mark(state.guard, a); a.skip = true; }   // our own confirmed order already has its plan
@@ -1765,8 +1766,9 @@ async function guardCycle() {
       if (kb.length && txt.length < 3900) await sendKb(txt, kb); else { await send(txt); if (kb.length) await sendKb('🛡 Копчиња:', kb); }
     }
   } catch (e) {
-    state.guard.err = e.message; log('guard', e.message);
-    if (!state.guard.errSent && state.chatId && !inQuiet()) { state.guard.errSent = true; await send('🛡 Чуварот не работи: ' + esc(e.message)); }
+    state.guard.err = e.message; state.guard.errAt ||= Date.now(); log('guard', e.message);
+    // one lost answer is not an outage (29.12, 09:40): said after 3 minutes without a good read, and again when it is back
+    if (!state.guard.errSent && Date.now() - state.guard.errAt >= 3 * 60e3 && state.chatId && !inQuiet()) { state.guard.errSent = true; await send(`🛡 <b>Чуварот не работи веќе 3 мин.</b> (${esc(e.message)})\nSL и TP што се веќе на Binance важат. Нова рачна позиција сега не ја штитам. Ќе јавам кога ќе се врати.`); }
   } finally { grdBusy = false; save(); }
 }
 // 📏 every day from 09:00: 1R follows the wallet. Running bot trades keep the R they were opened with.
