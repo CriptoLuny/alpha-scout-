@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-29T15:45:24.563Z",
- "generatedSk": "2026-12-29 16:45",
+ "generated": "2026-12-29T16:00:36.441Z",
+ "generatedSk": "2026-12-29 17:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,65 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 43,
+  "PALI": 45,
   "CLEAN15": 11,
-  "CT": 25,
+  "CT": 24,
   "RUN": 5,
-  "DMP": 13,
-  "IGN": 6,
+  "DMP": 12,
+  "IGN": 5,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798559255643,
+   "sk": "2026-12-29 16:47",
+   "type": "PALI",
+   "side": "L",
+   "coin": "YB",
+   "px": 0.05698,
+   "score": 66,
+   "chg24": 19.933,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0131096,
+   "d15": 0.0422578,
+   "baseLo": 0.04734,
+   "baseHi": 0.05384,
+   "volX": 21.9675,
+   "barX": 80.0165,
+   "brk": 0.044948,
+   "oiPct": 4.76716,
+   "taker": 0.511834,
+   "obv": true,
+   "ad": false,
+   "chase": "",
+   "shortPlan": null
+  },
+  {
+   "t": 1798559255643,
+   "sk": "2026-12-29 16:47",
+   "type": "PALI",
+   "side": "L",
+   "coin": "MIRA",
+   "px": 0.02523,
+   "score": 63,
+   "chg24": 1.775,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0024954,
+   "d15": 0.0506136,
+   "baseLo": 0.02404,
+   "baseHi": 0.02514,
+   "volX": 7.91128,
+   "barX": 35.0745,
+   "brk": 0.0159109,
+   "oiPct": 8.86949,
+   "taker": 0.564773,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798558835623,
    "sk": "2026-12-29 16:40",
@@ -2622,65 +2672,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798387200000,
-   "sk": "2026-12-27 17:00",
-   "type": "CT",
-   "coin": "MAV",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 0.005743,
-   "brkLvl": 0.005731,
-   "brkVolX": 7.56759,
-   "oi24Pct": 6.81039,
-   "oi24UsdPct": 8.24232,
-   "oiPkPct": -12.1095,
-   "leg14d": 0.202089,
-   "l0": 0.005171,
-   "peak": 0.006216,
-   "retr": 0.452632,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-10 11:00 BASE",
-    "12-27 17:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1798387200000,
-   "sk": "2026-12-27 17:00",
-   "type": "DMP",
-   "coin": "CATI",
-   "side": "S",
-   "tf": "4h",
-   "px": 0.04509,
-   "inv": 0.06584,
-   "riskPct": 46.0191,
-   "mom": "CCI DIV",
-   "momT": 1798272000000,
-   "flow": "sync DOWN",
-   "htf1D": 0,
-   "vol24": 73853700,
-   "sent": false
-  },
-  {
-   "t": 1798387200000,
-   "sk": "2026-12-27 17:00",
-   "type": "IGN",
-   "coin": "CKB",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.0012844,
-   "inv": 0.0012186,
-   "riskPct": 5.12301,
-   "mom": "CCI DIV",
-   "momT": 1798315200000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 4926654,
-   "sent": false
   }
  ],
  "outcomes": {
@@ -2782,6 +2773,20 @@
     "res": "TP1",
     "tp2hit": true,
     "R": 2.12
+   },
+   {
+    "t": 1798543800000,
+    "sk": "2026-12-29 12:30",
+    "coin": "EGLD",
+    "side": "L",
+    "gate": "B·мал flush",
+    "entry": 2.46181,
+    "sl": 2.44731,
+    "tp1": 2.484,
+    "tp2": 2.50619,
+    "res": "SL",
+    "tp2hit": false,
+    "R": -1
    }
   ],
   "alarms": [
@@ -3436,34 +3441,6 @@
   ],
   "sync": [
    {
-    "t": 1798387200000,
-    "sk": "2026-12-27 17:00",
-    "type": "DMP",
-    "tf": "4h",
-    "coin": "CATI",
-    "px": 0.04509,
-    "d1": {
-     "fav": 0.0392548,
-     "adv": 0.135285,
-     "end": -0.0632069
-    },
-    "sim": null
-   },
-   {
-    "t": 1798387200000,
-    "sk": "2026-12-27 17:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "CKB",
-    "px": 0.0012844,
-    "d1": {
-     "fav": 0.00467144,
-     "adv": 0.101682,
-     "end": -0.0981781
-    },
-    "sim": null
-   },
-   {
     "t": 1798416000000,
     "sk": "2026-12-28 01:00",
     "type": "DMP",
@@ -3522,9 +3499,9 @@
   ],
   "summary": {
    "clean15": {
-    "n": 7,
+    "n": 8,
     "TP": 1,
-    "SL": 4
+    "SL": 5
    },
    "alarms": {
     "n": 36,
