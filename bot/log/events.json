@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-30T16:30:24.262Z",
- "generatedSk": "2026-12-30 17:30",
+ "generated": "2026-12-30T16:45:24.716Z",
+ "generatedSk": "2026-12-30 17:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,48 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 13,
   "PALI": 59,
   "CT": 23,
-  "CLEAN15": 12,
   "IGN": 11,
   "RUN": 5,
   "DMP": 9,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798649100000,
+   "sk": "2026-12-30 17:45",
+   "type": "CLEAN15",
+   "coin": "COLLECT",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.04014",
+   "et": "MKT",
+   "sl": "0.03864",
+   "slAtr": 0.734323,
+   "tp1": "0.04302",
+   "rr": 1.91394,
+   "tp2": "0.04586",
+   "lev": 13,
+   "trend": "UP",
+   "votes": 3,
+   "loc": "AT-S",
+   "score": 9,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "TP1 1.9R делумно → TP2 3.8R",
+    "OI ≈ 30d max (106%)",
+    "4h фитил против"
+   ],
+   "why": [
+    "EXT↑ MOMz +4.55 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1798647348385,
    "sk": "2026-12-30 17:15",
@@ -4135,6 +4168,24 @@
      "dn": -0.0135504,
      "end": 0.699157
     }
+   },
+   {
+    "t": 1798618503720,
+    "sk": "2026-12-30 09:15",
+    "type": "PALI",
+    "coin": "ZAMA",
+    "px": 0.03479,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0382294,
+     "dn": -0.0252946,
+     "end": 0.0114976
+    }
    }
   ],
   "sync": [
@@ -4314,7 +4365,7 @@
     "SL": 4
    },
    "alarms": {
-    "n": 51,
+    "n": 52,
     "TP": 3,
     "SL": 8
    }
