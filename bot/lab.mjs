@@ -6,6 +6,9 @@
 // Result of 30.12 (200 random coins, 180 days, 42,958 entries): no. A breakout after 8 quiet hours: no pump -0.16R, after +15-30% +0.03, +30-50% +0.06, +50-100% +0.19 (186, 90% -0.12..+0.48).
 // The first pullback of a pump to Fib 0.236 / 0.382 / 0.5 / 0.618: -0.15..+0.09R, not one range above zero, mostly below a random long. MAGMA holding 0.382 was one case.
 // node lab.mjs combo = the 🧩 question: his signals read as an order (divergence, circle, arrow), across two timeframes, and all together with learned weights
+// Result of 30.12 (200 random coins, 180 days): no. His rule (KDJ, JMA 8, DWMA 10), 2 of 3, 3 of 3 and the order JMA, momentum, SQZ = a random entry with the same stop, on 15m, 30m, 1h and 4h.
+// All 32 signals with learned weights: the best 10% +0.01R, the best 0.5% +0.04R before fees, and the fee is about 0.12R on 15m. Coins that moved 50%+ in 3 days do reach +15% before -5% far more
+// often (16% against 3%), but it takes 25% to break even and no signal lifts it above about 23%. What is left to measure is the user's own eye: idea.mjs.
 // node lab.mjs ind = the 🧪 question: the user's own chart signals, on the bar where they are really known. On 10 large coins 2025-26 (30.12): all of them = random.
 // Result of 30.12 on 200 random coins, 180 days, 19 signals x 4 timeframes, all / after a 20%+ day = 152 answers: not one range above zero. 15m -0.11..-0.16R, 1h about -0.07R, 4h about
 // zero, each the same as a random entry. The best, RSI back out of the extreme on 1h after a 20% day: +0.09R (3,243, 90% -0.01..+0.19). Arrows drawn back look like +0.3..+1.0R, live -0.05..-0.15R.
