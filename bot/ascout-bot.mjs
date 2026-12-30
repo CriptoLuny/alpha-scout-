@@ -69,7 +69,7 @@ const GH = {
   hours: +(process.env.LOG_HOURS || 48),
 };
 const BOT_VER = '2.1';
-const BUILD = '30.12-3';      // changed with every push: in the start message and in /trade, so an update that did not land is seen at once
+const BUILD = '30.12-4';      // changed with every push: in the start message and in /trade, so an update that did not land is seen at once
 if (!Array.isArray(state.evLog)) state.evLog = [];
 if (!state.evSeen) state.evSeen = {};
 if (!state.ghLog) state.ghLog = { last: 0, ok: 0, err: '', n: 0 };
@@ -621,7 +621,7 @@ async function alarmPoll() {
     for (const k in state.igSent) if (now - state.igSent[k] > 24 * 3600e3) delete state.igSent[k];
     save();
     if (!out.length || inQuiet() || now < state.muteUntil) return;
-    await send(out.slice(0, 5).map(igMsg).join('\n\n'));
+    await sendSug(out.slice(0, 5).map(igMsg).join('\n\n'), out.slice(0, 5).map(e => ({ coin: e.coin, side: e.kind === 'GASI' ? 'S' : '' })));
   } catch (e) {
     log('alarm', e.message);
     if (/closed|crash|Target|detached/i.test(e.message)) apage = null;
@@ -921,7 +921,7 @@ async function ctCycle() {
       baseLo: e.ph === 'NEWBASE' ? r6(r.bl) : null, baseHi: e.ph === 'NEWBASE' ? r6(r.bh) : null, story: (state.ct[c].hist || []).filter(h => h.ph !== 'NONE').slice(-7).map(h => skIso(h.t).slice(5) + ' ' + h.ph), sent: cSend && i < 6 }));
     save();
     log('ct', coins.length, 'coins,', out.length, 'alerts');
-    if (out.length && state.ctOn !== false && !inQuiet() && now >= state.muteUntil) await send(out.slice(0, 6).map(ctMsg).join('\n\n'));
+    if (out.length && state.ctOn !== false && !inQuiet() && now >= state.muteUntil) await sendSug(out.slice(0, 6).map(ctMsg).join('\n\n'), out.slice(0, 6).map(e => ({ coin: e.c })));
     await ctResolve();
     const day = new Date(now).toLocaleDateString('en-CA', { timeZone: 'Europe/Skopje' });
     if (state.ctOn !== false && state.ctDay !== day && skMin(now) >= 9 * 60 + 5 && !inQuiet()) { state.ctDay = day; save(); await send(ctBoard()); }
@@ -1011,7 +1011,7 @@ async function igsCycle(force) {
     save();
     log('igs', state.igsLast);
     if (fresh.length && state.igsOn !== false && !inQuiet() && now >= state.muteUntil) {
-      for (const tf of ['4h', '1D']) { const f = fresh.filter(h => h.tf === tf); if (f.length) { const m = igsMsg(f, tf, f[0].closeT); if (m) await send(m); } }
+      for (const tf of ['4h', '1D']) { const f = fresh.filter(h => h.tf === tf); if (f.length) { const m = igsMsg(f, tf, f[0].closeT); if (m) await sendSug(m, f.filter(h => m.includes(esc(h.c)) && !(h.sig.side === 'S' && state.igsMode === 'ign')).map(h => ({ coin: h.c, side: h.sig.side }))); } }
     }
     await igsResolve();
     return { fresh, uni: uni.length };
@@ -1152,7 +1152,7 @@ async function boardCycle(force = false) {
     bd.seeded = true; bd.last = Date.now(); save();
     log('board', b.week, b.items.length, 'coins,', out.length, 'alerts');
     if (out.length && state.boardOn !== false && !inQuiet() && Date.now() >= state.muteUntil)
-      await send(out.map(o => `🪜 ${bdLine(o.x, o.p, o.st)}\n${esc(o.x.w || '')}\n${BD_HINT[o.st]}${o.st === 'ZONE' && sizeTxt(o.p, o.x.sl) ? '\n' + sizeTxt(o.p, o.x.sl) : ''}\n${binLinks(o.x.c, null, { side: o.x.s, e: o.st === 'ZONE' ? o.p : bdMid(o.x), sl: o.x.sl, tp: o.x.t })}`).join('\n\n') + `\n\n<a href="${BOARD_PAGE()}">🪜 Табла</a>`);
+      await sendSug(out.map(o => `🪜 ${bdLine(o.x, o.p, o.st)}\n${esc(o.x.w || '')}\n${BD_HINT[o.st]}${o.st === 'ZONE' && sizeTxt(o.p, o.x.sl) ? '\n' + sizeTxt(o.p, o.x.sl) : ''}\n${binLinks(o.x.c, null, { side: o.x.s, e: o.st === 'ZONE' ? o.p : bdMid(o.x), sl: o.x.sl, tp: o.x.t })}`).join('\n\n') + `\n\n<a href="${BOARD_PAGE()}">🪜 Табла</a>`, out.filter(o => o.st === 'ZONE').map(o => ({ coin: o.x.c, side: o.x.s })));
   } catch (e) { log('board', e.message); }
   finally { bdBusy = false; }
 }
@@ -1867,6 +1867,10 @@ async function sendKb(text, kb, chat = state.chatId) {
 }
 // CLEAN15 cards with one 📐 button per coin under the message (asked 30.12): the same as typing /plan COIN side. Telegram: 4096 characters a message, 64 bytes a button.
 const planBtn = x => ({ text: `📐 План ${x.coin} ${sideTxt(x.side)}`, callback_data: `pt:${x.side}_all_${x.coin}` });
+// every other suggestion too (30.12, "to have it on a suggestion of the bot"): one row per coin, both sides when the message itself names no side. The plan judges the entry
+const planRows = l => { if (!PLN) return null; const seen = new Set(), o = []; for (const x of l) { const k = x.coin + (x.side || ''); if (!x.coin || seen.has(k) || o.length >= 8) continue; seen.add(k);
+  const b = (x.side ? [x.side] : ['L', 'S']).map(side => ({ ...planBtn({ coin: x.coin, side }), ...(x.side ? {} : { text: `📐 ${x.coin} ${sideTxt(side)}` }) })).filter(b => Buffer.byteLength(b.callback_data) <= 64); if (b.length) o.push(b); } return o.length ? o : null; };
+async function sendSug(text, l) { const kb = planRows(l); if (!kb) return send(text); if (text.length < 3900) return sendKb(text, kb); await send(text); return sendKb('📐 План за:', kb); }
 async function sendCards(top, rows) {
   const kb = z => { const b = PLN ? z.map(planBtn).filter(b => Buffer.byteLength(b.callback_data) <= 64) : []; return b.length ? b.map(x => [x]) : null; }, all = top + '\n\n' + rows.map(card).join('\n\n');
   if (all.length < 3900 && rows.length <= 8) return sendKb(all, kb(rows));
@@ -2060,7 +2064,7 @@ async function schedLoop() {
           }).slice(0, 5);
           for (const k in state.nearSent) if (now - state.nearSent[k] > 24 * 3600e3) delete state.nearSent[k];
           save();
-          if (nn.length) await send(nn.map(nearCard).join('\n\n'));
+          if (nn.length) await sendSug(nn.map(nearCard).join('\n\n'), nn);
         }
       }
     } catch (e) { await onError(e); try { await page?.close(); } catch {} page = null; }
