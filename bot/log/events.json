@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-30T00:00:28.882Z",
- "generatedSk": "2026-12-30 01:00",
+ "generated": "2026-12-30T00:15:25.388Z",
+ "generatedSk": "2026-12-30 01:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,32 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "IGN": 6,
   "PALI": 48,
   "CT": 24,
   "CLEAN15": 10,
   "RUN": 5,
   "DMP": 9,
-  "IGN": 5,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798588800000,
+   "sk": "2026-12-30 01:00",
+   "type": "IGN",
+   "coin": "APR",
+   "side": "L",
+   "tf": "4h",
+   "px": 0.02606,
+   "inv": 0.02069,
+   "riskPct": 20.6063,
+   "mom": "Mom DIV",
+   "momT": 1798560000000,
+   "flow": "sync UP",
+   "htf1D": 0,
+   "vol24": 8002883,
+   "sent": false
+  },
   {
    "t": 1798580468168,
    "sk": "2026-12-29 22:41",
@@ -3603,6 +3620,42 @@
      "dn": -0.0757825,
      "end": -0.0384404
     }
+   },
+   {
+    "t": 1798559255643,
+    "sk": "2026-12-29 16:47",
+    "type": "PALI",
+    "coin": "YB",
+    "px": 0.05698,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.00789751,
+     "dn": -0.0828361,
+     "end": -0.018954
+    }
+   },
+   {
+    "t": 1798559255643,
+    "sk": "2026-12-29 16:47",
+    "type": "PALI",
+    "coin": "MIRA",
+    "px": 0.02523,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0253666,
+     "dn": -0.00356718,
+     "end": 0.00237812
+    }
    }
   ],
   "sync": [
@@ -3633,6 +3686,20 @@
      "end": -0.00755549
     },
     "sim": null
+   },
+   {
+    "t": 1798488000000,
+    "sk": "2026-12-28 21:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "ZETA",
+    "px": 0.02122,
+    "d1": {
+     "fav": 0.037229,
+     "adv": 0.029689,
+     "end": 0.0273327
+    },
+    "sim": null
    }
   ],
   "summary": {
@@ -3642,7 +3709,7 @@
     "SL": 4
    },
    "alarms": {
-    "n": 45,
+    "n": 47,
     "TP": 4,
     "SL": 11
    }
