@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-30T00:15:25.388Z",
- "generatedSk": "2026-12-30 01:15",
+ "generated": "2026-12-30T00:30:25.183Z",
+ "generatedSk": "2026-12-30 01:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "IGN": 6,
   "PALI": 48,
+  "IGN": 6,
   "CT": 24,
   "CLEAN15": 10,
   "RUN": 5,
@@ -28,6 +28,31 @@
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798589708394,
+   "sk": "2026-12-30 01:15",
+   "type": "PALI",
+   "side": "L",
+   "coin": "POWR",
+   "px": 0.04099,
+   "score": 86,
+   "chg24": 3.667,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.0127071,
+   "d15": 0.0616264,
+   "baseLo": 0.03842,
+   "baseHi": 0.04013,
+   "volX": 47.8498,
+   "barX": 284.614,
+   "brk": 0.0236731,
+   "oiPct": 18.1471,
+   "taker": 0.531525,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798588800000,
    "sk": "2026-12-30 01:00",
@@ -2654,31 +2679,6 @@
     "12-28 03:00 IGNITE"
    ],
    "sent": true
-  },
-  {
-   "t": 1798416985641,
-   "sk": "2026-12-28 01:16",
-   "type": "PALI",
-   "side": "L",
-   "coin": "VTHO",
-   "px": 0.0004609,
-   "score": 97,
-   "chg24": 18.575,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0426845,
-   "d15": 0.231055,
-   "baseLo": 0.0003733,
-   "baseHi": 0.00039,
-   "volX": 220.575,
-   "barX": 1308.42,
-   "brk": 0.178974,
-   "oiPct": 83.2193,
-   "taker": 0.540194,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2811,24 +2811,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798416985641,
-    "sk": "2026-12-28 01:16",
-    "type": "PALI",
-    "coin": "VTHO",
-    "px": 0.0004609,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.00911261,
-     "dn": -0.137557,
-     "end": -0.131699
-    }
-   },
    {
     "t": 1798423255475,
     "sk": "2026-12-28 03:00",
@@ -3656,6 +3638,24 @@
      "dn": -0.00356718,
      "end": 0.00237812
     }
+   },
+   {
+    "t": 1798560305851,
+    "sk": "2026-12-29 17:05",
+    "type": "PALI",
+    "coin": "CETUS",
+    "px": 0.01657,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": -0.2
+    },
+    "after4h": {
+     "up": 0.237176,
+     "dn": -0.105009,
+     "end": -0.0766445
+    }
    }
   ],
   "sync": [
@@ -3711,7 +3711,7 @@
    "alarms": {
     "n": 47,
     "TP": 4,
-    "SL": 11
+    "SL": 10
    }
   }
  }
