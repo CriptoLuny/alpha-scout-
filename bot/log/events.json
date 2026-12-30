@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-30T02:30:26.069Z",
- "generatedSk": "2026-12-30 03:30",
+ "generated": "2026-12-30T03:45:24.592Z",
+ "generatedSk": "2026-12-30 04:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -21,7 +21,7 @@
  "counts": {
   "PALI": 49,
   "GASI": 1,
-  "CT": 23,
+  "CT": 22,
   "IGN": 6,
   "CLEAN15": 10,
   "RUN": 5,
@@ -2644,36 +2644,6 @@
    "htf1D": 0,
    "vol24": 14233351,
    "sent": false
-  },
-  {
-   "t": 1798426800000,
-   "sk": "2026-12-28 04:00",
-   "type": "CT",
-   "coin": "PLAY",
-   "phase": "GASI",
-   "from": "PAUSE",
-   "px": 0.00765,
-   "brkLvl": null,
-   "brkVolX": null,
-   "oi24Pct": -17.776,
-   "oi24UsdPct": -25.8819,
-   "oiPkPct": -17.8718,
-   "leg14d": 0.761749,
-   "l0": 0.005192,
-   "peak": 0.009147,
-   "retr": 0.378508,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-25 16:00 TREND",
-    "12-26 01:00 PAUSE",
-    "12-26 13:00 TREND",
-    "12-26 15:00 PAUSE",
-    "12-26 19:00 TREND",
-    "12-27 05:00 PAUSE",
-    "12-28 04:00 GASI"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
