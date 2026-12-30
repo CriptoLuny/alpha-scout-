@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-30T06:34:42.814Z",
- "generatedSk": "2026-12-30 07:34",
+ "generated": "2026-12-30T06:45:23.832Z",
+ "generatedSk": "2026-12-30 07:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -21,11 +21,11 @@
  "counts": {
   "PALI": 53,
   "RUN": 6,
+  "DMP": 10,
   "GASI": 1,
   "CT": 21,
   "IGN": 6,
-  "CLEAN15": 10,
-  "DMP": 8
+  "CLEAN15": 10
  },
  "events": [
   {
@@ -206,6 +206,40 @@
    "ad": true,
    "chase": "CHASE +38%",
    "shortPlan": null
+  },
+  {
+   "t": 1798603200000,
+   "sk": "2026-12-30 05:00",
+   "type": "DMP",
+   "coin": "SPX",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.2607,
+   "inv": 0.2815,
+   "riskPct": 7.97852,
+   "mom": "CCI DIV",
+   "momT": 1798459200000,
+   "flow": "CCI↓0",
+   "htf1D": 0,
+   "vol24": 3977918,
+   "sent": false
+  },
+  {
+   "t": 1798603200000,
+   "sk": "2026-12-30 05:00",
+   "type": "DMP",
+   "coin": "LIT",
+   "side": "S",
+   "tf": "4h",
+   "px": 2.1407,
+   "inv": 2.7346,
+   "riskPct": 27.7433,
+   "mom": "CCI DIV",
+   "momT": 1798459200000,
+   "flow": "sync DOWN",
+   "htf1D": -1,
+   "vol24": 69326349,
+   "sent": false
   },
   {
    "t": 1798597029071,
@@ -3787,6 +3821,34 @@
      "fav": 0.037229,
      "adv": 0.029689,
      "end": 0.0273327
+    },
+    "sim": null
+   },
+   {
+    "t": 1798516800000,
+    "sk": "2026-12-29 05:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "TRUMP",
+    "px": 0.7704,
+    "d1": {
+     "fav": 0.000908619,
+     "adv": 0.0343977,
+     "end": -0.0218069
+    },
+    "sim": null
+   },
+   {
+    "t": 1798516800000,
+    "sk": "2026-12-29 05:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "ICP",
+    "px": 1.441,
+    "d1": {
+     "fav": 0.00138793,
+     "adv": 0.0360861,
+     "end": -0.0312283
     },
     "sim": null
    }
