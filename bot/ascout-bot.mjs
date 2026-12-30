@@ -69,7 +69,7 @@ const GH = {
   hours: +(process.env.LOG_HOURS || 48),
 };
 const BOT_VER = '2.1';
-const BUILD = '29.12-4';      // changed with every push: in the start message and in /trade, so an update that did not land is seen at once
+const BUILD = '30.12-3';      // changed with every push: in the start message and in /trade, so an update that did not land is seen at once
 if (!Array.isArray(state.evLog)) state.evLog = [];
 if (!state.evSeen) state.evSeen = {};
 if (!state.ghLog) state.ghLog = { last: 0, ok: 0, err: '', n: 0 };
@@ -1313,7 +1313,7 @@ async function handle(text) {
     case '/scan': {
       await busy(); await send('⏳ Цел скен + CLEAN15 (неколку минути)...');
       const r = await job(async () => { await fullScan(); return cleanCycle(); });
-      return send(r.rows.length ? head(r) + '\n\n' + r.rows.map(card).join('\n\n') : head(r) + '\nНема A/B во моментов.');
+      return r.rows.length ? sendCards(head(r), r.rows) : send(head(r) + '\nНема A/B во моментов.');
     }
     case '/coin': {
       if (!coinArg) return send('Пример: /coin ARK');
@@ -1393,7 +1393,7 @@ async function handle(text) {
       if (!GRD) return send(guardText());
       const args = text.split(/\s+/).slice(1);
       if (/^auto$/i.test(args[0] || '')) { state.riskAuto = !/^off$/i.test(args[1] || ''); save(); args.length = 0; }
-      if (args.length) { const r = GRD.parseRisk(args); if (r.err) return send('⚠️ ' + r.err); state.risk = r; for (const m of Object.values(state.guard.pos)) delete m.riskR; save(); }
+      if (args.length) { const r = GRD.parseRisk(args, state.risk?.pct); if (r.err) return send('⚠️ ' + r.err); state.risk = r; for (const m of Object.values(state.guard.pos)) delete m.riskR; save(); }
       const R = GRD.oneR(state.risk);
       return send(R ? `📏 Сметка ${state.risk.bal} USDT · ризик ${state.risk.pct}% → <b>1R = ${usd(R)}</b>\n${state.riskAuto !== false && grdOn() ? 'Секој ден во 09:00 сам ја читам сметката. За рачно: /risk auto off' : 'Сметката ја менуваш рачно. За автоматски секој ден: /risk auto on'}` : '📏 1R не е поставен. Пример: /risk 64 2');
     }
@@ -1659,6 +1659,7 @@ function altText(a, side) {                    // 🔴 plan: what to do instead
   const os = side === 'L' ? 'S' : 'L', o = a.other, out = [];
   if (o) out.push(`🔄 <b>${sideTxt(o.side).toUpperCase()} ${o.limit ? `на LIMIT ${code(o.p.entry)}</b> (${esc(o.p.zone)})` : `сега, околу ${code(o.p.entry)}</b> ${o.grade === 'GO' ? '🟢' : '🟡'}`}\n${planLines(o.p)}`);
   if (a.wait) out.push(waitLine(a.wait, side)); if (a.otherWait) out.push(waitLine(a.otherWait, os));
+  if (a.far) out.push(`🚫 <b>${sideTxt(side).toUpperCase()} нема.</b> Првото силно ниво за пробив е ${fp(a.far.trig)}, ${(a.far.away * 100).toFixed(0)}% ${side === 'L' ? 'над' : 'под'} цената. Предалеку е${a.far.tf ? ` за план на ${a.far.tf}` : ''}, не го чекам.`);
   return '💡 <b>ШТО ДА ПРАВИШ</b>\n' + (out.length ? out.join('\n\n') + (a.wait || a.otherWait ? (state.watchOff ? '\n(⏳ не е нарачка: кога ќе се исполни условот, побарај нов /plan)' : `\n👁 <b>Ова го чекам јас</b> ${WATCH_H} часа и ќе ти јавам. Листа: /watch`) : '') : 'Прескокни го засега: ни лонг ни шорт немаат добар влез.');
 }
 function planText(r, have = 0, side = 'L', own = null) {   // have = the size already open, USDT · own = riskOf() of that position
@@ -1864,6 +1865,13 @@ async function sendKb(text, kb, chat = state.chatId) {
   if (!kb) return send(text, chat);
   return tg('sendMessage', { chat_id: chat, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: kb } });
 }
+// CLEAN15 cards with one 📐 button per coin under the message (asked 30.12): the same as typing /plan COIN side. Telegram: 4096 characters a message, 64 bytes a button.
+const planBtn = x => ({ text: `📐 План ${x.coin} ${sideTxt(x.side)}`, callback_data: `pt:${x.side}_all_${x.coin}` });
+async function sendCards(top, rows) {
+  const kb = z => { const b = PLN ? z.map(planBtn).filter(b => Buffer.byteLength(b.callback_data) <= 64) : []; return b.length ? b.map(x => [x]) : null; }, all = top + '\n\n' + rows.map(card).join('\n\n');
+  if (all.length < 3900 && rows.length <= 8) return sendKb(all, kb(rows));
+  await send(top); for (const x of rows) await sendKb(card(x), kb([x]));
+}
 // a strong CLEAN15 comes with its own entry, SL and TP and one button. The order still needs his ✅.
 async function c15Plan(x) {
   if (!trdOn() || state.tradeOn !== true) return; const d = x.side === 'L' ? 1 : -1, [t1, t2] = x.tpN, R = GRD.oneR(state.risk), f = TRD.filtersOf(await symOf(x.coin)), risk = (x.entryN - x.slN) * d; if (!(R > 0) || !f || !(risk > 0) || !(t1 > 0)) return;
@@ -1909,7 +1917,7 @@ async function onTap(q) {
   if (!owner) return ans();
   const [k, n] = String(q.data || '').split(':'), x = state.tickets[n], noKb = () => tg('editMessageReplyMarkup', { chat_id: m.chat.id, message_id: m.message_id, reply_markup: { inline_keyboard: [] } });
   if (k === 'tr') { await ans(); await noKb(); return n === 'show' ? sendKb(tradeText(), tradePanel()) : tradeSwitch(n === 'on'); }
-  if (k === 'pt') { const [sd, t, ...cc] = String(n).split('_'); await ans('План на ' + t); return ['L', 'S'].includes(sd) && PLN?.TF?.[t] && cc.length ? planSend(cc.join('_'), sd, t) : null; }
+  if (k === 'pt') { const [sd, t, ...cc] = String(n).split('_'); const all = t === 'all'; await ans(all ? 'Го правам планот' : 'План на ' + t); return ['L', 'S'].includes(sd) && PLN && (all || PLN.TF?.[t]) && cc.length ? planSend(cc.join('_'), sd, all ? '' : t) : null; }
   if (k === 'pr') { await ans(); await noKb(); return protSwitch(n === 'on'); }
   if (k === 'cut') {
     if (!x || x.k !== 'cut' || Date.now() - x.t > x.ttl) { delete state.tickets[n]; save(); await ans('Веќе искористено или истечено. Погледни на Binance'); return noKb(); }
@@ -2042,7 +2050,7 @@ async function schedLoop() {
         evClean(r.rows, new Set(out)); save();
         publishLog().catch(e => log('gh', e.message));
         if (silent) continue;
-        if (out.length) await send(head(r) + '\n\n' + out.map(card).join('\n\n'));
+        if (out.length) await sendCards(head(r), out);
         for (const x of out) if (!weakC15(x) && x.slN > 0) await c15Plan(x).catch(e => log('c15plan', e.message));
         if (state.near && r.near9?.length) {
           const now = Date.now(), nn = r.near9.filter(z => {

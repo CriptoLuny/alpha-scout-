@@ -15,10 +15,11 @@ export function sizeFor(entry, sl, oneR) {
   return { qty, usdt: qty * e, small: qty * e < MIN_USDT };
 }
 export const oneR = risk => risk && risk.bal > 0 && risk.pct > 0 ? risk.bal * risk.pct / 100 : 0;
-export function parseRisk(args) {          // "64 2" | "64,5 2%"  -> { bal, pct }
+export function parseRisk(args, cur = 1) {      // no % typed: the one already set stays (30.12: "/risk 100" doubled 1R without a word)
+          // "64 2" | "64,5 2%"  -> { bal, pct }
   const a = args.map(x => +String(x).replace('%', '').replace(',', '.'));
   if (a.length < 1 || !(a[0] > 0)) return { err: 'Пример: /risk 64 2 (сметка во USDT, % ризик)' };
-  const pct = a.length > 1 ? a[1] : 2;
+  const pct = a.length > 1 ? a[1] : cur > 0 ? cur : 1;
   if (!(pct > 0) || pct > 5) return { err: 'Ризикот по трејд мора да е меѓу 0 и 5%.' };
   return { bal: a[0], pct };
 }

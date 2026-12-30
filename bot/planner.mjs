@@ -127,12 +127,15 @@ export function turnPlan({ kb, tf, px, tick = 0, R = 0 }) {
 
 // ---------- "not now" is half an answer: what would make it a trade ----------
 // The same side after a 1h close beyond the wall in front of the price. A condition to wait for, never an order: the bot has no stop entries.
+// FAR = how far the condition may be from the price, by the timeframe of the plan. Without it: CLO 30.12, a 15m long at 0.0686 told to wait for 0.0936, +36%, at 0.618 of the
+// whole fall. After a pump the 1h ATR is so big that 6 of them reach anything. Such a level is said, but it is no plan and nobody waits for it. Hand-set.
+export const FAR = { '5m': 0.04, '15m': 0.08, '30m': 0.1, '1h': 0.15, '4h': 0.25 };
 export function breakPlan(x) {
   const { side, px, tick = 0, R = 0 } = x, k15 = x.tf && x.kb ? x.kb : x.k15; if (!(k15?.length >= 40) || !(px > 0)) return null;
   const L = side === 'L', d = L ? 1 : -1, lv = levels(x), a = atr(k15), reach = 6 * atr(x.k1h?.length > 15 ? x.k1h : k15), far = z => L ? z.hi : z.lo;
   for (const z of lv.filter(z => z.w >= STRONG && (far(z) - px) * d > 0.3 * a && (far(z) - px) * d <= reach).sort((p, q) => (far(p) - far(q)) * d).slice(0, 3)) {
     const trig = roundTick(far(z), tick), b = build({ side, entry: roundTick(far(z) + d * 0.25 * a, tick), lv, k15, tick, R });
-    if (b && b.r1 >= MIN_R1 && (b.entry - trig) * d >= 0 && (trig - b.sl) * d > 0) return { ...b, trig, zone: z.tags.join(' + ') };
+    if (b && b.r1 >= MIN_R1 && (b.entry - trig) * d >= 0 && (trig - b.sl) * d > 0) return { ...b, trig, zone: z.tags.join(' + '), away: (trig - px) * d / px, far: (trig - px) * d / px > (FAR[x.tf] || FAR['1h']) };
   }
   return null;
 }
@@ -143,7 +146,8 @@ export function suggest(asked, x, o) {
   const p = r && (r.better || (!hot && (r.grade === 'GO' || r.grade === 'OK') ? r.now : null));
   const other = p ? { side: o.side, p, limit: p === r.better, grade: p === r.better ? 'LIMIT' : r.grade, r } : null;
   const pump = z => !!z?.ctx.some(c => c.pump);
-  return { other, wait: pump(asked) ? null : breakPlan(x), otherWait: other || pump(r) ? null : breakPlan(o) };
+  const w = pump(asked) ? null : breakPlan(x), ow = other || pump(r) ? null : breakPlan(o), near = b => b && !b.far ? b : null;
+  return { other, wait: near(w), otherWait: near(ow), far: w?.far ? { trig: w.trig, away: w.away, tf: x.tf || '' } : null };
 }
 
 // ---------- forward test of the proposals ----------
