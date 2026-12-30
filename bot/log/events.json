@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-30T00:30:25.183Z",
- "generatedSk": "2026-12-30 01:30",
+ "generated": "2026-12-30T01:15:26.719Z",
+ "generatedSk": "2026-12-30 02:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 25,
   "PALI": 48,
   "IGN": 6,
-  "CT": 24,
   "CLEAN15": 10,
   "RUN": 5,
   "DMP": 9,
   "GASI": 1
  },
  "events": [
+  {
+   "t": 1798592400000,
+   "sk": "2026-12-30 02:00",
+   "type": "CT",
+   "coin": "BARD",
+   "phase": "IGNITE",
+   "from": "NONE",
+   "px": 0.10471,
+   "brkLvl": 0.10106,
+   "brkVolX": 3.46492,
+   "oi24Pct": 3.2425,
+   "oi24UsdPct": 17.129,
+   "oiPkPct": null,
+   "leg14d": 0.40252,
+   "l0": 0.0754,
+   "peak": 0.10575,
+   "retr": 0.0342669,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-20 09:00 PAUSE",
+    "12-21 14:00 PULLBACK",
+    "12-23 00:00 PAUSE",
+    "12-23 03:00 PULLBACK",
+    "12-23 22:00 PAUSE",
+    "12-28 14:00 TREND",
+    "12-30 02:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798589708394,
    "sk": "2026-12-30 01:15",
@@ -3656,6 +3686,24 @@
      "dn": -0.105009,
      "end": -0.0766445
     }
+   },
+   {
+    "t": 1798563035619,
+    "sk": "2026-12-29 17:50",
+    "type": "PALI",
+    "coin": "HAEDAL",
+    "px": 0.01591,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0540541,
+     "dn": -0.0565682,
+     "end": -0.00942803
+    }
    }
   ],
   "sync": [
@@ -3709,7 +3757,7 @@
     "SL": 4
    },
    "alarms": {
-    "n": 47,
+    "n": 48,
     "TP": 4,
     "SL": 10
    }
