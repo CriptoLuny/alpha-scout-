@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-29T23:00:23.706Z",
- "generatedSk": "2026-12-30 00:00",
+ "generated": "2026-12-30T00:00:28.882Z",
+ "generatedSk": "2026-12-30 01:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,10 +20,10 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "PALI": 48,
-  "CT": 25,
+  "CT": 24,
   "CLEAN15": 10,
   "RUN": 5,
-  "DMP": 12,
+  "DMP": 9,
   "IGN": 5,
   "GASI": 1
  },
@@ -2662,86 +2662,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798416000000,
-   "sk": "2026-12-28 01:00",
-   "type": "CT",
-   "coin": "ANDD",
-   "phase": "IGNITE",
-   "from": "BASE",
-   "px": 3.517,
-   "brkLvl": 3.495,
-   "brkVolX": 14.7747,
-   "oi24Pct": -2.19179,
-   "oi24UsdPct": -1.06227,
-   "oiPkPct": 2431.73,
-   "leg14d": 0.139457,
-   "l0": 6.303,
-   "peak": 7.182,
-   "retr": 4.16951,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-13 05:00 BASE",
-    "12-17 17:00 BASE",
-    "12-20 23:00 BASE",
-    "12-22 09:00 BASE",
-    "12-25 19:00 BASE",
-    "12-28 01:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1798416000000,
-   "sk": "2026-12-28 01:00",
-   "type": "DMP",
-   "coin": "ERA",
-   "side": "S",
-   "tf": "4h",
-   "px": 0.04674,
-   "inv": 0.05055,
-   "riskPct": 8.15148,
-   "mom": "Mom DIV",
-   "momT": 1798272000000,
-   "flow": "CCI↓0",
-   "htf1D": 0,
-   "vol24": 4007055,
-   "sent": false
-  },
-  {
-   "t": 1798416000000,
-   "sk": "2026-12-28 01:00",
-   "type": "DMP",
-   "coin": "PONS",
-   "side": "S",
-   "tf": "1D",
-   "px": 0.1212,
-   "inv": 0.1716,
-   "riskPct": 41.5842,
-   "mom": "CCI DIV",
-   "momT": 1798070400000,
-   "flow": "sync DOWN",
-   "htf1D": null,
-   "vol24": 9909694,
-   "sent": false
-  },
-  {
-   "t": 1798416000000,
-   "sk": "2026-12-28 01:00",
-   "type": "DMP",
-   "coin": "CRV",
-   "side": "S",
-   "tf": "4h",
-   "px": 0.1334,
-   "inv": 0.1438,
-   "riskPct": 7.7961,
-   "mom": "CCI DIV",
-   "momT": 1798358400000,
-   "flow": "sync DOWN",
-   "htf1D": 0,
-   "vol24": 8586844,
-   "sent": false
   }
  ],
  "outcomes": {
@@ -3629,51 +3549,63 @@
      "dn": -0.0763616,
      "end": -0.0673779
     }
+   },
+   {
+    "t": 1798555685617,
+    "sk": "2026-12-29 15:48",
+    "type": "PALI",
+    "coin": "FHE",
+    "px": 0.02241,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.122713,
+     "dn": -0.0597947,
+     "end": -0.0339134
+    }
+   },
+   {
+    "t": 1798557365606,
+    "sk": "2026-12-29 16:16",
+    "type": "PALI",
+    "coin": "PLAY",
+    "px": 0.010706,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.269662,
+     "dn": -0.0557631,
+     "end": 0.0589389
+    }
+   },
+   {
+    "t": 1798558835623,
+    "sk": "2026-12-29 16:40",
+    "type": "PALI",
+    "coin": "METIS",
+    "px": 1.821,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": -0.11
+    },
+    "after4h": {
+     "up": 0.0395387,
+     "dn": -0.0757825,
+     "end": -0.0384404
+    }
    }
   ],
   "sync": [
-   {
-    "t": 1798416000000,
-    "sk": "2026-12-28 01:00",
-    "type": "DMP",
-    "tf": "4h",
-    "coin": "ERA",
-    "px": 0.04674,
-    "d1": {
-     "fav": 0.0397946,
-     "adv": 0.0596919,
-     "end": -0.0543432
-    },
-    "sim": null
-   },
-   {
-    "t": 1798416000000,
-    "sk": "2026-12-28 01:00",
-    "type": "DMP",
-    "tf": "1D",
-    "coin": "PONS",
-    "px": 0.1212,
-    "d1": {
-     "fav": 0.0825083,
-     "adv": 0.00165017,
-     "end": 0.0305281
-    },
-    "sim": null
-   },
-   {
-    "t": 1798416000000,
-    "sk": "2026-12-28 01:00",
-    "type": "DMP",
-    "tf": "4h",
-    "coin": "CRV",
-    "px": 0.1334,
-    "d1": {
-     "fav": 0.0502249,
-     "adv": 0.00374813,
-     "end": 0.0172414
-    },
-    "sim": null
-   },
    {
     "t": 1798430400000,
     "sk": "2026-12-28 05:00",
@@ -3710,7 +3642,7 @@
     "SL": 4
    },
    "alarms": {
-    "n": 42,
+    "n": 45,
     "TP": 4,
     "SL": 11
    }
