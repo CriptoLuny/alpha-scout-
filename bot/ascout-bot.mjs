@@ -69,6 +69,7 @@ const GH = {
   hours: +(process.env.LOG_HOURS || 48),
 };
 const BOT_VER = '2.1';
+const BUILD = '29.12-4';      // changed with every push: in the start message and in /trade, so an update that did not land is seen at once
 if (!Array.isArray(state.evLog)) state.evLog = [];
 if (!state.evSeen) state.evSeen = {};
 if (!state.ghLog) state.ghLog = { last: 0, ok: 0, err: '', n: 0 };
@@ -1963,10 +1964,17 @@ async function onTap(q) {
     } finally { tapBusy = false; }
   }
 }
+// Too many requests from this IP (29.12, 20:00: scan + study + restart in one minute). The limit is per minute, and asking on turns it into a ban, so: quiet until the
+// next minute. The stops are on Binance and do not need the bot, so it is said only when it lasts (sooner when the SL is not placed yet).
+const rateWait = (e, now = Date.now()) => { const m = String(e?.message || ''), ban = +(m.match(/banned until (\d{13})/)?.[1] || 0); if (ban > now) return ban + 2e3;
+  return e?.code === -1003 || e?.code === 429 || e?.code === 418 || /Too many requests|Binance (429|418)\b/.test(m) ? (Math.floor(now / 60e3) + 1) * 60e3 + 2e3 : 0; };
+let rlUntil = 0;
 async function tradeLoop() {
-  for (;;) { await sleep(trdOn() && trdActive().length ? 3000 : 5000); if (!trdOn() || !TK.live) continue;
-    for (const t of trdActive()) { if (tapBusy) break; const ev = []; try { await TRD.step(tapi(), t, Date.now(), ev); t.errN = 0; }
-      catch (e) { t.errN = (t.errN || 0) + 1; log('trade', t.c, e.message); if (t.errN === (t.st === 'ADOPT' ? 3 : 5)) ev.push(`🚨 <b>${esc(t.c)}</b>: не можам да ја следам нарачката (${esc(e.message)}). Провери стоп и позиција на Binance.`); }
+  for (;;) { await sleep(trdOn() && trdActive().length ? 3000 : 5000); if (!trdOn() || !TK.live || Date.now() < rlUntil) continue;
+    for (const t of trdActive()) { if (tapBusy || Date.now() < rlUntil) break; const ev = []; try { await TRD.step(tapi(), t, Date.now(), ev); t.errN = 0; if (t.rlSaid) ev.push(`✅ <b>${esc(t.c)}</b>: Binance пак одговара, ја следам.`); delete t.rlT; delete t.rlSaid; }
+      catch (e) { const w = rateWait(e); if (w) { rlUntil = w; log('limit', t.c, e.message); t.rlT ||= Date.now(); const bare = t.st === 'ADOPT' || (t.st !== 'OPEN' && !t.pre);
+          if (!t.rlSaid && Date.now() - t.rlT > (bare ? 60e3 : 180e3)) { t.rlSaid = true; save(); await send(bare ? `🚨 <b>${esc(t.c)}</b>: Binance ме ограничи (премногу барања), а SL уште не е потврден. <b>Провери го на Binance.</b>` : `⏳ <b>${esc(t.c)}</b>: Binance ме ограничи (премногу барања) веќе 3 минути. <b>Твојот SL е на Binance и работи.</b> Продолжувам сам.`); } break; }
+        t.errN = (t.errN || 0) + 1; log('trade', t.c, e.message); if (t.errN === (t.st === 'ADOPT' ? 3 : 5)) ev.push(`🚨 <b>${esc(t.c)}</b>: не можам да ја следам нарачката (${esc(e.message)}). Провери стоп и позиција на Binance.`); }
       if (t.st === 'DONE' && t.out === 'CLOSED' && t.as == null) { t.as = GRD.setAside(t.pnl, t.R); if (t.as) { state.pot = (state.pot || 0) + t.as; ev[ev.length - 1] += `\n💰 ${usd(t.as)} (10%) за Earn. Собрано овој месец: ${usd(state.pot)}`; } }
       const hi = t.hello; if (hi) delete t.hello; save(); if (hi) await protHello(t).catch(e => log('hello', e.message)); for (const z of ev) await send(z); } }
 }
@@ -1974,7 +1982,7 @@ function tradeText() {
   if (!TRD) return '📝 Нарачки: исклучени, фали trader.mjs (' + esc(TRD_ERR) + ')';
   if (!trdOn()) return '📝 Нарачки: нема клуч. TRADE_KEY се внесува на серверот со setup.sh.';
   const done = state.trades.filter(t => t.out === 'CLOSED'), R = done.reduce((s, t) => s + t.pnl / t.R, 0), nm = { ADOPT: 'ставам SL/TP', SENDING: 'се проверува', WAIT: 'чека влез', OPEN: 'отворена' };
-  return `📝 <b>НАРАЧКИ</b> ${state.tradeOn === true ? '🟢 АКТИВНИ' : '⏹ ИСКЛУЧЕНИ'} · ${TK.live ? '🔴 ВИСТИНСКИ' : '🧪 ПРОБА'}\nЛимити: 1R по трејд · ${TRD.MAX_POS} позиции · −${TRD.DAY_LOSS_R}R на ден\n${TK.live ? `🛡 Авто за рачни позиции: ${state.protect === 'full' ? 'ON (1R + SL + TP)' : state.protect ? 'само SL + TP' : 'OFF'}\n` : ''}` +
+  return `📝 <b>НАРАЧКИ</b> · код ${BUILD}\n${state.tradeOn === true ? '🟢 АКТИВНИ' : '⏹ ИСКЛУЧЕНИ'} · ${TK.live ? '🔴 ВИСТИНСКИ' : '🧪 ПРОБА'}\nЛимити: 1R по трејд · ${TRD.MAX_POS} позиции · −${TRD.DAY_LOSS_R}R на ден\n${TK.live ? `🛡 Авто за рачни позиции: ${state.protect === 'full' ? 'ON (1R + SL + TP)' : state.protect ? 'само SL + TP' : 'OFF'}\n` : ''}` +
     (trdActive().map(t => `• <b>${esc(t.c)}</b> ${sideTxt(t.side)} ${t.e} · ${nm[t.st]} · SL ${t.cur || t.sl}${t.rung ? ` · 🪜 ${t.rung}` : ''}`).join('\n') || 'Нема активни.') +
     (done.length ? `\n\nЗавршени ${done.length}/30 · добивка ${(done.filter(t => t.pnl > 0).length / done.length * 100).toFixed(0)}% · вкупно ${R >= 0 ? '+' : ''}${R.toFixed(1)}R` : '') + (state.pot > 0 ? `\n💰 За Earn овој месец: ${usd(state.pot)}` : '');
 }
@@ -2054,7 +2062,7 @@ async function schedLoop() {
 // ---------- MAIN ----------
 log('aSCOUT bot starting, chat', state.chatId || '(waiting /start)');
 pollLoop();
-job(fullScan).then(() => send(`🟢 αSCOUT бот v${BOT_VER} стартуван · ${esc(state.lastFull.ver)} ${esc(state.lastFull.code)} · ${esc(state.lastFull.build)}\n` + logStatus())).then(() => publishLog(true)).catch(onError);
+job(fullScan).then(() => send(`🟢 αSCOUT бот v${BOT_VER} (код ${BUILD}) стартуван · ${esc(state.lastFull.ver)} ${esc(state.lastFull.code)} · ${esc(state.lastFull.build)}\n` + logStatus())).then(() => publishLog(true)).catch(onError);
 schedLoop();
 setInterval(() => { alarmPoll().catch(() => {}); }, 20000);
 ctLoop();

@@ -90,9 +90,10 @@ export function reportStairs(ev, info) {
   return L.join('\n');
 }
 const F = 'https://fapi.binance.com/fapi/v1'; let used = 0;
-async function get(p) { for (let n = 0; n < 4; n++) { try { const r = await fetch(F + p, { signal: AbortSignal.timeout(20000) }); used = +(r.headers.get('x-mbx-used-weight-1m') || 0);
+async function get(p) { for (let n = 0; n < 4; n++) { const q = Date.now() % 900e3; if (q < 240e3) await sleep(241e3 - q); try {      // the first 4 min of every quarter belong to the scan
+  const r = await fetch(F + p, { signal: AbortSignal.timeout(20000) }); used = +(r.headers.get('x-mbx-used-weight-1m') || 0);
   if (r.status === 418) throw Object.assign(new Error('Binance: блокирано, прекинувам'), { stop: true }); if (r.status === 429) { await sleep(90e3); continue; }
-  if (used > 1000) await sleep(61e3 - Date.now() % 60e3); if (r.ok) return await r.json(); } catch (e) { if (e.stop) throw e; } await sleep(5000); } return null; }      // the bot shares this IP: never above ~40% of the limit
+  if (used > 400) await sleep(61e3 - Date.now() % 60e3); if (r.ok) return await r.json(); } catch (e) { if (e.stop) throw e; } await sleep(5000); } return null; }      // the bot shares this IP: stops for the minute once everybody together used 400 of 2400
 async function klines(sym, days, tf = '15m', Q = Q15, vol = false) { const now = Math.floor(Date.now() / Q) * Q, out = []; for (let t = now - days * 24 * H; t < now; ) { const a = await get(`/klines?symbol=${encodeURIComponent(sym)}&interval=${tf}&startTime=${t}&limit=1500`); if (!Array.isArray(a)) return out; if (!a.length) break; for (const b of a) if (+b[0] < now) out.push(vol ? [+b[0], +b[1], +b[2], +b[3], +b[4], +b[7]] : [+b[0], +b[1], +b[2], +b[3], +b[4]]); t = +a.at(-1)[0] + Q; await sleep(700); if (a.length < 1500 && t >= now) break; } return out; }
 async function tell(text) { try { const env = fs.readFileSync('/opt/ascout/.env', 'utf8'), tok = env.match(/^BOT_TOKEN=(.+)$/m)?.[1]?.trim(), chat = JSON.parse(fs.readFileSync('/opt/ascout/state.json', 'utf8')).chatId || env.match(/^CHAT_ID=(.+)$/m)?.[1]?.trim(); if (!tok || !chat) return;
   for (let i = 0; i < text.length; i += 3800) await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: text.slice(i, i + 3800) }), signal: AbortSignal.timeout(20000) }); } catch { console.log('Telegram: не се прати, резултатот е во /tmp/lab.txt'); } }
@@ -101,9 +102,9 @@ async function main() {
   const vol = Object.fromEntries(tick.map(t => [t.symbol, +t.quoteVolume])), all = info.symbols.filter(s => s.status === 'TRADING' && s.contractType === 'PERPETUAL' && s.quoteAsset === 'USDT' && (s.underlyingType || 'COIN') === 'COIN').map(s => s.symbol).sort((a, b) => (vol[b] || 0) - (vol[a] || 0)), hash = z => [...z].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7),
     S = step ? [...all].sort((a, b) => hash(a) - hash(b)).slice(0, max) : all.slice(0, max);      // stairs: any 200 coins. The loudest of today are the ones that have just pumped, and would flatter the rule
   fs.writeFileSync('/tmp/lab.txt', ''); const out = async t => { fs.appendFileSync('/tmp/lab.txt', t + '\n\n'); console.log(t); await tell(t); };
-  if (step) { await tell(`🪜 Проверка на скалилата почна: ${S.length} коини, ${days} дена. Околу ${Math.ceil(S.length * 12 * 1.2 / 60)} мин.`); const e = []; let q = 0;
+  if (step) { await tell(`🪜 Проверка на скалилата почна: ${S.length} коини, ${days} дена. Околу ${Math.ceil(S.length * 12 / 22)} мин.`); const e = []; let q = 0;
     for (const s of S) { const k = await klines(s, days, '15m', Q15, true); if (k.length > 1000) { for (const x of stairs(s, k)) e.push(x); q++; } } await out(reportStairs(e, `${q} коини · ${days} дена · ${e.length} влеза`)); return tell('🪜 Готово. Прати ја пораката на Claude.'); }
-  await tell(`🔬 Проверката почна: ${S.length} коини, ${days} дена. Трае околу ${Math.ceil((S.length * Math.ceil(days * 96 / 1500) * 1.2 + Math.min(100, S.length) * 9 * 1.2 + all.length * 0.7) / 60)} мин. Ботот работи нормално.`);
+  await tell(`🔬 Проверката почна: ${S.length} коини, ${days} дена. Трае околу ${Math.ceil((S.length * Math.ceil(days * 96 / 1500) * 1.2 + Math.min(100, S.length) * 9 * 1.2 + all.length * 0.7) * 2.3 / 60)} мин. Ботот работи нормално.`);
   const ev = []; let bars = 0, n = 0; for (const s of S) { const k = await klines(s, days); if (k.length > 1000) { for (const e of scan(s, k)) ev.push(e); bars += k.length; n++; } if (n % 20 === 0) console.log(n, s, ev.length, 'weight', used); }
   await out(report(ev, `${n} коини · ${days} дена · ${ev.length} трејда`));
   const e5 = []; n = 0; for (const s of S.slice(0, 100)) { const k = await klines(s, Math.min(45, days), '5m', Q5); if (k.length > 3000) { for (const e of scan(s, k, Math.random, T5, Q5)) e5.push(e); n++; } }
