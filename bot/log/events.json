@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-30T06:00:25.861Z",
- "generatedSk": "2026-12-30 07:00",
+ "generated": "2026-12-30T06:15:26.273Z",
+ "generatedSk": "2026-12-30 07:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -28,6 +28,31 @@
   "DMP": 8
  },
  "events": [
+  {
+   "t": 1798610889514,
+   "sk": "2026-12-30 07:08",
+   "type": "PALI",
+   "side": "L",
+   "coin": "MYX",
+   "px": 0.03092,
+   "score": 77,
+   "chg24": 15.936,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0262661,
+   "d15": 0.0122984,
+   "baseLo": 0.02566,
+   "baseHi": 0.02799,
+   "volX": 28.4323,
+   "barX": 72.7512,
+   "brk": 0.0628796,
+   "oiPct": 9.23091,
+   "taker": 0.464181,
+   "obv": false,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798609629082,
    "sk": "2026-12-30 06:47",
@@ -2703,31 +2728,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798437745482,
-   "sk": "2026-12-28 07:02",
-   "type": "PALI",
-   "side": "L",
-   "coin": "TRUST",
-   "px": 0.09484,
-   "score": 76,
-   "chg24": 15.941,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0400739,
-   "d15": 0.162623,
-   "baseLo": 0.08072,
-   "baseHi": 0.08446,
-   "volX": 43.4198,
-   "barX": 254.158,
-   "brk": 0.0866682,
-   "oiPct": 3.34502,
-   "taker": 0.48647,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -2860,24 +2860,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798437745482,
-    "sk": "2026-12-28 07:02",
-    "type": "PALI",
-    "coin": "TRUST",
-    "px": 0.09484,
-    "sim": {
-     "v": "P",
-     "res": "SL",
-     "tp2hit": false,
-     "R": -1
-    },
-    "after4h": {
-     "up": 0.0623155,
-     "dn": -0.193167,
-     "end": -0.0288908
-    }
-   },
    {
     "t": 1798438795474,
     "sk": "2026-12-28 07:19",
@@ -3834,9 +3816,9 @@
     "SL": 4
    },
    "alarms": {
-    "n": 52,
+    "n": 51,
     "TP": 3,
-    "SL": 10
+    "SL": 9
    }
   }
  }
