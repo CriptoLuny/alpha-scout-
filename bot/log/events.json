@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-31T06:45:23.969Z",
- "generatedSk": "2026-12-31 07:45",
+ "generated": "2026-12-31T07:15:25.223Z",
+ "generatedSk": "2026-12-31 08:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 62,
+  "CT": 28,
+  "PALI": 61,
   "RUN": 3,
-  "CT": 27,
   "CLEAN15": 11,
   "IGN": 15,
   "DMP": 9,
   "GASI": 2
  },
  "events": [
+  {
+   "t": 1798700400000,
+   "sk": "2026-12-31 08:00",
+   "type": "CT",
+   "coin": "ZKP",
+   "phase": "IGNITE",
+   "from": "BASE",
+   "px": 0.02552,
+   "brkLvl": 0.02336,
+   "brkVolX": 81.2784,
+   "oi24Pct": 24.6589,
+   "oi24UsdPct": 42.609,
+   "oiPkPct": null,
+   "leg14d": 0.298939,
+   "l0": 0.02074,
+   "peak": 0.02694,
+   "retr": 0.229032,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-04 17:00 BASE",
+    "12-07 02:00 BASE",
+    "12-08 16:00 BASE",
+    "12-14 08:00 IGNITE",
+    "12-14 11:00 BASE",
+    "12-16 10:00 BASE",
+    "12-31 08:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798699202859,
    "sk": "2026-12-31 07:40",
@@ -3248,31 +3278,6 @@
    "htf1D": 0,
    "vol24": 25885155,
    "sent": false
-  },
-  {
-   "t": 1798528076004,
-   "sk": "2026-12-29 08:07",
-   "type": "PALI",
-   "side": "L",
-   "coin": "ROBO",
-   "px": 0.002812,
-   "score": 71,
-   "chg24": 14.588,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.025225,
-   "d15": 0.0262582,
-   "baseLo": 0.002391,
-   "baseHi": 0.002663,
-   "volX": 42.5928,
-   "barX": 93.5264,
-   "brk": 0.0296658,
-   "oiPct": 5.12257,
-   "taker": 0.514006,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3377,24 +3382,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798528076004,
-    "sk": "2026-12-29 08:07",
-    "type": "PALI",
-    "coin": "ROBO",
-    "px": 0.002812,
-    "sim": {
-     "v": "P",
-     "res": "NONE",
-     "tp2hit": false,
-     "R": 1.34
-    },
-    "after4h": {
-     "up": 0.00533428,
-     "dn": -0.0921053,
-     "end": -0.0825036
-    }
-   },
    {
     "t": 1798532276003,
     "sk": "2026-12-29 09:17",
@@ -4505,7 +4492,7 @@
     "SL": 2
    },
    "alarms": {
-    "n": 52,
+    "n": 51,
     "TP": 2,
     "SL": 6
    }
