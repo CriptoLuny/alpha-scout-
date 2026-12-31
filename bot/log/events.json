@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-31T03:15:23.866Z",
- "generatedSk": "2026-12-31 04:15",
+ "generated": "2026-12-31T04:00:24.040Z",
+ "generatedSk": "2026-12-31 05:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,49 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CT": 27,
+  "CLEAN15": 10,
+  "CT": 26,
   "PALI": 60,
   "GASI": 2,
-  "IGN": 13,
-  "CLEAN15": 9,
+  "IGN": 11,
   "RUN": 3,
   "DMP": 8
  },
  "events": [
+  {
+   "t": 1798689600000,
+   "sk": "2026-12-31 05:00",
+   "type": "CLEAN15",
+   "coin": "ARX",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.20670",
+   "et": "MKT",
+   "sl": "0.20483",
+   "slAtr": 0.726027,
+   "tp1": "0.20930",
+   "rr": 1.38696,
+   "tp2": "0.21150",
+   "lev": 20,
+   "trend": "UP",
+   "votes": 3,
+   "loc": "AT-R",
+   "score": 9,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.00%)",
+    "TP1 1.4R делумно → TP2 2.6R",
+    "1D фитил против"
+   ],
+   "why": [
+    "лонг во отпор · LOC15 AT-R 0.20690 swingH",
+    "EXT↑ MOMz +4.18 · не брзај"
+   ],
+   "sent": true
+  },
   {
    "t": 1798686000000,
    "sk": "2026-12-31 04:00",
@@ -3045,70 +3079,6 @@
    "ad": true,
    "chase": "CHASE +22%",
    "shortPlan": null
-  },
-  {
-   "t": 1798516800000,
-   "sk": "2026-12-29 05:00",
-   "type": "CT",
-   "coin": "CLO",
-   "phase": "IGNITE",
-   "from": "NEWBASE",
-   "px": 0.04734,
-   "brkLvl": 0.04483,
-   "brkVolX": 18.8637,
-   "oi24Pct": -0.450926,
-   "oi24UsdPct": 9.57826,
-   "oiPkPct": -40.7792,
-   "leg14d": 1.50765,
-   "l0": 0.02876,
-   "peak": 0.07212,
-   "retr": 0.571494,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-17 09:00 GASI",
-    "12-17 12:00 PAUSE",
-    "12-17 14:00 PULLBACK",
-    "12-20 05:00 NEWBASE",
-    "12-21 06:00 PULLBACK",
-    "12-23 05:00 NEWBASE",
-    "12-29 05:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1798516800000,
-   "sk": "2026-12-29 05:00",
-   "type": "IGN",
-   "coin": "TRUMP",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.7704,
-   "inv": 0.7156,
-   "riskPct": 7.11319,
-   "mom": "Mom DIV",
-   "momT": 1798401600000,
-   "flow": "sync UP",
-   "htf1D": 1,
-   "vol24": 50078583,
-   "sent": false
-  },
-  {
-   "t": 1798516800000,
-   "sk": "2026-12-29 05:00",
-   "type": "IGN",
-   "coin": "ICP",
-   "side": "L",
-   "tf": "4h",
-   "px": 1.441,
-   "inv": 1.352,
-   "riskPct": 6.17627,
-   "mom": "Mom DIV",
-   "momT": 1798401600000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 18039437,
-   "sent": false
   }
  ],
  "outcomes": {
@@ -4273,34 +4243,6 @@
    }
   ],
   "sync": [
-   {
-    "t": 1798516800000,
-    "sk": "2026-12-29 05:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "TRUMP",
-    "px": 0.7704,
-    "d1": {
-     "fav": 0.000908619,
-     "adv": 0.0343977,
-     "end": -0.0218069
-    },
-    "sim": null
-   },
-   {
-    "t": 1798516800000,
-    "sk": "2026-12-29 05:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "ICP",
-    "px": 1.441,
-    "d1": {
-     "fav": 0.00138793,
-     "adv": 0.0360861,
-     "end": -0.0312283
-    },
-    "sim": null
-   },
    {
     "t": 1798531200000,
     "sk": "2026-12-29 09:00",
