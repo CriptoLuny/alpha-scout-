@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2026-12-31T18:15:23.587Z",
- "generatedSk": "2026-12-31 19:15",
+ "generated": "2026-12-31T19:15:25.041Z",
+ "generatedSk": "2026-12-31 20:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,48 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 12,
   "CT": 25,
   "GASI": 4,
-  "CLEAN15": 11,
   "PALI": 54,
   "DMP": 10,
   "IGN": 17,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1798744500000,
+   "sk": "2026-12-31 20:15",
+   "type": "CLEAN15",
+   "coin": "TURBO",
+   "side": "L",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "0.00056310",
+   "et": "MKT",
+   "sl": "0.00053857",
+   "slAtr": 1.11034,
+   "tp1": "0.00058990",
+   "rr": 1.09268,
+   "tp2": "0.00060730",
+   "lev": 11,
+   "trend": "UP",
+   "votes": 2,
+   "loc": "AT-R",
+   "score": 10,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.12%)",
+    "TP1 1.1R без TP2≥2R",
+    "OI ≈ 30d max (361%)"
+   ],
+   "why": [
+    "лонг во отпор · LOC15 AT-R 0.00056657 swingH+Fib.5"
+   ],
+   "sent": true
+  },
   {
    "t": 1798740000000,
    "sk": "2026-12-31 19:00",
@@ -4120,6 +4153,42 @@
      "dn": -0.14085,
      "end": -0.11806
     }
+   },
+   {
+    "t": 1798712195427,
+    "sk": "2026-12-31 11:16",
+    "type": "PALI",
+    "coin": "BIRB",
+    "px": 0.08862,
+    "sim": {
+     "v": "P",
+     "res": "SL",
+     "tp2hit": false,
+     "R": -1
+    },
+    "after4h": {
+     "up": 0.0255021,
+     "dn": -0.0692846,
+     "end": -0.0569849
+    }
+   },
+   {
+    "t": 1798714505437,
+    "sk": "2026-12-31 11:55",
+    "type": "PALI",
+    "coin": "TRIA",
+    "px": 0.002803,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.105244,
+     "dn": -0.11559,
+     "end": -0.00677845
+    }
    }
   ],
   "sync": [
@@ -4243,9 +4312,9 @@
     "SL": 4
    },
    "alarms": {
-    "n": 51,
+    "n": 53,
     "TP": 5,
-    "SL": 3
+    "SL": 4
    }
   }
  }
