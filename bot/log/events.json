@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-01T10:00:24.806Z",
- "generatedSk": "2027-01-01 11:00",
+ "generated": "2027-01-01T10:15:23.205Z",
+ "generatedSk": "2027-01-01 11:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,45 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 50,
+  "CT": 23,
+  "PALI": 49,
   "CLEAN15": 15,
   "DMP": 12,
   "IGN": 14,
-  "CT": 22,
   "RUN": 3,
   "GASI": 3
  },
  "events": [
+  {
+   "t": 1798797600000,
+   "sk": "2027-01-01 11:00",
+   "type": "CT",
+   "coin": "CLO",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.05434,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": -2.1284,
+   "oi24UsdPct": -3.52837,
+   "oiPkPct": -18.6534,
+   "leg14d": 2.09598,
+   "l0": 0.03553,
+   "peak": 0.11,
+   "retr": 0.747415,
+   "baseLo": 0.05274,
+   "baseHi": 0.07032,
+   "story": [
+    "12-21 06:00 PULLBACK",
+    "12-23 05:00 NEWBASE",
+    "12-29 05:00 IGNITE",
+    "12-29 12:00 TREND",
+    "12-29 21:00 PAUSE",
+    "12-30 07:00 PULLBACK",
+    "01-01 11:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798796713858,
    "sk": "2027-01-01 10:45",
@@ -2986,31 +3016,6 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798624985349,
-   "sk": "2026-12-30 11:03",
-   "type": "PALI",
-   "side": "L",
-   "coin": "SUPER",
-   "px": 0.10408,
-   "score": 94,
-   "chg24": 12.495,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0394644,
-   "d15": 0.0642518,
-   "baseLo": 0.08804,
-   "baseHi": 0.09597,
-   "volX": 21.0127,
-   "barX": 64.4195,
-   "brk": 0.0635615,
-   "oiPct": 13.5833,
-   "taker": 0.522915,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3185,24 +3190,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798624985349,
-    "sk": "2026-12-30 11:03",
-    "type": "PALI",
-    "coin": "SUPER",
-    "px": 0.10408,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.102998,
-     "dn": -0.0465988,
-     "end": -0.034877
-    }
-   },
    {
     "t": 1798626455350,
     "sk": "2026-12-30 11:27",
@@ -4204,7 +4191,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 47,
+    "n": 46,
     "TP": 7,
     "SL": 5
    }
