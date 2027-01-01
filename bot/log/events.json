@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-01T17:30:24.010Z",
- "generatedSk": "2027-01-01 18:30",
+ "generated": "2027-01-01T17:45:24.586Z",
+ "generatedSk": "2027-01-01 18:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 54,
+  "PALI": 55,
   "CT": 25,
   "DMP": 13,
-  "CLEAN15": 15,
+  "CLEAN15": 13,
   "IGN": 14,
   "GASI": 4,
   "RUN": 3
  },
  "events": [
+  {
+   "t": 1798824615843,
+   "sk": "2027-01-01 18:30",
+   "type": "PALI",
+   "side": "L",
+   "coin": "JELLYJELLY",
+   "px": 0.03576,
+   "score": 74,
+   "chg24": 13.2,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": -0.000731385,
+   "d15": 0.04111,
+   "baseLo": 0.03025,
+   "baseHi": 0.0337,
+   "volX": 9.85803,
+   "barX": 31.9551,
+   "brk": 0.05727,
+   "oiPct": 2.35339,
+   "taker": 0.517148,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798824405848,
    "sk": "2027-01-01 18:26",
@@ -3169,89 +3194,10 @@
    "ad": true,
    "chase": "CHASE +32%",
    "shortPlan": null
-  },
-  {
-   "t": 1798652700000,
-   "sk": "2026-12-30 18:45",
-   "type": "CLEAN15",
-   "coin": "1000BONK",
-   "side": "S",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.00194477",
-   "et": "LIMIT",
-   "sl": "0.00195897",
-   "slAtr": 1.07357,
-   "tp1": "0.00192500",
-   "rr": 1.39315,
-   "tp2": "0.00188600",
-   "lev": 20,
-   "trend": "RANGE",
-   "votes": -1,
-   "loc": "MID",
-   "score": 9,
-   "alpha": false,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.21%)",
-    "TP1 1.4R делумно → TP2 4.1R"
-   ],
-   "why": [
-    "EXT↓ MOMz -3.18 · не брзај"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1798652700000,
-   "sk": "2026-12-30 18:45",
-   "type": "CLEAN15",
-   "coin": "ON",
-   "side": "L",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.07227",
-   "et": "LIMIT",
-   "sl": "0.07154",
-   "slAtr": 0.987515,
-   "tp1": "0.07311",
-   "rr": 1.1447,
-   "tp2": "0.07371",
-   "lev": 20,
-   "trend": "UP",
-   "votes": 2,
-   "loc": "MID",
-   "score": 10,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.09%)",
-    "TP1 1.1R без TP2≥2R",
-    "OI ≈ 30d max (103%)"
-   ],
-   "why": [
-    "EXT↑ MOMz +3.69 · не брзај"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1798652700000,
-    "sk": "2026-12-30 18:45",
-    "coin": "1000BONK",
-    "side": "S",
-    "gate": "B·мал flush",
-    "entry": 0.00194477,
-    "sl": 0.00195897,
-    "tp1": 0.001925,
-    "tp2": 0.001886,
-    "res": "TP1",
-    "tp2hit": true,
-    "R": 2.77
-   },
    {
     "t": 1798689600000,
     "sk": "2026-12-31 05:00",
@@ -4452,8 +4398,8 @@
   ],
   "summary": {
    "clean15": {
-    "n": 11,
-    "TP": 5,
+    "n": 10,
+    "TP": 4,
     "SL": 5
    },
    "alarms": {
