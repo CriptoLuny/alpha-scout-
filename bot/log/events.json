@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-01T11:15:24.369Z",
- "generatedSk": "2027-01-01 12:15",
+ "generated": "2027-01-01T12:00:24.974Z",
+ "generatedSk": "2027-01-01 13:00",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 50,
+  "PALI": 51,
   "GASI": 4,
   "CT": 24,
   "CLEAN15": 15,
   "DMP": 12,
-  "IGN": 14,
+  "IGN": 13,
   "RUN": 3
  },
  "events": [
+  {
+   "t": 1798804063867,
+   "sk": "2027-01-01 12:47",
+   "type": "PALI",
+   "side": "L",
+   "coin": "RESOLV",
+   "px": 0.0071,
+   "score": 84,
+   "chg24": 5.185,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0138484,
+   "d15": 0.0510468,
+   "baseLo": 0.00631,
+   "baseHi": 0.00683,
+   "volX": 11.6552,
+   "barX": 63.7281,
+   "brk": 0.0497804,
+   "oiPct": 8.29717,
+   "taker": 0.495343,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798801754302,
    "sk": "2027-01-01 12:09",
@@ -3079,23 +3104,6 @@
    "ad": true,
    "chase": "CHASE +37%",
    "shortPlan": null
-  },
-  {
-   "t": 1798632000000,
-   "sk": "2026-12-30 13:00",
-   "type": "IGN",
-   "coin": "SUPER",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.11027,
-   "inv": 0.08804,
-   "riskPct": 20.1596,
-   "mom": "Mom DIV",
-   "momT": 1798560000000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 22778757,
-   "sent": false
   }
  ],
  "outcomes": {
@@ -4056,23 +4064,27 @@
      "dn": -0.0740223,
      "end": -0.0595903
     }
+   },
+   {
+    "t": 1798774903009,
+    "sk": "2027-01-01 04:41",
+    "type": "PALI",
+    "coin": "DRIFT",
+    "px": 0.006777,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0329054,
+     "dn": -0.0758448,
+     "end": -0.00531208
+    }
    }
   ],
   "sync": [
-   {
-    "t": 1798632000000,
-    "sk": "2026-12-30 13:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "SUPER",
-    "px": 0.11027,
-    "d1": {
-     "fav": 0.0259363,
-     "adv": 0.113539,
-     "end": -0.085336
-    },
-    "sim": null
-   },
    {
     "t": 1798660800000,
     "sk": "2026-12-30 21:00",
@@ -4235,7 +4247,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 44,
+    "n": 45,
     "TP": 7,
     "SL": 5
    }
