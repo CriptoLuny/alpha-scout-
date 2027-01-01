@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-01T14:00:24.166Z",
- "generatedSk": "2027-01-01 15:00",
+ "generated": "2027-01-01T14:15:23.426Z",
+ "generatedSk": "2027-01-01 15:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 26,
   "PALI": 55,
-  "CT": 25,
   "CLEAN15": 16,
   "IGN": 14,
   "GASI": 4,
@@ -28,6 +28,36 @@
   "RUN": 3
  },
  "events": [
+  {
+   "t": 1798812000000,
+   "sk": "2027-01-01 15:00",
+   "type": "CT",
+   "coin": "FLUID",
+   "phase": "IGNITE",
+   "from": "NONE",
+   "px": 1.542,
+   "brkLvl": 1.49,
+   "brkVolX": 12.1472,
+   "oi24Pct": 27.3766,
+   "oi24UsdPct": 49.1058,
+   "oiPkPct": null,
+   "leg14d": 0.56338,
+   "l0": 0.994,
+   "peak": 1.554,
+   "retr": 0.0214286,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-04 15:00 BASE",
+    "12-08 18:00 BASE",
+    "12-13 09:00 IGNITE",
+    "12-13 11:00 BASE",
+    "12-18 10:00 BASE",
+    "12-20 08:00 BASE",
+    "01-01 15:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798811596738,
    "sk": "2027-01-01 14:53",
