@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-01T00:00:26.403Z",
- "generatedSk": "2027-01-01 01:00",
+ "generated": "2027-01-01T00:15:24.515Z",
+ "generatedSk": "2027-01-01 01:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -20,11 +20,11 @@
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
   "CLEAN15": 13,
+  "DMP": 12,
   "RUN": 3,
-  "PALI": 53,
+  "PALI": 52,
   "CT": 23,
   "GASI": 4,
-  "DMP": 10,
   "IGN": 15
  },
  "events": [
@@ -57,6 +57,40 @@
    ],
    "why": [],
    "sent": true
+  },
+  {
+   "t": 1798761600000,
+   "sk": "2027-01-01 01:00",
+   "type": "DMP",
+   "coin": "LDO",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.2139,
+   "inv": 0.2322,
+   "riskPct": 8.5554,
+   "mom": "Mom DIV",
+   "momT": 1798689600000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 10031032,
+   "sent": false
+  },
+  {
+   "t": 1798761600000,
+   "sk": "2027-01-01 01:00",
+   "type": "DMP",
+   "coin": "BASED",
+   "side": "S",
+   "tf": "1D",
+   "px": 0.05486,
+   "inv": 0.06857,
+   "riskPct": 24.9909,
+   "mom": "Mom DIV",
+   "momT": 1798502400000,
+   "flow": "CCI↓0",
+   "htf1D": null,
+   "vol24": 3370547,
+   "sent": false
   },
   {
    "t": 1798751830324,
@@ -3036,31 +3070,6 @@
     "12-30 02:00 IGNITE"
    ],
    "sent": true
-  },
-  {
-   "t": 1798589708394,
-   "sk": "2026-12-30 01:15",
-   "type": "PALI",
-   "side": "L",
-   "coin": "POWR",
-   "px": 0.04099,
-   "score": 86,
-   "chg24": 3.667,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": -0.0127071,
-   "d15": 0.0616264,
-   "baseLo": 0.03842,
-   "baseHi": 0.04013,
-   "volX": 47.8498,
-   "barX": 284.614,
-   "brk": 0.0236731,
-   "oiPct": 18.1471,
-   "taker": 0.531525,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3221,24 +3230,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798589708394,
-    "sk": "2026-12-30 01:15",
-    "type": "PALI",
-    "coin": "POWR",
-    "px": 0.04099,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0209807,
-     "dn": -0.0290315,
-     "end": -0.0182971
-    }
-   },
    {
     "t": 1798597029071,
     "sk": "2026-12-30 03:17",
@@ -4174,6 +4165,24 @@
      "dn": -0.0871483,
      "end": -0.0317094
     }
+   },
+   {
+    "t": 1798732117740,
+    "sk": "2026-12-31 16:48",
+    "type": "PALI",
+    "coin": "TAKE",
+    "px": 0.05922,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0714286,
+     "dn": -0.0378251,
+     "end": 0.0281999
+    }
    }
   ],
   "sync": [
@@ -4272,6 +4281,20 @@
      "fav": 0.046875,
      "adv": 0.0078125,
      "end": -0.000976563
+    },
+    "sim": null
+   },
+   {
+    "t": 1798675200000,
+    "sk": "2026-12-31 01:00",
+    "type": "IGN",
+    "tf": "1D",
+    "coin": "ZAMA",
+    "px": 0.03605,
+    "d1": {
+     "fav": 0.224688,
+     "adv": 0.0116505,
+     "end": 0.073509
     },
     "sim": null
    }
