@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-01T17:45:24.586Z",
- "generatedSk": "2027-01-01 18:45",
+ "generated": "2027-01-01T18:15:24.435Z",
+ "generatedSk": "2027-01-01 19:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 26,
   "PALI": 55,
-  "CT": 25,
   "DMP": 13,
   "CLEAN15": 13,
   "IGN": 14,
@@ -28,6 +28,36 @@
   "RUN": 3
  },
  "events": [
+  {
+   "t": 1798826400000,
+   "sk": "2027-01-01 19:00",
+   "type": "CT",
+   "coin": "JELLYJELLY",
+   "phase": "IGNITE",
+   "from": "DEAD",
+   "px": 0.03592,
+   "brkLvl": 0.035,
+   "brkVolX": 8.68957,
+   "oi24Pct": 0.517397,
+   "oi24UsdPct": 13.6873,
+   "oiPkPct": -5.5747,
+   "leg14d": 0.787287,
+   "l0": 0.04452,
+   "peak": 0.07957,
+   "retr": 1.24536,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-26 18:00 IGNITE",
+    "12-27 01:00 DEAD",
+    "12-27 09:00 IGNITE",
+    "12-27 16:00 DEAD",
+    "12-31 07:00 TREND",
+    "12-31 09:00 DEAD",
+    "01-01 19:00 IGNITE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798824615843,
    "sk": "2027-01-01 18:30",
@@ -4126,6 +4156,24 @@
      "dn": -0.0403998,
      "end": 0.0753853
     }
+   },
+   {
+    "t": 1798796713858,
+    "sk": "2027-01-01 10:45",
+    "type": "PALI",
+    "coin": "BICO",
+    "px": 0.009208,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": 0.67
+    },
+    "after4h": {
+     "up": 0.280734,
+     "dn": -0.0902476,
+     "end": 0.0115117
+    }
    }
   ],
   "sync": [
@@ -4403,7 +4451,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 44,
+    "n": 45,
     "TP": 7,
     "SL": 5
    }
