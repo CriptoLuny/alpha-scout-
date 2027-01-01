@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-01T07:15:25.376Z",
- "generatedSk": "2027-01-01 08:15",
+ "generated": "2027-01-01T07:45:24.635Z",
+ "generatedSk": "2027-01-01 08:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,46 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 53,
+  "CLEAN15": 15,
+  "PALI": 52,
   "CT": 24,
   "DMP": 11,
   "IGN": 16,
   "RUN": 3,
-  "CLEAN15": 14,
   "GASI": 3
  },
  "events": [
+  {
+   "t": 1798789500000,
+   "sk": "2027-01-01 08:45",
+   "type": "CLEAN15",
+   "coin": "LINK",
+   "side": "S",
+   "grade": "B",
+   "go": "GO",
+   "mode": "SWEEP",
+   "entry": "7.4160",
+   "et": "MKT",
+   "sl": "7.4338",
+   "slAtr": 0.788285,
+   "tp1": "7.3921",
+   "rr": 1.34819,
+   "tp2": "7.3740",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": -1,
+   "loc": "AT-R",
+   "score": 12,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.02%)",
+    "TP1 1.3R делумно → TP2 2.4R",
+    "4h фитил против"
+   ],
+   "why": [],
+   "sent": true
+  },
   {
    "t": 1798786873015,
    "sk": "2027-01-01 08:01",
@@ -3105,31 +3136,6 @@
    "htf1D": 0,
    "vol24": 4101113,
    "sent": false
-  },
-  {
-   "t": 1798616404221,
-   "sk": "2026-12-30 08:40",
-   "type": "PALI",
-   "side": "L",
-   "coin": "ZEN",
-   "px": 3.535,
-   "score": 58,
-   "chg24": 8.736,
-   "sent": true,
-   "phase": "IGNITE",
-   "d5": 0.0196704,
-   "d15": 0.0338877,
-   "baseLo": 3.212,
-   "baseHi": 3.396,
-   "volX": 5.4428,
-   "barX": 6.6046,
-   "brk": 0.01649,
-   "oiPct": 5.30435,
-   "taker": 0.50065,
-   "obv": true,
-   "ad": true,
-   "chase": "",
-   "shortPlan": null
   }
  ],
  "outcomes": {
@@ -3318,24 +3324,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798616404221,
-    "sk": "2026-12-30 08:40",
-    "type": "PALI",
-    "coin": "ZEN",
-    "px": 3.535,
-    "sim": {
-     "v": "P",
-     "res": "NOFILL",
-     "tp2hit": false,
-     "R": 0
-    },
-    "after4h": {
-     "up": 0.0299859,
-     "dn": -0.0291372,
-     "end": -0.00848656
-    }
-   },
    {
     "t": 1798617663504,
     "sk": "2026-12-30 09:01",
@@ -4377,7 +4365,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 50,
+    "n": 49,
     "TP": 7,
     "SL": 4
    }
