@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-01T20:45:23.476Z",
- "generatedSk": "2027-01-01 21:45",
+ "generated": "2027-01-01T21:15:24.591Z",
+ "generatedSk": "2027-01-01 22:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,75 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CT": 27,
   "PALI": 56,
   "DMP": 14,
-  "CT": 25,
   "CLEAN15": 13,
   "IGN": 13,
   "GASI": 4,
   "RUN": 3
  },
  "events": [
+  {
+   "t": 1798837200000,
+   "sk": "2027-01-01 22:00",
+   "type": "CT",
+   "coin": "BANANA",
+   "phase": "IGNITE",
+   "from": "PULLBACK",
+   "px": 5.615,
+   "brkLvl": 5.484,
+   "brkVolX": 4.17671,
+   "oi24Pct": 26.0971,
+   "oi24UsdPct": 71.1168,
+   "oiPkPct": 11.4147,
+   "leg14d": 2.37529,
+   "l0": 2.185,
+   "peak": 7.375,
+   "retr": 0.339114,
+   "baseLo": null,
+   "baseHi": null,
+   "story": [
+    "12-29 02:00 PULLBACK",
+    "12-29 13:00 TREND",
+    "12-30 01:00 PAUSE",
+    "12-30 05:00 TREND",
+    "12-30 09:00 PAUSE",
+    "12-30 11:00 PULLBACK",
+    "01-01 22:00 IGNITE"
+   ],
+   "sent": true
+  },
+  {
+   "t": 1798837200000,
+   "sk": "2027-01-01 22:00",
+   "type": "CT",
+   "coin": "GPRO",
+   "phase": "NEWBASE",
+   "from": "PULLBACK",
+   "px": 0.636,
+   "brkLvl": null,
+   "brkVolX": null,
+   "oi24Pct": 5.66963,
+   "oi24UsdPct": -2.2919,
+   "oiPkPct": -44.6292,
+   "leg14d": 1.18901,
+   "l0": 0.455,
+   "peak": 0.996,
+   "retr": 0.665434,
+   "baseLo": 0.615,
+   "baseHi": 0.76,
+   "story": [
+    "12-28 06:00 PAUSE",
+    "12-28 14:00 TREND",
+    "12-29 05:00 PAUSE",
+    "12-30 01:00 PULLBACK",
+    "12-30 14:00 PAUSE",
+    "12-30 17:00 PULLBACK",
+    "01-01 22:00 NEWBASE"
+   ],
+   "sent": true
+  },
   {
    "t": 1798836136817,
    "sk": "2027-01-01 21:42",
@@ -4273,6 +4333,42 @@
      "dn": -0.0380343,
      "end": 0.0780882
     }
+   },
+   {
+    "t": 1798806793868,
+    "sk": "2027-01-01 13:33",
+    "type": "PALI",
+    "coin": "FARTCOIN",
+    "px": 0.0696,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0696839,
+     "dn": -0.0186782,
+     "end": 0.046408
+    }
+   },
+   {
+    "t": 1798808264103,
+    "sk": "2027-01-01 13:57",
+    "type": "PALI",
+    "coin": "MANTRA",
+    "px": 0.001222,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.00327332,
+     "dn": -0.0531915,
+     "end": -0.0400982
+    }
    }
   ],
   "sync": [
@@ -4536,7 +4632,7 @@
     "SL": 5
    },
    "alarms": {
-    "n": 50,
+    "n": 52,
     "TP": 7,
     "SL": 5
    }
