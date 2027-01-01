@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-01T15:30:24.936Z",
- "generatedSk": "2027-01-01 16:30",
+ "generated": "2027-01-01T16:15:24.471Z",
+ "generatedSk": "2027-01-01 17:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,57 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "PALI": 53,
+  "PALI": 54,
+  "DMP": 13,
   "CLEAN15": 16,
   "CT": 24,
   "IGN": 14,
   "GASI": 4,
-  "DMP": 12,
   "RUN": 3
  },
  "events": [
+  {
+   "t": 1798819365854,
+   "sk": "2027-01-01 17:02",
+   "type": "PALI",
+   "side": "L",
+   "coin": "POPCAT",
+   "px": 0.03215,
+   "score": 59,
+   "chg24": 29.48,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0205287,
+   "d15": -0.00305087,
+   "baseLo": 0.0244,
+   "baseHi": 0.03183,
+   "volX": 35.5242,
+   "barX": 65.102,
+   "brk": 0.00628338,
+   "oiPct": 11.5065,
+   "taker": 0.49398,
+   "obv": false,
+   "ad": true,
+   "chase": "CHASE +29%",
+   "shortPlan": null
+  },
+  {
+   "t": 1798819200000,
+   "sk": "2027-01-01 17:00",
+   "type": "DMP",
+   "coin": "JTO",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.1746,
+   "inv": 0.1859,
+   "riskPct": 6.47194,
+   "mom": "Mom DIV",
+   "momT": 1798675200000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 3681921,
+   "sent": false
+  },
   {
    "t": 1798817056316,
    "sk": "2027-01-01 16:24",
@@ -4328,6 +4370,90 @@
      "fav": 0.0154125,
      "adv": 0.102095,
      "end": -0.0640548
+    },
+    "sim": null
+   },
+   {
+    "t": 1798732800000,
+    "sk": "2026-12-31 17:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "KAITO",
+    "px": 0.1062,
+    "d1": {
+     "fav": 0.0263653,
+     "adv": 0.0536723,
+     "end": -0.0216573
+    },
+    "sim": null
+   },
+   {
+    "t": 1798732800000,
+    "sk": "2026-12-31 17:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "ORDI",
+    "px": 2.178,
+    "d1": {
+     "fav": 0.0156107,
+     "adv": 0.0445363,
+     "end": -0.0284665
+    },
+    "sim": null
+   },
+   {
+    "t": 1798732800000,
+    "sk": "2026-12-31 17:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "ONE",
+    "px": 0.000845,
+    "d1": {
+     "fav": 0.0137278,
+     "adv": 0.0370414,
+     "end": -0.0142012
+    },
+    "sim": null
+   },
+   {
+    "t": 1798732800000,
+    "sk": "2026-12-31 17:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "CAKE",
+    "px": 1.4906,
+    "d1": {
+     "fav": 0.0183819,
+     "adv": 0.00818462,
+     "end": 0.0116732
+    },
+    "sim": null
+   },
+   {
+    "t": 1798732800000,
+    "sk": "2026-12-31 17:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "O",
+    "px": 0.1519,
+    "d1": {
+     "fav": 0.0994075,
+     "adv": 0.0625411,
+     "end": -0.0243581
+    },
+    "sim": null
+   },
+   {
+    "t": 1798732800000,
+    "sk": "2026-12-31 17:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "TRUMP",
+    "px": 0.7181,
+    "d1": {
+     "fav": 0.0135079,
+     "adv": 0.0580699,
+     "end": -0.0366244
     },
     "sim": null
    }
