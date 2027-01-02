@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-02T03:45:24.710Z",
- "generatedSk": "2027-01-02 04:45",
+ "generated": "2027-01-02T04:15:23.654Z",
+ "generatedSk": "2027-01-02 05:15",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,100 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "DMP": 22,
   "PALI": 53,
   "CT": 25,
   "GASI": 4,
-  "DMP": 18,
-  "IGN": 13,
-  "CLEAN15": 13,
+  "IGN": 9,
+  "CLEAN15": 11,
   "RUN": 3
  },
  "events": [
+  {
+   "t": 1798862400000,
+   "sk": "2027-01-02 05:00",
+   "type": "DMP",
+   "coin": "REZ",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.002317,
+   "inv": 0.002594,
+   "riskPct": 11.9551,
+   "mom": "Mom DIV",
+   "momT": 1798776000000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 4052040,
+   "sent": false
+  },
+  {
+   "t": 1798862400000,
+   "sk": "2027-01-02 05:00",
+   "type": "DMP",
+   "coin": "CHIP",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.02008,
+   "inv": 0.02375,
+   "riskPct": 18.2769,
+   "mom": "CCI DIV",
+   "momT": 1798848000000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 9156952,
+   "sent": false
+  },
+  {
+   "t": 1798862400000,
+   "sk": "2027-01-02 05:00",
+   "type": "DMP",
+   "coin": "BEAT",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.04856,
+   "inv": 0.05848,
+   "riskPct": 20.4283,
+   "mom": "CCI DIV",
+   "momT": 1798718400000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 4654934,
+   "sent": false
+  },
+  {
+   "t": 1798862400000,
+   "sk": "2027-01-02 05:00",
+   "type": "DMP",
+   "coin": "VTHO",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.0003757,
+   "inv": 0.000451,
+   "riskPct": 20.0426,
+   "mom": "Mom DIV",
+   "momT": 1798848000000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 6766633,
+   "sent": false
+  },
+  {
+   "t": 1798862400000,
+   "sk": "2027-01-02 05:00",
+   "type": "DMP",
+   "coin": "MAGIC",
+   "side": "S",
+   "tf": "4h",
+   "px": 0.07322,
+   "inv": 0.08993,
+   "riskPct": 22.8216,
+   "mom": "CCI DIV",
+   "momT": 1798718400000,
+   "flow": "sync DOWN",
+   "htf1D": 0,
+   "vol24": 3491157,
+   "sent": false
+  },
   {
    "t": 1798856298152,
    "sk": "2027-01-02 03:18",
@@ -3068,186 +3153,10 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798690500000,
-   "sk": "2026-12-31 05:15",
-   "type": "CLEAN15",
-   "coin": "KGEN",
-   "side": "S",
-   "grade": "B",
-   "go": "GO",
-   "mode": "SWEEP",
-   "entry": "0.07791",
-   "et": "LIMIT",
-   "sl": "0.07946",
-   "slAtr": 0.968366,
-   "tp1": "0.07416",
-   "rr": 2.41524,
-   "tp2": "0.07216",
-   "lev": 20,
-   "trend": "RANGE",
-   "votes": 0,
-   "loc": "MID",
-   "score": 10,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "OI ≈ 30d max (104%)"
-   ],
-   "why": [],
-   "sent": true
-  },
-  {
-   "t": 1798689600000,
-   "sk": "2026-12-31 05:00",
-   "type": "CLEAN15",
-   "coin": "ARX",
-   "side": "L",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.20670",
-   "et": "MKT",
-   "sl": "0.20483",
-   "slAtr": 0.726027,
-   "tp1": "0.20930",
-   "rr": 1.38696,
-   "tp2": "0.21150",
-   "lev": 20,
-   "trend": "UP",
-   "votes": 3,
-   "loc": "AT-R",
-   "score": 9,
-   "alpha": true,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.00%)",
-    "TP1 1.4R делумно → TP2 2.6R",
-    "1D фитил против"
-   ],
-   "why": [
-    "лонг во отпор · LOC15 AT-R 0.20690 swingH",
-    "EXT↑ MOMz +4.18 · не брзај"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1798689600000,
-   "sk": "2026-12-31 05:00",
-   "type": "IGN",
-   "coin": "GALA",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.000871,
-   "inv": 0.000801,
-   "riskPct": 8.03674,
-   "mom": "Mom DIV",
-   "momT": 1798560000000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 9096513,
-   "sent": false
-  },
-  {
-   "t": 1798689600000,
-   "sk": "2026-12-31 05:00",
-   "type": "DMP",
-   "coin": "GWEI",
-   "side": "S",
-   "tf": "4h",
-   "px": 0.01449,
-   "inv": 0.0177,
-   "riskPct": 22.1532,
-   "mom": "CCI DIV",
-   "momT": 1798603200000,
-   "flow": "sync DOWN",
-   "htf1D": 0,
-   "vol24": 8101791,
-   "sent": false
-  },
-  {
-   "t": 1798689600000,
-   "sk": "2026-12-31 05:00",
-   "type": "IGN",
-   "coin": "TRB",
-   "side": "L",
-   "tf": "4h",
-   "px": 12.446,
-   "inv": 11.473,
-   "riskPct": 7.81777,
-   "mom": "Mom DIV",
-   "momT": 1798560000000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 4320935,
-   "sent": false
-  },
-  {
-   "t": 1798689600000,
-   "sk": "2026-12-31 05:00",
-   "type": "IGN",
-   "coin": "PORTAL",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.01628,
-   "inv": 0.01377,
-   "riskPct": 15.4177,
-   "mom": "Mom DIV",
-   "momT": 1798632000000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 3968947,
-   "sent": false
-  },
-  {
-   "t": 1798689600000,
-   "sk": "2026-12-31 05:00",
-   "type": "IGN",
-   "coin": "WLFI",
-   "side": "L",
-   "tf": "4h",
-   "px": 0.006864,
-   "inv": 0.00606,
-   "riskPct": 11.7133,
-   "mom": "CCI DIV",
-   "momT": 1798632000000,
-   "flow": "sync UP",
-   "htf1D": 0,
-   "vol24": 21907164,
-   "sent": false
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1798689600000,
-    "sk": "2026-12-31 05:00",
-    "coin": "ARX",
-    "side": "L",
-    "gate": "B·мал flush",
-    "entry": 0.2067,
-    "sl": 0.204825,
-    "tp1": 0.2093,
-    "tp2": 0.2115,
-    "res": "TP1",
-    "tp2hit": true,
-    "R": 1.97
-   },
-   {
-    "t": 1798690500000,
-    "sk": "2026-12-31 05:15",
-    "coin": "KGEN",
-    "side": "S",
-    "gate": "B",
-    "entry": 0.0779082,
-    "sl": 0.0794611,
-    "tp1": 0.0741575,
-    "tp2": 0.07216,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
    {
     "t": 1798691400000,
     "sk": "2026-12-31 05:30",
@@ -4364,76 +4273,6 @@
   ],
   "sync": [
    {
-    "t": 1798689600000,
-    "sk": "2026-12-31 05:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "GALA",
-    "px": 0.000871,
-    "d1": {
-     "fav": 0.00229621,
-     "adv": 0.105626,
-     "end": -0.0803674
-    },
-    "sim": null
-   },
-   {
-    "t": 1798689600000,
-    "sk": "2026-12-31 05:00",
-    "type": "DMP",
-    "tf": "4h",
-    "coin": "GWEI",
-    "px": 0.01449,
-    "d1": {
-     "fav": 0.0338164,
-     "adv": 0.00276052,
-     "end": 0.00621118
-    },
-    "sim": null
-   },
-   {
-    "t": 1798689600000,
-    "sk": "2026-12-31 05:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "TRB",
-    "px": 12.446,
-    "d1": {
-     "fav": 0.0373614,
-     "adv": 0.0237827,
-     "end": -0.0056243
-    },
-    "sim": null
-   },
-   {
-    "t": 1798689600000,
-    "sk": "2026-12-31 05:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "PORTAL",
-    "px": 0.01628,
-    "d1": {
-     "fav": 0.0116708,
-     "adv": 0.106265,
-     "end": -0.0798526
-    },
-    "sim": null
-   },
-   {
-    "t": 1798689600000,
-    "sk": "2026-12-31 05:00",
-    "type": "IGN",
-    "tf": "4h",
-    "coin": "WLFI",
-    "px": 0.006864,
-    "d1": {
-     "fav": 0.00203963,
-     "adv": 0.100962,
-     "end": -0.0622086
-    },
-    "sim": null
-   },
-   {
     "t": 1798704000000,
     "sk": "2026-12-31 09:00",
     "type": "IGN",
@@ -4628,13 +4467,41 @@
      "end": 0.045206
     },
     "sim": null
+   },
+   {
+    "t": 1798776000000,
+    "sk": "2027-01-01 05:00",
+    "type": "DMP",
+    "tf": "4h",
+    "coin": "ALGO",
+    "px": 0.11078,
+    "d1": {
+     "fav": 0.0770897,
+     "adv": 0.0250045,
+     "end": 0.0722152
+    },
+    "sim": null
+   },
+   {
+    "t": 1798776000000,
+    "sk": "2027-01-01 05:00",
+    "type": "IGN",
+    "tf": "4h",
+    "coin": "APE",
+    "px": 0.0482,
+    "d1": {
+     "fav": 0.00622407,
+     "adv": 0.0871369,
+     "end": -0.0788382
+    },
+    "sim": null
    }
   ],
   "summary": {
    "clean15": {
-    "n": 11,
-    "TP": 4,
-    "SL": 5
+    "n": 9,
+    "TP": 3,
+    "SL": 4
    },
    "alarms": {
     "n": 55,
