@@ -70,7 +70,7 @@ const GH = {
   hours: +(process.env.LOG_HOURS || 48),
 };
 const BOT_VER = '2.1';
-const BUILD = '30.12-5';      // changed with every push: in the start message and in /trade, so an update that did not land is seen at once
+const BUILD = '02.01-1';      // changed with every push: in the start message and in /trade, so an update that did not land is seen at once
 if (!Array.isArray(state.evLog)) state.evLog = [];
 if (!state.evSeen) state.evSeen = {};
 if (!state.ghLog) state.ghLog = { last: 0, ok: 0, err: '', n: 0 };
@@ -1290,7 +1290,7 @@ const HELP = [
   '/watch — 👁 условите што ги чекам од /plan (1h затворање) · /watch off|on',
   '/trade — 📝 нарачки со твоја потврда: копче 🟢 Активирај / ⏹ Исклучи, состојба, резултати · /cancel BANK — откажи влез што чека · копче 🛡 авто за рачни позиции: 1R + SL + TP',
   '/auto — 🤖 автоматски трејдови на хартија (без пари), извештај секоја вечер во 21:00 · /auto off|on',
-  '/ideja magma long — 💡 твоја идеја на хартија: ја мерам од моментот кога ја праќаш · /ideja magma long sl 3.26 · /ideja — резултат · /ideja zatvori magma',
+  '/ideja magma long — 💡 твоја идеја на хартија: ја мерам од моментот кога ја праќаш · /ideja magma long sl 3.26 tp 5.5 · /ideja magma tp 5.5 — смени цел · /ideja — резултат · /ideja zatvori magma',
   '/ct — 🧭 сите следени коини по фаза · /ct off|on — пораки за фаза',
   '/story XYZ — историја и фаза на коин',
   '/ctstats 14 — што следи по секоја фаза (72h)',
@@ -2012,19 +2012,21 @@ const ideaRow = (c, s, tf) => { const b = { text: `💡 Запиши ${sideTxt(s
 async function ideaNew(o) {
   const A = ideaS(), now = Date.now(); if (!['L', 'S'].includes(o.side)) return send(`Напиши и насока: <code>/ideja ${esc((o.c || 'magma').toLowerCase())} long</code>`);
   const [px, k] = await Promise.all([ideaPx(o.c), o.sl ? null : kls(o.c, o.tf, 60)]); if (!px || (!o.sl && !(k?.length >= 20))) return send(`❌ ${esc(o.c)}USDT: нема податоци`);
-  const z = IDE.open(A, { c: o.c, side: o.side, tf: o.tf, px, sl: o.sl || IDE.autoSl(o.side, px, k), now }); if (z.err) return send(`❌ ${esc(o.c)}: ${esc(z.err)}.`); save(); const x = z.x, d = x.side === 'L' ? 1 : -1, R = GRD && state.risk ? GRD.oneR(state.risk) : 0;
-  return sendKb(`💡 <b>Идеја #${x.id}: ${esc(x.c)} ${sideTxt(x.side)}</b> · хартија, без пари\nвлез ${fp(x.e)} · SL ${fp(x.sl)} (${(x.r / x.e * 100).toFixed(1)}%)${o.sl ? ', твој' : `, зад ${d > 0 ? 'последното дно' : 'последниот врв'} на ${x.tf}`} · цел 2R ${fp(x.e + d * 2 * x.r)}${R > 0 ? `\nСо пари тоа би било ${(R / (x.r / x.e)).toFixed(0)} USDT за 1R ($${R.toFixed(2)})` : ''}\nЈа следам до ${IDE.HOURS} часа и ќе ти јавам.`, [[{ text: '↩ Откажи (5 мин)', callback_data: 'id:x_' + x.id }, { text: '✋ Затвори сега', callback_data: 'id:c_' + x.id }]]);
+  const z = IDE.open(A, { c: o.c, side: o.side, tf: o.tf, px, sl: o.sl || IDE.autoSl(o.side, px, k), tp: o.tp || 0, now }); if (z.err) return send(`❌ ${esc(o.c)}: ${esc(z.err)}.`); save(); const x = z.x, d = x.side === 'L' ? 1 : -1, R = GRD && state.risk ? GRD.oneR(state.risk) : 0;
+  return sendKb(`💡 <b>Идеја #${x.id}: ${esc(x.c)} ${sideTxt(x.side)}</b> · хартија, без пари\nвлез ${fp(x.e)} · SL ${fp(x.sl)} (${(x.r / x.e * 100).toFixed(1)}%)${o.sl ? ', твој' : `, зад ${d > 0 ? 'последното дно' : 'последниот врв'} на ${x.tf}`} · цел ${o.tp ? `${x.tg.toFixed(1)}R` : '2R'} ${fp(IDE.levels(x).tp)}${R > 0 ? `\nСо пари тоа би било ${(R / (x.r / x.e)).toFixed(0)} USDT за 1R ($${R.toFixed(2)})` : ''}\nЈа следам до ${IDE.HOURS} часа и ќе ти јавам.`, [[{ text: '↩ Откажи (5 мин)', callback_data: 'id:x_' + x.id }, { text: '✋ Затвори сега', callback_data: 'id:c_' + x.id }]]);
 }
 async function ideaCmd(s) {
   if (!IDE) return send('💡 Идеи: исклучено, фали idea.mjs'); const A = ideaS(), o = IDE.parse(s), now = Date.now(), nm = x => `<b>${esc(x.c)} ${sideTxt(x.side)}</b>`;
   if (o.act === 'show') { const op = A.list.filter(x => x.me.R == null); return sendKb(IDE.report(A, esc, fp, now), op.length ? op.slice(-8).map(x => [{ text: `✋ Затвори ${x.c}`, callback_data: 'id:c_' + x.id }]) : null); }
-  if (o.act === 'new') { if (o.bad) return send(`Не го разбрав „${esc(o.bad)}“. Пример: <code>/ideja magma long sl 3.26</code>`); if (o.sl < 0) return send('По sl напиши цена. Пример: <code>/ideja magma long sl 3.26</code>'); return ideaNew(o); }
+  if (o.act === 'new') { if (o.bad) return send(`Не го разбрав „${esc(o.bad)}“. Пример: <code>/ideja magma long sl 3.26</code>`); if (o.sl < 0 || o.tp < 0) return send(`По ${o.sl < 0 ? 'sl' : 'tp'} напиши цена. Пример: <code>/ideja magma long sl 3.26 tp 5.5</code>`); return ideaNew(o); }
+  if (o.act === 'set' && (o.sl < 0 || o.tp < 0)) return send(`По ${o.sl < 0 ? 'sl' : 'tp'} напиши цена. Пример: <code>/ideja ${esc(o.c.toLowerCase())} tp 5.5</code>`);
   const x = A.list.find(x => x.c === o.c && x.me.R == null); if (!x) return send(`💡 Нема отворена идеја${o.c ? ' за ' + esc(o.c) : ''}.`);
   if (o.act === 'undo') { if (now - x.t > IDE.UNDO) return send(`💡 ${nm(x)}: поминаа 5 минути, веќе се брои. Можеш само да ја затвориш: <code>/ideja zatvori ${esc(x.c.toLowerCase())}</code>`); A.list = A.list.filter(z => z !== x); A.undone++; save(); return send(`💡 ${nm(x)}: откажана, не се брои.`); }
-  const px = await ideaPx(x.c); if (!px) return send(`❌ ${esc(x.c)}: нема цена, пробај пак.`); await ideaRun(x); if (x.me.R != null) return ideaTell(x); IDE.close(x, px, now); return ideaTell(x);
+  const px = await ideaPx(x.c); if (!px) return send(`❌ ${esc(x.c)}: нема цена, пробај пак.`); await ideaRun(x); if (x.me.R != null) return ideaTell(x);
+  if (o.act === 'set') { const z = IDE.set(x, o, px, now); if (z.err) return send(`❌ ${nm(x)}: ${esc(z.err)} (${fp(px)}).`); save(); const v = IDE.levels(x), g = q => (q >= 0 ? '+' : '−') + Math.abs(q).toFixed(1) + 'R'; return send(`💡 ${nm(x)}, хартија: TP <b>${fp(v.tp)}</b> (${g(v.tg)}) · SL <b>${fp(v.sl)}</b> (${g(v.st)}) · сега ${fp(px)}\nВажи од следната минута.`); } IDE.close(x, px, now); return ideaTell(x);
 }
 async function ideaRun(x) { const now = Date.now(), n = Math.min(1000, Math.ceil((now - x.last) / 60e3) + 1); if (n < 2) return; const k = await bget(`${FAPI}/klines?symbol=${encodeURIComponent(x.c + 'USDT')}&interval=1m&startTime=${x.last}&limit=${n}`); if (Array.isArray(k)) IDE.step(x, k, now); }
-async function ideaTell(x) { if (x.told) return; x.told = 1; save(); const A = ideaS(), s = IDE.stats(A), w = x.me; await send(`💡 <b>Идеја #${x.id}: ${esc(x.c)} ${sideTxt(x.side)} ${w.R >= 0 ? '+' : '−'}${Math.abs(w.R).toFixed(1)}R</b> (${w.how === 'цел' ? 'стигна 2R' : w.how})\n${s.n}/${IDE.GOAL} · просек ${s.avg >= 0 ? '+' : '−'}${Math.abs(s.avg).toFixed(2)}R · /ideja`); }
+async function ideaTell(x) { if (x.told) return; x.told = 1; save(); const A = ideaS(), s = IDE.stats(A), w = x.me; await send(`💡 <b>Идеја #${x.id}: ${esc(x.c)} ${sideTxt(x.side)} ${w.R >= 0 ? '+' : '−'}${Math.abs(w.R).toFixed(1)}R</b> (${w.how === 'цел' ? 'стигна до целта' : w.how})\n${s.n}/${IDE.GOAL} · просек ${s.avg >= 0 ? '+' : '−'}${Math.abs(s.avg).toFixed(2)}R · /ideja`); }
 async function ideaLoop() {
   if (!IDE) return; for (;;) { await sleep(120e3); const A = ideaS(), now = Date.now();
     for (const x of IDE.live(A)) { if (Date.now() < rlUntil) break; try { await ideaRun(x); if (now - x.t > (IDE.HOURS + 12) * 3600e3 && IDE.live({ list: [x] }).length) { x.me.dead = x.tw.dead = 1; if (x.me.R == null) { A.list = A.list.filter(z => z !== x); if (state.chatId) await send(`💡 ${esc(x.c)}: нема податоци од Binance, идејата не се брои.`); } } } catch (e) { log('idea', x.c, e.message); } await sleep(300); }
