@@ -70,7 +70,7 @@ const GH = {
   hours: +(process.env.LOG_HOURS || 48),
 };
 const BOT_VER = '2.1';
-const BUILD = '02.01-1';      // changed with every push: in the start message and in /trade, so an update that did not land is seen at once
+const BUILD = '02.01-2';      // changed with every push: in the start message and in /trade, so an update that did not land is seen at once
 if (!Array.isArray(state.evLog)) state.evLog = [];
 if (!state.evSeen) state.evSeen = {};
 if (!state.ghLog) state.ghLog = { last: 0, ok: 0, err: '', n: 0 };
@@ -1543,7 +1543,7 @@ async function planGet(c, side, entry, mark, open = false, tf = '') {
   if (!PLN) return null;
   const sym = encodeURIComponent(c + 'USDT');
   if (Date.now() - frAt > 6 * 3600e3) { const f = await bget(`${FAPI}/fundingInfo`); if (Array.isArray(f)) { frMap = {}; frAt = Date.now(); for (const x of f) frMap[x.symbol] = +x.fundingIntervalHours || 8; } }
-  if (Date.now() - btcK.at > 10 * 60e3) { const k = await kls('BTC', '1h', 60); if (k) { btcK.k = k; btcK.at = Date.now(); } }
+  if (Date.now() - btcK.at > 10 * 60e3) { const k = await kls('BTC', '1h', 152); if (k) { btcK.k = k; btcK.at = Date.now(); } }
   const [k15, k1h, k4h, k1d, oiR, pi, tick, k5, k30, scan] = await Promise.all([kls(c, '15m', 130), kls(c, '1h', 260), kls(c, '4h', 260), kls(c, '1d', 100),
     bget(`${FDATA}/openInterestHist?symbol=${sym}&period=15m&limit=30`), bget(`${FAPI}/premiumIndex?symbol=${sym}`), tickOf(c),
     tf === '5m' ? kls(c, '5m', 130) : null, open ? null : kls(c, '30m', 130), open ? null : scanGet(c)]);

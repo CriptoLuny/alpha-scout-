@@ -73,12 +73,23 @@ export function build({ side, entry, lv, k15, tick = 0, R = 0, board = null, px 
   return { entry, sl, src, pct: risk / entry * 100, tp1, tp2: tp2 > 0 ? tp2 : 0, more, r1: rr(tp1), r2: rr(tp2), wall1: w1 ? w1.tags.join(' + ') : '', wall2: w2 ? w2.tags.join(' + ') : '', size: R > 0 ? sizeFor(entry, sl, R) : null };
 }
 
+// ---------- does the coin follow BTC? Pearson of the % changes of the closed 1h bars, the last 150, matched by opening time ----------
+export const BTC_FREE = 0.4;
+export function btcCorr(k, b, n = 150) {
+  if (!(k?.length > 1) || !(b?.length > 1)) return null; const m = new Map(b.map(x => [+x[0], C(x)])), X = [], Y = [];
+  const z = k.slice(-n); for (let i = 1; i < z.length; i++) { const b0 = m.get(+z[i - 1][0]), b1 = m.get(+z[i][0]), c0 = C(z[i - 1]); if (b0 > 0 && b1 > 0 && c0 > 0) { X.push(C(z[i]) / c0 - 1); Y.push(b1 / b0 - 1); } }
+  const N = X.length; if (N < 50) return null; const mx = X.reduce((s, v) => s + v, 0) / N, my = Y.reduce((s, v) => s + v, 0) / N;
+  let xy = 0, xx = 0, yy = 0; for (let i = 0; i < N; i++) { const p = X[i] - mx, q = Y[i] - my; xy += p * q; xx += p * p; yy += q * q; } return xx > 0 && yy > 0 ? xy / Math.sqrt(xx * yy) : null;
+}
+
 // ---------- context: + for, - against, 0 neutral. No data = no check, never a silent plus. ----------
 export function context({ side, k15, k1h, k4h, k1d, btc1h, oi, fr, frH = 8, opp, c15, tf }) {
   const d = side === 'L' ? 1 : -1, out = [], put = (v, t) => out.push({ v, t });
   const trend = (k, n) => { const m = sma(k, n), p = sma(k, n, 5); if (m == null || p == null) return null; const x = C(k.at(-1)); return x > m && m >= p ? 1 : x < m && m <= p ? -1 : 0; };
   const T = (k, n, name) => { const t = k ? trend(k, n) : null; if (t != null) put(t * d, `${name} ${t > 0 ? '↑' : t < 0 ? '↓' : '→'}`); };
-  const K = { '15m': k15, '1h': k1h, '4h': k4h, '1d': k1d }; for (const n of TF[tf] || ['1h', '4h']) T(K[n], 25, n); if (btc1h) T(btc1h, 25, 'BTC 1h');
+  const K = { '15m': k15, '1h': k1h, '4h': k4h, '1d': k1d }; for (const n of TF[tf] || ['1h', '4h']) T(K[n], 25, n);
+  // 2027-01-02 (his wish): BTC is counted and shown only for a coin that follows it. Same measure and line as 🔗 / 🆓 BTC in the scanner. Not measurable = not shown.
+  if (btc1h && btcCorr(k1h, btc1h) >= BTC_FREE) T(btc1h, 25, 'BTC 1h');
   if (oi?.length >= 25) {                                              // 15m points, coins: 6h change read together with the price
     const o = (oi.at(-1) / oi.at(-25) - 1) * 100, p = (C(k15.at(-1)) / C(k15.at(-25)) - 1) * 100 * d;
     put(o >= 2 && p > 0 ? 1 : o >= 2 && p < 0 ? -1 : o <= -3 && p > 0 ? -1 : 0, `OI 6h ${o >= 0 ? '+' : ''}${o.toFixed(1)}%`); }
