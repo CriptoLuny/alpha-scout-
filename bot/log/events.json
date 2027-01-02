@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-02T18:45:25.571Z",
- "generatedSk": "2027-01-02 19:45",
+ "generated": "2027-01-02T19:30:24.848Z",
+ "generatedSk": "2027-01-02 20:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,40 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 14,
+  "PALI": 47,
+  "CLEAN15": 13,
   "CT": 19,
-  "PALI": 46,
   "DMP": 16,
   "GASI": 2,
   "IGN": 4,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1798917953184,
+   "sk": "2027-01-02 20:25",
+   "type": "PALI",
+   "side": "L",
+   "coin": "KERNEL",
+   "px": 0.04476,
+   "score": 78,
+   "chg24": 9.171,
+   "sent": true,
+   "phase": "IGNITE",
+   "d5": 0.0500876,
+   "d15": 0.0886616,
+   "baseLo": 0.03761,
+   "baseHi": 0.04126,
+   "volX": 12.5463,
+   "barX": 71.9181,
+   "brk": 0.0334464,
+   "oiPct": 6.14788,
+   "taker": 0.5813,
+   "obv": true,
+   "ad": true,
+   "chase": "",
+   "shortPlan": null
+  },
   {
    "t": 1798915500000,
    "sk": "2027-01-02 19:45",
@@ -2594,57 +2619,10 @@
    "ad": true,
    "chase": "",
    "shortPlan": null
-  },
-  {
-   "t": 1798744500000,
-   "sk": "2026-12-31 20:15",
-   "type": "CLEAN15",
-   "coin": "TURBO",
-   "side": "L",
-   "grade": "B",
-   "go": "WATCH",
-   "mode": "SWEEP",
-   "entry": "0.00056310",
-   "et": "MKT",
-   "sl": "0.00053857",
-   "slAtr": 1.11034,
-   "tp1": "0.00058990",
-   "rr": 1.09268,
-   "tp2": "0.00060730",
-   "lev": 11,
-   "trend": "UP",
-   "votes": 2,
-   "loc": "AT-R",
-   "score": 10,
-   "alpha": false,
-   "fav": false,
-   "flags": [
-    "мал flush (OI -0.12%)",
-    "TP1 1.1R без TP2≥2R",
-    "OI ≈ 30d max (361%)"
-   ],
-   "why": [
-    "лонг во отпор · LOC15 AT-R 0.00056657 swingH+Fib.5"
-   ],
-   "sent": true
   }
  ],
  "outcomes": {
   "clean15": [
-   {
-    "t": 1798744500000,
-    "sk": "2026-12-31 20:15",
-    "coin": "TURBO",
-    "side": "L",
-    "gate": "B·мал flush",
-    "entry": 0.0005631,
-    "sl": 0.000538573,
-    "tp1": 0.0005899,
-    "tp2": 0.0006073,
-    "res": "SL",
-    "tp2hit": false,
-    "R": -1
-   },
    {
     "t": 1798761600000,
     "sk": "2027-01-01 01:00",
@@ -2767,6 +2745,20 @@
     "sl": 38.797,
     "tp1": 38.26,
     "tp2": 37.98,
+    "res": "SL",
+    "tp2hit": false,
+    "R": -1
+   },
+   {
+    "t": 1798901100000,
+    "sk": "2027-01-02 15:45",
+    "coin": "1000CHEEMS",
+    "side": "S",
+    "gate": "A",
+    "entry": 0.0002663,
+    "sl": 0.00026836,
+    "tp1": 0.0002616,
+    "tp2": 0.0002555,
     "res": "SL",
     "tp2hit": false,
     "R": -1
@@ -3564,6 +3556,24 @@
      "dn": -0.0515933,
      "end": -0.0187152
     }
+   },
+   {
+    "t": 1798886718666,
+    "sk": "2027-01-02 11:45",
+    "type": "PALI",
+    "coin": "STAR",
+    "px": 0.06723,
+    "sim": {
+     "v": "P",
+     "res": "NONE",
+     "tp2hit": false,
+     "R": 0.56
+    },
+    "after4h": {
+     "up": 0.258069,
+     "dn": -0.0986167,
+     "end": 0.107541
+    }
    }
   ],
   "sync": [
@@ -3687,7 +3697,7 @@
     "SL": 4
    },
    "alarms": {
-    "n": 44,
+    "n": 45,
     "TP": 3,
     "SL": 9
    }
