@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-02T12:30:24.101Z",
- "generatedSk": "2027-01-02 13:30",
+ "generated": "2027-01-02T12:45:22.889Z",
+ "generatedSk": "2027-01-02 13:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,7 +19,7 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CLEAN15": 13,
+  "CLEAN15": 14,
   "PALI": 46,
   "CT": 21,
   "DMP": 20,
@@ -28,6 +28,38 @@
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1798893900000,
+   "sk": "2027-01-02 13:45",
+   "type": "CLEAN15",
+   "coin": "LTC",
+   "side": "S",
+   "grade": "B",
+   "go": "WATCH",
+   "mode": "SWEEP",
+   "entry": "38.6017",
+   "et": "LIMIT",
+   "sl": "38.7970",
+   "slAtr": 1.24685,
+   "tp1": "38.2600",
+   "rr": 1.7493,
+   "tp2": "37.9800",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": -1,
+   "loc": "AT-S",
+   "score": 11,
+   "alpha": false,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.14%)",
+    "TP1 1.7R делумно → TP2 3.2R"
+   ],
+   "why": [
+    "шорт во поддршка · LOC15 AT-S 38.4733 swingH+POC+swingL"
+   ],
+   "sent": true
+  },
   {
    "t": 1798893000000,
    "sk": "2027-01-02 13:30",
