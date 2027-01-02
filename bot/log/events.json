@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-02T17:15:23.989Z",
- "generatedSk": "2027-01-02 18:15",
+ "generated": "2027-01-02T18:30:24.126Z",
+ "generatedSk": "2027-01-02 19:30",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,11 +19,11 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
-  "CT": 20,
+  "CT": 19,
   "PALI": 46,
   "DMP": 16,
   "CLEAN15": 13,
-  "GASI": 3,
+  "GASI": 2,
   "IGN": 4,
   "RUN": 2
  },
@@ -2595,63 +2595,6 @@
     "лонг во отпор · LOC15 AT-R 0.00056657 swingH+Fib.5"
    ],
    "sent": true
-  },
-  {
-   "t": 1798740000000,
-   "sk": "2026-12-31 19:00",
-   "type": "CT",
-   "coin": "O",
-   "phase": "IGNITE",
-   "from": "DEAD",
-   "px": 0.1604,
-   "brkLvl": 0.1527,
-   "brkVolX": 6.7632,
-   "oi24Pct": 12.1456,
-   "oi24UsdPct": 22.2305,
-   "oiPkPct": 143.932,
-   "leg14d": 1.17839,
-   "l0": 0.5628,
-   "peak": 1.226,
-   "retr": 1.60676,
-   "baseLo": null,
-   "baseHi": null,
-   "story": [
-    "12-17 23:00 PAUSE",
-    "12-18 07:00 GASI",
-    "12-18 10:00 PULLBACK",
-    "12-19 23:00 DEAD",
-    "12-31 16:00 IGNITE",
-    "12-31 18:00 DEAD",
-    "12-31 19:00 IGNITE"
-   ],
-   "sent": true
-  },
-  {
-   "t": 1798739257946,
-   "sk": "2026-12-31 18:47",
-   "type": "GASI",
-   "side": "S",
-   "coin": "MINA",
-   "px": 0.04145,
-   "score": 90,
-   "chg24": 17.322,
-   "sent": true,
-   "peak": 0.0456,
-   "legLow": 0.03523,
-   "leg": 0.294351,
-   "dd": 0.0866228,
-   "ddAtr": 4.66667,
-   "retr": 0.380906,
-   "barsNoHigh": 21,
-   "taker": 0.433534,
-   "obvDiv": true,
-   "adDiv": true,
-   "oiFromPeakPct": -9.74346,
-   "trapped": false,
-   "unwind": true,
-   "f236": 0.0431527,
-   "f382": 0.0416387,
-   "f5": 0.040415
   }
  ],
  "outcomes": {
@@ -2798,24 +2741,6 @@
    }
   ],
   "alarms": [
-   {
-    "t": 1798739257946,
-    "sk": "2026-12-31 18:47",
-    "type": "GASI",
-    "coin": "MINA",
-    "px": 0.04145,
-    "sim": {
-     "v": "A",
-     "res": "TP1",
-     "tp2hit": false,
-     "R": 0.12
-    },
-    "after4h": {
-     "up": 0.0535585,
-     "dn": -0.0149578,
-     "end": -0.00820265
-    }
-   },
    {
     "t": 1798746370315,
     "sk": "2026-12-31 20:46",
@@ -3589,6 +3514,24 @@
      "dn": -0.126544,
      "end": -0.0780238
     }
+   },
+   {
+    "t": 1798883568667,
+    "sk": "2027-01-02 10:52",
+    "type": "PALI",
+    "coin": "ENJ",
+    "px": 0.01977,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.0515933,
+     "dn": -0.0515933,
+     "end": -0.0187152
+    }
    }
   ],
   "sync": [
@@ -3713,7 +3656,7 @@
    },
    "alarms": {
     "n": 44,
-    "TP": 4,
+    "TP": 3,
     "SL": 9
    }
   }
