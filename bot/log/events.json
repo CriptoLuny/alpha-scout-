@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-02T18:30:24.126Z",
- "generatedSk": "2027-01-02 19:30",
+ "generated": "2027-01-02T18:45:25.571Z",
+ "generatedSk": "2027-01-02 19:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,15 +19,47 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 14,
   "CT": 19,
   "PALI": 46,
   "DMP": 16,
-  "CLEAN15": 13,
   "GASI": 2,
   "IGN": 4,
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1798915500000,
+   "sk": "2027-01-02 19:45",
+   "type": "CLEAN15",
+   "coin": "ESPORTS",
+   "side": "L",
+   "grade": "B",
+   "go": "GO",
+   "mode": "SWEEP",
+   "entry": "0.00666400",
+   "et": "MKT",
+   "sl": "0.00659105",
+   "slAtr": 1.15483,
+   "tp1": "0.00676300",
+   "rr": 1.35707,
+   "tp2": "0.00686400",
+   "lev": 20,
+   "trend": "UP",
+   "votes": 2,
+   "loc": "AT-S",
+   "score": 11,
+   "alpha": true,
+   "fav": false,
+   "flags": [
+    "мал flush (OI -0.10%)",
+    "TP1 1.4R делумно → TP2 2.7R",
+    "4h фитил против",
+    "1D фитил против"
+   ],
+   "why": [],
+   "sent": true
+  },
   {
    "t": 1798909200000,
    "sk": "2027-01-02 18:00",
