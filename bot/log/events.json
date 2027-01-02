@@ -6,8 +6,8 @@
   "code": "STRUCT",
   "build": "2026-12-26-a"
  },
- "generated": "2027-01-02T14:30:24.133Z",
- "generatedSk": "2027-01-02 15:30",
+ "generated": "2027-01-02T14:45:24.989Z",
+ "generatedSk": "2027-01-02 15:45",
  "tz": "Europe/Skopje",
  "windowH": 48,
  "settings": {
@@ -19,8 +19,8 @@
  },
  "note": "sent=false: logged but not sent to Telegram (quiet/mute/off/cooldown). Prices are Binance USDT-M last. t = ms UTC, sk = Skopje time.",
  "counts": {
+  "CLEAN15": 15,
   "PALI": 47,
-  "CLEAN15": 14,
   "CT": 20,
   "DMP": 20,
   "GASI": 4,
@@ -28,6 +28,33 @@
   "RUN": 2
  },
  "events": [
+  {
+   "t": 1798901100000,
+   "sk": "2027-01-02 15:45",
+   "type": "CLEAN15",
+   "coin": "1000CHEEMS",
+   "side": "S",
+   "grade": "A",
+   "go": "GO",
+   "mode": "SWEEP",
+   "entry": "0.00026630",
+   "et": "MKT",
+   "sl": "0.00026836",
+   "slAtr": 0.718819,
+   "tp1": "0.00026160",
+   "rr": 2.28204,
+   "tp2": "0.00025550",
+   "lev": 20,
+   "trend": "RANGE",
+   "votes": 0,
+   "loc": "AT-R",
+   "score": 9,
+   "alpha": false,
+   "fav": false,
+   "flags": [],
+   "why": [],
+   "sent": true
+  },
   {
    "t": 1798895300808,
    "sk": "2027-01-02 14:08",
@@ -3778,6 +3805,24 @@
      "dn": -0.0240456,
      "end": 0.0178483
     }
+   },
+   {
+    "t": 1798870788167,
+    "sk": "2027-01-02 07:19",
+    "type": "PALI",
+    "coin": "AVNT",
+    "px": 0.05022,
+    "sim": {
+     "v": "P",
+     "res": "NOFILL",
+     "tp2hit": false,
+     "R": 0
+    },
+    "after4h": {
+     "up": 0.186579,
+     "dn": -0.0296695,
+     "end": 0.0669056
+    }
    }
   ],
   "sync": [
@@ -3971,7 +4016,7 @@
     "SL": 3
    },
    "alarms": {
-    "n": 46,
+    "n": 47,
     "TP": 5,
     "SL": 8
    }
